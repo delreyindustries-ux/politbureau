@@ -31,7 +31,7 @@
 
 <header class="top">
   <a class="brand" href="{{ root }}{{ lang }}/">
-    <span class="dot"></span><strong>{{ site_name }}</strong>
+    {% include "_mark.html.j2" %}<strong>{{ site_name }}</strong>
   </a>
   <nav>
     <a href="{{ root }}{{ lang }}/">{{ t('nav_polls') }}</a>

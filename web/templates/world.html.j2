@@ -10,7 +10,7 @@
        data-click="{{ 'Pulsa para ver las encuestas' if es else 'Clica per veure les enquestes' }}"
        data-label="{{ 'Globo terráqueo con el partido que encabeza las encuestas en cada país' if es else 'Globus terraqüi amb el partit que encapçala les enquestes a cada país' }}">
     <div class="wtop">
-      <a class="wbrand" href="{{ root }}{{ lang }}/"><span class="dot"></span>{{ site_name }}</a>
+      <a class="wbrand" href="{{ root }}{{ lang }}/">{% include "_mark.html.j2" %}{{ site_name }}</a>
       <div class="wbtns">
         <button type="button" data-z="in" aria-label="{{ 'Acercar' if es else 'Apropa' }}">+</button>
         <button type="button" data-z="out" aria-label="{{ 'Alejar' if es else 'Allunya' }}">−</button>
