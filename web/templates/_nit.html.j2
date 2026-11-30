@@ -8,7 +8,7 @@
     <tbody>{% for s in nit.stages %}<tr><td>{{ s.label }}</td><td class="num"><b>{{ s.value_s }} %</b></td><td class="num">{{ s.ref_s }} %</td>
       <td class="num"><span class="{{ 'up' if s.diff > 0 else 'down' }}">{{ s.diff_s }}</span></td></tr>{% endfor %}</tbody>
   </table></div>
-  {% if nit.projection %}<p>{% if es %}Participación final estimada: <b>{{ nit.projection.mid_s }} %</b> (entre {{ nit.projection.lo_s }} % y {{ nit.projection.hi_s }} %).
+  {% if nit.projection and nit.projection.lo_s != nit.projection.hi_s %}<p>{% if es %}Participación final estimada: <b>{{ nit.projection.mid_s }} %</b> (entre {{ nit.projection.lo_s }} % y {{ nit.projection.hi_s }} %).
     Sale de multiplicar el último avance por lo que creció la participación desde esa hora en las generales de 2016, 2019 y 2023. Los avances no cuentan el voto por correo.
     {% else %}Participació final estimada: <b>{{ nit.projection.mid_s }} %</b> (entre el {{ nit.projection.lo_s }} % i el {{ nit.projection.hi_s }} %).
     Surt de multiplicar l'últim avanç pel que va créixer la participació des d'aquella hora a les generals del 2016, el 2019 i el 2023. Els avanços no compten el vot per correu.{% endif %}</p>{% endif %}

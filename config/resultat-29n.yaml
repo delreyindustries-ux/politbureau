@@ -1,0 +1,39 @@
+# Resultat del 29N (Congres): PROVISIONAL del Ministeri de l'Interior.
+# - shares: % sobre el VOT VALID (candidatures + en blanc: 28.290.539), amb dos
+#   decimals truncats, com els dona el Ministeri.
+# - Agrupacions (direccio/resultat-29n-plantilla.yaml):
+#     PP    = PP (9.203.551) + UPN-PP a Navarra (118.540)
+#     SUMAR = FA (1.434.767) + COMPROMIS-EUPV-PODEM-ERPV (395.727)
+#             + NC-BC, PODEMOS, IU, SUMAR a Canaries (77.357)
+#     CC    = CCA-1ºCAN
+#     AA    = Adelante Andalucia
+# - Totalitzat: 99,99 % (dades de les 03:12 del 30/11/2026).
+source: "https://resultados.29neleccionesgenerales.es/escrutinio/congreso"
+retrieved: 2026-11-30
+provisional: true
+shares:
+  PP: 32.95
+  PSOE: 28.87
+  VOX: 16.10
+  SUMAR: 6.74
+  ERC: 3.00
+  JUNTS: 1.51
+  EHB: 1.81
+  PNV: 0.90
+  BNG: 1.01
+  CC: 0.45
+  AA: 1.91
+  PODEMOS: 0.32
+  SALF: 1.63
+seats:
+  PP: 134
+  PSOE: 116
+  VOX: 52
+  SUMAR: 13
+  ERC: 11
+  JUNTS: 5
+  EHB: 7
+  PNV: 3
+  BNG: 3
+  CC: 2
+  AA: 4

@@ -1,0 +1,148 @@
+{
+ "frozen_at": "2026-11-24T10:12:07+00:00",
+ "last_fieldwork": "2026-11-22",
+ "average": {
+  "PSOE": 31.11,
+  "PP": 28.45,
+  "VOX": 17.27,
+  "SUMAR": 7.28,
+  "ERC": 2.66,
+  "SALF": 1.82,
+  "AA": 1.71,
+  "EHB": 1.66,
+  "JUNTS": 1.11,
+  "BNG": 1.02,
+  "PODEMOS": 1.0,
+  "PNV": 0.76,
+  "CC": 0.33
+ },
+ "seats": {
+  "AA": 3,
+  "BNG": 2,
+  "CC": 1,
+  "EHB": 8,
+  "ERC": 10,
+  "JUNTS": 4,
+  "PNV": 3,
+  "PP": 121,
+  "PSOE": 123,
+  "SUMAR": 13,
+  "VOX": 62
+ },
+ "forecast": {
+  "n": 5000,
+  "parties": [
+   {
+    "code": "PSOE",
+    "median": 123,
+    "lo": 106,
+    "hi": 140,
+    "first": 0.5574,
+    "zero": 0.0
+   },
+   {
+    "code": "PP",
+    "median": 120,
+    "lo": 102,
+    "hi": 137,
+    "first": 0.4424,
+    "zero": 0.0
+   },
+   {
+    "code": "VOX",
+    "median": 60,
+    "lo": 44,
+    "hi": 73,
+    "first": 0.0002,
+    "zero": 0.0
+   },
+   {
+    "code": "SUMAR",
+    "median": 13,
+    "lo": 7,
+    "hi": 22,
+    "first": 0.0,
+    "zero": 0.0002
+   },
+   {
+    "code": "ERC",
+    "median": 11,
+    "lo": 8,
+    "hi": 13,
+    "first": 0.0,
+    "zero": 0.0
+   },
+   {
+    "code": "SALF",
+    "median": 0,
+    "lo": 0,
+    "hi": 1,
+    "first": 0.0,
+    "zero": 0.8164
+   },
+   {
+    "code": "AA",
+    "median": 3,
+    "lo": 1,
+    "hi": 5,
+    "first": 0.0,
+    "zero": 0.068
+   },
+   {
+    "code": "EHB",
+    "median": 8,
+    "lo": 7,
+    "hi": 10,
+    "first": 0.0,
+    "zero": 0.0
+   },
+   {
+    "code": "JUNTS",
+    "median": 4,
+    "lo": 2,
+    "hi": 6,
+    "first": 0.0,
+    "zero": 0.006
+   },
+   {
+    "code": "BNG",
+    "median": 2,
+    "lo": 2,
+    "hi": 5,
+    "first": 0.0,
+    "zero": 0.0022
+   },
+   {
+    "code": "PNV",
+    "median": 3,
+    "lo": 3,
+    "hi": 5,
+    "first": 0.0,
+    "zero": 0.0
+   },
+   {
+    "code": "CC",
+    "median": 1,
+    "lo": 1,
+    "hi": 2,
+    "first": 0.0,
+    "zero": 0.0874
+   }
+  ],
+  "blocs": {
+   "right": {
+    "median": 179,
+    "lo": 163,
+    "hi": 195,
+    "majority": 0.611
+   },
+   "left": {
+    "median": 167,
+    "lo": 151,
+    "hi": 183,
+    "majority": 0.2596
+   }
+  },
+  "pp_alone": 0.0
+ }
+}
