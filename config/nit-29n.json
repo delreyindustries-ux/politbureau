@@ -3,25 +3,30 @@
  "date": "2026-11-29",
  "stages": {
   "14h": {
-   "value": 45.75,
-   "at": "2026-11-29T14:51+01:00",
+   "value": 45.73,
+   "at": "2026-11-30T10:30+01:00",
    "source": "https://resultados.29neleccionesgenerales.es/"
+  },
+  "18h": {
+   "value": 68.15,
+   "at": "2026-11-30T10:30+01:00",
+   "source": "https://resultados.29neleccionesgenerales.es/"
+  },
+  "final": {
+   "value": 79.52,
+   "at": "2026-11-30T10:30+01:00",
+   "source": "https://resultados.29neleccionesgenerales.es/escrutinio/congreso"
   }
  },
  "projection": {
-  "from": "14h",
-  "lo": 79.6,
-  "mid": 83.9,
-  "hi": 86.6,
-  "by": {
-   "2016": 86.6,
-   "2019a": 83.5,
-   "2019n": 84.3,
-   "2023": 79.6
-  },
-  "t": 82,
+  "from": "final",
+  "lo": 79.52,
+  "mid": 79.52,
+  "hi": 79.52,
+  "by": {},
+  "t": 78,
   "t_lo": 78,
-  "t_hi": 85
+  "t_hi": 78
  },
  "history": {
   "2016": {
@@ -45,5 +50,277 @@
    "final": 70.41
   }
  },
- "updated": "2026-11-29T14:51+01:00"
+ "updated": "2026-11-30T10:30+01:00",
+ "scenarios": {
+  "mid": [
+   {
+    "t": 78,
+    "model": "cis",
+    "cap": false,
+    "seats": {
+     "PSOE": 121,
+     "PP": 119,
+     "VOX": 65,
+     "SUMAR": 13,
+     "ERC": 11,
+     "EHB": 8,
+     "JUNTS": 4,
+     "AA": 3,
+     "PNV": 3,
+     "BNG": 2,
+     "CC": 1
+    },
+    "right": 184,
+    "invest": 166,
+    "right_votes": 13144092,
+    "removed": 0
+   },
+   {
+    "t": 78,
+    "model": "cis",
+    "cap": true,
+    "seats": {
+     "PSOE": 132,
+     "PP": 110,
+     "VOX": 61,
+     "SUMAR": 14,
+     "ERC": 11,
+     "EHB": 8,
+     "JUNTS": 4,
+     "AA": 3,
+     "BNG": 3,
+     "PNV": 3,
+     "CC": 1
+    },
+    "right": 171,
+    "invest": 179,
+    "right_votes": 12000000,
+    "removed": 1144092
+   },
+   {
+    "t": 78,
+    "model": "classic",
+    "cap": false,
+    "seats": {
+     "PSOE": 139,
+     "PP": 108,
+     "VOX": 54,
+     "SUMAR": 16,
+     "ERC": 11,
+     "EHB": 8,
+     "AA": 4,
+     "JUNTS": 3,
+     "BNG": 3,
+     "PNV": 3,
+     "CC": 1
+    },
+    "right": 162,
+    "invest": 188,
+    "right_votes": 12122516,
+    "removed": 0
+   },
+   {
+    "t": 78,
+    "model": "classic",
+    "cap": true,
+    "seats": {
+     "PSOE": 141,
+     "PP": 108,
+     "VOX": 52,
+     "SUMAR": 16,
+     "ERC": 11,
+     "EHB": 8,
+     "AA": 4,
+     "JUNTS": 3,
+     "BNG": 3,
+     "PNV": 3,
+     "CC": 1
+    },
+    "right": 160,
+    "invest": 190,
+    "right_votes": 12000000,
+    "removed": 122516
+   }
+  ],
+  "lo": [
+   {
+    "t": 78,
+    "model": "cis",
+    "cap": false,
+    "seats": {
+     "PSOE": 121,
+     "PP": 119,
+     "VOX": 65,
+     "SUMAR": 13,
+     "ERC": 11,
+     "EHB": 8,
+     "JUNTS": 4,
+     "AA": 3,
+     "PNV": 3,
+     "BNG": 2,
+     "CC": 1
+    },
+    "right": 184,
+    "invest": 166,
+    "right_votes": 13144092,
+    "removed": 0
+   },
+   {
+    "t": 78,
+    "model": "cis",
+    "cap": true,
+    "seats": {
+     "PSOE": 132,
+     "PP": 110,
+     "VOX": 61,
+     "SUMAR": 14,
+     "ERC": 11,
+     "EHB": 8,
+     "JUNTS": 4,
+     "AA": 3,
+     "BNG": 3,
+     "PNV": 3,
+     "CC": 1
+    },
+    "right": 171,
+    "invest": 179,
+    "right_votes": 12000000,
+    "removed": 1144092
+   },
+   {
+    "t": 78,
+    "model": "classic",
+    "cap": false,
+    "seats": {
+     "PSOE": 139,
+     "PP": 108,
+     "VOX": 54,
+     "SUMAR": 16,
+     "ERC": 11,
+     "EHB": 8,
+     "AA": 4,
+     "JUNTS": 3,
+     "BNG": 3,
+     "PNV": 3,
+     "CC": 1
+    },
+    "right": 162,
+    "invest": 188,
+    "right_votes": 12122516,
+    "removed": 0
+   },
+   {
+    "t": 78,
+    "model": "classic",
+    "cap": true,
+    "seats": {
+     "PSOE": 141,
+     "PP": 108,
+     "VOX": 52,
+     "SUMAR": 16,
+     "ERC": 11,
+     "EHB": 8,
+     "AA": 4,
+     "JUNTS": 3,
+     "BNG": 3,
+     "PNV": 3,
+     "CC": 1
+    },
+    "right": 160,
+    "invest": 190,
+    "right_votes": 12000000,
+    "removed": 122516
+   }
+  ],
+  "hi": [
+   {
+    "t": 78,
+    "model": "cis",
+    "cap": false,
+    "seats": {
+     "PSOE": 121,
+     "PP": 119,
+     "VOX": 65,
+     "SUMAR": 13,
+     "ERC": 11,
+     "EHB": 8,
+     "JUNTS": 4,
+     "AA": 3,
+     "PNV": 3,
+     "BNG": 2,
+     "CC": 1
+    },
+    "right": 184,
+    "invest": 166,
+    "right_votes": 13144092,
+    "removed": 0
+   },
+   {
+    "t": 78,
+    "model": "cis",
+    "cap": true,
+    "seats": {
+     "PSOE": 132,
+     "PP": 110,
+     "VOX": 61,
+     "SUMAR": 14,
+     "ERC": 11,
+     "EHB": 8,
+     "JUNTS": 4,
+     "AA": 3,
+     "BNG": 3,
+     "PNV": 3,
+     "CC": 1
+    },
+    "right": 171,
+    "invest": 179,
+    "right_votes": 12000000,
+    "removed": 1144092
+   },
+   {
+    "t": 78,
+    "model": "classic",
+    "cap": false,
+    "seats": {
+     "PSOE": 139,
+     "PP": 108,
+     "VOX": 54,
+     "SUMAR": 16,
+     "ERC": 11,
+     "EHB": 8,
+     "AA": 4,
+     "JUNTS": 3,
+     "BNG": 3,
+     "PNV": 3,
+     "CC": 1
+    },
+    "right": 162,
+    "invest": 188,
+    "right_votes": 12122516,
+    "removed": 0
+   },
+   {
+    "t": 78,
+    "model": "classic",
+    "cap": true,
+    "seats": {
+     "PSOE": 141,
+     "PP": 108,
+     "VOX": 52,
+     "SUMAR": 16,
+     "ERC": 11,
+     "EHB": 8,
+     "AA": 4,
+     "JUNTS": 3,
+     "BNG": 3,
+     "PNV": 3,
+     "CC": 1
+    },
+    "right": 160,
+    "invest": 190,
+    "right_votes": 12000000,
+    "removed": 122516
+   }
+  ]
+ }
 }
