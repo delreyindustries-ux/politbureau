@@ -210,6 +210,23 @@ T = {
         "ca": "<b>Col·legis tancats.</b> Quan hi ha sondeigs a peu d'urna, l'estimació "
               "es calcula només amb ells. Són sondeigs, no el recompte oficial.",
     },
+    # Despres del 29N (veda.py, 1/12/2026).
+    "notice_result": {
+        "es": "<b>Las generales del 29N ya se han celebrado.</b> Abajo, el resultado "
+              "provisional del Ministerio del Interior. La media de encuestas de las "
+              "próximas generales empezará sola con la primera encuesta publicada; hasta "
+              "entonces no hay estimación nueva.",
+        "ca": "<b>Les generals del 29N ja s'han fet.</b> A sota, el resultat provisional "
+              "del Ministeri de l'Interior. La mitjana d'enquestes de les properes generals "
+              "començarà sola amb la primera enquesta publicada; fins aleshores no hi ha "
+              "estimació nova.",
+    },
+    "notice_new_polls": {
+        "es": "<b>Próximas generales.</b> Esta estimación solo usa encuestas hechas "
+              "después del 29N: las de antes y los sondeos a pie de urna ya no cuentan.",
+        "ca": "<b>Properes generals.</b> Aquesta estimació només fa servir enquestes fetes "
+              "després del 29N: les d'abans i els sondeigs a peu d'urna ja no hi compten.",
+    },
     "coalition_intro": {
         "es": "Pulsa dos o más partidos. La suma de escaños no es la respuesta: "
               "la ley d'Hondt no es aditiva, y los votos que a cada uno le sobraban "
@@ -292,6 +309,19 @@ T = {
               "municipals: ningú no enquesta aquest municipi. La xifra parteix del "
               "resultat real i hi aplica el desplaçament de vot que marquen les "
               "enquestes d'àmbit estatal.",
+    },
+    # Despres del 29N, sense enquestes noves (veda.py, 1/12/2026).
+    "estimate_warning_post": {
+        "es": "<b>Esto es una estimación, no un resultado.</b> Las generales del 29N ya se "
+              "han celebrado, pero los resultados oficiales por municipio aún no están "
+              "publicados en ficheros del Ministerio. Hasta entonces, y hasta que salgan "
+              "encuestas nuevas, la cifra aplica el resultado estatal provisional del 29N "
+              "al voto real de 2023 de este lugar: puede estar lejos de lo que se votó aquí.",
+        "ca": "<b>Això és una estimació, no un resultat.</b> Les generals del 29N ja s'han "
+              "fet, però els resultats oficials per municipi encara no són publicats en "
+              "fitxers del Ministeri. Fins aleshores, i fins que surtin enquestes noves, la "
+              "xifra aplica el resultat estatal provisional del 29N al vot real del 2023 "
+              "d'aquest lloc: pot ser lluny del que s'hi va votar.",
     },
     "deputies_warning_2026": {
         "es": "Los nombres son reales, pero los escaños son una estimación: si un partido "

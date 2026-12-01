@@ -513,6 +513,8 @@ METHOD_LOG = [
      "Previsió: l'error de cada partit ja no és una hipòtesi (0,59 × √%, mesurat amb l'error de les mitjanes a l'última elecció de 26 països); s'hi afegeix un error comú per comunitat autònoma (0,50) i el provincial baixa a 0,27, mesurats amb 2016-2023; els partits regionals fan servir el seu % al seu territori; i cada simulació sorteja la participació. Escenaris de participació: probabilitat de votar logística calibrada amb el vot declarat del 2023, factors per comunitat i interval per remostreig."),
     ("2026-11-21", "Perfiles de votantes: para cada colectivo, sus temas, cuánto se mueve su voto y qué partidos compiten por él; para cada partido, los votantes a su alcance (segunda opción o indecisos que lo sienten cercano) y de qué hablan. Microdatos del CIS.",
      "Perfils de votants: per a cada col·lectiu, els seus temes, quant es mou el seu vot i quins partits s'hi disputen; per a cada partit, els votants a l'abast (segona opció o indecisos que el senten proper) i de què parlen. Microdades del CIS."),
+    ("2026-12-01", "Después del 29N (decisión editorial): en la media de las generales ya no cuentan ni las encuestas de antes del 29N ni los sondeos a pie de urna, solo las hechas después, que son las de las próximas generales; se leerán de la página de Wikipedia de la próxima elección en cuanto exista. Mientras no haya ninguna, la página de España muestra el resultado provisional del Ministerio del Interior en lugar de una estimación, sin previsión ni reparto por provincia: aplicado a los resultados de 2023 de cada provincia, el resultado estatal da PSOE 127 y PP 117, lejos de los 116 y 134 reales, y no se puede presentar como estimación. Las fichas de cada territorio lo avisan.",
+     "Després del 29N (decisió editorial): a la mitjana de les generals ja no hi compten ni les enquestes d'abans del 29N ni els sondeigs a peu d'urna, només les fetes després, que són les de les properes generals; es llegiran de la pàgina de la Viquipèdia de la propera elecció tan bon punt existeixi. Mentre no n'hi hagi cap, la pàgina d'Espanya mostra el resultat provisional del Ministeri de l'Interior en lloc d'una estimació, sense previsió ni repartiment per província: aplicat als resultats del 2023 de cada província, el resultat estatal dona PSOE 127 i PP 117, lluny dels 116 i 134 reals, i no es pot presentar com a estimació. Les fitxes de cada territori ho avisen."),
     ("2026-11-28", "Valoración de los líderes en tres países más: Suecia (confianza en cada líder), Tailandia e India (primer ministro preferido), de las tablas de Wikipedia. Y qué instituto acertó más en la última elección también en Dinamarca y Grecia: ahora se busca la página de encuestas de la elección anterior por el nombre real del artículo (el «previous_election» del cuadro resumen o la última elección conocida), y si la fila del resultado no tiene fecha, se toma la de esa elección.",
      "Valoració dels líders a tres països més: Suècia (confiança en cada líder), Tailàndia i l'Índia (primer ministre preferit), de les taules de la Viquipèdia. I quin institut la va encertar més a l'última elecció també a Dinamarca i Grècia: ara es busca la pàgina d'enquestes de l'elecció anterior pel nom real de l'article (el «previous_election» del quadre resum o l'última elecció coneguda), i si la fila del resultat no porta data, es pren la d'aquella elecció."),
     ("2026-11-27", "Más países con elecciones anteriores (Canadá, Dinamarca, Hungría, Japón, Países Bajos y Tailandia), con la composición que salió de la última elección (también Bulgaria y Corea del Sur) y con los diputados de hoy (Canadá, Hungría y Países Bajos; en los Países Bajos, si Wikidata no da el partido de un diputado, se toma su grupo parlamentario). Cuando a Wikidata le falta una elección, se sigue la «elección anterior» del cuadro resumen de cada artículo de Wikipedia, desde el de la próxima elección; en los sistemas mixtos (Japón, Hungría, Tailandia) se toma el voto de lista; los nombres en inglés que no se encuentran se buscan también entre los alias de Wikidata. En Dinamarca no se cuentan los escaños de las Feroe y Groenlandia, que llevan el porcentaje de su territorio.",
@@ -630,6 +632,25 @@ def map_page(env, cfg):
         write(DIST / canonical.strip("/") / "index.html", html)
 
 
+_ANCHOR: dict = {}
+
+
+def result_anchor():
+    """El resultat oficial de les generals quan ja s'han fet i encara no hi ha
+    cap enquesta posterior (veda.py, 1/12/2026); si no, None. Llavors la
+    portada mostra el resultat i no l'estimacio del model."""
+    if "v" not in _ANCHOR:
+        general = next((e for e in load_sources()["elections"] if e["id"] == "es-general"), None)
+        value = None
+        if veda.status(general) == "resultat":
+            from .. import db
+            n = db.connect().execute("SELECT MAX(n_polls) FROM aggregate WHERE election_id = ? AND scope_code = ''",
+                                     (ELECTION,)).fetchone()[0]
+            value = veda.result(general) if not n else None
+        _ANCHOR["v"] = value
+    return _ANCHOR["v"]
+
+
 def home_page(env, cfg, data, urls, highlights):
     # El simulador de coalicions a escala estatal: les 52 circumscripcions
     # alhora. La portada ES la pagina d'Espanya; no cal inventar-ne una altra.
@@ -638,7 +659,21 @@ def home_page(env, cfg, data, urls, highlights):
                 if sim else None)
     # Avis de veda electoral o de sondeigs a peu d'urna (generals, veda.py).
     general = next((e for e in load_sources()["elections"] if e["id"] == "es-general"), None)
-    notice = {"veda": "notice_veda", "peu_urna_obert": "notice_exit_polls"}.get(veda.status(general))
+    status = veda.status(general)
+    notice = {"veda": "notice_veda", "peu_urna_obert": "notice_exit_polls",
+              "resultat": "notice_new_polls"}.get(status)
+    # Despres del 29N (1/12/2026): sense cap enquesta posterior, la portada
+    # mostra el resultat oficial. El model aplicat al resultat estatal no el
+    # reprodueix (PSOE 127 i PP 117 contra 116 i 134): no es pot dir estimacio.
+    official = result_anchor()
+    if official:
+        notice = "notice_result"
+        seats_off = official.get("seats") or {}
+        highlights = sorted(
+            ({**parties.meta(p, "ES", ELECTION), "share": float(v), "seats": seats_off.get(p),
+              "ideo": parties.ideology(p, "ES")} for p, v in (official.get("shares") or {}).items()
+             if float(v) >= 0.5),
+            key=lambda h: -h["share"])
     # Les autonomiques i municipals amb pagina propia (`parent: spain`, 06/11/2026).
     elections = abroad_elections()
     subs = []
@@ -651,20 +686,29 @@ def home_page(env, cfg, data, urls, highlights):
                     """SELECT party, seats FROM seat_projection
                        WHERE election_id = ? AND level = 'chamber' AND seats > 0
                        ORDER BY seats DESC""", (ELECTION,))]
+    if official:
+        congress = [{**parties.meta(p, "ES", ELECTION), "code": p, "seats": n}
+                    for p, n in sorted((official.get("seats") or {}).items(), key=lambda x: -x[1]) if n]
     # Qui seu a cada escó (15/11/2026): un JSON per idioma que cambra.js carrega
     # per obrir la fitxa de cada diputat, i la mateixa llista en HTML.
     from . import people as peoplelib
     try:
+        if official:
+            # Els elegits reals encara no hi son: res de "qui ocuparia cada escó".
+            raise LookupError("resultat oficial: sense llista d'elegits")
         people = peoplelib.congress(data, urls)
         people_url = peoplelib.write(DIST, people)
     except Exception as exc:                          # noqa: BLE001
-        print(f"      avis: fitxes dels diputats no generades ({type(exc).__name__}: {exc})")
+        if not official:
+            print(f"      avis: fitxes dels diputats no generades ({type(exc).__name__}: {exc})")
         people, people_url = {}, {}
     # Previsio amb probabilitats (pla de ruta, 10/11/2026): 5.000 simulacions.
     # Llavor fixa: la mateixa base dona sempre les mateixes xifres.
     from .. import forecast as forecastlib
     try:
-        fc = forecastlib.simulate(db.connect(), ELECTION, n=forecastlib.N_SIMS, seed=2911)
+        # Despres de l'eleccio no hi ha previsio: la propera no te data.
+        fc = None if status == "resultat" else forecastlib.simulate(
+            db.connect(), ELECTION, n=forecastlib.N_SIMS, seed=2911)
     except Exception as exc:                          # noqa: BLE001
         print(f"      avis: previsio no calculada ({exc})")
         fc = None
@@ -689,19 +733,25 @@ def home_page(env, cfg, data, urls, highlights):
         subs.sort(key=lambda c: parties.slug(c["names"]["ca"]))
     try:
         from . import seatgrid
+        if official:
+            raise LookupError("resultat oficial: el repartiment per provincia seria del model")
         sg = seatgrid.build(sim, lambda p: {**parties.meta(p, "ES", ELECTION),
                                             **({"name": "Sumar"} if p == "SUMAR" else {})},
                             lambda p: parties.position(p, "ES") or 999)
     except Exception as exc:                              # noqa: BLE001
-        print(f"     avis: repartiment d'un cop d'ull no generat ({type(exc).__name__}: {exc})")
+        if not official:
+            print(f"     avis: repartiment d'un cop d'ull no generat ({type(exc).__name__}: {exc})")
         sg = None
     try:
         from . import trend as trendlib
-        trend = trendlib.build(db.connect(), ELECTION, highlights or [])
+        trend = trendlib.build(db.connect(), ELECTION, highlights or [], shift=not official)
         if trend:
             trend["data"] = trendlib.interactive(db.connect(), ELECTION, highlights or [], since="2023-07-23",
                                                  election_day=(general or {}).get("election_date"),
-                                                 marks=[("2023-07-23", "23J")])
+                                                 marks=[("2023-07-23", "23J")]
+                                                 + ([("2026-11-29", "29N")] if status == "resultat" else []),
+                                                 shift=not official)
+            trend["shifted"] = not official
     except Exception as exc:                              # noqa: BLE001
         print(f"     avis: grafic d'evolucio no generat ({type(exc).__name__}: {exc})")
         trend = None
@@ -738,7 +788,9 @@ def home_page(env, cfg, data, urls, highlights):
                        "psoe": st.get("PSOE", 0), "vox": st.get("VOX", 0), "right": s["right"], "invest": s["invest"],
                        "range": f"{rng[0]}-{rng[-1]}" if rng else "–"})
         upd = nit_raw.get("updated", "")
-        return {"stages": stages, "open": veda.polls_closed(general),
+        if status == "resultat":
+            sc = []
+        return {"stages": stages, "open": veda.polls_closed(general), "held": status == "resultat",
                 "projection": {"mid_s": c(pr["mid"]), "lo_s": c(pr["lo"]), "hi_s": c(pr["hi"])} if pr else None,
                 "scenarios": sc, "updated_s": (upd[8:10] + "/" + upd[5:7] + " " + upd[11:16]) if len(upd) >= 16 else ""}
 
@@ -749,7 +801,7 @@ def home_page(env, cfg, data, urls, highlights):
             {lg: i18n.page_url("spain", lg) for lg in i18n.LANGS},
             f"{cfg['site']['name']} · {i18n.t('site_tagline', lang)}",
             i18n.t("site_description", lang),
-            highlights=highlights, simulator=sim_json, baseline_year=BASELINE_YEAR, trend=trend, seatgrid=sg,
+            highlights=highlights, simulator=None if official else sim_json, baseline_year=BASELINE_YEAR, trend=trend, seatgrid=sg,
             notice=notice, subs=subs, leaders=leaders, congress=congress, forecast=fc, nit=nit_view(lang),
             people_url=people_url.get(lang, ""),
             people=[{**c, "members": (people.get(lang) or {}).get("parties", {}).get(c["code"], [])}

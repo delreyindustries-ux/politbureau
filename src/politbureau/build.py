@@ -848,6 +848,16 @@ def aggregate_all(conn):
         if mode == "peu_urna":
             print(f"   {row['election_id']} {row['sc'] or '(estatal)'}: "
                   f"mitjana nomes amb {len(polls)} sondeigs a peu d'urna")
+        if mode == "resultat":
+            # Eleccio feta i cap enquesta posterior (veda.py): a l'ambit estatal,
+            # el punt de partida es el resultat oficial; a la resta, res.
+            official = (veda.result(elections.get(row["election_id"])) or {}).get("shares") or {}
+            if not row["sc"] and official:
+                store_aggregate(conn, row["election_id"], "", {
+                    p: {"share": float(v), "lo": float(v), "hi": float(v), "n_polls": 0}
+                    for p, v in official.items()})
+                done.append((row["election_id"], "(estatal, resultat oficial)", 0, len(official)))
+            continue
         result = drop_not_standing(row["election_id"], agg.aggregate(polls))
         if not result and (elections.get(row["election_id"]) or {}).get("group") == "sub":
             result = drop_not_standing(row["election_id"],

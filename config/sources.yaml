@@ -12,12 +12,19 @@ elections:
     label: "Espanya — Generals (Congrés)"
     scope: national
     page: "Opinion_polling_for_the_2026_Spanish_general_election"
+    # Properes generals (1/12/2026): la llegeix quan deixi de redirigir a la de
+    # dalt (ingest/runner.py). Llavors queden totes dues: la del 2026 per a l'historic.
+    next_page: "Opinion_polling_for_the_next_Spanish_general_election"
     baseline: {election: "congreso-2023", date: "2023-07-23"}
     election_date: "2026-11-29"
     # Veda de la LOREG (art. 69.7): del 24/11 fins que tanquen els col.legis el
     # 29/11 a les 20 h no entra cap enquesta nova; despres, nomes els sondeigs a
     # peu d'urna. Decisio de l'Alfonso, 05/10/2026. Vegeu src/politbureau/veda.py.
     veda: {from: "2026-11-24T00:00:00+01:00", to: "2026-11-29T20:00:00+01:00"}
+    # Despres del 29N (1/12/2026): amb el resultat oficial, nomes compten les
+    # enquestes fetes despres del dia de la votacio (les de les properes
+    # generals). Mentre no n'hi ha cap, el punt de partida es el resultat.
+    result: "config/resultat-29n.yaml"
     # Enquestes d'una comunitat (22/11/2026, decisio de l'Alfonso: "afegeix aquestes
     # enquestes per canviar les dades"). Despres del swing, el repartiment entre
     # els partits que pregunta l'enquesta regional s'acosta a la seva mitjana
@@ -246,6 +253,10 @@ elections:
     # 29/11 a les 20 h no entra cap enquesta nova; despres, nomes els sondeigs a
     # peu d'urna. Decisio de l'Alfonso, 05/10/2026. Vegeu src/politbureau/veda.py.
     veda: {from: "2026-11-24T00:00:00+01:00", to: "2026-11-29T20:00:00+01:00"}
+    # Despres del 29N (1/12/2026): amb el resultat oficial, nomes compten les
+    # enquestes fetes despres del dia de la votacio (les de les properes
+    # generals). Mentre no n'hi ha cap, el punt de partida es el resultat.
+    result: "config/resultat-29n.yaml"
     # La pagina parteix les enquestes per comunitat ("Autonomous communities >
     # Canary Islands"): llegida sencera no en sortia cap (22/11/2026). Es llegeix
     # cada comunitat a part amb el seu codi (ingest/runner.py, section_regions).

@@ -29,7 +29,7 @@ def _d(s):
     return dt.date.fromisoformat(str(s)[:10])
 
 
-def build(conn, election_id, rows, days=365):
+def build(conn, election_id, rows, days=365, shift=True):
     """rows: la mitjana d'avui de la pagina ([{code, name, color, share}]).
     Retorna el dibuix o None si hi ha massa poques enquestes."""
     rows = [r for r in rows if r.get("code") and r["code"] != "OTHER" and (r.get("share") or 0) >= 1][:MAX_LINES]
@@ -87,7 +87,9 @@ def build(conn, election_id, rows, days=365):
         # Es desplaca sencera perque acabi exactament a la mitjana d'avui: el
         # que ensenya es el cami, i el punt final, la xifra de la pagina.
         lastv = next((v for v in reversed(s) if v is not None), None)
-        off = (by_code[c]["share"] - lastv) if lastv is not None else 0
+        # shift=False (despres d'unes eleccions, 1/12/2026): les linies NO es
+        # mouen cap al resultat; es veu que deien les enquestes de debo.
+        off = (by_code[c]["share"] - lastv) if (lastv is not None and shift) else 0
         series[c] = [None if v is None else max(0.0, v + off) for v in s]
     top = max([v for s in series.values() for v in s if v is not None] +
               [shares[p][c] for p, _w, e in polls if e >= start for c in shares[p]] + [10])
@@ -136,7 +138,7 @@ def build(conn, election_id, rows, days=365):
             "n": len([p for p in polls if p[2] >= start]), "window": WINDOW}
 
 
-def interactive(conn, election_id, rows, since=None, election_day=None, marks=()):
+def interactive(conn, election_id, rows, since=None, election_day=None, marks=(), shift=True):
     """Les mateixes linies, per al grafic interactiu (web/charts.js): tota la
     serie des de `since` (per defecte, tres anys enrere), una franja amb la
     dispersio entre instituts (percentils 10 i 90 de les enquestes que compten
@@ -203,7 +205,7 @@ def interactive(conn, election_id, rows, since=None, election_day=None, marks=()
     for c in codes:
         s, a, b = smooth(mean[c]), smooth(lo[c]), smooth(hi[c])
         lastv = next((v for v in reversed(s) if v is not None), None)
-        off = (by_code[c]["share"] - lastv) if lastv is not None else 0
+        off = (by_code[c]["share"] - lastv) if (lastv is not None and shift) else 0
         r1 = lambda v: None if v is None else round(max(0.0, v + off), 2)       # noqa: E731
         out_s[c] = [r1(v) for v in s]
         out_lo[c] = [r1(v) for v in a]

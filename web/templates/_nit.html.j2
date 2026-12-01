@@ -2,7 +2,7 @@
 {% if nit and nit.stages %}
 {% set es = lang == 'es' %}
 <section class="doc nit" id="participacio-29n">
-  <h2>{{ 'Participación hoy' if es else 'Participació avui' }}</h2>
+  <h2>{% if nit.held %}{{ 'Participación del 29N' if es else 'Participació del 29N' }}{% else %}{{ 'Participación hoy' if es else 'Participació avui' }}{% endif %}</h2>
   <div class="tablewrap"><table class="results">
     <thead><tr><th>{{ 'Hora' if es else 'Hora' }}</th><th class="num">29N</th><th class="num">{{ 'A la misma hora en 2023' if es else 'A la mateixa hora el 2023' }}</th><th class="num">{{ 'Diferencia' if es else 'Diferència' }}</th></tr></thead>
     <tbody>{% for s in nit.stages %}<tr><td>{{ s.label }}</td><td class="num"><b>{{ s.value_s }} %</b></td><td class="num">{{ s.ref_s }} %</td>

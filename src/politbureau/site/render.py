@@ -55,6 +55,13 @@ def make_env():
     env.filters["pct"] = pct
     env.filters["title_name"] = title_name
     env.filters["chamber_json"] = chamber_json
+
+    def _anchor():
+        from .pages import result_anchor
+        return result_anchor() is not None
+    # Despres del 29N sense enquestes noves (veda.py, 1/12/2026): els avisos
+    # d'estimacio diuen que la xifra parteix del resultat estatal.
+    env.globals["result_anchor"] = _anchor
     return env
 
 

@@ -19,11 +19,13 @@
 
 {% if highlights %}
 <section class="doc">
-  <h2>{{ t('estimate_today') }}</h2>
+  <h2>{% if result_anchor() %}{{ 'Resultado del 29N' if lang == 'es' else 'Resultat del 29N' }}{% else %}{{ t('estimate_today') }}{% endif %}</h2>
   {% if congress %}
   {% from "_chamber.html.j2" import chamber %}
   {{ chamber('es-congreso', congress, 'ES', 176, 350, lang, 'seats',
-             'Congreso de los Diputados: estimación de hoy' if lang == 'es' else "Congrés dels Diputats: estimació d'avui",
+             ('Congreso de los Diputados: resultado provisional del 29N' if lang == 'es' else 'Congrés dels Diputats: resultat provisional del 29N')
+             if result_anchor() else
+             ('Congreso de los Diputados: estimación de hoy' if lang == 'es' else "Congrés dels Diputats: estimació d'avui"),
              (root ~ people_url) if people_url else '') }}
   {% if people %}
   <details class="mplist">
@@ -67,7 +69,13 @@
   {% if trend %}{% from "_trend.html.j2" import trendchart %}
   <h3>{{ 'Cómo ha cambiado en el último año' if lang == 'es' else "Com ha canviat l'últim any" }}</h3>
   {{ trendchart(trend, lang, fdate, root) }}{% endif %}
+  {% if result_anchor() %}
+  <p class="note">{% if lang == 'es' %}Resultado provisional del Ministerio del Interior (99,99 % escrutado). % sobre voto válido.
+    <a href="{{ root }}{{ lang }}/{{ page('accuracy') }}/">Qué acertó nuestra media y qué no</a>.{% else %}Resultat provisional del Ministeri de l'Interior (99,99 % escrutat). % sobre vot vàlid.
+    <a href="{{ root }}{{ lang }}/{{ page('accuracy') }}/">Què va encertar la nostra mitjana i què no</a>.{% endif %}</p>
+  {% else %}
   <p class="warn">{{ t('estimate_warning') | safe }}</p>
+  {% endif %}
   <p class="note">{{ 'Posición e ideología de cada partido: ' if lang == 'es' else 'Posició i ideologia de cada partit: ' }}<a href="https://www.wikidata.org" rel="noopener">Wikidata</a> (CC0).</p>
 </section>
 {% endif %}

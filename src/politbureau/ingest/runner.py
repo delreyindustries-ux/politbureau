@@ -201,6 +201,21 @@ def run(conn, only=None):
             unmapped.update(unk)
             summary.append((eid, election["page"], n))
 
+        # Properes eleccions (`next_page`, 1/12/2026): la pagina de Wikipedia de
+        # les enquestes de la propera eleccio. Mentre sigui una redireccio a
+        # `page` (passa just despres d'unes eleccions) no es llegeix, per no
+        # duplicar-les. Quan existeix, es llegeix A MES de `page`: les enquestes
+        # d'abans queden per a l'historic i a la mitjana nomes hi entren les
+        # posteriors al dia de la votacio (veda.select_polls).
+        if election.get("next_page"):
+            target = next_title(session, election["next_page"])
+            if target and target != election["page"].replace("_", " "):
+                n6, unk6 = read_page(conn, session, eid, country, scope, election["next_page"])
+                unmapped.update(unk6)
+                summary.append((eid, election["next_page"], n6))
+            else:
+                summary.append((eid, f"{election['next_page']} (encara redirigeix a {target})", 0))
+
         # Regions de les eleccions estrangeres (`regions:` a sources.yaml).
         for reg in (cfg.get("regions") or {}).get(eid, []):
             n4, unk4 = read_page(conn, session, eid, country, "region",
@@ -244,6 +259,17 @@ def run(conn, only=None):
             summary.append((eid, f"VEDA ELECTORAL: fora {gone} enquestes del {veda.window(election)[0].date():%d/%m} o posteriors", -gone))
 
     return summary, sorted(unmapped)
+
+
+def next_title(session, page: str) -> str | None:
+    """Titol real d'una pagina de Wikipedia (seguint redireccions), o None si no existeix."""
+    resp = wk._throttled_get(session, {"action": "query", "titles": page, "redirects": "1",
+                                       "format": "json", "formatversion": "2"},
+                             api="https://en.wikipedia.org/w/api.php")
+    pages = resp.json().get("query", {}).get("pages") or []
+    if not pages or pages[0].get("missing"):
+        return None
+    return pages[0]["title"]
 
 
 def purge_veda(conn, election_id, first_day: str) -> int:

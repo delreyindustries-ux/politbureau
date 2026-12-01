@@ -54,7 +54,7 @@
       {%- endfor %}
       </tbody>
     </table>
-    <p class="warn">{{ t('estimate_warning') | safe }}</p>
+    <p class="warn">{{ t('estimate_warning_post' if result_anchor() else 'estimate_warning') | safe }}</p>
   </section>
 
   {%- if minor_rows %}
