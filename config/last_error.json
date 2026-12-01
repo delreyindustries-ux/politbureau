@@ -1,5 +1,5 @@
 {
- "computed": "2026-11-28",
+ "computed": "2026-12-01",
  "main_share": 3.0,
  "elections": {
   "eu-at": {
@@ -561,17 +561,103 @@
   },
   "eu-ee": {
    "id": "eu-ee",
-   "status": "no-previous-page",
-   "date": "2024-06-09",
-   "tried": [
-    "Opinion polling for the 2023 Estonian parliamentary election",
-    "2023 Estonian parliamentary election",
-    "Opinion polling for the 2024 Estonian parliamentary election",
-    "2024 Estonian parliamentary election",
-    "Opinion polling for the 2024 Estonian parliamentary elections",
-    "Opinion polling for the 2024 Estonian legislative election",
-    "Opinion polling for the 2024 Estonian general election"
-   ]
+   "status": "ok",
+   "date": "2023-03-05",
+   "pollsters": [
+    {
+     "pollster": "Turu-uuringute AS",
+     "end": "2023-02-28",
+     "sample": 600,
+     "mae": 0.87,
+     "lead": -0.1,
+     "n": 6
+    },
+    {
+     "pollster": "Norstat",
+     "end": "2023-03-03",
+     "sample": 1000,
+     "mae": 1.23,
+     "lead": 2.4,
+     "n": 6
+    },
+    {
+     "pollster": "Kantar Emor",
+     "end": "2023-03-02",
+     "sample": 1613,
+     "mae": 1.65,
+     "lead": -0.4,
+     "n": 6
+    },
+    {
+     "pollster": "Faktum & Ariko",
+     "end": "2023-02-27",
+     "sample": 959,
+     "mae": 2.77,
+     "lead": -13.1,
+     "n": 6
+    }
+   ],
+   "election": "Election Results",
+   "page": "https://en.wikipedia.org/wiki/Opinion_polling_for_the_2023_Estonian_parliamentary_election",
+   "result_from": "previous",
+   "cutoff": "2023-03-04",
+   "n_polls": 4,
+   "mae": 0.86,
+   "rows": [
+    {
+     "party": "?ESTONIANREFORMPARTY",
+     "average": 29.2,
+     "result": 31.2,
+     "diff": -2.0
+    },
+    {
+     "party": "?CONSERVATIVEPEOPLESPARTYOFESTONIA",
+     "average": 16.46,
+     "result": 16.1,
+     "diff": 0.36
+    },
+    {
+     "party": "?ESTONIANCENTREPARTY",
+     "average": 16.1,
+     "result": 15.3,
+     "diff": 0.8
+    },
+    {
+     "party": "?ESTONIA200",
+     "average": 14.59,
+     "result": 13.3,
+     "diff": 1.29
+    },
+    {
+     "party": "?SOCIALDEMOCRATICPARTY",
+     "average": 9.25,
+     "result": 9.3,
+     "diff": -0.05
+    },
+    {
+     "party": "?ISAMAA",
+     "average": 7.55,
+     "result": 8.2,
+     "diff": -0.65
+    }
+   ],
+   "missing": [],
+   "labels": {
+    "?ESTONIANREFORMPARTY": "Ref",
+    "?CONSERVATIVEPEOPLESPARTYOFESTONIA": "EKRE",
+    "?ESTONIANCENTREPARTY": "Kesk",
+    "?ESTONIA200": "E200",
+    "?SOCIALDEMOCRATICPARTY": "SDE",
+    "?ISAMAA": "Isamaa"
+   },
+   "colors": {
+    "?ESTONIANREFORMPARTY": "#FFE200",
+    "?CONSERVATIVEPEOPLESPARTYOFESTONIA": "#0063AF",
+    "?ESTONIANCENTREPARTY": "#00AA54",
+    "?ESTONIA200": "#2F2A95",
+    "?SOCIALDEMOCRATICPARTY": "#E10600",
+    "?ISAMAA": "#009CE2"
+   }
   },
   "eu-fi": {
    "id": "eu-fi",
@@ -4162,6 +4248,438 @@
     "?BHUMJAITHAIPARTY": "#082680",
     "?PHEUTHAIPARTY": "#E30613",
     "?DEMOCRATPARTY": "#00A1F1"
+   }
+  },
+  "fr-pres-2027": {
+   "id": "fr-pres-2027",
+   "status": "ok",
+   "date": "2022-04-10",
+   "pollsters": [
+    {
+     "pollster": "Harris-Interactive",
+     "end": "2022-04-08",
+     "sample": 1889,
+     "mae": 1.74,
+     "lead": -1.7,
+     "n": 6
+    },
+    {
+     "pollster": "Odoxa",
+     "end": "2022-04-06",
+     "sample": 1897,
+     "mae": 1.74,
+     "lead": -0.7,
+     "n": 6
+    },
+    {
+     "pollster": "AtlasIntel",
+     "end": "2022-04-06",
+     "sample": 1946,
+     "mae": 1.84,
+     "lead": 1.8,
+     "n": 6
+    },
+    {
+     "pollster": "Ipsos",
+     "end": "2022-04-08",
+     "sample": 10425,
+     "mae": 2.08,
+     "lead": -0.7,
+     "n": 6
+    },
+    {
+     "pollster": "BVA",
+     "end": "2022-04-07",
+     "sample": 1010,
+     "mae": 2.12,
+     "lead": -1.7,
+     "n": 6
+    },
+    {
+     "pollster": "Ipsos-Sopra Steria",
+     "end": "2022-04-08",
+     "sample": 1709,
+     "mae": 2.16,
+     "lead": -1.2,
+     "n": 6
+    },
+    {
+     "pollster": "Elabe",
+     "end": "2022-04-08",
+     "sample": 1691,
+     "mae": 2.24,
+     "lead": -3.7,
+     "n": 6
+    },
+    {
+     "pollster": "Ifop-Fiducial",
+     "end": "2022-04-08",
+     "sample": 3016,
+     "mae": 2.36,
+     "lead": -2.7,
+     "n": 6
+    },
+    {
+     "pollster": "OpinionWay-Kéa",
+     "end": "2022-04-08",
+     "sample": 2041,
+     "mae": 2.41,
+     "lead": -0.7,
+     "n": 6
+    },
+    {
+     "pollster": "Cluster17",
+     "end": "2022-04-08",
+     "sample": 3097,
+     "mae": 2.54,
+     "lead": 0.3,
+     "n": 6
+    },
+    {
+     "pollster": "YouGov",
+     "end": "2022-04-07",
+     "sample": 1783,
+     "mae": 2.58,
+     "lead": -1.7,
+     "n": 6
+    },
+    {
+     "pollster": "Kantar Archived 2022-04-05 at the Wayback Machine",
+     "end": "2022-04-05",
+     "sample": 1394,
+     "mae": 2.74,
+     "lead": -2.7,
+     "n": 6
+    },
+    {
+     "pollster": "Ifop",
+     "end": "2022-04-01",
+     "sample": 1405,
+     "mae": 2.83,
+     "lead": 0.3,
+     "n": 6
+    },
+    {
+     "pollster": "OpinionWay",
+     "end": "2022-04-03",
+     "sample": 1091,
+     "mae": 3.08,
+     "lead": 0.3,
+     "n": 6
+    },
+    {
+     "pollster": "Kantar Archived 2022-03-29 at the Wayback Machine",
+     "end": "2022-03-23",
+     "sample": 1388,
+     "mae": 3.59,
+     "lead": 4.3,
+     "n": 6
+    }
+   ],
+   "election": "2022 election",
+   "page": "https://en.wikipedia.org/wiki/Opinion_polling_for_the_2022_French_presidential_election",
+   "result_from": "previous",
+   "cutoff": "2022-04-09",
+   "n_polls": 18,
+   "mae": 2.21,
+   "rows": [
+    {
+     "party": "ENS",
+     "average": 26.58,
+     "result": 27.85,
+     "diff": -1.27
+    },
+    {
+     "party": "RN",
+     "average": 22.63,
+     "result": 23.15,
+     "diff": -0.52
+    },
+    {
+     "party": "LFI",
+     "average": 16.77,
+     "result": 21.95,
+     "diff": -5.18
+    },
+    {
+     "party": "REC",
+     "average": 9.7,
+     "result": 7.07,
+     "diff": 2.63
+    },
+    {
+     "party": "LR",
+     "average": 8.29,
+     "result": 4.78,
+     "diff": 3.51
+    },
+    {
+     "party": "EELV",
+     "average": 4.8,
+     "result": 4.63,
+     "diff": 0.17
+    }
+   ],
+   "missing": [],
+   "labels": {
+    "ENS": "Macron LREM",
+    "RN": "Le Pen RN",
+    "LFI": "Mélenchon LFI",
+    "REC": "Zemmour REC",
+    "LR": "Pécresse LR",
+    "EELV": "Jadot EELV"
+   },
+   "colors": {
+    "ENS": "#FFEB00",
+    "RN": "#254671",
+    "LFI": "#56277E",
+    "REC": "#170066",
+    "LR": "#0043B0",
+    "EELV": "#79B41D"
+   }
+  },
+  "it-general": {
+   "id": "it-general",
+   "status": "ok",
+   "date": "2022-09-25",
+   "pollsters": [
+    {
+     "pollster": "Hokuto",
+     "end": "2022-09-07",
+     "sample": 1500,
+     "mae": 0.97,
+     "lead": -0.3,
+     "n": 7
+    },
+    {
+     "pollster": "IZI",
+     "end": "2022-09-08",
+     "sample": 1001,
+     "mae": 1.13,
+     "lead": -3.3,
+     "n": 7
+    },
+    {
+     "pollster": "Index Research",
+     "end": "2022-09-07",
+     "sample": 800,
+     "mae": 1.17,
+     "lead": -1.5,
+     "n": 7
+    },
+    {
+     "pollster": "Ipsos",
+     "end": "2022-09-06",
+     "sample": 1000,
+     "mae": 1.19,
+     "lead": -2.3,
+     "n": 7
+    },
+    {
+     "pollster": "Cluster17",
+     "end": "2022-09-08",
+     "sample": 2018,
+     "mae": 1.2,
+     "lead": -3.3,
+     "n": 7
+    },
+    {
+     "pollster": "EMG",
+     "end": "2022-09-07",
+     "sample": 1000,
+     "mae": 1.2,
+     "lead": -1.9,
+     "n": 7
+    },
+    {
+     "pollster": "Noto",
+     "end": "2022-09-07",
+     "sample": 1000,
+     "mae": 1.49,
+     "lead": -2.1,
+     "n": 7
+    },
+    {
+     "pollster": "Euromedia",
+     "end": "2022-09-07",
+     "sample": 800,
+     "mae": 1.5,
+     "lead": -4.0,
+     "n": 7
+    },
+    {
+     "pollster": "Ixè",
+     "end": "2022-09-02",
+     "sample": 1209,
+     "mae": 1.51,
+     "lead": -5.9,
+     "n": 7
+    },
+    {
+     "pollster": "SWG",
+     "end": "2022-09-09",
+     "sample": 1200,
+     "mae": 1.59,
+     "lead": -0.3,
+     "n": 7
+    },
+    {
+     "pollster": "Demos & Pi",
+     "end": "2022-09-07",
+     "sample": 1001,
+     "mae": 1.59,
+     "lead": -4.7,
+     "n": 7
+    },
+    {
+     "pollster": "Quorum – YouTrend",
+     "end": "2022-09-09",
+     "sample": 1000,
+     "mae": 1.6,
+     "lead": -2.8,
+     "n": 7
+    },
+    {
+     "pollster": "BiDiMedia",
+     "end": "2022-09-09",
+     "sample": 3045,
+     "mae": 1.61,
+     "lead": -3.4,
+     "n": 7
+    },
+    {
+     "pollster": "GDC",
+     "end": "2022-09-07",
+     "sample": 1637,
+     "mae": 1.73,
+     "lead": -4.0,
+     "n": 7
+    },
+    {
+     "pollster": "CISE",
+     "end": "2022-09-05",
+     "sample": 861,
+     "mae": 1.74,
+     "lead": -5.3,
+     "n": 7
+    },
+    {
+     "pollster": "Tecnè",
+     "end": "2022-09-08",
+     "sample": 2003,
+     "mae": 1.83,
+     "lead": -3.1,
+     "n": 7
+    },
+    {
+     "pollster": "Demopolis",
+     "end": "2022-09-07",
+     "sample": 3000,
+     "mae": 1.96,
+     "lead": -4.3,
+     "n": 7
+    },
+    {
+     "pollster": "GPF",
+     "end": "2022-09-04",
+     "sample": 3000,
+     "mae": 1.99,
+     "lead": -5.1,
+     "n": 7
+    },
+    {
+     "pollster": "Piepoli",
+     "end": "2022-09-09",
+     "sample": null,
+     "mae": 2.16,
+     "lead": -4.9,
+     "n": 7
+    },
+    {
+     "pollster": "Termometro Politico",
+     "end": "2022-09-08",
+     "sample": 4600,
+     "mae": 2.16,
+     "lead": -3.9,
+     "n": 7
+    },
+    {
+     "pollster": "Lab2101",
+     "end": "2022-09-09",
+     "sample": 1000,
+     "mae": 3.26,
+     "lead": -8.3,
+     "n": 7
+    }
+   ],
+   "election": "Election results",
+   "page": "https://en.wikipedia.org/wiki/Opinion_polling_for_the_2022_Italian_general_election",
+   "result_from": "previous",
+   "cutoff": "2022-09-24",
+   "n_polls": 24,
+   "mae": 1.55,
+   "rows": [
+    {
+     "party": "FDI",
+     "average": 24.85,
+     "result": 26.0,
+     "diff": -1.15
+    },
+    {
+     "party": "PD",
+     "average": 21.63,
+     "result": 19.1,
+     "diff": 2.53
+    },
+    {
+     "party": "M5S",
+     "average": 13.29,
+     "result": 15.4,
+     "diff": -2.11
+    },
+    {
+     "party": "LEGA",
+     "average": 12.21,
+     "result": 8.8,
+     "diff": 3.41
+    },
+    {
+     "party": "FI",
+     "average": 7.72,
+     "result": 8.1,
+     "diff": -0.38
+    },
+    {
+     "party": "AZ",
+     "average": 6.57,
+     "result": 7.8,
+     "diff": -1.23
+    },
+    {
+     "party": "AVS",
+     "average": 3.53,
+     "result": 3.6,
+     "diff": -0.07
+    }
+   ],
+   "missing": [],
+   "labels": {
+    "FDI": "FdI",
+    "PD": "PD",
+    "M5S": "M5S",
+    "LEGA": "Lega",
+    "FI": "FI",
+    "AZ": "A – IV",
+    "AVS": "AVS"
+   },
+   "colors": {
+    "FDI": "#03386A",
+    "PD": "#EF1C27",
+    "M5S": "#FFEB3B",
+    "LEGA": "#008000",
+    "FI": "#0087DC",
+    "AZ": "#243683",
+    "AVS": "#BE3457"
    }
   }
  }

@@ -13309,9 +13309,319 @@
      }
     ]
    }
+  ],
+  "FR": [
+   {
+    "date": "2002-06-09",
+    "title": "2002_French_legislative_election",
+    "turnout": 64.42,
+    "seats_total": 577.0,
+    "parties": [
+     {
+      "name": "Union for a Popular Movement",
+      "pct": 47.26,
+      "seats": 357
+     },
+     {
+      "name": "Socialist Party",
+      "pct": 35.26,
+      "seats": 140
+     },
+     {
+      "name": "National Front",
+      "pct": 1.85,
+      "seats": 0
+     }
+    ]
+   },
+   {
+    "date": "2007-06-10",
+    "title": "2007_French_legislative_election",
+    "turnout": 60.4,
+    "seats_total": 577.0,
+    "parties": [
+     {
+      "name": "Union for a Popular Movement",
+      "pct": 9460710.0,
+      "seats": 313
+     },
+     {
+      "name": "Socialist Party",
+      "pct": 8624861.0,
+      "seats": 186
+     },
+     {
+      "name": "Democratic Movement",
+      "pct": 100115.0,
+      "seats": 3
+     }
+    ]
+   },
+   {
+    "date": "2012-06-10",
+    "title": "2012_French_legislative_election",
+    "turnout": 57.2,
+    "seats_total": 577.0,
+    "parties": [
+     {
+      "name": "Socialist Party",
+      "pct": 9420889.0,
+      "seats": 280
+     },
+     {
+      "name": "Union for a Popular Movement",
+      "pct": 8740628.0,
+      "seats": 194
+     },
+     {
+      "name": "Europe Ecology – The Greens",
+      "pct": 829036.0,
+      "seats": 17
+     },
+     {
+      "name": "Left Front",
+      "pct": 249498.0,
+      "seats": 10
+     },
+     {
+      "name": "National Front",
+      "pct": 842695.0,
+      "seats": 2
+     }
+    ]
+   },
+   {
+    "date": "2017-06-11",
+    "title": "2017_French_legislative_election",
+    "turnout": 48.7,
+    "seats_total": 577.0,
+    "parties": [
+     {
+      "name": "La République En Marche!",
+      "pct": 8926901.0,
+      "seats": 350
+     },
+     {
+      "name": "The Republicans",
+      "pct": 4898061.0,
+      "seats": 136
+     },
+     {
+      "name": "Socialist Party",
+      "pct": 1361190.0,
+      "seats": 45
+     },
+     {
+      "name": "La France Insoumise",
+      "pct": 883573.0,
+      "seats": 17
+     },
+     {
+      "name": "National Front",
+      "pct": 1590869.0,
+      "seats": 8
+     }
+    ]
+   },
+   {
+    "date": "2022-06-12",
+    "title": "2022_French_legislative_election",
+    "turnout": 47.5,
+    "seats_total": 577.0,
+    "parties": [
+     {
+      "name": "La République En Marche!",
+      "pct": 8002419.0,
+      "seats": 245
+     },
+     {
+      "name": "La France Insoumise",
+      "pct": 6556198.0,
+      "seats": 131
+     },
+     {
+      "name": "National Rally",
+      "pct": 3589465.0,
+      "seats": 89
+     },
+     {
+      "name": "The Republicans",
+      "pct": 1512281.0,
+      "seats": 64
+     }
+    ]
+   },
+   {
+    "date": "2024-06-30",
+    "title": "2024_French_legislative_election",
+    "turnout": 66.71,
+    "seats_total": null,
+    "parties": [
+     {
+      "name": "RN/UXD",
+      "pct": 10109044.0,
+      "seats": null
+     },
+     {
+      "name": "LR",
+      "pct": 1474650.0,
+      "seats": null
+     }
+    ]
+   }
+  ],
+  "IT": [
+   {
+    "date": "2001-05-13",
+    "title": "2001_Italian_general_election",
+    "turnout": null,
+    "seats_total": 630.0,
+    "parties": [
+     {
+      "name": "Forza Italia (1994)",
+      "pct": 49.6,
+      "seats": 368
+     },
+     {
+      "name": "Democracy is Freedom – The Daisy",
+      "pct": 35.7,
+      "seats": 241
+     },
+     {
+      "name": "Communist Refoundation Party",
+      "pct": 5.0,
+      "seats": 11
+     }
+    ]
+   },
+   {
+    "date": "2006-04-10",
+    "title": "2006_Italian_general_election",
+    "turnout": null,
+    "seats_total": 630.0,
+    "parties": [
+     {
+      "name": "The Union (political coalition)",
+      "pct": 49.8,
+      "seats": 348
+     },
+     {
+      "name": "Forza Italia",
+      "pct": 49.7,
+      "seats": 281
+     }
+    ]
+   },
+   {
+    "date": "2008-04-14",
+    "title": "2008_Italian_general_election",
+    "turnout": null,
+    "seats_total": 630.0,
+    "parties": [
+     {
+      "name": "The People of Freedom",
+      "pct": 46.8,
+      "seats": 344
+     },
+     {
+      "name": "Democratic Party",
+      "pct": 37.5,
+      "seats": 246
+     },
+     {
+      "name": "Union of the Centre (2002)",
+      "pct": 5.6,
+      "seats": 36
+     }
+    ]
+   },
+   {
+    "date": "2013-02-25",
+    "title": "2013_Italian_general_election",
+    "turnout": null,
+    "seats_total": 630.0,
+    "parties": [
+     {
+      "name": "Democratic Party",
+      "pct": 29.6,
+      "seats": 345
+     },
+     {
+      "name": "The People of Freedom",
+      "pct": 29.2,
+      "seats": 125
+     },
+     {
+      "name": "Five Star Movement",
+      "pct": 25.6,
+      "seats": 109
+     },
+     {
+      "name": "Civic Choice",
+      "pct": 10.6,
+      "seats": 47
+     }
+    ]
+   },
+   {
+    "date": "2018-03-04",
+    "title": "2018_Italian_general_election",
+    "turnout": null,
+    "seats_total": 630.0,
+    "parties": [
+     {
+      "name": "League",
+      "pct": 37.0,
+      "seats": 265
+     },
+     {
+      "name": "Five Star Movement",
+      "pct": 32.7,
+      "seats": 227
+     },
+     {
+      "name": "Democratic Party",
+      "pct": 22.9,
+      "seats": 122
+     },
+     {
+      "name": "Free and Equal",
+      "pct": 3.4,
+      "seats": 14
+     }
+    ]
+   },
+   {
+    "date": "2022-09-25",
+    "title": "2022_Italian_general_election",
+    "turnout": null,
+    "seats_total": 400.0,
+    "parties": [
+     {
+      "name": "Brothers of Italy",
+      "pct": 43.8,
+      "seats": 237
+     },
+     {
+      "name": "Democratic Party",
+      "pct": 26.1,
+      "seats": 84
+     },
+     {
+      "name": "Five Star Movement",
+      "pct": 15.4,
+      "seats": 52
+     },
+     {
+      "name": "Action – Italia Viva",
+      "pct": 7.8,
+      "seats": 21
+     }
+    ]
+   }
   ]
  },
- "built": "2026-11-27",
+ "built": "2026-11-30",
  "source": "Wikidata (CC0) i quadres resum de la Viquipèdia anglesa (CC BY-SA 4.0)",
  "names": {
   "DE": {
@@ -17378,6 +17688,122 @@
     "es": "DENK",
     "short": null,
     "color": "#00B7B2"
+   }
+  },
+  "FR": {
+   "National Front": {
+    "qid": "Q205150",
+    "ca": "Reagrupament Nacional",
+    "es": "Agrupación Nacional",
+    "short": null,
+    "color": "#104E8B"
+   },
+   "Socialist Party": {
+    "qid": "Q170972",
+    "ca": "Partit Socialista",
+    "es": "Partido Socialista",
+    "short": null,
+    "color": "#E3265B"
+   },
+   "Union for a Popular Movement": {
+    "qid": "Q173152",
+    "ca": "Unió per a un Moviment Popular",
+    "es": "Unión por un Movimiento Popular",
+    "short": null,
+    "color": "#0066CC"
+   }
+  },
+  "IT": {
+   "Action – Italia Viva": {
+    "qid": "Q114246565",
+    "ca": "Acció – Itàlia Viva",
+    "es": "Acción - Italia Viva",
+    "short": null,
+    "color": "#293487"
+   },
+   "Brothers of Italy": {
+    "qid": "Q1757843",
+    "ca": "Germans d'Itàlia - Aliança Nacional",
+    "es": "Hermanos de Italia",
+    "short": null,
+    "color": "#003366"
+   },
+   "Civic Choice": {
+    "qid": "Q2792033",
+    "ca": "Elecció Cívica",
+    "es": "Elección Cívica",
+    "short": null,
+    "color": "#1560BD"
+   },
+   "Communist Refoundation Party": {
+    "qid": "Q780997",
+    "ca": "Partit de la Refundació Comunista",
+    "es": "Partido de la Refundación Comunista",
+    "short": null,
+    "color": "#B40404"
+   },
+   "Democracy is Freedom – The Daisy": {
+    "qid": "Q1141788",
+    "ca": "La Margherita",
+    "es": "Democracia es Libertad-La Margarita",
+    "short": null,
+    "color": null
+   },
+   "Democratic Party": {
+    "qid": "Q47729",
+    "ca": "Partit Democràtic",
+    "es": "Partido Democrático",
+    "short": null,
+    "color": "#FFA500"
+   },
+   "Five Star Movement": {
+    "qid": "Q47817",
+    "ca": "Moviment 5 Estrelles",
+    "es": "Movimiento 5 Estrellas",
+    "short": null,
+    "color": "#FFEB3B"
+   },
+   "Forza Italia (1994)": {
+    "qid": "Q215350",
+    "ca": "Força Itàlia",
+    "es": "Forza Italia",
+    "short": null,
+    "color": "#0087DC"
+   },
+   "Free and Equal": {
+    "qid": "Q44929224",
+    "ca": "Lliures i Iguals (Itàlia)",
+    "es": "Libres e Iguales",
+    "short": null,
+    "color": "#E30513"
+   },
+   "League": {
+    "qid": "Q85776185",
+    "ca": "Lliga per Salvini Premier",
+    "es": "Liga",
+    "short": null,
+    "color": "#203087"
+   },
+   "The People of Freedom": {
+    "qid": "Q47720",
+    "ca": "Poble de la Llibertat",
+    "es": "El Pueblo de la Libertad",
+    "short": null,
+    "color": "#0087DC"
+   },
+   "The Union (political coalition)": {
+    "qid": "Q1138768",
+    "ca": "L'Unione",
+    "es": "L'Unione",
+    "short": null,
+    "color": "#F37272"
+   },
+   "Union of the Centre (2002)": {
+    "qid": "Q47781",
+    "ca": "Unió dels Demòcrates Cristians i de Centre",
+    "es": "Unión de Centro",
+    "short": null,
+    "color": "#87CEFA"
    }
   }
  }

@@ -95,7 +95,7 @@ def run(only: set[str] | None = None, resume: bool = False) -> dict:
 def _national(iso: str) -> list[dict]:
     from .ingest.runner import load_config
     return [e for e in load_config()["elections"]
-            if e.get("country") == iso and e.get("pub") and e.get("group") in ("europa", "mon")
+            if e.get("country") == iso and e.get("pub") and results.world_entry(e)
             and e.get("scope", "national") == "national" and e.get("page")]
 
 
@@ -154,13 +154,30 @@ def clean(rows: list[dict]) -> list[dict]:
     return out
 
 
+# Paisos on el quadre resum de la Viquipedia no es pot llegir com a "partit i %"
+# (1/12/2026). Se'n guarden les dates (serveixen a lasterror.py), pero la taula
+# no es publica.
+UNRELIABLE = results.UNRELIABLE_BOX
+
+
 def load() -> dict:
     try:
         d = json.loads(OUT.read_text(encoding="utf-8"))
     except (OSError, ValueError):
         return {}
-    d["countries"] = {iso: c for iso, rows in (d.get("countries") or {}).items() if (c := clean(rows))}
+    d["countries"] = {iso: c for iso, rows in (d.get("countries") or {}).items()
+                      if iso not in UNRELIABLE and (c := clean(rows))}
     return d
+
+
+def dates(iso: str) -> list[str]:
+    """Dates de les eleccions legislatives conegudes d'un pais, tambe dels de
+    UNRELIABLE i de les que clean() descarta: la data si que es bona."""
+    try:
+        d = json.loads(OUT.read_text(encoding="utf-8"))
+    except (OSError, ValueError):
+        return []
+    return sorted({r["date"][:10] for r in (d.get("countries") or {}).get(iso) or [] if r.get("date")})
 
 
 # ------------------------------------------------------------------ noms

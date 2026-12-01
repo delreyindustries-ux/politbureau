@@ -45,6 +45,7 @@ POSITIONS = {
     "BG": "Q18924508", "CA": "Q15964890", "DK": "Q12311817", "GE": "Q21290878", "HU": "Q17590876",
     "IN": "Q16556694", "JP": "Q17506823", "KR": "Q14850694", "ME": "Q21328576", "NL": "Q18887908",
     "PL": "Q19269361", "RO": "Q17556530", "TH": "Q21290865", "TW": "Q6310593",
+    "FR": "Q3044918", "IT": "Q18558478",           # 30/11/2026
 }
 LOW, HIGH = 0.90, 1.05
 
@@ -133,6 +134,9 @@ def _parties(pos: str) -> dict:
   FILTER NOT EXISTS {{ ?p wdt:P570 ?dd }}
   ?p p:P102 ?ps . ?ps ps:P102 ?party . FILTER NOT EXISTS {{ ?ps pq:P582 ?pe }}
   FILTER NOT EXISTS {{ ?ps wikibase:rank wikibase:DeprecatedRank }}
+  # Un partit dissolt no pot ser el d'avui (1/12/2026, Italia: Poble de la
+  # Llibertat, Alianca Nacional, afiliacions antigues sense data de fi).
+  FILTER NOT EXISTS {{ ?party wdt:P576 ?dissolved }}
   OPTIONAL {{ ?ps pq:P580 ?s }}
 }}""")
     out = defaultdict(list)

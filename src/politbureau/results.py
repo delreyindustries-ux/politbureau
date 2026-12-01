@@ -91,21 +91,45 @@ SELECT ?iso ?kind ?date ?article ?nd ?ca ?es WHERE {{
 
 
 def heads_of_government() -> dict:
-    """{iso: {"name", "party"}}: el cap de govern d'avui (P6 sense data de final)."""
+    """{iso: {"name", "party"}}: el cap de govern d'avui (P6 sense data de final).
+
+    1/12/2026: quan Wikidata te mes d'una declaracio sense data de final (el
+    predecessor sense tancar, com a Palestina), es tria la que comenca mes tard
+    i, a igualtat, la de rang preferent. El partit, igual: nomes els vigents (sense
+    data de final), el de rang preferent o el mes recent. Abans es prenia el
+    primer que arribava (Lecornu sortia com a UMP, el seu partit antic)."""
     q = """
-SELECT ?iso ?hLabel ?pLabel WHERE {
-  ?c wdt:P297 ?iso ; p:P6 ?st . ?st ps:P6 ?h .
+SELECT ?iso ?h ?hLabel ?rank ?start ?pLabel ?prank ?pstart WHERE {
+  ?c wdt:P297 ?iso ; p:P6 ?st . ?st ps:P6 ?h ; wikibase:rank ?rank .
   FILTER NOT EXISTS { ?st pq:P582 ?end }
-  OPTIONAL { ?h wdt:P102 ?p . }
+  FILTER (?rank != wikibase:DeprecatedRank)
+  OPTIONAL { ?st pq:P580 ?start }
+  OPTIONAL { ?h p:P102 ?ps . ?ps ps:P102 ?p ; wikibase:rank ?prank .
+             FILTER NOT EXISTS { ?ps pq:P582 ?pend }
+             FILTER (?prank != wikibase:DeprecatedRank)
+             OPTIONAL { ?ps pq:P580 ?pstart } }
   SERVICE wikibase:label { bd:serviceParam wikibase:language "en". }
 }"""
-    out = {}
+    pref = "http://wikiba.se/ontology#PreferredRank"
+
+    # Primer la data d'inici: un rang preferent oblidat (Tailandia, 2024) no
+    # ha de guanyar a un nomenament posterior. Despres, el rang.
+    # Una de rang preferent SENSE data (Palestina: Mustafa) es la vigent.
+    def key(rank, date):
+        return (date or ("9999" if rank == pref else ""), rank == pref)
+    heads, parties = {}, {}
     for b in _sparql(q):
-        iso = b["iso"]["value"]
-        out.setdefault(iso, {"name": b["hLabel"]["value"], "party": None})
-        if b.get("pLabel") and not out[iso]["party"]:
-            out[iso]["party"] = b["pLabel"]["value"]
-    return out
+        iso, h = b["iso"]["value"], b["h"]["value"]
+        k = key(b["rank"]["value"], (b.get("start") or {}).get("value"))
+        if iso not in heads or k > heads[iso][0]:
+            heads[iso] = (k, h, b["hLabel"]["value"])
+        if b.get("pLabel"):
+            pk = key((b.get("prank") or {}).get("value"), (b.get("pstart") or {}).get("value"))
+            cur = parties.get((iso, h))
+            if cur is None or pk > cur[0]:
+                parties[(iso, h)] = (pk, b["pLabel"]["value"])
+    return {iso: {"name": name, "party": (parties.get((iso, h)) or (None, None))[1]}
+            for iso, (_, h, name) in heads.items()}
 
 
 # ------------------------------------------------------------------- infobox
@@ -365,7 +389,7 @@ def _next_pages(our_isos: set[str]) -> dict:
     from .ingest.runner import load_config
     out = {}
     for e in load_config()["elections"]:
-        if e.get("country") in our_isos and e.get("pub") and e.get("group") in ("europa", "mon") and e.get("page"):
+        if e.get("country") in our_isos and e.get("pub") and world_entry(e) and e.get("page"):
             out.setdefault(e["country"], e["page"].replace(" ", "_"))
     return out
 
@@ -407,10 +431,22 @@ def load() -> dict:
     return json.loads(OUT.read_text(encoding="utf-8"))
 
 
+WORLD_GROUPS = ("europa", "mon")
+
+
+def world_entry(e: dict) -> bool:
+    """Una eleccio d'un altre pais: els grups europa i mon i, des del 30/11/2026,
+    Franca i Italia (publicades sense grup: venien de l'eina local)."""
+    if e.get("country") == "ES":
+        return False
+    g = e.get("group")
+    return g in WORLD_GROUPS or (g is None and bool(e.get("pub")) and e.get("scope", "national") == "national")
+
+
 def our_countries() -> set[str]:
     from .ingest.runner import load_config
     return {e["country"] for e in load_config()["elections"]
-            if e.get("pub") and e.get("group") in ("europa", "mon")}
+            if e.get("pub") and world_entry(e)}
 
 
 # ------------------------------------------------------------------ per a la web
@@ -432,11 +468,20 @@ def _color(conn, code, i, iso="XX"):
     return _PALETTE[i % len(_PALETTE)]
 
 
+# Paisos on el quadre resum de la Viquipedia no es pot llegir com a "partit i %"
+# (1/12/2026): ni la composicio del parlament ni la taula d'eleccions anteriors
+# es publiquen (historic_world.UNRELIABLE). Qui governa, si.
+UNRELIABLE_BOX = {
+    "FR": "dues voltes: el quadre dona vots de la primera o la segona volta, no el % de cada partit",
+    "IT": "el quadre dona el % i els escons de cada coalicio amb el nom del seu partit principal",
+}
+
+
 def parliament_view(conn, iso: str) -> dict | None:
     """La composicio que va sortir de la darrera eleccio legislativa i qui governa."""
     from . import parties
     d = load()
-    p = (d.get("parliaments") or {}).get(iso)
+    p = None if iso in UNRELIABLE_BOX else (d.get("parliaments") or {}).get(iso)
     head = (d.get("heads") or {}).get(iso)
     if not p and not head:
         return None
@@ -465,7 +510,7 @@ def recent_view(conn, elections_cfg: list[dict]) -> list[dict]:
     out = []
     for e in sorted(d.get("recent") or [], key=lambda e: e["date"], reverse=True):
         ours = next((c for c in elections_cfg if c["country"] == e["iso"] and c.get("pub")
-                     and c.get("group") in ("europa", "mon")
+                     and world_entry(c)
                      and (str(c.get("date") or "") == e["date"]
                           or (e["kind"] == "pres") == (c.get("display") == "candidates"))), None)
         avg = {}

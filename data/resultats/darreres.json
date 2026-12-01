@@ -1,5 +1,5 @@
 {
- "built": "2026-11-27",
+ "built": "2026-11-30",
  "recent": [
   {
    "iso": "KZ",
@@ -580,6 +580,74 @@
    "gov_after": "José Maria Neves",
    "party_after": "African Party for the Independence of Cape Verde",
    "turnout": 31.69
+  },
+  {
+   "iso": "ES",
+   "kind": "party",
+   "date": "2026-11-29",
+   "title": "2026_Spanish_general_election",
+   "superseded": false,
+   "country": {
+    "ca": "Espanya",
+    "es": "España"
+   },
+   "rows": [
+    {
+     "name": "People's Party",
+     "pct": 33.0,
+     "seats": 134,
+     "prev": 138,
+     "party": null,
+     "leader": "Alberto Núñez Feijóo"
+    },
+    {
+     "name": "Spanish Socialist Workers' Party",
+     "pct": 28.9,
+     "seats": 116,
+     "prev": 121,
+     "party": null,
+     "leader": "Pedro Sánchez"
+    },
+    {
+     "name": "Vox",
+     "pct": 16.1,
+     "seats": 52,
+     "prev": 33,
+     "party": null,
+     "leader": "Santiago Abascal"
+    },
+    {
+     "name": "Republican Left of Catalonia",
+     "pct": 3.0,
+     "seats": 11,
+     "prev": 7,
+     "party": null,
+     "leader": "Gabriel Rufián"
+    },
+    {
+     "name": "Broad Front",
+     "pct": 5.3,
+     "seats": 10,
+     "prev": 22,
+     "party": null,
+     "leader": "Ada Colau"
+    },
+    {
+     "name": "EH Bildu (2023)",
+     "pct": 1.8,
+     "seats": 7,
+     "prev": 6,
+     "party": null,
+     "leader": "Oskar Matute"
+    }
+   ],
+   "date_text": "29 November 2026",
+   "seats_total": 350.0,
+   "majority": null,
+   "gov_title": "Prime Minister",
+   "gov_after": null,
+   "party_after": null,
+   "turnout": 28593848.0
   }
  ],
  "parliaments": {
@@ -1927,6 +1995,58 @@
    "gov_after": "Kristrún Frostadóttir",
    "party_after": "Social Democratic Alliance",
    "turnout": 80.18
+  },
+  "IT": {
+   "iso": "IT",
+   "kind": "party",
+   "date": "2022-09-25",
+   "title": "2022_Italian_general_election",
+   "superseded": false,
+   "country": {
+    "ca": "Itàlia",
+    "es": "Italia"
+   },
+   "rows": [
+    {
+     "name": "Brothers of Italy",
+     "pct": 43.8,
+     "seats": 237,
+     "prev": null,
+     "party": null,
+     "leader": "Giorgia Meloni"
+    },
+    {
+     "name": "Democratic Party",
+     "pct": 26.1,
+     "seats": 84,
+     "prev": null,
+     "party": null,
+     "leader": "Enrico Letta"
+    },
+    {
+     "name": "Five Star Movement",
+     "pct": 15.4,
+     "seats": 52,
+     "prev": null,
+     "party": null,
+     "leader": "Giuseppe Conte"
+    },
+    {
+     "name": "Action – Italia Viva",
+     "pct": 7.8,
+     "seats": 21,
+     "prev": null,
+     "party": null,
+     "leader": "Carlo Calenda"
+    }
+   ],
+   "date_text": "25 September 2022",
+   "seats_total": 400.0,
+   "majority": null,
+   "gov_title": "Prime Minister",
+   "gov_after": "Giorgia Meloni",
+   "party_after": "Brothers of Italy",
+   "turnout": 29385111.0
   },
   "JP": {
    "iso": "JP",
@@ -3347,181 +3467,49 @@
   }
  },
  "heads": {
-  "SI": {
-   "name": "Janez Janša",
-   "party": "Slovenian Democratic Party"
-  },
-  "GB": {
-   "name": "Andy Burnham",
-   "party": "Labour Party"
-  },
-  "JP": {
-   "name": "Sanae Takaichi",
-   "party": "Liberal Democratic Party"
-  },
-  "LT": {
-   "name": "Mindaugas Sinkevičius",
-   "party": "Social Democratic Party of Lithuania"
-  },
-  "MX": {
-   "name": "Q5771800",
-   "party": "Morena"
-  },
-  "CZ": {
-   "name": "Andrej Babiš",
-   "party": "ANO 2011"
-  },
-  "KR": {
-   "name": "Lee Jae Myung",
-   "party": "Democratic Party of Korea"
-  },
-  "TH": {
-   "name": "Phumtham Wechayachai",
-   "party": "Pheu Thai Party"
-  },
-  "PS": {
-   "name": "Mohammad Mustafa",
-   "party": "independent politician"
-  },
-  "BG": {
-   "name": "Rumen Radev",
-   "party": "Bulgarian Communist Party"
-  },
-  "GE": {
-   "name": "Irakli Kobakhidze",
-   "party": "Georgian Dream"
-  },
-  "NL": {
-   "name": "Rob Jetten",
-   "party": "Democrats 66"
-  },
-  "RO": {
-   "name": "Luca Niculescu",
-   "party": "independent politician"
-  },
-  "UA": {
-   "name": "Serhii Koretskyi",
-   "party": null
-  },
-  "HU": {
-   "name": "Péter Magyar",
-   "party": "Fidesz"
-  },
-  "MD": {
-   "name": "Vasile Tofan",
-   "party": null
-  },
-  "IN": {
-   "name": "Narendra Modi",
-   "party": "Bharatiya Janata Party"
-  },
-  "CH": {
-   "name": "Swiss Federal Council",
-   "party": null
-  },
-  "TR": {
-   "name": "Recep Tayyip Erdoğan",
-   "party": "Justice and Development Party"
-  },
-  "TW": {
-   "name": "Wu Den-yih",
-   "party": "Kuomintang"
-  },
-  "AU": {
-   "name": "Anthony Albanese",
-   "party": "Australian Labor Party"
-  },
-  "GR": {
-   "name": "Kyriakos Mitsotakis",
-   "party": "New Democracy"
-  },
-  "PH": {
-   "name": "Bongbong Marcos",
-   "party": "Nacionalista Party"
-  },
-  "PT": {
-   "name": "Luís Montenegro",
-   "party": "Social Democratic Party"
-  },
-  "SV": {
-   "name": "Nayib Bukele",
-   "party": "Farabundo Martí National Liberation Front"
-  },
-  "PL": {
-   "name": "Donald Tusk",
-   "party": "Civic Platform"
-  },
-  "DK": {
-   "name": "Mette Frederiksen",
-   "party": "Social Democrats"
-  },
-  "SK": {
-   "name": "Robert Fico",
-   "party": "Direction – Social Democracy"
-  },
-  "CA": {
-   "name": "Mark Carney",
-   "party": "Liberal Party of Canada"
-  },
-  "LU": {
-   "name": "Victor de Tornaco",
-   "party": "Christian Social People's Party"
-  },
-  "BE": {
-   "name": "Bart De Wever",
-   "party": "New Flemish Alliance"
+  "IT": {
+   "name": "Giorgia Meloni",
+   "party": "Brothers of Italy"
   },
   "NO": {
    "name": "Jonas Gahr Støre",
    "party": "Norwegian Labour Party"
   },
+  "TW": {
+   "name": "Cho Jung-tai",
+   "party": "Democratic Progressive Party"
+  },
+  "GR": {
+   "name": "Kyriakos Mitsotakis",
+   "party": "New Democracy"
+  },
+  "TR": {
+   "name": "Recep Tayyip Erdoğan",
+   "party": "Justice and Development Party"
+  },
   "DE": {
    "name": "Friedrich Merz",
    "party": "Christian Democratic Union"
+  },
+  "LU": {
+   "name": "Luc Frieden",
+   "party": "Christian Social People's Party"
   },
   "IE": {
    "name": "Micheál Martin",
    "party": "Fianna Fáil"
   },
-  "ZA": {
-   "name": "Cyril Ramaphosa",
-   "party": "African National Congress"
-  },
-  "SE": {
-   "name": "Ulf Kristersson",
-   "party": "Moderate Party"
-  },
-  "EE": {
-   "name": "Kristen Michal",
-   "party": "Estonian Reform Party"
-  },
-  "ID": {
-   "name": "Prabowo Subianto",
-   "party": "Golkar"
+  "MX": {
+   "name": "Q5771800",
+   "party": "Morena"
   },
   "FI": {
    "name": "Petteri Orpo",
    "party": "National Coalition Party"
   },
-  "HR": {
-   "name": "Andrej Plenković",
-   "party": "Croatian Democratic Union"
-  },
-  "GM": {
-   "name": "Adama Barrow",
-   "party": "National Reconciliation Party"
-  },
-  "ME": {
-   "name": "Milojko Spajić",
-   "party": "Europe Now"
-  },
-  "IS": {
-   "name": "Kristrún Mjöll Frostadóttir",
-   "party": "Social Democratic Alliance"
-  },
   "AR": {
    "name": "Javier Milei",
-   "party": "Avanza Libertad"
+   "party": "Freedom Advances"
   },
   "AT": {
    "name": "Christian Stocker",
@@ -3531,9 +3519,149 @@
    "name": "Christopher Luxon",
    "party": "New Zealand National Party"
   },
+  "PL": {
+   "name": "Donald Tusk",
+   "party": "Civic Coalition"
+  },
+  "DK": {
+   "name": "Mette Frederiksen",
+   "party": "Social Democrats"
+  },
+  "SK": {
+   "name": "Robert Fico",
+   "party": "Direction – Social Democracy"
+  },
+  "SI": {
+   "name": "Janez Janša",
+   "party": "Slovenian Democratic Party"
+  },
+  "UA": {
+   "name": "Serhii Koretskyi",
+   "party": null
+  },
+  "MD": {
+   "name": "Vasile Tofan",
+   "party": null
+  },
+  "CH": {
+   "name": "Swiss Federal Council",
+   "party": null
+  },
+  "ZA": {
+   "name": "Cyril Ramaphosa",
+   "party": "African National Congress"
+  },
+  "CZ": {
+   "name": "Andrej Babiš",
+   "party": "ANO 2011"
+  },
+  "HR": {
+   "name": "Andrej Plenković",
+   "party": "Croatian Democratic Union"
+  },
+  "PT": {
+   "name": "Luís Montenegro",
+   "party": "Social Democratic Party"
+  },
+  "ME": {
+   "name": "Milojko Spajić",
+   "party": "Europe Now"
+  },
+  "BG": {
+   "name": "Rumen Radev",
+   "party": "Progressive Bulgaria"
+  },
   "GT": {
    "name": "Bernardo Arévalo de León",
    "party": "Semilla Movement"
+  },
+  "IS": {
+   "name": "Kristrún Mjöll Frostadóttir",
+   "party": "Social Democratic Alliance"
+  },
+  "IN": {
+   "name": "Narendra Modi",
+   "party": "Bharatiya Janata Party"
+  },
+  "GB": {
+   "name": "Andy Burnham",
+   "party": "Co-operative Party"
+  },
+  "PH": {
+   "name": "Bongbong Marcos",
+   "party": "Partido Federal ng Pilipinas"
+  },
+  "KR": {
+   "name": "Han Seong-sook",
+   "party": "independent politician"
+  },
+  "RO": {
+   "name": "Luca Niculescu",
+   "party": "independent politician"
+  },
+  "CA": {
+   "name": "Mark Carney",
+   "party": "Liberal Party of Canada"
+  },
+  "AU": {
+   "name": "Anthony Albanese",
+   "party": "Australian Labor Party"
+  },
+  "BE": {
+   "name": "Bart De Wever",
+   "party": "New Flemish Alliance"
+  },
+  "JP": {
+   "name": "Sanae Takaichi",
+   "party": "Liberal Democratic Party"
+  },
+  "SE": {
+   "name": "Ulf Kristersson",
+   "party": "Moderate Party"
+  },
+  "EE": {
+   "name": "Kristen Michal",
+   "party": "Estonian Reform Party"
+  },
+  "LT": {
+   "name": "Mindaugas Sinkevičius",
+   "party": "Social Democratic Party of Lithuania"
+  },
+  "ID": {
+   "name": "Prabowo Subianto",
+   "party": "Great Indonesia Movement Party"
+  },
+  "TH": {
+   "name": "Phumtham Wechayachai",
+   "party": "Pheu Thai Party"
+  },
+  "PS": {
+   "name": "Mohammad Mustafa",
+   "party": "independent politician"
+  },
+  "SV": {
+   "name": "Nayib Bukele",
+   "party": "Nuevas Ideas"
+  },
+  "FR": {
+   "name": "Sébastien Lecornu",
+   "party": "Renaissance"
+  },
+  "GE": {
+   "name": "Irakli Kobakhidze",
+   "party": "Georgian Dream"
+  },
+  "GM": {
+   "name": "Adama Barrow",
+   "party": "National People's Party"
+  },
+  "NL": {
+   "name": "Rob Jetten",
+   "party": "Democrats 66"
+  },
+  "HU": {
+   "name": "Péter Magyar",
+   "party": "Respect and Freedom Party"
   }
  }
 }

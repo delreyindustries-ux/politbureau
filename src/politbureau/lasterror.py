@@ -214,11 +214,13 @@ def evaluate(session, election, today=None) -> dict | None:
 
     presidential = election.get("display") == "candidates"
     _DATES.clear()
+    national: list[str] = []
     if not presidential:
         try:
             from . import historic_world
-            for r in (historic_world.load().get("countries") or {}).get(country) or []:
-                _DATES.setdefault(r["date"][:4], r["date"])
+            national = historic_world.dates(country)
+            for d in national:
+                _DATES.setdefault(d[:4], d)
         except Exception:                              # noqa: BLE001
             pass
     cur = read(session, election["page"], election)
@@ -226,6 +228,19 @@ def evaluate(session, election, today=None) -> dict | None:
         return {"id": election["id"], "status": "no-page"}
     _polls, cur_results, _page = cur
     last = _last_result(cur_results, today, presidential)
+    # Italia (1/12/2026): la taula porta tambe el resultat de les europees del
+    # 2024 com a "Election results". Si la fila mes recent no es d'unes
+    # legislatives conegudes (+-3 dies) pero n'hi ha una d'anterior que si que ho
+    # es, es pren aquella.
+    if last is not None and national:
+        def is_national(r):
+            return any(abs((dt.date.fromisoformat(r.fieldwork_end[:10]) - dt.date.fromisoformat(d)).days) <= 3
+                       for d in national)
+        if not is_national(last):
+            good = [r for r in _result_rows(cur_results, presidential)
+                    if r.fieldwork_end < today and is_national(r)]
+            if good:
+                last = max(good, key=lambda r: r.fieldwork_end)
     if last is not None:
         years = [int(last.fieldwork_end[:4])]
     else:
@@ -340,10 +355,11 @@ def evaluate(session, election, today=None) -> dict | None:
 
 
 def elections():
+    from . import results
     from .ingest import runner as rn
     cfg = rn.load_config()
     for e in cfg["elections"]:
-        if e.get("group") not in ("europa", "mon") or e.get("country") in EXCLUDED:
+        if not results.world_entry(e) or e.get("country") in EXCLUDED:
             continue
         if not e.get("national", True):
             continue
