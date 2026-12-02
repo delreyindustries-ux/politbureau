@@ -36,6 +36,13 @@ GEO = None
 HISTORIC = (("y2016", "congreso-2016"), ("y2019a", "congreso-2019a"), ("y2019n", "congreso-2019n"))
 
 
+
+def pagemod_anchor():
+    """El resultat oficial del 29N si encara no hi ha enquestes posteriors
+    (pages.result_anchor); llavors el punt de partida «avui» es aquest resultat."""
+    from .pages import result_anchor
+    return result_anchor()
+
 def _historic() -> dict:
     """{capa: {provincia: {"m": escons, "s": {partit: % del vot valid}}}} i, a
     "_labels", les sigles de cada codi provisional en aquella eleccio."""
@@ -295,7 +302,7 @@ def sandbox_page(env, cfg, data, root=ROOT, conn=None) -> int:
              "reparto del Congreso provincia por provincia, con noche electoral incluida." if lang == "es"
              else "Canvia el vot de cada partit a tot Espanya o comunitat per comunitat i mira el "
              "repartiment del Congrés província per província, amb nit electoral inclosa."),
-            payload=js, turnout=_turnout_view(meta),
+            payload=js, turnout=_turnout_view(meta), held=pagemod_anchor(),
             regional_links=[{"url": x["url"][lang], "name": x["name"][lang]} for x in links],
             foreign_links=[{"url": x["url"][lang], "name": x["name"][lang]} for x in flinks])
         write(DIST / canonical.strip("/") / "index.html", html)

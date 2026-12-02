@@ -28,25 +28,26 @@
   <p class="lede">Mueve el voto de cada partido, en toda España o comunidad por comunidad, y mira
     cómo se reparten los 350 escaños provincia por provincia. Después, haz correr la noche electoral.</p>
   <p class="note"><b>No es una previsión.</b> Es una herramienta para entender cómo el sistema convierte
-    votos en escaños: lo que pase depende de lo que tú pongas. La previsión con las encuestas está en la
+    votos en escaños: lo que pase depende de lo que tú pongas. {% if held %}El resultado del 29N está en la{% else %}La previsión con las encuestas está en la{% endif %}
     <a href="{{ root }}{{ lang }}/{{ page('spain') }}/">página de España</a>.</p>
 {% else %}
   <h1>Simulador electoral del Congrés</h1>
   <p class="lede">Mou el vot de cada partit, a tot Espanya o comunitat per comunitat, i mira com es
     reparteixen els 350 escons província per província. Després, fes córrer la nit electoral.</p>
   <p class="note"><b>No és una previsió.</b> És una eina per entendre com el sistema converteix vots en
-    escons: el que passi depèn del que hi posis tu. La previsió amb les enquestes és a la
+    escons: el que passi depèn del que hi posis tu. {% if held %}El resultat del 29N és a la{% else %}La previsió amb les enquestes és a la{% endif %}
     <a href="{{ root }}{{ lang }}/{{ page('spain') }}/">pàgina d'Espanya</a>.</p>
 {% endif %}
 
   <div class="sb-controls">
     <fieldset class="sb-base"><legend>{{ 'Punto de partida' if es else 'Punt de partida' }}</legend>
-      <label><input type="radio" name="sb-base" value="now" checked> {{ 'La media de encuestas de hoy' if es else "La mitjana d'enquestes d'avui" }}</label>
+      <label><input type="radio" name="sb-base" value="now" checked> {% if held and not regional %}{{ '29N: total estatal, repartido sobre 2023' if es else '29N: total estatal, repartit sobre el 2023' }}{% else %}{{ 'La media de encuestas de hoy' if es else "La mitjana d'enquestes d'avui" }}{% endif %}</label>
       <label><input type="radio" name="sb-base" value="real"> {{ ('Resultado de ' if es else 'Resultat del ') ~ (regional.year if regional else '2023') }}</label>
       <label><input type="radio" name="sb-base" value="y2019n"> {{ 'Noviembre de 2019' if es else 'Novembre del 2019' }}</label>
       <label><input type="radio" name="sb-base" value="y2019a"> {{ 'Abril de 2019' if es else 'Abril del 2019' }}</label>
       <label><input type="radio" name="sb-base" value="y2016"> 2016</label>
     </fieldset>
+    {% if held and not regional %}<p class="fine">{{ 'Con el 29N como punto de partida, cada provincia recibe el cambio estatal respecto a 2023: es una estimación y no reproduce los escaños reales (PP 134, PSOE 116, Vox 52).' if es else "Amb el 29N com a punt de partida, cada província rep el canvi estatal respecte del 2023: és una estimació i no reprodueix els escons reals (PP 134, PSOE 116, Vox 52)." }}</p>{% endif %}
     {% if turnout %}<label id="sb-twrap" class="sb-where sb-twrap">{{ 'Participación' if es else 'Participació' }}
       <input type="range" id="sb-t" aria-describedby="sb-tnote"> <output id="sb-tout"></output></label>{% endif %}
     <label class="sb-where">{{ 'Dónde cambias el voto' if es else 'On canvies el vot' }}

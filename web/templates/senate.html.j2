@@ -5,7 +5,21 @@
 <article class="doc wide">
   <nav class="crumbs"><a href="{{ root }}{{ lang }}/">{{ t('world') }}</a> <span>›</span>
     <a href="{{ root }}{{ lang }}/{{ page('spain') }}/">{{ t('nav_spain') }}</a></nav>
-{% if es %}
+{% set off = v.official %}
+{% set lead = v.rows[0] %}
+{% if off and es %}
+  <h1>El Senado el 29N</h1>
+  <p class="lede">Los {{ v.elected }} senadores elegidos el 29 de noviembre, circunscripción a
+    circunscripción, según el recuento{{ ' provisional' if off.provisional }} del Ministerio del
+    Interior, y la cámara que sale con los {{ v.designated }} designados por los parlamentos
+    autonómicos.</p>
+{% elif off %}
+  <h1>El Senat el 29N</h1>
+  <p class="lede">Els {{ v.elected }} senadors escollits el 29 de novembre, circumscripció a
+    circumscripció, segons el recompte{{ ' provisional' if off.provisional }} del Ministeri de
+    l'Interior, i la cambra que en surt amb els {{ v.designated }} designats pels parlaments
+    autonòmics.</p>
+{% elif es %}
   <h1>El Senado el 29N</h1>
   <p class="lede">Quién ganaría cada uno de los {{ v.elected }} escaños que se eligen el 29 de
     noviembre, con la estimación de voto de hoy y las candidaturas proclamadas (BOE del 3 de
@@ -26,7 +40,8 @@
 
   {% from "_chamber.html.j2" import chamber %}
   {{ chamber('es-senado', v.rows, 'ES', v.majority, v.house, lang, 'total',
-             'Reparto estimado del Senado' if es else 'Repartiment estimat del Senat',
+             (('Senado tras el 29N' if es else 'Senat després del 29N') if off
+              else ('Reparto estimado del Senado' if es else 'Repartiment estimat del Senat')),
              (root ~ people_url) if people_url else '') }}
 
   <div class="tablewrap">
@@ -48,7 +63,25 @@
   </table>
   </div>
 
-{% if es %}
+{% if off %}
+  <p class="note">{% if es %}<b>Resultado{{ ' provisional' if off.provisional }}.</b> Escaños por
+    candidatura del recuento del Ministerio del Interior (consultado el {{ off.retrieved[8:10]|int }}/{{ off.retrieved[5:7]|int }}/{{ off.retrieved[:4] }}).
+    El total cuenta cada escaño con el partido que encabeza la candidatura: Senado de Progreso,
+    el PSC y las demás listas del PSOE van con el PSOE; la lista conjunta de ERC y EH Bildu, con
+    ERC en Cataluña y con EH Bildu en el País Vasco; UPN-PP, con el PP. Los {{ v.designated }}
+    designados son los de hoy: los nombran los parlamentos autonómicos y no cambian con el 29N.
+    Con ellos, {{ lead.name }} tiene {{ lead.total }} de {{ v.house }} escaños{% if lead.total >= v.majority %},
+    por encima de la mayoría absoluta ({{ v.majority }}){% else %}; la mayoría absoluta es {{ v.majority }}{% endif %}.
+    {% else %}<b>Resultat{{ ' provisional' if off.provisional }}.</b> Escons per candidatura del
+    recompte del Ministeri de l'Interior (consultat el {{ off.retrieved[8:10]|int }}/{{ off.retrieved[5:7]|int }}/{{ off.retrieved[:4] }}).
+    El total compta cada escó amb el partit que encapçala la candidatura: Senado de Progreso, el
+    PSC i les altres llistes del PSOE van amb el PSOE; la llista conjunta d'ERC i EH Bildu, amb ERC
+    a Catalunya i amb EH Bildu al País Basc; UPN-PP, amb el PP. Els {{ v.designated }} designats
+    són els d'avui: els nomenen els parlaments autonòmics i no canvien amb el 29N. Amb ells,
+    {{ lead.name }} té {{ lead.total }} de {{ v.house }} escons{% if lead.total >= v.majority %}, per sobre
+    de la majoria absoluta ({{ v.majority }}){% else %}; la majoria absoluta és {{ v.majority }}{% endif %}.{% endif %}</p>
+  <p class="fine">{{ 'La estimación que se publicaba antes del 29N aplicaba la media de encuestas del Congreso a las candidaturas del Senado. Aplicada al resultado del Congreso, daba 130 escaños a Senado de Progreso y 68 al PP: el voto al Senado no siguió el del Congreso, y por eso ya no se muestra.' if es else "L'estimació que es publicava abans del 29N aplicava la mitjana d'enquestes del Congrés a les candidatures del Senat. Aplicada al resultat del Congrés, donava 130 escons a Senado de Progreso i 68 al PP: el vot al Senat no va seguir el del Congrés, i per això ja no es mostra." }}</p>
+{% elif es %}
   <p class="note"><b>Cómo se calcula.</b> En el Senado cada elector vota a personas: hasta 3 en
     las provincias (que eligen 4), 2 en Gran Canaria, Mallorca, Tenerife, Ceuta y Melilla, y 1 en
     las demás islas. Salen los más votados. Si se vota por partido, la primera candidatura de
@@ -94,27 +127,28 @@
   <table class="results part senate">
     <thead><tr>
       <th>{{ 'Circunscripción' if es else 'Circumscripció' }}</th>
-      <th>{{ 'Quién saldría' if es else 'Qui sortiria' }}</th>
-      <th class="n">{{ 'Margen' if es else 'Marge' }}</th>
+      <th>{% if off %}{{ 'Escaños' if es else 'Escons' }}{% else %}{{ 'Quién saldría' if es else 'Qui sortiria' }}{% endif %}</th>
+      <th class="n">{% if off %}{{ 'Escrutado' if es else 'Escrutat' }}{% else %}{{ 'Margen' if es else 'Marge' }}{% endif %}</th>
       <th>2023</th>
     </tr></thead>
     <tbody>
     {% for c in consts %}
     <tr{% if c.changed %} class="chg"{% endif %}>
       <td>{% if c.url %}<a href="{{ root }}{{ c.url.lstrip('/') }}">{{ c.name[lang] }}</a>{% else %}{{ c.name[lang] }}{% endif %} <span class="fine">{{ c.seats }}</span></td>
-      <td>{% for e in c.elected %}<span class="sen"><span class="sw" style="background:{{ e.color }}"></span>{{ e.person }}</span>{% endfor %}
+      <td>{% if off %}{% for l in c.official %}<span class="sen"><span class="sw" style="background:{{ l.color }}"></span>{{ l.sigla }} <b>{{ l.n }}</b></span>{% endfor %}{% endif %}{% for e in c.elected %}<span class="sen"><span class="sw" style="background:{{ e.color }}"></span>{{ e.person }}</span>{% endfor %}
         {% if c.held %}<span class="fine">({{ 'se mantiene el de 2023' if es else 'es manté el del 2023' }})</span>{% endif %}</td>
-      <td class="n">{% if c.margin is not none %}{{ n1(c.margin) }}{% else %}—{% endif %}</td>
+      <td class="n">{% if off and c.totalized is not none %}{{ ('%.2f'|format(c.totalized))|replace('.', ',') }}&nbsp;%{% elif c.margin is not none %}{{ n1(c.margin) }}{% else %}—{% endif %}</td>
       <td>{% if c.merged_2023 %}<span class="fine">{{ 'Ibiza y Formentera juntas' if es else 'Eivissa i Formentera juntes' }}</span>{% else %}{% for b in c.before %}<span class="sw" style="background:{{ b.color }}" title="{{ b.name }}"></span>{{ b.n }} {% endfor %}{% endif %}</td>
     </tr>
     {% endfor %}
     </tbody>
   </table>
   </div>
-  <p class="fine">{{ 'Margen: puntos entre la candidatura que se lleva el último escaño y la primera que se queda fuera. Con una raya a la izquierda, las circunscripciones donde el reparto cambia respecto a 2023.' if es else "Marge: punts entre la candidatura que s'endú l'últim escó i la primera que es queda fora. Amb una ratlla a l'esquerra, les circumscripcions on el repartiment canvia respecte del 2023." }}</p>
+  <p class="fine">{% if off %}{{ 'Escrutado: porcentaje del voto ya contado en cada circunscripción cuando se consultó el recuento. Con una raya a la izquierda, las circunscripciones donde el reparto cambia respecto a 2023.' if es else "Escrutat: percentatge del vot ja comptat a cada circumscripció quan es va consultar el recompte. Amb una ratlla a l'esquerra, les circumscripcions on el repartiment canvia respecte del 2023." }}{% else %}{{ 'Margen: puntos entre la candidatura que se lleva el último escaño y la primera que se queda fuera. Con una raya a la izquierda, las circunscripciones donde el reparto cambia respecto a 2023.' if es else "Marge: punts entre la candidatura que s'endú l'últim escó i la primera que es queda fora. Amb una ratlla a l'esquerra, les circumscripcions on el repartiment canvia respecte del 2023." }}{% endif %}</p>
 
   <h2>{{ 'Fuentes' if es else 'Fonts' }}</h2>
   <ul class="plain fine">
+    {% if off %}<li><a href="{{ off.source }}" rel="noopener">{{ 'Ministerio del Interior, resultados del Senado' if es else "Ministeri de l'Interior, resultats del Senat" }}</a>{{ ' (provisional)' if off.provisional }}.</li>{% endif %}
     <li><a href="https://www.boe.es/diario_boe/txt.php?id=BOE-A-2026-23103" rel="noopener">BOE-A-2026-23103</a>: {{ 'candidaturas proclamadas (3/11/2026)' if es else 'candidatures proclamades (3/11/2026)' }}.</li>
     <li><a href="https://www.boe.es/buscar/act.php?id=BOE-A-1985-11672" rel="noopener">{{ 'Ley Orgánica del Régimen Electoral General' if es else 'Llei orgànica del règim electoral general' }}</a>, art. 165 {{ 'y' if es else 'i' }} 166.</li>
     <li><a href="https://es.wikipedia.org/wiki/Anexo:Senadores_de_la_XV_legislatura_de_Espa%C3%B1a" rel="noopener">Anexo:Senadores de la XV legislatura de España</a> (Wikipedia, CC BY-SA 4.0): {{ 'composición actual y electos en 2023' if es else 'composició actual i electes del 2023' }}.</li>

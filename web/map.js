@@ -13,6 +13,15 @@ const $ = (s) => document.querySelector(s);
    web espanyola es un anglicisme que canta molt. */
 const num = (x, d = 1) => (x == null ? '—' : x.toFixed(d).replace('.', ','));
 const pc = (x, d = 1) => (x == null ? '—' : num(x, d) + '%');
+/* Text en l'idioma de la pagina: tr('catala', 'castella'). */
+const tr = (ca, es) => (LANG === 'ca' ? ca : es);
+/* Eleccio ja feta i sense enquestes posteriors: el servidor envia `official`
+   i el mapa ensenya el resultat, no l'estimacio (2/12/2026). */
+const official = () => (state.election && state.election.official) || null;
+const offDay = () => {
+  const d = (official() || {}).date || '';
+  return d ? `${+d.slice(8, 10)}/${+d.slice(5, 7)}/${d.slice(0, 4)}` : '';
+};
 const state = {
   election: null, layer: 'projection', level: 'municipality',
   colourBy: -1,                 // -1 = guanyador; si no, index dins state.parties
@@ -519,10 +528,21 @@ async function selectElection(id) {
   state.colourBy = -1;
   state.view = { k: 0, x: 0, y: 0 };      // reenquadra en canviar de pais
 
-  $('#freshness').innerHTML =
-    (LANG === 'ca'
-      ? `darrer treball de camp: ${state.election.last_fieldwork}<br>${state.election.polls} enquestes · ${state.election.pollsters} cases`
-      : `último trabajo de campo: ${state.election.last_fieldwork}<br>${state.election.polls} encuestas · ${state.election.pollsters} institutos`);
+  const off = official();
+  $('#freshness').innerHTML = off
+    ? tr(`resultat oficial del ${offDay()}${off.provisional ? ' (provisional)' : ''}<br>encara cap enquesta posterior`,
+         `resultado oficial del ${offDay()}${off.provisional ? ' (provisional)' : ''}<br>todavía ninguna encuesta posterior`)
+    : tr(`darrer treball de camp: ${state.election.last_fieldwork}<br>${state.election.polls} enquestes · ${state.election.pollsters} cases`,
+         `último trabajo de campo: ${state.election.last_fieldwork}<br>${state.election.polls} encuestas · ${state.election.pollsters} institutos`);
+  // Les etiquetes de les capes: despres de l'eleccio, «real» es la de base
+  // (2023) i la projeccio es el resultat nou repartit per territori.
+  const yr = (state.election.baseline || '').match(/\d{4}/);
+  const bReal = $('#layer [data-layer="real"]'), bProj = $('#layer [data-layer="projection"]');
+  if (bReal && bProj) {
+    if (!bReal.dataset.orig) { bReal.dataset.orig = bReal.textContent; bProj.dataset.orig = bProj.textContent; }
+    bReal.textContent = off && yr ? tr(`Resultat ${yr[0]}`, `Resultado ${yr[0]}`) : bReal.dataset.orig;
+    bProj.textContent = off ? tr(`${offDay()} per territori`, `${offDay()} por territorio`) : bProj.dataset.orig;
+  }
 
   await Promise.all([loadGeometry(country), loadSummary(id), loadTrend(id), loadSeats(id)]);
   await loadMap();
@@ -593,7 +613,17 @@ async function loadMap() {
       reparteix per circumscripcions plurinominals i districtes uninominals, no per comuni.
       Serveix per veure on és fort cada partit.` }[country] || '';
 
-  $('#mapnote').innerHTML = (state.layer === 'projection'
+  const offn = official();
+  $('#mapnote').innerHTML = (state.layer === 'projection' && offn
+    ? tr(`<b>Repartiment estimat del resultat del ${offDay()}.</b> El total estatal és
+           l'oficial${offn.provisional ? ' (provisional)' : ''}, però el resultat per territori encara
+           no s'ha incorporat: aquest mapa reparteix el canvi estatal respecte del 2023 sobre
+           cada territori. És un model, no el recompte.`,
+         `<b>Reparto estimado del resultado del ${offDay()}.</b> El total estatal es
+           el oficial${offn.provisional ? ' (provisional)' : ''}, pero el resultado por territorio todavía
+           no se ha incorporado: este mapa reparte el cambio estatal respecto a 2023 sobre
+           cada territorio. Es un modelo, no el recuento.`)
+    : state.layer === 'projection'
     ? (LANG === 'ca'
         ? `<b>Estimació, no un resultat.</b> No hi ha enquestes municipals: aquest mapa
            parteix del resultat real de 2023 i hi aplica el desplaçament de vot que
@@ -659,8 +689,10 @@ function sidePanel() {
 async function loadSummary(id) {
   sidePanel();
   const d = await api(`/api/summary/${id}`);
-  $('#sum-title').textContent = LANG === 'ca'
-    ? 'Estimació de vot · Congrés' : 'Estimación de voto · Congreso';
+  const off = official();
+  $('#sum-title').textContent = off
+    ? tr(`Resultat del ${offDay()} · Congrés`, `Resultado del ${offDay()} · Congreso`)
+    : tr('Estimació de vot · Congrés', 'Estimación de voto · Congreso');
   const max = Math.max(...d.parties.map((p) => p.share), 1);
   // Quantes enquestes sostenen cada xifra. No totes les cases pregunten pels
   // partits petits: Aliança.cat surt a tres enquestes i Podem a quaranta, i una
@@ -670,8 +702,8 @@ async function loadSummary(id) {
     <div class="bar">
       <div class="top">
         <span class="nm" style="color:${p.color}">${p.name}</span>
-        ${p.n_polls < maxPolls * 0.5
-          ? `<span class="thin" title="Només ${p.n_polls} de les ${maxPolls} enquestes recents pregunten per aquest partit">${p.n_polls} enq.</span>`
+        ${!off && p.n_polls < maxPolls * 0.5
+          ? `<span class="thin" title="${tr(`Només ${p.n_polls} de les ${maxPolls} enquestes recents pregunten per aquest partit`, `Solo ${p.n_polls} de las ${maxPolls} encuestas recientes preguntan por este partido`)}">${p.n_polls} ${tr('enq.', 'enc.')}</span>`
           : ''}
         <span class="pc">${pc(p.share)}</span>
       </div>
@@ -680,20 +712,30 @@ async function loadSummary(id) {
         <div class="rng" style="left:${p.lo / max * 100}%;width:${(p.hi - p.lo) / max * 100}%"></div>
       </div>
     </div>`).join('');
-  $('#sum-method').innerHTML =
-    `Mitjana ponderada de les enquestes dels darrers 90 dies. El pes d'una enquesta cau a la
+  $('#sum-method').innerHTML = off
+    ? tr(`Percentatge sobre el vot vàlid, del recompte oficial${off.provisional ? ' provisional' : ''} del
+         Ministeri de l'Interior. Quan es publiquin enquestes noves, aquí tornarà a sortir la seva mitjana.`,
+         `Porcentaje sobre el voto válido, del recuento oficial${off.provisional ? ' provisional' : ''} del
+         Ministerio del Interior. Cuando se publiquen encuestas nuevas, aquí volverá a salir su media.`)
+    : tr(`Mitjana ponderada de les enquestes dels darrers 90 dies. El pes d'una enquesta cau a la
      meitat cada 14 dies i creix amb l'arrel quadrada de la mostra. La banda clara de cada barra
      és la <b>dispersió entre cases enquestadores</b>, no un interval de confiança.
      No s'aplica cap correcció de biaix per casa.
      L'etiqueta «<span class="thin">n enq.</span>» avisa que aquell partit surt en
-     poques enquestes: no totes les cases pregunten pels partits petits.`;
+     poques enquestes: no totes les cases pregunten pels partits petits.`,
+    `Media ponderada de las encuestas de los últimos 90 días. El peso de una encuesta cae a la
+     mitad cada 14 días y crece con la raíz cuadrada de la muestra. La banda clara de cada barra
+     es la <b>dispersión entre institutos</b>, no un intervalo de confianza.
+     No se aplica ninguna corrección de sesgo por instituto.
+     La etiqueta «<span class="thin">n enc.</span>» avisa de que ese partido sale en
+     pocas encuestas: no todos los institutos preguntan por los partidos pequeños.`);
 }
 
 async function loadTrend(id) {
   const d = await api(`/api/trend/${id}`);
   const W = 360, H = 150, P = 22;
   const pts = d.series.flatMap((s) => s.points);
-  if (!pts.length) { $('#trend').innerHTML = '<p class="fine">sense sèrie</p>'; return; }
+  if (!pts.length) { $('#trend').innerHTML = `<p class="fine">${tr('sense sèrie', 'sin serie')}</p>`; return; }
   const xs = pts.map((p) => +new Date(p[0])), ys = pts.map((p) => p[1]);
   const x0 = Math.min(...xs), x1 = Math.max(...xs), y1 = Math.max(...ys) * 1.1;
   const X = (t) => P + (+new Date(t) - x0) / (x1 - x0 || 1) * (W - P - 6);
@@ -706,7 +748,8 @@ async function loadTrend(id) {
     `<line x1="${P}" x2="${W - 6}" y1="${Y(v)}" y2="${Y(v)}" stroke="#2b3040"/>
      <text x="2" y="${Y(v) + 3}" fill="#666f88" font-size="9">${v}</text>`).join('');
   $('#trend').innerHTML = `<svg class="spark" viewBox="0 0 ${W} ${H}">${grid}${paths}</svg>
-    <p class="fine">Mitjana setmanal sense ponderar, dos anys. Cada línia és un partit.</p>`;
+    <p class="fine">${tr('Mitjana setmanal sense ponderar, dos anys. Cada línia és un partit.',
+      'Media semanal sin ponderar, dos años. Cada línea es un partido.')}</p>`;
 }
 
 /* ------------------------------------------------------------ hemicicle */
@@ -757,7 +800,7 @@ function hemicycle(groups, total, majority) {
   const line = majority
     ? `<line x1="${cx}" y1="${cy - R * 1.06}" x2="${cx}" y2="${cy - R * 0.40}"
              stroke="#e7eaf3" stroke-width="1" stroke-dasharray="3 3" opacity=".55"/>
-       <text x="${cx + 5}" y="${cy - R * 1.06 + 10}" fill="#98a0b5" font-size="10">majoria ${majority}</text>`
+       <text x="${cx + 5}" y="${cy - R * 1.06 + 10}" fill="#98a0b5" font-size="10">${tr('majoria', 'mayoría')} ${majority}</text>`
     : '';
   const svg = `<svg class="hemi" viewBox="0 0 ${W} ${H}">${circles}${line}
     <text x="${cx}" y="${cy - 4}" text-anchor="middle" fill="#e7eaf3"
@@ -772,8 +815,8 @@ function hemicycle(groups, total, majority) {
 }
 
 function seatTable(groups, majority) {
-  return `<table><thead><tr><th>Partit</th><th style="text-align:right">Escons</th>
-    <th style="text-align:right">% cambra</th></tr></thead><tbody>` +
+  return `<table><thead><tr><th>${tr('Partit', 'Partido')}</th><th style="text-align:right">${tr('Escons', 'Escaños')}</th>
+    <th style="text-align:right">${tr('% cambra', '% cámara')}</th></tr></thead><tbody>` +
     [...groups].sort((a, b) => b.seats - a.seats).map((g) => `
       <tr><td><span class="sw" style="background:${g.color}"></span>${g.name}</td>
       <td class="num">${g.seats}</td>
@@ -786,32 +829,46 @@ async function loadSeats(id) {
   const el = $('#tab-seats');
   const d = await api(`/api/seats/${id}`);
   if (!d.chamber) {
-    el.innerHTML = `<h2>Sense cambra</h2><p class="fine">${d.reason}</p>`;
+    el.innerHTML = `<h2>${tr('Sense cambra', 'Sin cámara')}</h2><p class="fine">${d.reason}</p>`;
     return;
   }
   const avis = [];
-  if (d.approximate) avis.push(`<div class="warn"><b>Repartiment aproximat.</b>
+  if (d.approximate) avis.push(`<div class="warn">${tr(`<b>Repartiment aproximat.</b>
      El Rosatellum reparteix un 37% dels escons en districtes uninominals i això no es modela.
-     El gràfic dona l'ordre de magnitud, no l'escó exacte.</div>`);
-  if (d.partial) avis.push(`<div class="warn"><b>Cambra parcial.</b>
+     El gràfic dona l'ordre de magnitud, no l'escó exacte.`, `<b>Reparto aproximado.</b>
+     El Rosatellum reparte un 37% de los escaños en distritos uninominales y eso no se modela.
+     El gráfico da el orden de magnitud, no el escaño exacto.`)}</div>`);
+  if (d.partial) avis.push(`<div class="warn">${tr(`<b>Cambra parcial.</b>
      El 2026 se'n renoven ${d.in_play} dels ${d.seats}, i només ${d.allocated} tenen enquestes.
-     Els altres escons no es projecten perquè no hi ha dades, no perquè estiguin buits.</div>`);
+     Els altres escons no es projecten perquè no hi ha dades, no perquè estiguin buits.`, `<b>Cámara parcial.</b>
+     En 2026 se renuevan ${d.in_play} de ${d.seats}, y solo ${d.allocated} tienen encuestas.
+     Los demás escaños no se proyectan porque no hay datos, no porque estén vacíos.`)}</div>`);
+  const off = d.official;
 
   el.innerHTML = `<h2>${d.chamber}</h2>
     ${avis.join('')}
-    <h3>Estimació d'avui</h3>
+    <h3>${off
+      ? tr(`Resultat oficial del ${offDay()}${off.provisional ? ' (provisional)' : ''}`,
+           `Resultado oficial del ${offDay()}${off.provisional ? ' (provisional)' : ''}`)
+      : tr("Estimació d'avui", 'Estimación de hoy')}</h3>
     ${hemicycle(d.projection, d.allocated, d.partial ? 0 : d.majority)}
     ${seatTable(d.projection, d.majority)}
-    ${d.real.length ? `<h3>Resultat real · ${d.baseline}</h3>
+    ${d.real.length ? `<h3>${tr('Resultat real', 'Resultado real')} · ${(String(d.baseline).match(/\d{4}/) || [d.baseline])[0]}</h3>
       ${hemicycle(d.real, d.real.reduce((a, g) => a + g.seats, 0), d.majority)}
       ${seatTable(d.real, d.majority)}` : ''}
-    <p class="fine" style="margin-top:14px">${d.method === 'dhondt_province'
-      ? `Llei d'Hondt aplicada a cadascuna de les 52 circumscripcions amb la seva magnitud real
+    <p class="fine" style="margin-top:14px">${off
+      ? tr(`Escons del recompte oficial del Ministeri de l'Interior. El model d'escons torna
+         quan hi hagi enquestes posteriors a l'elecció.`, `Escaños del recuento oficial del Ministerio
+         del Interior. El modelo de escaños vuelve cuando haya encuestas posteriores a la elección.`)
+      : d.method === 'dhondt_province'
+      ? tr(`Llei d'Hondt aplicada a cadascuna de les 52 circumscripcions amb la seva magnitud real
          i el llindar del 3%. Aplicat als vots reals de ${d.baseline}, aquest mateix càlcul
-         reprodueix 348 dels 350 escons.`
+         reprodueix 348 dels 350 escons.`, `Ley d'Hondt aplicada a cada una de las 52 circunscripciones
+         con su magnitud real y el umbral del 3%. Aplicado a los votos reales de ${d.baseline}, este
+         mismo cálculo reproduce 348 de los 350 escaños.`)
       : d.method === 'proportional'
-      ? 'Repartiment proporcional estatal amb llindar del 3%.'
-      : "Cada estat elegeix un senador: se l'emporta el més votat."}</p>`;
+      ? tr('Repartiment proporcional estatal amb llindar del 3%.', 'Reparto proporcional estatal con umbral del 3%.')
+      : tr("Cada estat elegeix un senador: se l'emporta el més votat.", 'Cada estado elige un senador: se lo lleva el más votado.')}</p>`;
   if (window.PBChamber) window.PBChamber.scan(el);
 }
 

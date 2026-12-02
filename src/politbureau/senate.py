@@ -33,6 +33,21 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[2]
 CSV_2026 = ROOT / "data" / "llistes" / "senado-2026.csv"
 CSV_XV = ROOT / "data" / "senat" / "xv-legislatura.csv"
+RESULT_29N = ROOT / "config" / "resultat-29n-senat.yaml"
+
+
+def official() -> dict | None:
+    """El recompte oficial del Senat del 29N (config/resultat-29n-senat.yaml),
+    un cop feta l'eleccio; si no, None (2/12/2026). Llavors la pagina del Senat
+    ensenya el resultat i no l'estimacio: aplicada al resultat del Congres del
+    29N, donava 130 escons a Senado de Progreso i 68 al PP, i en van ser 70 i 128."""
+    import yaml
+    from . import veda
+    from .ingest.runner import load_config
+    general = next((e for e in load_config()["elections"] if e["id"] == "es-general"), None)
+    if not RESULT_29N.exists() or not veda.held(general):
+        return None
+    return yaml.safe_load(RESULT_29N.read_text(encoding="utf-8")) or None
 WIKI_XV = "Anexo:Senadores_de_la_XV_legislatura_de_España"
 
 ISLAND_NAMES = {"07-MA": "Mallorca", "07-ME": "Menorca", "07-EI": "Eivissa",
@@ -389,17 +404,19 @@ def view(conn) -> dict | None:
     for r in comp:
         if r["kind"] == "designat":
             designated[r["family"]] = designated.get(r["family"], 0) + 1
-    now = totals(proj)
-    fams = sorted(set(now) | set(before_fam) | set(designated),
-                  key=lambda f: -(now.get(f, 0) + designated.get(f, 0)))
-    rows = []
-    for f in fams:
-        m = _meta(f)
-        if f == "Independiente":
-            m = {"code": f, "name": "Independent", "color": "#9E9E9E"}
-        rows.append({**m, "now": now.get(f, 0), "before": before_fam.get(f, 0),
-                     "designated": designated.get(f, 0),
-                     "total": now.get(f, 0) + designated.get(f, 0)})
+    def make_rows(now):
+        fams = sorted(set(now) | set(before_fam) | set(designated),
+                      key=lambda f: -(now.get(f, 0) + designated.get(f, 0)))
+        out = []
+        for f in fams:
+            m = _meta(f)
+            if f == "Independiente":
+                m = {"code": f, "name": "Independent", "color": "#9E9E9E"}
+            out.append({**m, "now": now.get(f, 0), "before": before_fam.get(f, 0),
+                        "designated": designated.get(f, 0),
+                        "total": now.get(f, 0) + designated.get(f, 0)})
+        return out
+    rows = make_rows(totals(proj))
     elected = sum(c["seats"] for c in proj)
     n_designated = sum(designated.values())
     house = elected + n_designated
@@ -430,8 +447,35 @@ def view(conn) -> dict | None:
             "changed": won != prev and code not in ("07-EI", "07-FO"),
         })
     consts.sort(key=lambda c: _fold(c["name"]["es"]))
+
+    # Eleccio feta: el recompte oficial substitueix l'estimacio. No hi ha noms
+    # (el Ministeri dona escons per candidatura), ni marges.
+    off = official()
+    meta = None
+    if off:
+        res = off.get("circumscripcions") or {}
+        now: dict = {}
+        for c in consts:
+            r = res.get(c["code"]) or {}
+            won: dict = {}
+            lists = []
+            for sig, n in (r.get("escons") or {}).items():
+                f = family(sig, "")
+                won[f] = won.get(f, 0) + int(n)
+                now[f] = now.get(f, 0) + int(n)
+                lists.append({**_meta(f), "sigla": sig, "n": int(n)})
+            prev = {b["code"]: b["n"] for b in c["before"]}
+            c.update({"elected": [], "lists": [], "unmeasured": [], "margin": None, "held": False,
+                      "official": lists, "totalized": r.get("totalitzat"),
+                      "won": [{**_meta(f), "n": n} for f, n in sorted(won.items(), key=lambda x: -x[1])],
+                      "changed": won != prev and not c["merged_2023"]})
+        rows = make_rows(now)
+        meta = {"provisional": bool(off.get("provisional")), "source": off.get("source"),
+                "retrieved": str(off.get("retrieved") or ""),
+                "missing": sorted(c["code"] for c in consts if not c["official"])}
     return {"rows": rows, "elected": elected, "designated": n_designated, "house": house,
-            "majority": house // 2 + 1, "constituencies": consts,
+            "majority": house // 2 + 1, "constituencies": consts, "official": meta,
             "changed": sum(1 for c in consts if c["changed"]),
-            "close": sorted((c for c in consts if c["margin"] is not None and c["margin"] < 3),
-                            key=lambda c: c["margin"])}
+            "close": [] if off else sorted(
+                (c for c in consts if c["margin"] is not None and c["margin"] < 3),
+                key=lambda c: c["margin"])}

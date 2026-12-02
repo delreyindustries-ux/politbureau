@@ -321,8 +321,11 @@ def senate_page(env, cfg, urls, view):
         return 0
     # Qui seu a cada escó (19/11/2026): el mateix clic que al Congrés.
     from . import people as peoplelib
+    off = view.get("official")
     try:
-        people_url = peoplelib.write(DIST, peoplelib.senate(view, urls), stem="senadors-2026")
+        # Amb el resultat oficial no hi ha noms d'electes (el Ministeri dona escons
+        # per candidatura): no es fan fitxes fins que hi hagi la llista d'electes.
+        people_url = {} if off else peoplelib.write(DIST, peoplelib.senate(view, urls), stem="senadors-2026")
     except Exception as exc:                          # noqa: BLE001
         print(f"      avis: fitxes dels senadors no generades ({type(exc).__name__}: {exc})")
         people_url = {}
@@ -334,12 +337,17 @@ def senate_page(env, cfg, urls, view):
         html = render_page(
             env, cfg, "senate.html.j2", lang, canonical,
             {lg: i18n.page_url("senate", lg) for lg in i18n.LANGS},
-            ("El Senado el 29N: quién ganaría cada escaño" if lang == "es"
-             else "El Senat el 29N: qui guanyaria cada escó"),
-            (f"Estimación de los {view['elected']} senadores que se eligen el 29 de noviembre, "
-             f"provincia a provincia y con nombres: {lead['name']} {lead['now']}." if lang == "es" else
-             f"Estimació dels {view['elected']} senadors que s'escullen el 29 de novembre, "
-             f"província a província i amb noms: {lead['name']} {lead['now']}."),
+            (("El Senado el 29N: resultado" if lang == "es" else "El Senat el 29N: resultat") if off else
+             ("El Senado el 29N: quién ganaría cada escaño" if lang == "es"
+              else "El Senat el 29N: qui guanyaria cada escó")),
+            ((f"Resultado provisional de los {view['elected']} senadores elegidos el 29 de noviembre, "
+              f"circunscripción a circunscripción: {lead['name']} {lead['now']}." if lang == "es" else
+              f"Resultat provisional dels {view['elected']} senadors escollits el 29 de novembre, "
+              f"circumscripció a circumscripció: {lead['name']} {lead['now']}.") if off else
+             (f"Estimación de los {view['elected']} senadores que se eligen el 29 de noviembre, "
+              f"provincia a provincia y con nombres: {lead['name']} {lead['now']}." if lang == "es" else
+              f"Estimació dels {view['elected']} senadors que s'escullen el 29 de novembre, "
+              f"província a província i amb noms: {lead['name']} {lead['now']}.")),
             v=view, consts=consts, people_url=people_url.get(lang, ""))
         write(DIST / canonical.strip("/") / "index.html", html)
     return len(view["constituencies"])
@@ -513,6 +521,10 @@ METHOD_LOG = [
      "Previsió: l'error de cada partit ja no és una hipòtesi (0,59 × √%, mesurat amb l'error de les mitjanes a l'última elecció de 26 països); s'hi afegeix un error comú per comunitat autònoma (0,50) i el provincial baixa a 0,27, mesurats amb 2016-2023; els partits regionals fan servir el seu % al seu territori; i cada simulació sorteja la participació. Escenaris de participació: probabilitat de votar logística calibrada amb el vot declarat del 2023, factors per comunitat i interval per remostreig."),
     ("2026-11-21", "Perfiles de votantes: para cada colectivo, sus temas, cuánto se mueve su voto y qué partidos compiten por él; para cada partido, los votantes a su alcance (segunda opción o indecisos que lo sienten cercano) y de qué hablan. Microdatos del CIS.",
      "Perfils de votants: per a cada col·lectiu, els seus temes, quant es mou el seu vot i quins partits s'hi disputen; per a cada partit, els votants a l'abast (segona opció o indecisos que el senten proper) i de què parlen. Microdades del CIS."),
+    ("2026-12-02", "Senado del 29N: la página y las fichas de provincia mostraban todavía la estimación (130 escaños para Senado de Progreso y 68 para el PP, calculados con el resultado del Congreso). Ahora muestran el recuento provisional del Ministerio del Interior, circunscripción a circunscripción: PP 126 y UPN-PP 2; Senado de Progreso y las demás listas del PSOE, 70; ERC-EH Bildu 9; AHI y ASG, 1 cada una. Con los designados, el PP tiene 152 de 266 escaños. El simulador avisa de que, con el 29N como punto de partida, el reparto por provincia es una estimación, y la página de participación, de que la participación del 29N por municipio todavía no se ha incorporado.",
+     "Senat del 29N: la pàgina i les fitxes de província encara mostraven l'estimació (130 escons per a Senado de Progreso i 68 per al PP, calculats amb el resultat del Congrés). Ara mostren el recompte provisional del Ministeri de l'Interior, circumscripció a circumscripció: PP 126 i UPN-PP 2; Senado de Progreso i les altres llistes del PSOE, 70; ERC-EH Bildu 9; AHI i ASG, 1 cadascuna. Amb els designats, el PP té 152 de 266 escons. El simulador avisa que, amb el 29N com a punt de partida, el repartiment per província és una estimació, i la pàgina de participació, que la participació del 29N per municipi encara no s'ha incorporat."),
+    ("2026-12-02", "Mapa después del 29N: los escaños del panel lateral eran todavía los del modelo (PSOE 124, PP 121) en lugar de los oficiales (PP 134, PSOE 116). Ahora el mapa muestra el recuento oficial provisional del Ministerio del Interior: la cámara, los porcentajes estatales y la fecha. Los colores por municipio, provincia y comunidad siguen siendo un reparto estimado del cambio estatal sobre 2023, y así se dice, hasta que se incorpore el resultado oficial por territorio. Corregido también: algunos textos del mapa salían en catalán en la versión en castellano.",
+     "Mapa després del 29N: els escons del plafó lateral encara eren els del model (PSOE 124, PP 121) en lloc dels oficials (PP 134, PSOE 116). Ara el mapa mostra el recompte oficial provisional del Ministeri de l'Interior: la cambra, els percentatges estatals i la data. Els colors per municipi, província i comunitat continuen sent un repartiment estimat del canvi estatal sobre el 2023, i així es diu, fins que s'incorpori el resultat oficial per territori. Corregit també: alguns textos del mapa sortien en català a la versió en castellà."),
     ("2026-12-01", "Francia e Italia, con las funciones de los demás países: quién gobierna, qué instituto acertó más en su última elección (en Italia, las generales de 2022) y, en Italia, los diputados de hoy. La composición que salió de la última elección y la tabla de elecciones anteriores no se publican en estos dos países: el cuadro resumen de Wikipedia da los votos de una vuelta (Francia) o el porcentaje y los escaños de cada coalición con el nombre de su partido principal (Italia). Corregido: (1) si la tabla de encuestas incluye el resultado de unas europeas, ya no se toma como la última elección (Italia y Estonia, que ahora también tiene su valoración); (2) quién gobierna: cuando Wikidata tiene más de un jefe de gobierno sin fecha de fin, cuenta el nombramiento más reciente, y el partido es el vigente (antes, Péter Magyar salía como de Fidesz y Luxemburgo tenía un primer ministro del siglo XIX); (3) diputados: una afiliación a un partido disuelto ya no cuenta (en Italia, el Pueblo de la Libertad o Alianza Nacional). Los diputados de los demás países se han vuelto a leer de Wikidata.",
      "França i Itàlia, amb les funcions dels altres països: qui governa, quin institut la va encertar més a la seva última elecció (a Itàlia, les generals del 2022) i, a Itàlia, els diputats d'avui. La composició que va sortir de l'última elecció i la taula d'eleccions anteriors no es publiquen en aquests dos països: el quadre resum de la Viquipèdia dona els vots d'una volta (França) o el percentatge i els escons de cada coalició amb el nom del seu partit principal (Itàlia). Corregit: (1) si la taula d'enquestes inclou el resultat d'unes europees, ja no es pren com l'última elecció (Itàlia i Estònia, que ara també té la seva valoració); (2) qui governa: quan Wikidata té més d'un cap de govern sense data de fi, compta el nomenament més recent, i el partit és el vigent (abans, Péter Magyar sortia com de Fidesz i Luxemburg tenia un primer ministre del segle XIX); (3) diputats: una afiliació a un partit dissolt ja no compta (a Itàlia, el Poble de la Llibertat o Aliança Nacional). Els diputats dels altres països s'han tornat a llegir de Wikidata."),
     ("2026-12-01", "Después del 29N (decisión editorial): en la media de las generales ya no cuentan ni las encuestas de antes del 29N ni los sondeos a pie de urna, solo las hechas después, que son las de las próximas generales; se leerán de la página de Wikipedia de la próxima elección en cuanto exista. Mientras no haya ninguna, la página de España muestra el resultado provisional del Ministerio del Interior en lugar de una estimación, sin previsión ni reparto por provincia: aplicado a los resultados de 2023 de cada provincia, el resultado estatal da PSOE 127 y PP 117, lejos de los 116 y 134 reales, y no se puede presentar como estimación. Las fichas de cada territorio lo avisan.",
@@ -614,21 +626,32 @@ def method_page(env, cfg, stats):
 
 
 def map_page(env, cfg):
+    held = result_anchor() is not None      # 29N fet i encara sense enquestes noves
     for lang in i18n.LANGS:
         canonical = i18n.page_url("map", lang)
+        if held:
+            desc = ("Mapa interactivo con el resultado real de 2023 y el del 29N (oficial en el "
+                    "total estatal, estimado por territorio) en cada municipio, provincia y "
+                    "comunidad de España, con los escaños oficiales."
+                    if lang == "es" else
+                    "Mapa interactiu amb el resultat real del 2023 i el del 29N (oficial en el "
+                    "total estatal, estimat per territori) a cada municipi, província i "
+                    "comunitat d'Espanya, amb els escons oficials.")
+        else:
+            desc = ("Mapa interactivo con el resultado real de 2023 y la estimación de voto "
+                    "de hoy en cada municipio, provincia y comunidad de España. Pasa el "
+                    "cursor para ver el reparto completo."
+                    if lang == "es" else
+                    "Mapa interactiu amb el resultat real del 2023 i l'estimació de vot "
+                    "d'avui a cada municipi, província i comunitat d'Espanya. Passa-hi el "
+                    "cursor per veure el repartiment sencer.")
         html = render_page(
             env, cfg, "map.html.j2", lang, canonical,
             {lg: i18n.page_url("map", lg) for lg in i18n.LANGS},
             ("Mapa electoral interactivo de España: 8.131 municipios"
              if lang == "es" else
              "Mapa electoral interactiu d'Espanya: 8.131 municipis"),
-            ("Mapa interactivo con el resultado real de 2023 y la estimación de voto "
-             "de hoy en cada municipio, provincia y comunidad de España. Pasa el "
-             "cursor para ver el reparto completo."
-             if lang == "es" else
-             "Mapa interactiu amb el resultat real del 2023 i l'estimació de vot "
-             "d'avui a cada municipi, província i comunitat d'Espanya. Passa-hi el "
-             "cursor per veure el repartiment sencer."),
+            desc,
             map_heading=("Mapa electoral de España" if lang == "es"
                          else "Mapa electoral d'Espanya"))
         write(DIST / canonical.strip("/") / "index.html", html)

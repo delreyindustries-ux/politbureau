@@ -1,0 +1,70 @@
+# Senat del 29N: escons per circumscripcio, recompte PROVISIONAL del Ministeri
+# de l'Interior (llegit de la pagina de resultats el 2/12/2026; % totalitzat de
+# cada circumscripcio). Les candidatures, amb la sigla del Ministeri. Els empats
+# que marca la pagina son 2 i 2.
+# Totals: PP 126, SDP 54, PSOE 14, ERC-EH BILDU 9, UPN-PP 2,
+# PSIB-PSOE-MES PER MALLORCA-SUMAR-EUIB 1, A.H.I. 1, PSOE-GXF-M.SUMAR 1, ASG 1 = 209.
+source: "https://resultados.29neleccionesgenerales.es/escrutinio/senado"
+retrieved: 2026-12-02
+provisional: true
+circumscripcions:
+  "15": {nom: "A Coruña", totalitzat: 98.96, escons: {"PP": 3, "SDP (PSOE-MS)": 1}}
+  "03": {nom: "Alacant/Alicante", totalitzat: 100, escons: {"PP": 3, "SDP (PSOE-COMPROMIS-EUPV)": 1}}
+  "02": {nom: "Albacete", totalitzat: 99.56, escons: {"PP": 3, "SDP (PSOE-IU-MS)": 1}}
+  "04": {nom: "Almería", totalitzat: 100, escons: {"PP": 3, "SDP (PSOE-IU-MS)": 1}}
+  "01": {nom: "Araba/Álava", totalitzat: 100, escons: {"SDP (PSOE-EZAN IU-MS)": 3, "EH BILDU-ERC": 1}}
+  "33": {nom: "Asturias", totalitzat: 99.38, escons: {"SDP (PSOE-IU-MS)": 2, "PP": 2}}
+  "05": {nom: "Ávila", totalitzat: 100, escons: {"PP": 3, "SDP (PSOE-IU-MS)": 1}}
+  "06": {nom: "Badajoz", totalitzat: 99.87, escons: {"PP": 3, "SDP (PSOE-IU-MS)": 1}}
+  "08": {nom: "Barcelona", totalitzat: 98.60, escons: {"PSC": 3, "ERC-EH BILDU": 1}}
+  "48": {nom: "Bizkaia", totalitzat: 99.09, escons: {"SDP (PSOE-EZAN IU-MS)": 3, "EH BILDU-ERC": 1}}
+  "09": {nom: "Burgos", totalitzat: 99.17, escons: {"PP": 3, "SDP (PSOE-IU-MS)": 1}}
+  "10": {nom: "Cáceres", totalitzat: 99.45, escons: {"PP": 3, "SDP (PSOE-IU-MS)": 1}}
+  "11": {nom: "Cádiz", totalitzat: 99.07, escons: {"PP": 3, "SDP (PSOE-IU-MS)": 1}}
+  "39": {nom: "Cantabria", totalitzat: 98.71, escons: {"PP": 3, "SDP (PSOE-IU-MS)": 1}}
+  "12": {nom: "Castelló/Castellón", totalitzat: 100, escons: {"PP": 3, "SDP (PSOE-COMPROMIS-EUPV)": 1}}
+  "51": {nom: "Ceuta", totalitzat: 100, escons: {"PP": 2}}
+  "13": {nom: "Ciudad Real", totalitzat: 99.28, escons: {"PP": 3, "SDP (PSOE-IU-MS)": 1}}
+  "14": {nom: "Córdoba", totalitzat: 97.48, escons: {"PP": 3, "SDP (PSOE-IU-MS)": 1}}
+  "16": {nom: "Cuenca", totalitzat: 100, escons: {"PP": 3, "SDP (PSOE-IU-MS)": 1}}
+  "07-EI": {nom: "Eivissa", totalitzat: 99.30, escons: {"PP": 1}}
+  "38-EH": {nom: "El Hierro", totalitzat: 100, escons: {"A.H.I.": 1}}
+  "07-FO": {nom: "Formentera", totalitzat: 100, escons: {"PSOE-GxF-M.SUMAR": 1}}
+  "35-FV": {nom: "Fuerteventura", totalitzat: 98.60, escons: {"PP": 1}}
+  "20": {nom: "Gipuzkoa", totalitzat: 99.05, escons: {"EH BILDU-ERC": 3, "SDP (PSOE-EZAN IU-MS)": 1}}
+  "17": {nom: "Girona", totalitzat: 99.06, escons: {"PSC": 3, "ERC-EH BILDU": 1}}
+  "35-GC": {nom: "Gran Canaria", totalitzat: 98.98, escons: {"PP": 2, "PSOE": 1}}
+  "18": {nom: "Granada", totalitzat: 99.75, escons: {"PP": 3, "SDP (PSOE-IU-MS)": 1}}
+  "19": {nom: "Guadalajara", totalitzat: 98.76, escons: {"PP": 3, "SDP (PSOE-IU-MS)": 1}}
+  "21": {nom: "Huelva", totalitzat: 99.85, escons: {"PP": 3, "SDP (PSOE-IU-MS)": 1}}
+  "22": {nom: "Huesca", totalitzat: 100, escons: {"PP": 2, "SDP (PSOE-CHA-IU-MS)": 2}}
+  "23": {nom: "Jaén", totalitzat: 100, escons: {"PP": 3, "SDP (PSOE-IU-MS)": 1}}
+  "38-LG": {nom: "La Gomera", totalitzat: 96.76, escons: {"ASG": 1}}
+  "38-LP": {nom: "La Palma", totalitzat: 98.34, escons: {"PP": 1}}
+  "26": {nom: "La Rioja", totalitzat: 98.88, escons: {"PP": 3, "SDP (PSOE-IU-MS)": 1}}
+  "35-LZ": {nom: "Lanzarote", totalitzat: 98.48, escons: {"PP": 1}}
+  "24": {nom: "León", totalitzat: 99.28, escons: {"PP": 3, "SDP (PSOE-IU-MS)": 1}}
+  "25": {nom: "Lleida", totalitzat: 98.86, escons: {"PSC": 3, "ERC-EH BILDU": 1}}
+  "27": {nom: "Lugo", totalitzat: 99.66, escons: {"PP": 3, "SDP (PSOE-MS)": 1}}
+  "28": {nom: "Madrid", totalitzat: 99.95, escons: {"PP": 3, "SDP (PSOE-MM-IU-MS)": 1}}
+  "29": {nom: "Málaga", totalitzat: 99.45, escons: {"PP": 3, "SDP (PSOE-IU-MS)": 1}}
+  "07-MA": {nom: "Mallorca", totalitzat: 99.61, escons: {"PP": 2, "PSIB-PSOE-MÉS PER MALLORCA-SUMAR-EUIB": 1}}
+  "52": {nom: "Melilla", totalitzat: 97.07, escons: {"SDP (PSOE-IU-MS)": 2}}
+  "07-ME": {nom: "Menorca", totalitzat: 98.17, escons: {"PP": 1}}
+  "30": {nom: "Murcia", totalitzat: 99.79, escons: {"PP": 3, "SDP (PSOE-IU-MS)": 1}}
+  "31": {nom: "Navarra", totalitzat: 99.15, escons: {"UPN-PP": 2, "SDP (PSOE-IUN NEB-MS-BATZARRE)": 2}}
+  "32": {nom: "Ourense", totalitzat: 98.91, escons: {"PP": 3, "SDP (PSOE-MS)": 1}}
+  "34": {nom: "Palencia", totalitzat: 100, escons: {"PP": 3, "SDP (PSOE-IU-MS)": 1}}
+  "36": {nom: "Pontevedra", totalitzat: 99.42, escons: {"PP": 3, "PSOE-MS": 1}}
+  "37": {nom: "Salamanca", totalitzat: 98.97, escons: {"PP": 3, "SDP (PSOE-IU-MS)": 1}}
+  "40": {nom: "Segovia", totalitzat: 100, escons: {"PP": 3, "SDP (PSOE-IU-MS)": 1}}
+  "41": {nom: "Sevilla", totalitzat: 99.32, escons: {"SDP (PSOE-IU-MS)": 2, "PP": 2}}
+  "42": {nom: "Soria", totalitzat: 99.59, escons: {"PP": 3, "SDP (PSOE-IU-MS)": 1}}
+  "43": {nom: "Tarragona", totalitzat: 98.77, escons: {"PSC": 3, "ERC-EH BILDU": 1}}
+  "38-TF": {nom: "Tenerife", totalitzat: 99.25, escons: {"PP": 2, "PSOE": 1}}
+  "44": {nom: "Teruel", totalitzat: 100, escons: {"PP": 3, "SDP (PSOE-CHA-IU-MS)": 1}}
+  "45": {nom: "Toledo", totalitzat: 98.78, escons: {"PP": 3, "SDP (PSOE-IU-MS)": 1}}
+  "46": {nom: "València/Valencia", totalitzat: 99.59, escons: {"PP": 3, "SDP (PSOE-COMPROMIS-EUPV)": 1}}
+  "47": {nom: "Valladolid", totalitzat: 99.62, escons: {"PP": 3, "SDP (PSOE-IU-MS)": 1}}
+  "49": {nom: "Zamora", totalitzat: 99.55, escons: {"PP": 3, "SDP (PSOE-IU-MS)": 1}}
+  "50": {nom: "Zaragoza", totalitzat: 100, escons: {"PP": 2, "SDP (PSOE-CHA-IU-MS)": 2}}

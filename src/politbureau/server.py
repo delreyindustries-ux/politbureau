@@ -9,7 +9,7 @@ from pathlib import Path
 import yaml
 from flask import Flask, jsonify, request, send_from_directory
 
-from . import build, census as censuslib, db, parties
+from . import build, census as censuslib, db, parties, veda
 from .geo import fetch as geo
 from .ingest.runner import SOURCES
 from .model import seats as seatlib
@@ -52,6 +52,26 @@ def create_app():
     app = Flask(__name__, static_folder=None)
     cfg = _config()
     elections = {e["id"]: e for e in cfg["elections"]}
+
+    def official(election_id):
+        """El resultat oficial (config/resultat-*.yaml) si l'eleccio ja s'ha fet
+        i encara no hi ha cap enquesta posterior; si no, None. Llavors el mapa
+        ensenya el resultat i no l'estimacio del model (2/12/2026)."""
+        meta = elections.get(election_id) or {}
+        if veda.status(meta) != "resultat":
+            return None
+        n = db.connect().execute(
+            "SELECT MAX(n_polls) FROM aggregate WHERE election_id = ? AND scope_code = ''",
+            (election_id,)).fetchone()[0]
+        return None if n else veda.result(meta)
+
+    def official_meta(election_id):
+        r = official(election_id)
+        if not r:
+            return None
+        return {"date": elections[election_id].get("election_date"),
+                "provisional": bool(r.get("provisional")),
+                "source": r.get("source"), "retrieved": str(r.get("retrieved") or "")}
 
     # ---------------------------------------------------------------- pagina
     @app.get("/")
@@ -152,6 +172,7 @@ def create_app():
                 "baseline": (meta.get("baseline") or {}).get("election"),
                 "chamber": (meta.get("chamber") or {}).get("name"),
                 "display": meta.get("display", "parties"),
+                "official": official_meta(eid),
             })
         return jsonify(out)
 
@@ -404,8 +425,15 @@ def create_app():
                 ({**parties.meta(p, country, election_id), "seats": n} for p, n in source.items() if n),
                 key=lambda x: (parties.position(x["code"], country), -x["seats"]))
 
+        # Eleccio ja feta i sense enquestes noves: la cambra es la del resultat
+        # oficial. El model aplicat al resultat estatal del 29N donava PSOE 124
+        # i PP 121 quan el recompte va ser PP 134 i PSOE 116.
+        off = official(election_id)
+        if off and off.get("seats"):
+            proj = {p: int(n) for p, n in off["seats"].items()}
         total = sum(proj.values())
         return jsonify({
+            "official": official_meta(election_id) if off and off.get("seats") else None,
             "chamber": chamber["name"],
             "seats": chamber["seats"],
             "allocated": total,

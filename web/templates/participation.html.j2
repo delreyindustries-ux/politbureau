@@ -25,6 +25,11 @@
   {% if live.updated %}
   <p class="note">{{ 'Última actualización' if lang == 'es' else 'Darrera actualització' }}:
     <b>{{ live.updated }}</b> · {{ live.stage_label }}</p>
+  {% if not live.munis %}
+  <p class="note">{{ 'La participación del 29N municipio a municipio todavía no se ha incorporado: el resumen de toda España sí es el oficial, pero las columnas «29N» de cada municipio estarán vacías hasta que se carguen los datos por municipio del Ministerio del Interior.'
+      if lang == 'es' else
+      "La participació del 29N municipi a municipi encara no s'ha incorporat: el resum de tot Espanya sí que és l'oficial, però les columnes «29N» de cada municipi seran buides fins que es carreguin les dades per municipi del Ministeri de l'Interior." }}</p>
+  {% endif %}
   {% else %}
   <p class="note">{{ 'Los datos del 29N aparecerán aquí a partir del primer avance de participación, a las 14:00. Mientras tanto, la tabla muestra la participación de 2023.'
       if lang == 'es' else
