@@ -29,12 +29,23 @@
              (root ~ people_url) if people_url else '') }}
   {% if people %}
   <details class="mplist">
+    {% if result_anchor() %}
+    <summary>{{ 'Diputados elegidos el 29N (lista completa)' if lang == 'es' else 'Diputats escollits el 29N (llista completa)' }}</summary>
+    <p class="fine">{% if lang == 'es' %}Escaños por provincia del recuento provisional del Ministerio del Interior y
+      listas proclamadas (BOE del 3/11/2026): con listas cerradas, los escaños de cada partido son para los primeros
+      de su lista. Si alguien renuncia antes de tomar posesión, entra el siguiente. En el hemiciclo, haz clic en un
+      diputado para ver su ficha.{% else %}Escons per província del recompte provisional del Ministeri de l'Interior i
+      llistes proclamades (BOE del 3/11/2026): amb llistes tancades, els escons de cada partit són per als primers de la
+      seva llista. Si algú renuncia abans de prendre possessió, entra el següent. A l'hemicicle, clica un diputat per
+      veure'n la fitxa.{% endif %}</p>
+    {% else %}
     <summary>{{ 'Quién ocuparía cada escaño (lista completa)' if lang == 'es' else 'Qui ocuparia cada escó (llista completa)' }}</summary>
     <p class="fine">{% if lang == 'es' %}Con la estimación de hoy y las listas proclamadas (BOE del 3/11/2026): el número
       k de cada lista ocupa el escaño k que el partido gana en la provincia. En el hemiciclo, haz clic en un diputado
       para ver su ficha.{% else %}Amb l'estimació d'avui i les llistes proclamades (BOE del 3/11/2026): el número k de cada
       llista ocupa l'escó k que el partit guanya a la província. A l'hemicicle, clica un diputat per veure'n la
       fitxa.{% endif %}</p>
+    {% endif %}
     {% for g in people if g.members %}
     <h3><span class="sw" style="background:{{ g.color }}"></span>{{ g.name }} · {{ g.seats }}</h3>
     <ul class="cols">

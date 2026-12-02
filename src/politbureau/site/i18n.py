@@ -281,6 +281,20 @@ T = {
         "ca": "Amb les llistes proclamades per al 29 de novembre (BOE del 3 de novembre "
               "del 2026). Les llistes són tancades: l'escó número k d'un partit és per al "
               "número k de la seva llista."},
+    # Despres del 29N, amb els escons oficials per provincia (2/12/2026).
+    "deputies_official": {"es": "Diputados elegidos el 29N", "ca": "Diputats escollits el 29N"},
+    "deputies_official_lede": {
+        "es": "Escaños del recuento provisional del Ministerio del Interior y listas proclamadas "
+              "(BOE del 3 de noviembre de 2026). Las listas son cerradas: los escaños de cada "
+              "partido son para los primeros de su lista.",
+        "ca": "Escons del recompte provisional del Ministeri de l'Interior i llistes proclamades "
+              "(BOE del 3 de novembre del 2026). Les llistes són tancades: els escons de cada "
+              "partit són per als primers de la seva llista."},
+    "deputies_official_warning": {
+        "es": "Si alguien renuncia antes de tomar posesión, entra el siguiente de su lista. "
+              "«Repite» quiere decir que ya salió elegido en esta provincia en 2023.",
+        "ca": "Si algú renuncia abans de prendre possessió, entra el següent de la seva llista. "
+              "«Repeteix» vol dir que ja va sortir escollit en aquesta província el 2023."},
     "repeats": {"es": "repite", "ca": "repeteix"},
     "new_deputy": {"es": "nuevo", "ca": "nou"},
     "seats_named_note": {

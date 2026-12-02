@@ -1,0 +1,62 @@
+# Congres del 29N: escons per circumscripcio, recompte PROVISIONAL del Ministeri
+# de l'Interior (llegit de la pagina de resultats el 2/12/2026, dades de les
+# 03:12 del 30/11/2026). `escons`: sigla del Ministeri -> escons; `partits`: el
+# mateix amb els codis de la web (PSC, PSdeG... = PSOE; Comuns, Compromis, Chunta,
+# Arames i FA = SUMAR; UPN-PP = PP; CCa = CC). Els empats de la pagina es reparteixen
+# tal com els dona (mateix nombre d'escons per a cada candidatura empatada).
+source: "https://resultados.29neleccionesgenerales.es/escrutinio/congreso"
+retrieved: 2026-12-02
+provisional: true
+circumscripcions:
+  "15": {nom: "A Coruña", totalitzat: 100, escons: {"PP": 4, "PSdeG-PSOE": 2, "B.N.G.": 2}, partits: {PP: 4, PSOE: 2, BNG: 2}}
+  "03": {nom: "Alacant/Alicante", totalitzat: 100, escons: {"PP": 5, "PSOE": 3, "VOX": 3, "COMPROMIS-EUPV-PODEM-ERPV": 1}, partits: {PP: 5, PSOE: 3, VOX: 3, SUMAR: 1}}
+  "02": {nom: "Albacete", totalitzat: 100, escons: {"PP": 2, "PSOE": 1, "VOX": 1}, partits: {PP: 2, PSOE: 1, VOX: 1}}
+  "04": {nom: "Almería", totalitzat: 100, escons: {"PP": 2, "PSOE": 2, "VOX": 2}, partits: {PP: 2, PSOE: 2, VOX: 2}}
+  "01": {nom: "Araba/Álava", totalitzat: 100, escons: {"PSE-EE (PSOE)": 2, "EH BILDU": 1, "PP": 1}, partits: {PSOE: 2, EHB: 1, PP: 1}}
+  "33": {nom: "Asturias", totalitzat: 100, escons: {"PP": 3, "PSOE": 3, "VOX": 1}, partits: {PP: 3, PSOE: 3, VOX: 1}}
+  "05": {nom: "Ávila", totalitzat: 100, escons: {"PP": 2, "PSOE": 1}, partits: {PP: 2, PSOE: 1}}
+  "06": {nom: "Badajoz", totalitzat: 100, escons: {"PP": 2, "PSOE": 2, "VOX": 1}, partits: {PP: 2, PSOE: 2, VOX: 1}}
+  "08": {nom: "Barcelona", totalitzat: 100, escons: {"PSC": 10, "ERC": 7, "PP": 6, "VOX": 3, "COMUNS-FRONT AMPLI": 3, "JxCat": 3}, partits: {PSOE: 10, ERC: 7, PP: 6, VOX: 3, SUMAR: 3, JUNTS: 3}}
+  "48": {nom: "Bizkaia", totalitzat: 100, escons: {"PSE-EE (PSOE)": 3, "EH Bildu": 2, "EAJ-PNV": 2, "PP": 1}, partits: {PSOE: 3, EHB: 2, PNV: 2, PP: 1}}
+  "09": {nom: "Burgos", totalitzat: 100, escons: {"PP": 2, "PSOE": 2}, partits: {PP: 2, PSOE: 2}}
+  "10": {nom: "Cáceres", totalitzat: 100, escons: {"PSOE": 2, "PP": 2}, partits: {PSOE: 2, PP: 2}}
+  "11": {nom: "Cádiz", totalitzat: 100, escons: {"PP": 3, "PSOE": 2, "VOX": 2, "ADELANTE ANDALUCÍA": 1}, partits: {PP: 3, PSOE: 2, VOX: 2, AA: 1}}
+  "39": {nom: "Cantabria", totalitzat: 100, escons: {"PP": 2, "PSOE": 2, "VOX": 1}, partits: {PP: 2, PSOE: 2, VOX: 1}}
+  "12": {nom: "Castelló/Castellón", totalitzat: 100, escons: {"PP": 2, "PSOE": 2, "VOX": 1}, partits: {PP: 2, PSOE: 2, VOX: 1}}
+  "51": {nom: "Ceuta", totalitzat: 100, escons: {"PP": 1}, partits: {PP: 1}}
+  "13": {nom: "Ciudad Real", totalitzat: 100, escons: {"PP": 2, "PSOE": 2, "VOX": 1}, partits: {PP: 2, PSOE: 2, VOX: 1}}
+  "14": {nom: "Córdoba", totalitzat: 100, escons: {"PP": 3, "PSOE": 2, "VOX": 1}, partits: {PP: 3, PSOE: 2, VOX: 1}}
+  "16": {nom: "Cuenca", totalitzat: 100, escons: {"PP": 1, "PSOE": 1, "VOX": 1}, partits: {PP: 1, PSOE: 1, VOX: 1}}
+  "20": {nom: "Gipuzkoa", totalitzat: 100, escons: {"EH BILDU": 3, "PSE-EE (PSOE)": 2, "EAJ-PNV": 1}, partits: {EHB: 3, PSOE: 2, PNV: 1}}
+  "17": {nom: "Girona", totalitzat: 100, escons: {"PSC": 2, "ERC": 1, "JxCat": 1, "PP": 1, "VOX": 1}, partits: {PSOE: 2, ERC: 1, JUNTS: 1, PP: 1, VOX: 1}}
+  "18": {nom: "Granada", totalitzat: 100, escons: {"PP": 3, "PSOE": 2, "VOX": 2}, partits: {PP: 3, PSOE: 2, VOX: 2}}
+  "19": {nom: "Guadalajara", totalitzat: 100, escons: {"PP": 1, "PSOE": 1, "VOX": 1}, partits: {PP: 1, PSOE: 1, VOX: 1}}
+  "21": {nom: "Huelva", totalitzat: 100, escons: {"PP": 2, "PSOE": 2, "VOX": 1}, partits: {PP: 2, PSOE: 2, VOX: 1}}
+  "22": {nom: "Huesca", totalitzat: 100, escons: {"PP": 2, "PSOE": 1}, partits: {PP: 2, PSOE: 1}}
+  "07": {nom: "Illes Balears", totalitzat: 100, escons: {"PP": 3, "PSIB-PSOE": 2, "VOX": 2, "ARAMÉS-EU-MS": 1}, partits: {PP: 3, PSOE: 2, VOX: 2, SUMAR: 1}}
+  "23": {nom: "Jaén", totalitzat: 100, escons: {"PP": 2, "PSOE": 2, "VOX": 1}, partits: {PP: 2, PSOE: 2, VOX: 1}}
+  "26": {nom: "La Rioja", totalitzat: 100, escons: {"PP": 2, "PSOE": 2}, partits: {PP: 2, PSOE: 2}}
+  "35": {nom: "Las Palmas", totalitzat: 100, escons: {"PSOE": 3, "PP": 2, "VOX": 2, "1.ºCAN-CCa": 1}, partits: {PSOE: 3, PP: 2, VOX: 2, CC: 1}}
+  "24": {nom: "León", totalitzat: 100, escons: {"PP": 2, "PSOE": 2}, partits: {PP: 2, PSOE: 2}}
+  "25": {nom: "Lleida", totalitzat: 99.95, escons: {"PSC": 1, "ERC": 1, "PP": 1, "JxCat": 1}, partits: {PSOE: 1, ERC: 1, PP: 1, JUNTS: 1}}
+  "27": {nom: "Lugo", totalitzat: 100, escons: {"PP": 3, "PSdeG-PSOE": 1}, partits: {PP: 3, PSOE: 1}}
+  "28": {nom: "Madrid", totalitzat: 100, escons: {"PP": 17, "PSOE": 10, "VOX": 6, "FA": 5}, partits: {PP: 17, PSOE: 10, VOX: 6, SUMAR: 5}}
+  "29": {nom: "Málaga", totalitzat: 100, escons: {"PP": 4, "PSOE": 3, "VOX": 3, "ADELANTE ANDALUCÍA": 1}, partits: {PP: 4, PSOE: 3, VOX: 3, AA: 1}}
+  "52": {nom: "Melilla", totalitzat: 100, escons: {"PSOE": 1}, partits: {PSOE: 1}}
+  "30": {nom: "Murcia", totalitzat: 100, escons: {"PP": 4, "PSOE": 3, "VOX": 3}, partits: {PP: 4, PSOE: 3, VOX: 3}}
+  "31": {nom: "Navarra", totalitzat: 100, escons: {"PSN-PSOE": 2, "UPN-PP": 2, "EH BILDU": 1}, partits: {PSOE: 2, PP: 2, EHB: 1}}
+  "32": {nom: "Ourense", totalitzat: 100, escons: {"PP": 3, "PSdeG-PSOE": 1}, partits: {PP: 3, PSOE: 1}}
+  "34": {nom: "Palencia", totalitzat: 100, escons: {"PP": 2, "PSOE": 1}, partits: {PP: 2, PSOE: 1}}
+  "36": {nom: "Pontevedra", totalitzat: 100, escons: {"PP": 3, "PSdeG-PSOE": 3, "BNG": 1}, partits: {PP: 3, PSOE: 3, BNG: 1}}
+  "37": {nom: "Salamanca", totalitzat: 100, escons: {"PP": 2, "PSOE": 1, "VOX": 1}, partits: {PP: 2, PSOE: 1, VOX: 1}}
+  "38": {nom: "Santa Cruz de Tenerife", totalitzat: 100, escons: {"PSOE": 3, "PP": 2, "VOX": 1, "CCa-1ºCAN": 1}, partits: {PSOE: 3, PP: 2, VOX: 1, CC: 1}}
+  "40": {nom: "Segovia", totalitzat: 100, escons: {"PP": 2, "PSOE": 1}, partits: {PP: 2, PSOE: 1}}
+  "41": {nom: "Sevilla", totalitzat: 99.93, escons: {"PP": 4, "PSOE": 4, "VOX": 2, "ADELANTE ANDALUCÍA": 2}, partits: {PP: 4, PSOE: 4, VOX: 2, AA: 2}}
+  "42": {nom: "Soria", totalitzat: 100, escons: {"PP": 1, "PSOE": 1}, partits: {PP: 1, PSOE: 1}}
+  "43": {nom: "Tarragona", totalitzat: 100, escons: {"PSC": 2, "ERC": 2, "PP": 1, "VOX": 1}, partits: {PSOE: 2, ERC: 2, PP: 1, VOX: 1}}
+  "44": {nom: "Teruel", totalitzat: 100, escons: {"PP": 1, "PSOE": 1, "VOX": 1}, partits: {PP: 1, PSOE: 1, VOX: 1}}
+  "45": {nom: "Toledo", totalitzat: 100, escons: {"PP": 3, "PSOE": 2, "VOX": 1}, partits: {PP: 3, PSOE: 2, VOX: 1}}
+  "46": {nom: "València/Valencia", totalitzat: 100, escons: {"PP": 6, "PSOE": 5, "VOX": 3, "COMPROMIS-EUPV-PODEM-ERPV": 2}, partits: {PP: 6, PSOE: 5, VOX: 3, SUMAR: 2}}
+  "47": {nom: "Valladolid", totalitzat: 100, escons: {"PP": 2, "PSOE": 2, "VOX": 1}, partits: {PP: 2, PSOE: 2, VOX: 1}}
+  "49": {nom: "Zamora", totalitzat: 100, escons: {"PP": 2, "PSOE": 1}, partits: {PP: 2, PSOE: 1}}
+  "50": {nom: "Zaragoza", totalitzat: 100, escons: {"PP": 3, "PSOE": 2, "VOX": 1, "CHA-IU-MS-FRENTE AMPLIO": 1}, partits: {PP: 3, PSOE: 2, VOX: 1, SUMAR: 1}}

@@ -151,8 +151,8 @@
   {%- if deputies %}
   {%- if deputies.new_lists and deputies.projected %}
   <section id="diputats">
-    <h2>{{ t('deputies_projected') }}</h2>
-    <p>{{ t('deputies_projected_lede') }}</p>
+    <h2>{{ t('deputies_official') if deputies.official else t('deputies_projected') }}</h2>
+    <p>{{ t('deputies_official_lede') if deputies.official else t('deputies_projected_lede') }}</p>
     <ul class="deps">
       {%- for p in deputies.projected %}
       <li><span class="sw" style="background:{{ p.color }}"></span>
@@ -161,7 +161,7 @@
           <span class="pt">{{ p.party_name }} · {{ p.position }}</span></li>
       {%- endfor %}
     </ul>
-    <p class="warn">{{ t('deputies_warning_2026') }}</p>
+    <p class="{{ 'fine' if deputies.official else 'warn' }}">{{ t('deputies_official_warning') if deputies.official else t('deputies_warning_2026') }}</p>
   </section>
   {%- endif %}
   {%- if deputies.real %}

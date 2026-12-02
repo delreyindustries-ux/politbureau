@@ -37,6 +37,23 @@ DIST = ROOT / "dist"
 CONFIG = ROOT / "config" / "site.yaml"
 
 ELECTION = "es-general"
+RESULT_CONGRES = ROOT / "config" / "resultat-29n-congres.yaml"
+
+
+def official_congress():
+    """Escons oficials del 29N per circumscripcio (config/resultat-29n-congres.yaml)
+    mentre la web mostra el resultat (pages.result_anchor: eleccio feta i cap
+    enquesta posterior); si no, None (2/12/2026). Amb les llistes tancades del
+    BOE, els escons de cada partit donen els noms dels electes."""
+    from .pages import result_anchor
+    if not result_anchor() or not RESULT_CONGRES.exists():
+        return None
+    d = yaml.safe_load(RESULT_CONGRES.read_text(encoding="utf-8")) or {}
+    circ = d.get("circumscripcions") or {}
+    return {"seats": {code: {p: int(n) for p, n in (v.get("partits") or {}).items()}
+                      for code, v in circ.items()},
+            "meta": {"provisional": bool(d.get("provisional")), "source": d.get("source"),
+                     "retrieved": str(d.get("retrieved") or "")}}
 BASELINE = "congreso-2023"
 BASELINE_YEAR = "2023"
 BASELINE_LABEL = {"es": "las elecciones generales del 23 de julio de 2023",
@@ -132,6 +149,10 @@ def gather(conn) -> dict:
             """SELECT code, party, seats FROM seat_projection
                WHERE election_id = ? AND level = 'province'""", (ELECTION,)):
         seats_proj.setdefault(r["code"], {})[r["party"]] = r["seats"]
+    # Despres del 29N: els escons de cada provincia son els oficials.
+    official = official_congress()
+    if official:
+        seats_proj = official["seats"]
 
     deputies: dict = {}
     for r in conn.execute(
@@ -163,7 +184,7 @@ def gather(conn) -> dict:
             "proj": proj, "magnitude": magnitude, "magnitude_real": magnitude_real,
             "seats_real": seats_real,
             "seats_proj": seats_proj, "deputies": deputies, "lists": lists, "mesas": mesas,
-            "senate": senate}
+            "senate": senate, "official": official["meta"] if official else None}
 
 
 def region_code(data, level, code):
@@ -483,6 +504,10 @@ def build_urls(data):
 
 
 def dhondt_for(data, code):
+    # Amb el resultat oficial no hi ha quocients: els vots del 29N per provincia
+    # no hi son, i els de l'estimacio no donen els escons reals.
+    if data.get("official"):
+        return None
     shares = data["proj"].get(("province", code), {})
     mag = data["magnitude"].get(code)
     valid = (data["meta"].get(("province", code)) or {}).get("valid_votes")
@@ -659,4 +684,4 @@ def deputies_for(data, code):
     changes += [(d, "out") for d in real if _fold_name(d["name"]) not in proj_names]
     changes.sort(key=lambda kv: (kv[1], parties.position(kv[0]["code"], "ES")))
     return {"real": real, "changes": changes, "projected": projected,
-            "new_lists": bool(lists)}
+            "new_lists": bool(lists), "official": bool(data.get("official"))}
