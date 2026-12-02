@@ -1,5 +1,5 @@
 {
- "computed": "2026-11-30",
+ "computed": "2026-12-02",
  "window_days": 21,
  "main_share": 3.0,
  "names": {
@@ -354,12 +354,12 @@
     "n": 24,
     "current": {
      "shares": {
-      "PP": 29.48,
-      "PSOE": 21.15,
-      "PODEMOS": 24.8,
-      "CS": 14.29
+      "PP": 29.56,
+      "PSOE": 21.14,
+      "PODEMOS": 24.59,
+      "CS": 14.21
      },
-     "mae": 2.47
+     "mae": 2.38
     },
     "plain": {
      "shares": {
@@ -370,9 +370,7 @@
      },
      "mae": 2.38
     },
-    "weights": {
-     "CIS": 10.0
-    }
+    "weights": {}
    }
   },
   {
@@ -715,14 +713,14 @@
     "n": 33,
     "current": {
      "shares": {
-      "PSOE": 29.36,
-      "PP": 19.74,
-      "CS": 14.56,
-      "PODEMOS": 13.08,
-      "VOX": 11.16,
-      "ERC": 3.44
+      "PSOE": 29.2,
+      "PP": 20.25,
+      "CS": 14.76,
+      "PODEMOS": 13.11,
+      "VOX": 11.01,
+      "ERC": 3.21
      },
-     "mae": 1.27
+     "mae": 1.3
     },
     "plain": {
      "shares": {
@@ -735,9 +733,7 @@
      },
      "mae": 1.3
     },
-    "weights": {
-     "CIS": 10.0
-    }
+    "weights": {}
    }
   },
   {
@@ -1096,14 +1092,14 @@
     "n": 26,
     "current": {
      "shares": {
-      "PSOE": 28.93,
-      "PP": 19.95,
-      "VOX": 11.4,
-      "PODEMOS": 13.08,
-      "CS": 9.66,
-      "ERC": 4.03
+      "PSOE": 27.55,
+      "PP": 20.74,
+      "VOX": 12.88,
+      "PODEMOS": 12.44,
+      "CS": 9.27,
+      "ERC": 3.82
      },
-     "mae": 1.49
+     "mae": 0.97
     },
     "plain": {
      "shares": {
@@ -1116,9 +1112,7 @@
      },
      "mae": 0.97
     },
-    "weights": {
-     "CIS": 10.0
-    }
+    "weights": {}
    }
   },
   {
@@ -1527,12 +1521,12 @@
     "n": 30,
     "current": {
      "shares": {
-      "PP": 32.67,
-      "PSOE": 29.94,
-      "VOX": 12.6,
-      "SUMAR": 13.98
+      "PP": 33.81,
+      "PSOE": 28.57,
+      "VOX": 13.09,
+      "SUMAR": 13.42
      },
-     "mae": 1.0
+     "mae": 1.42
     },
     "plain": {
      "shares": {
@@ -1543,9 +1537,7 @@
      },
      "mae": 1.42
     },
-    "weights": {
-     "CIS": 10.0
-    }
+    "weights": {}
    }
   },
   {
@@ -1567,15 +1559,31 @@
     "ERC": 3.0
    },
    "average": {
-    "PP": 31.15,
-    "PSOE": 29.15,
-    "VOX": 17.78,
-    "SUMAR": 6.34,
+    "PP": 31.18,
+    "PSOE": 29.16,
+    "VOX": 17.72,
+    "SUMAR": 6.36,
     "ERC": 2.65
    },
-   "average_mae": 0.9,
-   "mean_mae": 1.34,
+   "average_mae": 0.88,
+   "mean_mae": 1.31,
    "polls": [
+    {
+     "pollster": "Sigma Dos",
+     "client": "El Mundo",
+     "end": "2026-11-28",
+     "sample": 19500,
+     "mae": 0.31,
+     "lead": -0.28,
+     "shares": {
+      "PP": 32.6,
+      "PSOE": 28.8,
+      "VOX": 16.2,
+      "SUMAR": 6.1,
+      "ERC": 2.6
+     },
+     "plus_minus": -1.0
+    },
     {
      "pollster": "Sondaxe",
      "client": "La Voz de Galicia",
@@ -1589,7 +1597,7 @@
       "VOX": 16.4,
       "SUMAR": 6.9
      },
-     "plus_minus": -0.67
+     "plus_minus": -0.64
     },
     {
      "pollster": "SocioMétrica",
@@ -1605,7 +1613,7 @@
       "SUMAR": 5.3,
       "ERC": 2.5
      },
-     "plus_minus": -0.65
+     "plus_minus": -0.62
     },
     {
      "pollster": "DYM",
@@ -1620,7 +1628,7 @@
       "VOX": 18.0,
       "SUMAR": 6.9
      },
-     "plus_minus": -0.6
+     "plus_minus": -0.57
     },
     {
      "pollster": "Convergent Opinion",
@@ -1636,7 +1644,7 @@
       "SUMAR": 6.5,
       "ERC": 3.5
      },
-     "plus_minus": -0.56
+     "plus_minus": -0.53
     },
     {
      "pollster": "Target Point",
@@ -1651,7 +1659,7 @@
       "VOX": 17.4,
       "SUMAR": 7.3
      },
-     "plus_minus": -0.5
+     "plus_minus": -0.47
     },
     {
      "pollster": "GESOP",
@@ -1666,7 +1674,7 @@
       "VOX": 15.7,
       "SUMAR": 9.0
      },
-     "plus_minus": -0.48
+     "plus_minus": -0.45
     },
     {
      "pollster": "EM-Analytics",
@@ -1680,22 +1688,6 @@
       "PSOE": 28.9,
       "VOX": 17.9,
       "SUMAR": 5.9,
-      "ERC": 2.7
-     },
-     "plus_minus": -0.46
-    },
-    {
-     "pollster": "Sigma Dos",
-     "client": "El Mundo",
-     "end": "2026-11-23",
-     "sample": 5252,
-     "mae": 0.91,
-     "lead": -0.78,
-     "shares": {
-      "PP": 31.9,
-      "PSOE": 28.6,
-      "VOX": 17.8,
-      "SUMAR": 5.5,
       "ERC": 2.7
      },
      "plus_minus": -0.43
@@ -1714,7 +1706,7 @@
       "SUMAR": 6.4,
       "ERC": 2.7
      },
-     "plus_minus": -0.39
+     "plus_minus": -0.36
     },
     {
      "pollster": "Data10",
@@ -1730,7 +1722,7 @@
       "SUMAR": 6.3,
       "ERC": 2.5
      },
-     "plus_minus": -0.35
+     "plus_minus": -0.32
     },
     {
      "pollster": "GAD3",
@@ -1746,7 +1738,7 @@
       "SUMAR": 6.5,
       "ERC": 2.6
      },
-     "plus_minus": -0.35
+     "plus_minus": -0.32
     },
     {
      "pollster": "InvyMark",
@@ -1761,7 +1753,7 @@
       "VOX": 18.6,
       "SUMAR": 6.5
      },
-     "plus_minus": -0.25
+     "plus_minus": -0.22
     },
     {
      "pollster": "Celeste-Tel",
@@ -1777,7 +1769,7 @@
       "SUMAR": 5.7,
       "ERC": 2.4
      },
-     "plus_minus": -0.15
+     "plus_minus": -0.12
     },
     {
      "pollster": "IMOP",
@@ -1793,7 +1785,7 @@
       "SUMAR": 7.4,
       "ERC": 2.6
      },
-     "plus_minus": -0.14
+     "plus_minus": -0.11
     },
     {
      "pollster": "Ateneo del Dato",
@@ -1808,7 +1800,7 @@
       "VOX": 17.6,
       "SUMAR": 6.0
      },
-     "plus_minus": -0.08
+     "plus_minus": -0.05
     },
     {
      "pollster": "NC Report",
@@ -1824,7 +1816,7 @@
       "SUMAR": 6.0,
       "ERC": 2.4
      },
-     "plus_minus": -0.03
+     "plus_minus": -0.0
     },
     {
      "pollster": "AtlasIntel",
@@ -1840,7 +1832,7 @@
       "SUMAR": 7.4,
       "ERC": 2.7
      },
-     "plus_minus": 0.15
+     "plus_minus": 0.18
     },
     {
      "pollster": "Ipsos",
@@ -1856,7 +1848,7 @@
       "SUMAR": 4.8,
       "ERC": 2.7
      },
-     "plus_minus": 0.18
+     "plus_minus": 0.21
     },
     {
      "pollster": "40dB",
@@ -1871,7 +1863,7 @@
       "VOX": 16.9,
       "SUMAR": 4.1
      },
-     "plus_minus": 0.47
+     "plus_minus": 0.5
     },
     {
      "pollster": "Public First",
@@ -1887,13 +1879,13 @@
       "SUMAR": 5.9,
       "ERC": 2.9
      },
-     "plus_minus": 0.57
+     "plus_minus": 0.6
     },
     {
      "pollster": "SW Demoscopia",
      "client": "La Séptima",
      "end": "2026-11-28",
-     "sample": null,
+     "sample": 15500,
      "mae": 1.94,
      "lead": -6.68,
      "shares": {
@@ -1902,7 +1894,7 @@
       "VOX": 15.3,
       "SUMAR": 7.0
      },
-     "plus_minus": 0.6
+     "plus_minus": 0.63
     },
     {
      "pollster": "Hamalgama Métrica",
@@ -1918,7 +1910,7 @@
       "SUMAR": 6.5,
       "ERC": 2.2
      },
-     "plus_minus": 0.61
+     "plus_minus": 0.64
     },
     {
      "pollster": "Cluster17",
@@ -1933,7 +1925,7 @@
       "VOX": 16.9,
       "SUMAR": 5.2
      },
-     "plus_minus": 0.87
+     "plus_minus": 0.9
     },
     {
      "pollster": "More in Common",
@@ -1948,7 +1940,7 @@
       "VOX": 19.8,
       "SUMAR": 7.1
      },
-     "plus_minus": 0.91
+     "plus_minus": 0.94
     },
     {
      "pollster": "CIS",
@@ -1964,7 +1956,7 @@
       "SUMAR": 6.4,
       "ERC": 2.7
      },
-     "plus_minus": 1.64
+     "plus_minus": 1.67
     }
    ],
    "backtest": {
@@ -1972,13 +1964,13 @@
     "n": 39,
     "current": {
      "shares": {
-      "PP": 28.83,
-      "PSOE": 31.03,
-      "VOX": 17.18,
-      "SUMAR": 6.27,
-      "ERC": 2.69
+      "PP": 30.71,
+      "PSOE": 29.5,
+      "VOX": 17.9,
+      "SUMAR": 6.21,
+      "ERC": 2.68
      },
-     "mae": 1.63
+     "mae": 1.1
     },
     "plain": {
      "shares": {
@@ -1990,9 +1982,7 @@
      },
      "mae": 1.1
     },
-    "weights": {
-     "CIS": 10.0
-    }
+    "weights": {}
    }
   }
  ],
@@ -2007,7 +1997,7 @@
     "congreso-2026"
    ],
    "mae": 1.0,
-   "plus_minus": -0.51,
+   "plus_minus": -0.5,
    "lead": 1.83
   },
   {
@@ -2018,7 +2008,7 @@
     "congreso-2026"
    ],
    "mae": 1.18,
-   "plus_minus": -0.43,
+   "plus_minus": -0.42,
    "lead": 2.91
   },
   {
@@ -2036,6 +2026,20 @@
    "lead": 2.35
   },
   {
+   "pollster": "Sigma Dos",
+   "n": 5,
+   "elections": [
+    "congreso-2016",
+    "congreso-2019a",
+    "congreso-2019n",
+    "congreso-2023",
+    "congreso-2026"
+   ],
+   "mae": 1.28,
+   "plus_minus": -0.38,
+   "lead": 1.3
+  },
+  {
    "pollster": "KeyData",
    "n": 3,
    "elections": [
@@ -2048,20 +2052,6 @@
    "lead": 3.07
   },
   {
-   "pollster": "Sigma Dos",
-   "n": 5,
-   "elections": [
-    "congreso-2016",
-    "congreso-2019a",
-    "congreso-2019n",
-    "congreso-2023",
-    "congreso-2026"
-   ],
-   "mae": 1.4,
-   "plus_minus": -0.27,
-   "lead": 1.4
-  },
-  {
    "pollster": "GESOP",
    "n": 4,
    "elections": [
@@ -2071,7 +2061,7 @@
     "congreso-2026"
    ],
    "mae": 1.49,
-   "plus_minus": -0.2,
+   "plus_minus": -0.19,
    "lead": 1.45
   },
   {
@@ -2085,7 +2075,7 @@
     "congreso-2026"
    ],
    "mae": 1.48,
-   "plus_minus": -0.2,
+   "plus_minus": -0.19,
    "lead": 1.72
   },
   {
@@ -2107,7 +2097,7 @@
     "congreso-2026"
    ],
    "mae": 1.42,
-   "plus_minus": -0.19,
+   "plus_minus": -0.18,
    "lead": 3.85
   },
   {
@@ -2131,7 +2121,7 @@
     "congreso-2026"
    ],
    "mae": 1.37,
-   "plus_minus": -0.13,
+   "plus_minus": -0.12,
    "lead": 1.7
   },
   {
@@ -2147,20 +2137,6 @@
    "mae": 1.63,
    "plus_minus": -0.04,
    "lead": 2.78
-  },
-  {
-   "pollster": "NC Report",
-   "n": 5,
-   "elections": [
-    "congreso-2016",
-    "congreso-2019a",
-    "congreso-2019n",
-    "congreso-2023",
-    "congreso-2026"
-   ],
-   "mae": 1.66,
-   "plus_minus": -0.01,
-   "lead": 3.86
   },
   {
    "pollster": "SyM Consulting",
@@ -2186,6 +2162,20 @@
    "lead": 3.3
   },
   {
+   "pollster": "NC Report",
+   "n": 5,
+   "elections": [
+    "congreso-2016",
+    "congreso-2019a",
+    "congreso-2019n",
+    "congreso-2023",
+    "congreso-2026"
+   ],
+   "mae": 1.66,
+   "plus_minus": -0.0,
+   "lead": 3.86
+  },
+  {
    "pollster": "IMOP",
    "n": 4,
    "elections": [
@@ -2195,7 +2185,7 @@
     "congreso-2026"
    ],
    "mae": 1.5,
-   "plus_minus": -0.01,
+   "plus_minus": -0.0,
    "lead": 2.06
   },
   {
@@ -2207,7 +2197,7 @@
     "congreso-2026"
    ],
    "mae": 1.46,
-   "plus_minus": -0.01,
+   "plus_minus": -0.0,
    "lead": 2.87
   },
   {
@@ -2218,7 +2208,7 @@
     "congreso-2026"
    ],
    "mae": 1.61,
-   "plus_minus": 0.0,
+   "plus_minus": 0.02,
    "lead": 4.8
   },
   {
@@ -2232,7 +2222,7 @@
     "congreso-2026"
    ],
    "mae": 1.69,
-   "plus_minus": 0.02,
+   "plus_minus": 0.03,
    "lead": 3.3
   },
   {
@@ -2254,7 +2244,7 @@
     "congreso-2026"
    ],
    "mae": 1.44,
-   "plus_minus": 0.17,
+   "plus_minus": 0.19,
    "lead": 3.84
   },
   {
@@ -2265,7 +2255,7 @@
     "congreso-2026"
    ],
    "mae": 1.83,
-   "plus_minus": 0.21,
+   "plus_minus": 0.23,
    "lead": 4.91
   },
   {
@@ -2279,7 +2269,7 @@
     "congreso-2026"
    ],
    "mae": 1.93,
-   "plus_minus": 0.25,
+   "plus_minus": 0.26,
    "lead": 2.57
   },
   {
@@ -2293,7 +2283,7 @@
     "congreso-2026"
    ],
    "mae": 1.99,
-   "plus_minus": 0.32,
+   "plus_minus": 0.33,
    "lead": 4.06
   },
   {
@@ -2315,7 +2305,7 @@
     "congreso-2026"
    ],
    "mae": 2.36,
-   "plus_minus": 0.74,
+   "plus_minus": 0.76,
    "lead": 2.41
   },
   {
@@ -2326,7 +2316,7 @@
     "congreso-2026"
    ],
    "mae": 3.27,
-   "plus_minus": 1.65,
+   "plus_minus": 1.67,
    "lead": 10.77
   },
   {
@@ -2340,16 +2330,6 @@
    "lead": 1.78
   },
   {
-   "pollster": "Convergent Opinion",
-   "n": 1,
-   "elections": [
-    "congreso-2026"
-   ],
-   "mae": 0.78,
-   "plus_minus": -0.56,
-   "lead": 1.88
-  },
-  {
    "pollster": "El Español",
    "n": 1,
    "elections": [
@@ -2358,6 +2338,16 @@
    "mae": 1.05,
    "plus_minus": -0.55,
    "lead": 2.98
+  },
+  {
+   "pollster": "Convergent Opinion",
+   "n": 1,
+   "elections": [
+    "congreso-2026"
+   ],
+   "mae": 0.78,
+   "plus_minus": -0.53,
+   "lead": 1.88
   },
   {
    "pollster": "JM&A",
@@ -2376,7 +2366,7 @@
     "congreso-2026"
    ],
    "mae": 0.95,
-   "plus_minus": -0.39,
+   "plus_minus": -0.36,
    "lead": 1.18
   },
   {
@@ -2406,7 +2396,7 @@
     "congreso-2026"
    ],
    "mae": 1.26,
-   "plus_minus": -0.08,
+   "plus_minus": -0.05,
    "lead": 2.78
   },
   {
@@ -2506,7 +2496,7 @@
     "congreso-2026"
    ],
    "mae": 1.91,
-   "plus_minus": 0.57,
+   "plus_minus": 0.6,
    "lead": 1.78
   },
   {
@@ -2516,7 +2506,7 @@
     "congreso-2026"
    ],
    "mae": 2.25,
-   "plus_minus": 0.91,
+   "plus_minus": 0.94,
    "lead": 3.18
   }
  ]

@@ -36,6 +36,10 @@
     cualquier otro instituto. Es una decisión editorial de este sitio, no un criterio
     estadístico, y mueve la media hacia lo que diga el {{ name }}. Las reestimaciones de
     otras casas con datos del {{ name }} cuentan como una encuesta normal.</li>
+    {% else %}
+    <li><b>Casa encuestadora</b>: todas cuentan igual. Del 14 de octubre al 2 de diciembre de 2026
+    las encuestas del CIS contaban 10 veces más, por decisión editorial; desde el 2 de diciembre,
+    el CIS es un instituto más.</li>
     {% endfor %}
   </ul>
   <p>Se descartan las de más de 90 días y las de menos de 300 entrevistas. No se
@@ -80,17 +84,17 @@
   partidos que sacaron al menos el 3 %:</p>
   <div class="tablewrap">
   <table class="results">
-    <thead><tr><th>Elección</th><th class="n">Encuestas</th><th class="n">Método de la web</th><th class="n">Sin el peso del CIS</th><th class="n">Instituto medio</th></tr></thead>
+    <thead><tr><th>Elección</th><th class="n">Encuestas</th><th class="n">Método de la web</th>{% if stats.pollster_weights %}<th class="n">Sin el peso del CIS</th>{% endif %}<th class="n">Instituto medio</th></tr></thead>
     <tbody>
     {% for b in backtest %}
-    <tr><td>{{ b.label }}</td><td class="n">{{ b.n }}</td><td class="n"><b>{{ fmt(b.current) }}</b></td><td class="n">{{ fmt(b.plain) }}</td><td class="n">{{ fmt(b.pollster) }}</td></tr>
+    <tr><td>{{ b.label }}</td><td class="n">{{ b.n }}</td><td class="n"><b>{{ fmt(b.current) }}</b></td>{% if stats.pollster_weights %}<td class="n">{{ fmt(b.plain) }}</td>{% endif %}<td class="n">{{ fmt(b.pollster) }}</td></tr>
     {% endfor %}
     </tbody>
   </table>
   </div>
-  <p class="note">«Instituto medio»: el error de la última encuesta de un instituto típico. El peso
+  <p class="note">«Instituto medio»: el error de la última encuesta de un instituto típico.{% if stats.pollster_weights %} El peso
   del CIS ayudó en 2023 y en abril de 2019 y empeoró la media en 2016 y, sobre todo, en noviembre
-  de 2019: lo publicamos para que se pueda juzgar. Encuestas de Wikipedia (CC BY-SA 4.0);
+  de 2019: lo publicamos para que se pueda juzgar.{% endif %} Encuestas de Wikipedia (CC BY-SA 4.0);
   resultados del Ministerio del Interior. Detalle instituto a instituto en la
   <a href="{{ root }}{{ lang }}/{{ page('pollsters') }}/">valoración de los institutos</a>.</p>
 
@@ -179,6 +183,10 @@
     qualsevol altre institut. És una decisió editorial d'aquest lloc, no un criteri
     estadístic, i mou la mitjana cap al que digui el {{ name }}. Les reestimacions d'altres
     cases amb dades del {{ name }} compten com una enquesta normal.</li>
+    {% else %}
+    <li><b>Casa enquestadora</b>: totes compten igual. Del 14 d'octubre al 2 de desembre del 2026
+    les enquestes del CIS comptaven 10 vegades més, per decisió editorial; des del 2 de desembre,
+    el CIS és un institut més.</li>
     {% endfor %}
   </ul>
   <p>Es descarten les de més de 90 dies i les de menys de 300 entrevistes. No s'aplica
@@ -223,17 +231,17 @@
   almenys el 3 %:</p>
   <div class="tablewrap">
   <table class="results">
-    <thead><tr><th>Elecció</th><th class="n">Enquestes</th><th class="n">Mètode de la web</th><th class="n">Sense el pes del CIS</th><th class="n">Institut mitjà</th></tr></thead>
+    <thead><tr><th>Elecció</th><th class="n">Enquestes</th><th class="n">Mètode de la web</th>{% if stats.pollster_weights %}<th class="n">Sense el pes del CIS</th>{% endif %}<th class="n">Institut mitjà</th></tr></thead>
     <tbody>
     {% for b in backtest %}
-    <tr><td>{{ b.label }}</td><td class="n">{{ b.n }}</td><td class="n"><b>{{ fmt(b.current) }}</b></td><td class="n">{{ fmt(b.plain) }}</td><td class="n">{{ fmt(b.pollster) }}</td></tr>
+    <tr><td>{{ b.label }}</td><td class="n">{{ b.n }}</td><td class="n"><b>{{ fmt(b.current) }}</b></td>{% if stats.pollster_weights %}<td class="n">{{ fmt(b.plain) }}</td>{% endif %}<td class="n">{{ fmt(b.pollster) }}</td></tr>
     {% endfor %}
     </tbody>
   </table>
   </div>
-  <p class="note">«Institut mitjà»: l'error de l'última enquesta d'un institut típic. El pes del CIS
+  <p class="note">«Institut mitjà»: l'error de l'última enquesta d'un institut típic.{% if stats.pollster_weights %} El pes del CIS
   va ajudar el 2023 i l'abril del 2019 i va empitjorar la mitjana el 2016 i, sobretot, el novembre
-  del 2019: ho publiquem perquè es pugui jutjar. Enquestes de la Viquipèdia (CC BY-SA 4.0);
+  del 2019: ho publiquem perquè es pugui jutjar.{% endif %} Enquestes de la Viquipèdia (CC BY-SA 4.0);
   resultats del Ministeri de l'Interior. Detall institut per institut a la
   <a href="{{ root }}{{ lang }}/{{ page('pollsters') }}/">valoració dels instituts</a>.</p>
 

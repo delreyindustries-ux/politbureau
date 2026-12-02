@@ -71,10 +71,10 @@ elections:
     #   mantenia congelat al seu resultat del 2023 a Catalunya; ara es treu
     #   tambe de la projeccio (build.py) i el seu vot es reparteix com abstencio.
     not_standing: [ALIANCA, CUP, UPL]   # UPL: no es presenta a Lleó (14/10/2026)
-    # Pes editorial per casa (decisió de l'Alfonso, 14/10/2026): les enquestes
-    # del CIS compten 10 vegades més. Només "CIS": no les reestimacions
-    # d'altres cases amb dades del CIS ("CIS (Target Point)"...).
-    pollster_weights: {CIS: 10}
+    # Pes editorial per casa: del 14/10/2026 al 2/12/2026 les enquestes del CIS
+    # comptaven 10 vegades mes (`pollster_weights: {CIS: 10}`). Des del 2/12/2026
+    # (decisio de l'Alfonso) totes les cases compten igual. El mecanisme
+    # (`pollster_weights`) es conserva per si mai es torna a fer servir.
     # Sondeigs interns de partits que Wikipedia posa amb el nom del mitja que
     # els publica (si l'"institut" es el mateix partit, ja els treu
     # is_party_poll). Coincidencia exacta de casa + data de fi del camp.
@@ -192,10 +192,10 @@ elections:
     baseline: {election: "congreso-2023", date: "2023-07-23"}
     # Les mateixes regles que a es-general: Frente Amplio = Sumar + Podemos + socis.
     not_standing: [ALIANCA, CUP, UPL]   # UPL: no es presenta a Lleó (14/10/2026)
-    # Pes editorial per casa (decisió de l'Alfonso, 14/10/2026): les enquestes
-    # del CIS compten 10 vegades més. Només "CIS": no les reestimacions
-    # d'altres cases amb dades del CIS ("CIS (Target Point)"...).
-    pollster_weights: {CIS: 10}
+    # Pes editorial per casa: del 14/10/2026 al 2/12/2026 les enquestes del CIS
+    # comptaven 10 vegades mes (`pollster_weights: {CIS: 10}`). Des del 2/12/2026
+    # (decisio de l'Alfonso) totes les cases compten igual. El mecanisme
+    # (`pollster_weights`) es conserva per si mai es torna a fer servir.
     # "?FA": columna "FA" (Frente Amplio) d'algunes cases des del 14/10/2026.
     # No es un alies del cataleg perque "FA" tambe es una llista municipal.
     # "?FV": Compromis-Front Valencia quan una casa el posa com a "FV"
