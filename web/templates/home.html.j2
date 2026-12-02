@@ -80,6 +80,22 @@
   {% if trend %}{% from "_trend.html.j2" import trendchart %}
   <h3>{{ 'Cómo ha cambiado en el último año' if lang == 'es' else "Com ha canviat l'últim any" }}</h3>
   {{ trendchart(trend, lang, fdate, root) }}{% endif %}
+  {% if majorities and majorities.list %}
+  <h3 id="majorias">{{ 'Mayorías posibles en el nuevo Congreso' if lang == 'es' else 'Majories possibles al nou Congrés' }}</h3>
+  <p class="fine">{% if lang == 'es' %}Combinaciones de uno o dos partidos que llegan a la mayoría absoluta (176 de {{ majorities.total }})
+    y en las que no sobra ninguno. Es aritmética: no dice quién querría pactar con quién.{% else %}Combinacions d'un o dos
+    partits que arriben a la majoria absoluta (176 de {{ majorities.total }}) i en què no en sobra cap. És aritmètica: no diu
+    qui voldria pactar amb qui.{% endif %}</p>
+  <ol class="coal">
+    {% for m in majorities.list %}
+    <li>{% for p in m.parties %}<span class="sw" style="background:{{ p.color | vis }}"></span>{{ p.name }}{{ ' + ' if not loop.last }}{% endfor %}: <b>{{ m.seats }}</b></li>
+    {% endfor %}
+  </ol>
+  <p class="fine">{% if lang == 'es' %}Los {{ majorities.rest_n }} partidos con escaño que no son ni el PP ni Vox suman {{ majorities.rest_seats }}.
+    Para combinar partidos a mano, el <a href="{{ root }}{{ lang }}/{{ page('sandbox') }}/">simulador</a>.{% else %}Els
+    {{ majorities.rest_n }} partits amb escó que no són ni el PP ni Vox sumen {{ majorities.rest_seats }}. Per combinar partits a
+    mà, el <a href="{{ root }}{{ lang }}/{{ page('sandbox') }}/">simulador</a>.{% endif %}</p>
+  {% endif %}
   {% if result_anchor() %}
   <p class="note">{% if lang == 'es' %}Resultado provisional del Ministerio del Interior (99,99 % escrutado). % sobre voto válido.
     <a href="{{ root }}{{ lang }}/{{ page('accuracy') }}/">Qué acertó nuestra media y qué no</a>.{% else %}Resultat provisional del Ministeri de l'Interior (99,99 % escrutat). % sobre vot vàlid.

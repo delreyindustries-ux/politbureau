@@ -730,6 +730,23 @@ def home_page(env, cfg, data, urls, highlights):
     if official:
         congress = [{**parties.meta(p, "ES", ELECTION), "code": p, "seats": n}
                     for p, n in sorted((official.get("seats") or {}).items(), key=lambda x: -x[1]) if n]
+    # Majories possibles amb el resultat oficial (2/12/2026): combinacions d'un o
+    # dos partits que arriben a 176 i en que no en sobra cap. Nomes aritmetica.
+    majorities = None
+    if official and congress:
+        from itertools import combinations
+        seat = {g["code"]: g["seats"] for g in congress}
+        meta = {g["code"]: g for g in congress}
+        found = []
+        for k in (1, 2):
+            for combo in combinations(seat, k):
+                s = sum(seat[c] for c in combo)
+                if s >= 176 and all(s - seat[c] < 176 for c in combo):
+                    found.append({"parties": [meta[c] for c in combo], "seats": s})
+        found.sort(key=lambda m: (len(m["parties"]), -m["seats"]))
+        rest = [g for g in congress if g["code"] not in ("PP", "VOX")]
+        majorities = {"list": found, "rest_seats": sum(g["seats"] for g in rest),
+                      "rest_n": len(rest), "total": sum(seat.values())}
     # Qui seu a cada escó (15/11/2026): un JSON per idioma que cambra.js carrega
     # per obrir la fitxa de cada diputat, i la mateixa llista en HTML.
     from . import people as peoplelib
@@ -842,7 +859,7 @@ def home_page(env, cfg, data, urls, highlights):
             {lg: i18n.page_url("spain", lg) for lg in i18n.LANGS},
             f"{cfg['site']['name']} · {i18n.t('site_tagline', lang)}",
             i18n.t("site_description", lang),
-            highlights=highlights, simulator=None if official else sim_json, baseline_year=BASELINE_YEAR, trend=trend, seatgrid=sg,
+            highlights=highlights, majorities=majorities, simulator=None if official else sim_json, baseline_year=BASELINE_YEAR, trend=trend, seatgrid=sg,
             notice=notice, subs=subs, leaders=leaders, congress=congress, forecast=fc, nit=nit_view(lang),
             people_url=people_url.get(lang, ""),
             people=[{**c, "members": (people.get(lang) or {}).get("parties", {}).get(c["code"], [])}
