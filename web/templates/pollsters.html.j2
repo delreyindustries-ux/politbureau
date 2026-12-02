@@ -4,7 +4,7 @@
 <article class="doc wide">
   <nav class="crumbs"><a href="{{ root }}{{ lang }}/">{{ t('world') }}</a></nav>
   <h1>{{ 'Valoración de los institutos de encuestas' if es else "Valoració dels instituts d'enquestes" }}</h1>
-  <p class="lede">{% if es %}¿Quién acierta más? Hemos comparado la última encuesta de cada instituto antes de las cuatro últimas elecciones generales con el resultado oficial.{% else %}Qui l'encerta més? Hem comparat l'última enquesta de cada institut abans de les quatre últimes eleccions generals amb el resultat oficial.{% endif %}</p>
+  <p class="lede">{% if es %}¿Quién acierta más? Hemos comparado la última encuesta de cada instituto antes de las {{ elections | length }} últimas elecciones generales con el resultado oficial.{% else %}Qui l'encerta més? Hem comparat l'última enquesta de cada institut abans de les {{ elections | length }} últimes eleccions generals amb el resultat oficial.{% endif %}</p>
 
   <div class="tablewrap">
   <table class="results">
@@ -29,7 +29,7 @@
   <p class="note">{% if es %}Puntos de error medio por partido. En {{ beat }} de las {{ elections | length }} elecciones la media simple de las encuestas se equivocó menos que el instituto típico: por eso Polit Bureau publica medias y no encuestas sueltas.{% else %}Punts d'error mitjà per partit. A {{ beat }} de les {{ elections | length }} eleccions la mitjana simple de les enquestes es va equivocar menys que l'institut típic: per això Polit Bureau publica mitjanes i no enquestes soltes.{% endif %}</p>
 
   <h2>{{ 'Clasificación' if es else 'Classificació' }}</h2>
-  <p>{% if es %}Institutos con encuesta en al menos {{ min_elections }} de las cuatro elecciones, ordenados por el «más-menos»: cuántos puntos se equivocan más (+) o menos (−) que el resto de institutos en la misma elección, de media.{% else %}Instituts amb enquesta en almenys {{ min_elections }} de les quatre eleccions, ordenats pel «més-menys»: quants punts s'equivoquen més (+) o menys (−) que la resta d'instituts a la mateixa elecció, de mitjana.{% endif %}</p>
+  <p>{% if es %}Institutos con encuesta en al menos {{ min_elections }} de las {{ elections | length }} elecciones, ordenados por el «más-menos»: cuántos puntos se equivocan más (+) o menos (−) que el resto de institutos en la misma elección, de media.{% else %}Instituts amb enquesta en almenys {{ min_elections }} de les {{ elections | length }} eleccions, ordenats pel «més-menys»: quants punts s'equivoquen més (+) o menys (−) que la resta d'instituts a la mateixa elecció, de mitjana.{% endif %}</p>
   <div class="tablewrap">
   <table class="results">
     <thead><tr>

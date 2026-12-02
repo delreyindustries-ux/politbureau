@@ -10,7 +10,8 @@ from .build import DIST
 from .render import render_page, write
 
 LABEL = {"congreso-2016": "26J 2016", "congreso-2019a": "28A 2019",
-         "congreso-2019n": "10N 2019", "congreso-2023": "23J 2023"}
+         "congreso-2019n": "10N 2019", "congreso-2023": "23J 2023",
+         "congreso-2026": "29N 2026"}
 # Colors i noms de partits que ja no son al cataleg actual.
 STYLE = {"CS": ("Cs", "#EB6109"), "PODEMOS": ("Unidas Podemos", "#683064")}
 MIN_ELECTIONS = 2

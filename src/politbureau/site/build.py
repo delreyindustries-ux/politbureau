@@ -421,6 +421,20 @@ def lede_for(data, level, code, rows, lang):
     census = (censuslib.total(ELECTION, level, code)
               or (data["meta"].get((level, code)) or {}).get("census"))
     cens_now = censuslib.total(ELECTION, level, code) is not None
+    # Despres del 29N (2/12/2026): l'estimacio d'avui ja no es la noticia. A les
+    # provincies, els escons oficials del recompte; a la resta, cap estimacio.
+    official = bool(data.get("official"))
+    seats = None
+    if official:
+        now = None
+        if level == "province":
+            names = {r["code"]: r["name"] for r in rows}
+            got = sorted(((p, n) for p, n in (data["seats_proj"].get(code) or {}).items() if n),
+                         key=lambda x: (-x[1], x[0]))
+            seats = (sum(n for _, n in got), [f"{names.get(p, p)} {n}" for p, n in got])
+
+    def _list(items, conj):
+        return items[0] if len(items) == 1 else ", ".join(items[:-1]) + f" {conj} " + items[-1]
 
     if lang == "es":
         parts = []
@@ -437,9 +451,13 @@ def lede_for(data, level, code, rows, lang):
             else:
                 parts.append(f"Con las encuestas de hoy, la estimación sitúa por delante "
                              f"a {now['name']}, con un {pct(now['now'])}.")
+        if seats and seats[1]:
+            parts.append(f"El 29N eligió {seats[0]} diputados: {_list(seats[1], 'y')} "
+                         f"(recuento provisional).")
         if census:
-            parts.append(f"Para el 29N, {name} tiene {thousands(census)} electores." if cens_now
-                         else f"{name} tiene {thousands(census)} electores.")
+            parts.append((f"El 29N, {name} tenía {thousands(census)} electores." if official
+                          else f"Para el 29N, {name} tiene {thousands(census)} electores.")
+                         if cens_now else f"{name} tiene {thousands(census)} electores.")
         return " ".join(parts)
 
     parts = []
@@ -456,9 +474,13 @@ def lede_for(data, level, code, rows, lang):
         else:
             parts.append(f"Amb les enquestes d'avui, l'estimació situa al davant "
                          f"{now['name']}, amb un {pct(now['now'])}.")
+    if seats and seats[1]:
+        parts.append(f"El 29N va escollir {seats[0]} diputats: {_list(seats[1], 'i')} "
+                     f"(recompte provisional).")
     if census:
-        parts.append(f"Per al 29N, {name} té {thousands(census)} electors." if cens_now
-                     else f"{name} té {thousands(census)} electors.")
+        parts.append((f"El 29N, {name} tenia {thousands(census)} electors." if official
+                      else f"Per al 29N, {name} té {thousands(census)} electors.")
+                     if cens_now else f"{name} té {thousands(census)} electors.")
     return " ".join(parts)
 
 
