@@ -8,7 +8,7 @@
     <h3>{{ c.name[lang] }} <span class="fine">· {{ c.seats }} {{ ('senador' if c.seats == 1 else 'senadores') if lang == 'es' else ('senador' if c.seats == 1 else 'senadors') }}</span></h3>
     {%- endif %}
     <ul class="deps">
-      {%- for l in (c.official or []) %}
+      {%- for l in ([] if c.elected else (c.official or [])) %}
       <li><span class="sw" style="background:{{ l.color }}"></span>
           <span class="nm">{{ l.sigla }}</span>
           <span class="pt">{{ l.n }} {{ ('escaño' if l.n == 1 else 'escaños') if lang == 'es' else ('escó' if l.n == 1 else 'escons') }}</span></li>

@@ -1,0 +1,2487 @@
+{
+"source": "https://resultados.29neleccionesgenerales.es/escrutinio/senado",
+"retrieved": "2026-12-02",
+"note": "Participacio final de cada municipi, escrutini provisional del Ministeri de l'Interior (pagina de resultats, llegida el 2/12/2026). `escrutat`: % de meses escrutades.",
+"munis": {
+"01003": {
+"final": 79.49,
+"votants": 880,
+"escrutat": 100
+},
+"01009": {
+"final": 83.08,
+"votants": 1051,
+"escrutat": 100
+},
+"01061": {
+"final": 90.11,
+"votants": 155,
+"escrutat": 100
+},
+"02070": {
+"final": 86.11,
+"votants": 304,
+"escrutat": 100
+},
+"03017": {
+"final": 88.99,
+"votants": 380,
+"escrutat": 100
+},
+"03135": {
+"final": 80.92,
+"votants": 140,
+"escrutat": 100
+},
+"04014": {
+"final": 83.43,
+"votants": 141,
+"escrutat": 100
+},
+"04091": {
+"final": 81.14,
+"votants": 241,
+"escrutat": 100
+},
+"06013": {
+"final": 84.84,
+"votants": 196,
+"escrutat": 100
+},
+"06018": {
+"final": 75.86,
+"votants": 506,
+"escrutat": 100
+},
+"06029": {
+"final": 82.25,
+"votants": 899,
+"escrutat": 100
+},
+"06039": {
+"final": 83.05,
+"votants": 1441,
+"escrutat": 100
+},
+"06064": {
+"final": 82.49,
+"votants": 641,
+"escrutat": 100
+},
+"06075": {
+"final": 80.31,
+"votants": 359,
+"escrutat": 100
+},
+"06077": {
+"final": 84.09,
+"votants": 238,
+"escrutat": 100
+},
+"06114": {
+"final": 89.9,
+"votants": 98,
+"escrutat": 100
+},
+"06118": {
+"final": 79.69,
+"votants": 106,
+"escrutat": 100
+},
+"06131": {
+"final": 86.62,
+"votants": 920,
+"escrutat": 100
+},
+"06132": {
+"final": 75.37,
+"votants": 646,
+"escrutat": 100
+},
+"06146": {
+"final": 76.94,
+"votants": 721,
+"escrutat": 100
+},
+"06147": {
+"final": 78.87,
+"votants": 224,
+"escrutat": 100
+},
+"08001": {
+"final": 82.36,
+"votants": 8391,
+"escrutat": 100
+},
+"08044": {
+"final": 74.6,
+"votants": 3235,
+"escrutat": 100
+},
+"08046": {
+"final": 80.04,
+"votants": 11776,
+"escrutat": 100
+},
+"08058": {
+"final": 73.93,
+"votants": 1569,
+"escrutat": 100
+},
+"08071": {
+"final": 85.01,
+"votants": 244,
+"escrutat": 100
+},
+"08073": {
+"final": 77.97,
+"votants": 50538,
+"escrutat": 100
+},
+"08076": {
+"final": 78.39,
+"votants": 13708,
+"escrutat": 100
+},
+"08091": {
+"final": 78.01,
+"votants": 4733,
+"escrutat": 100
+},
+"08093": {
+"final": 96,
+"votants": 24,
+"escrutat": 100
+},
+"08101": {
+"final": 74.75,
+"votants": 132697,
+"escrutat": 97.63
+},
+"08105": {
+"final": 77.26,
+"votants": 7021,
+"escrutat": 94.15
+},
+"08109": {
+"final": 77.39,
+"votants": 178,
+"escrutat": 100
+},
+"08114": {
+"final": 76.87,
+"votants": 15368,
+"escrutat": 97.97
+},
+"08115": {
+"final": 78.67,
+"votants": 3102,
+"escrutat": 100
+},
+"08122": {
+"final": 68.76,
+"votants": 1420,
+"escrutat": 100
+},
+"08123": {
+"final": 83.39,
+"votants": 17493,
+"escrutat": 100
+},
+"08124": {
+"final": 77.95,
+"votants": 30131,
+"escrutat": 100
+},
+"08125": {
+"final": 77.35,
+"votants": 20060,
+"escrutat": 96.43
+},
+"08126": {
+"final": 79.82,
+"votants": 7477,
+"escrutat": 100
+},
+"08134": {
+"final": 77.42,
+"votants": 717,
+"escrutat": 100
+},
+"08135": {
+"final": 81.75,
+"votants": 5325,
+"escrutat": 93.17
+},
+"08138": {
+"final": 74.49,
+"votants": 3738,
+"escrutat": 100
+},
+"08139": {
+"final": 82,
+"votants": 164,
+"escrutat": 100
+},
+"08146": {
+"final": 78.49,
+"votants": 1369,
+"escrutat": 100
+},
+"08147": {
+"final": 78.28,
+"votants": 14158,
+"escrutat": 95.89
+},
+"08157": {
+"final": 80.57,
+"votants": 7586,
+"escrutat": 100
+},
+"08158": {
+"final": 79.08,
+"votants": 2631,
+"escrutat": 100
+},
+"08159": {
+"final": 80.26,
+"votants": 11704,
+"escrutat": 100
+},
+"08162": {
+"final": 76.37,
+"votants": 1891,
+"escrutat": 100
+},
+"08167": {
+"final": 80.87,
+"votants": 5242,
+"escrutat": 100
+},
+"08169": {
+"final": 78.67,
+"votants": 37323,
+"escrutat": 95.65
+},
+"08177": {
+"final": 60,
+"votants": 18,
+"escrutat": 100
+},
+"08179": {
+"final": 76.98,
+"votants": 572,
+"escrutat": 100
+},
+"08180": {
+"final": 79.03,
+"votants": 21683,
+"escrutat": 96.42
+},
+"08184": {
+"final": 76.69,
+"votants": 44145,
+"escrutat": 97.98
+},
+"08187": {
+"final": 77.9,
+"votants": 124490,
+"escrutat": 98.57
+},
+"08190": {
+"final": 72.93,
+"votants": 194,
+"escrutat": 100
+},
+"08191": {
+"final": 75.62,
+"votants": 4054,
+"escrutat": 100
+},
+"08196": {
+"final": 78.27,
+"votants": 15775,
+"escrutat": 100
+},
+"08200": {
+"final": 78.3,
+"votants": 49046,
+"escrutat": 98.91
+},
+"08204": {
+"final": 81.32,
+"votants": 2683,
+"escrutat": 100
+},
+"08206": {
+"final": 80.2,
+"votants": 624,
+"escrutat": 100
+},
+"08211": {
+"final": 81.41,
+"votants": 28262,
+"escrutat": 98.73
+},
+"08216": {
+"final": 76.19,
+"votants": 16,
+"escrutat": 100
+},
+"08217": {
+"final": 82.37,
+"votants": 21400,
+"escrutat": 96.77
+},
+"08222": {
+"final": 81.67,
+"votants": 1680,
+"escrutat": 100
+},
+"08224": {
+"final": 73.7,
+"votants": 681,
+"escrutat": 100
+},
+"08232": {
+"final": 75.16,
+"votants": 1447,
+"escrutat": 100
+},
+"08240": {
+"final": 79.94,
+"votants": 7842,
+"escrutat": 100
+},
+"08244": {
+"final": 82.49,
+"votants": 5415,
+"escrutat": 100
+},
+"08245": {
+"final": 75.46,
+"votants": 57613,
+"escrutat": 98.18
+},
+"08250": {
+"final": 74.54,
+"votants": 5599,
+"escrutat": 100
+},
+"08252": {
+"final": 80.42,
+"votants": 20020,
+"escrutat": 97.37
+},
+"08256": {
+"final": 79.51,
+"votants": 559,
+"escrutat": 100
+},
+"08258": {
+"final": 74.94,
+"votants": 670,
+"escrutat": 100
+},
+"08260": {
+"final": 78.83,
+"votants": 15073,
+"escrutat": 97.44
+},
+"08262": {
+"final": 74.01,
+"votants": 4548,
+"escrutat": 85.2
+},
+"08263": {
+"final": 77.35,
+"votants": 16760,
+"escrutat": 100
+},
+"08266": {
+"final": 81.35,
+"votants": 34316,
+"escrutat": 95.69
+},
+"08267": {
+"final": 78.19,
+"votants": 5685,
+"escrutat": 100
+},
+"08271": {
+"final": 77.14,
+"votants": 54,
+"escrutat": 100
+},
+"08274": {
+"final": 75.5,
+"votants": 2984,
+"escrutat": 85.37
+},
+"08289": {
+"final": 78.88,
+"votants": 3796,
+"escrutat": 100
+},
+"08292": {
+"final": 75.81,
+"votants": 856,
+"escrutat": 100
+},
+"08301": {
+"final": 80.31,
+"votants": 41317,
+"escrutat": 98.78
+},
+"08302": {
+"final": 78.23,
+"votants": 7635,
+"escrutat": 100
+},
+"08307": {
+"final": 77.67,
+"votants": 40767,
+"escrutat": 98.59
+},
+"08904": {
+"final": 72.41,
+"votants": 7427,
+"escrutat": 100
+},
+"09277": {
+"final": 83.17,
+"votants": 89,
+"escrutat": 100
+},
+"09311": {
+"final": 86.79,
+"votants": 46,
+"escrutat": 100
+},
+"10036": {
+"final": 82.42,
+"votants": 258,
+"escrutat": 100
+},
+"10057": {
+"final": 78.57,
+"votants": 77,
+"escrutat": 100
+},
+"10062": {
+"final": 83.49,
+"votants": 339,
+"escrutat": 100
+},
+"10093": {
+"final": 87.98,
+"votants": 293,
+"escrutat": 100
+},
+"10094": {
+"final": 77.99,
+"votants": 163,
+"escrutat": 100
+},
+"10114": {
+"final": 80.44,
+"votants": 720,
+"escrutat": 100
+},
+"10133": {
+"final": 83.8,
+"votants": 895,
+"escrutat": 100
+},
+"10138": {
+"final": 83.13,
+"votants": 429,
+"escrutat": 100
+},
+"10147": {
+"final": 81.52,
+"votants": 1019,
+"escrutat": 100
+},
+"10156": {
+"final": 86.36,
+"votants": 76,
+"escrutat": 100
+},
+"11002": {
+"final": 85.84,
+"votants": 3464,
+"escrutat": 100
+},
+"11028": {
+"final": 77.71,
+"votants": 26900,
+"escrutat": 100
+},
+"11037": {
+"final": 82.51,
+"votants": 4714,
+"escrutat": 100
+},
+"12002": {
+"final": 78.74,
+"votants": 100,
+"escrutat": 100
+},
+"12063": {
+"final": 83.33,
+"votants": 50,
+"escrutat": 100
+},
+"12127": {
+"final": 77.58,
+"votants": 45,
+"escrutat": 100
+},
+"12137": {
+"final": 89.36,
+"votants": 42,
+"escrutat": 100
+},
+"14022": {
+"final": 81.96,
+"votants": 3073,
+"escrutat": 100
+},
+"14025": {
+"final": 87.94,
+"votants": 1729,
+"escrutat": 74.63
+},
+"14041": {
+"final": 80.18,
+"votants": 2525,
+"escrutat": 100
+},
+"14046": {
+"final": 79.36,
+"votants": 3416,
+"escrutat": 100
+},
+"14901": {
+"final": 84.52,
+"votants": 754,
+"escrutat": 100
+},
+"16062": {
+"final": 88,
+"votants": 22,
+"escrutat": 100
+},
+"16091": {
+"final": 87.87,
+"votants": 58,
+"escrutat": 100
+},
+"16140": {
+"final": 93.33,
+"votants": 14,
+"escrutat": 100
+},
+"16176": {
+"final": 66.66,
+"votants": 16,
+"escrutat": 100
+},
+"16219": {
+"final": 86.81,
+"votants": 79,
+"escrutat": 100
+},
+"16234": {
+"final": 88.88,
+"votants": 16,
+"escrutat": 100
+},
+"17021": {
+"final": 75.71,
+"votants": 106,
+"escrutat": 100
+},
+"17022": {
+"final": 72.72,
+"votants": 5408,
+"escrutat": 100
+},
+"17027": {
+"final": 74.76,
+"votants": 2290,
+"escrutat": 100
+},
+"17041": {
+"final": 65.14,
+"votants": 157,
+"escrutat": 100
+},
+"17049": {
+"final": 78.3,
+"votants": 2859,
+"escrutat": 100
+},
+"17101": {
+"final": 67.92,
+"votants": 451,
+"escrutat": 100
+},
+"17119": {
+"final": 80.2,
+"votants": 77,
+"escrutat": 100
+},
+"17138": {
+"final": 77.54,
+"votants": 601,
+"escrutat": 100
+},
+"17146": {
+"final": 72.55,
+"votants": 2662,
+"escrutat": 100
+},
+"17153": {
+"final": 79.03,
+"votants": 181,
+"escrutat": 100
+},
+"17154": {
+"final": 80.9,
+"votants": 89,
+"escrutat": 100
+},
+"17170": {
+"final": 75.66,
+"votants": 143,
+"escrutat": 100
+},
+"17173": {
+"final": 75,
+"votants": 156,
+"escrutat": 100
+},
+"17200": {
+"final": 78.08,
+"votants": 506,
+"escrutat": 100
+},
+"17217": {
+"final": 81.42,
+"votants": 320,
+"escrutat": 100
+},
+"17227": {
+"final": 78.83,
+"votants": 108,
+"escrutat": 100
+},
+"18002": {
+"final": 82.93,
+"votants": 384,
+"escrutat": 100
+},
+"18040": {
+"final": 72.8,
+"votants": 174,
+"escrutat": 100
+},
+"18065": {
+"final": 78.91,
+"votants": 423,
+"escrutat": 100
+},
+"18076": {
+"final": 73.46,
+"votants": 562,
+"escrutat": 100
+},
+"18079": {
+"final": 75.5,
+"votants": 2925,
+"escrutat": 100
+},
+"18086": {
+"final": 81.98,
+"votants": 264,
+"escrutat": 100
+},
+"18088": {
+"final": 79.56,
+"votants": 1141,
+"escrutat": 100
+},
+"18120": {
+"final": 83.27,
+"votants": 249,
+"escrutat": 100
+},
+"18126": {
+"final": 79.09,
+"votants": 1260,
+"escrutat": 100
+},
+"18132": {
+"final": 82.79,
+"votants": 2425,
+"escrutat": 100
+},
+"18136": {
+"final": 82.43,
+"votants": 1347,
+"escrutat": 100
+},
+"18152": {
+"final": 79.57,
+"votants": 713,
+"escrutat": 100
+},
+"18159": {
+"final": 82.35,
+"votants": 714,
+"escrutat": 100
+},
+"18176": {
+"final": 74.89,
+"votants": 173,
+"escrutat": 100
+},
+"18187": {
+"final": 75.7,
+"votants": 321,
+"escrutat": 100
+},
+"18914": {
+"final": 82.92,
+"votants": 1438,
+"escrutat": 100
+},
+"19003": {
+"final": 88.46,
+"votants": 23,
+"escrutat": 100
+},
+"19057": {
+"final": 79.62,
+"votants": 43,
+"escrutat": 100
+},
+"19067": {
+"final": 92.3,
+"votants": 48,
+"escrutat": 100
+},
+"19078": {
+"final": 76.47,
+"votants": 39,
+"escrutat": 100
+},
+"19089": {
+"final": 75,
+"votants": 15,
+"escrutat": 100
+},
+"19118": {
+"final": 100,
+"votants": 12,
+"escrutat": 100
+},
+"19146": {
+"final": 88.88,
+"votants": 40,
+"escrutat": 100
+},
+"19153": {
+"final": 78.94,
+"votants": 15,
+"escrutat": 100
+},
+"19191": {
+"final": 100,
+"votants": 13,
+"escrutat": 100
+},
+"19197": {
+"final": 83.33,
+"votants": 25,
+"escrutat": 100
+},
+"19202": {
+"final": 100,
+"votants": 14,
+"escrutat": 100
+},
+"19219": {
+"final": 78.57,
+"votants": 11,
+"escrutat": 100
+},
+"19228": {
+"final": 83.67,
+"votants": 41,
+"escrutat": 100
+},
+"19259": {
+"final": 95.65,
+"votants": 22,
+"escrutat": 100
+},
+"19260": {
+"final": 84,
+"votants": 21,
+"escrutat": 100
+},
+"19284": {
+"final": 80,
+"votants": 4,
+"escrutat": 100
+},
+"20002": {
+"final": 78.83,
+"votants": 298,
+"escrutat": 100
+},
+"20003": {
+"final": 77.33,
+"votants": 471,
+"escrutat": 100
+},
+"20007": {
+"final": 71.78,
+"votants": 257,
+"escrutat": 100
+},
+"20009": {
+"final": 76.37,
+"votants": 8207,
+"escrutat": 94.01
+},
+"20010": {
+"final": 80.06,
+"votants": 1297,
+"escrutat": 100
+},
+"20011": {
+"final": 83.9,
+"votants": 1371,
+"escrutat": 100
+},
+"20014": {
+"final": 75.67,
+"votants": 930,
+"escrutat": 100
+},
+"20015": {
+"final": 79.03,
+"votants": 999,
+"escrutat": 100
+},
+"20023": {
+"final": 69.63,
+"votants": 305,
+"escrutat": 100
+},
+"20024": {
+"final": 75.24,
+"votants": 310,
+"escrutat": 100
+},
+"20028": {
+"final": 77.83,
+"votants": 1756,
+"escrutat": 100
+},
+"20040": {
+"final": 78.45,
+"votants": 12358,
+"escrutat": 100
+},
+"20042": {
+"final": 75.52,
+"votants": 2370,
+"escrutat": 100
+},
+"20044": {
+"final": 71.67,
+"votants": 248,
+"escrutat": 100
+},
+"20047": {
+"final": 77.25,
+"votants": 360,
+"escrutat": 100
+},
+"20048": {
+"final": 76.77,
+"votants": 162,
+"escrutat": 100
+},
+"20050": {
+"final": 79.34,
+"votants": 242,
+"escrutat": 100
+},
+"20053": {
+"final": 78.01,
+"votants": 3878,
+"escrutat": 100
+},
+"20054": {
+"final": 73.56,
+"votants": 359,
+"escrutat": 100
+},
+"20057": {
+"final": 79.7,
+"votants": 161,
+"escrutat": 100
+},
+"20060": {
+"final": 83.52,
+"votants": 71,
+"escrutat": 100
+},
+"20063": {
+"final": 81.14,
+"votants": 6853,
+"escrutat": 100
+},
+"20064": {
+"final": 76.2,
+"votants": 9401,
+"escrutat": 100
+},
+"20066": {
+"final": 74,
+"votants": 333,
+"escrutat": 100
+},
+"20067": {
+"final": 77.15,
+"votants": 23856,
+"escrutat": 100
+},
+"20068": {
+"final": 84.84,
+"votants": 140,
+"escrutat": 100
+},
+"20073": {
+"final": 79.94,
+"votants": 4105,
+"escrutat": 100
+},
+"20078": {
+"final": 81.59,
+"votants": 931,
+"escrutat": 100
+},
+"20080": {
+"final": 78.63,
+"votants": 5939,
+"escrutat": 100
+},
+"20902": {
+"final": 77.41,
+"votants": 11646,
+"escrutat": 100
+},
+"20904": {
+"final": 80.58,
+"votants": 83,
+"escrutat": 100
+},
+"20905": {
+"final": 78.08,
+"votants": 139,
+"escrutat": 100
+},
+"20906": {
+"final": 80.16,
+"votants": 97,
+"escrutat": 100
+},
+"21001": {
+"final": 79.59,
+"votants": 515,
+"escrutat": 100
+},
+"21003": {
+"final": 78.11,
+"votants": 539,
+"escrutat": 100
+},
+"21006": {
+"final": 74.87,
+"votants": 2402,
+"escrutat": 100
+},
+"21016": {
+"final": 83.7,
+"votants": 796,
+"escrutat": 100
+},
+"21018": {
+"final": 75.47,
+"votants": 1299,
+"escrutat": 100
+},
+"21019": {
+"final": 78.09,
+"votants": 467,
+"escrutat": 100
+},
+"21024": {
+"final": 78.16,
+"votants": 383,
+"escrutat": 100
+},
+"21033": {
+"final": 78.2,
+"votants": 488,
+"escrutat": 100
+},
+"21037": {
+"final": 79.9,
+"votants": 330,
+"escrutat": 100
+},
+"21045": {
+"final": 80.18,
+"votants": 174,
+"escrutat": 100
+},
+"21049": {
+"final": 72.74,
+"votants": 2242,
+"escrutat": 100
+},
+"21052": {
+"final": 72.97,
+"votants": 2989,
+"escrutat": 100
+},
+"21058": {
+"final": 79.35,
+"votants": 2030,
+"escrutat": 100
+},
+"21059": {
+"final": 79.01,
+"votants": 177,
+"escrutat": 100
+},
+"21063": {
+"final": 84.28,
+"votants": 2226,
+"escrutat": 100
+},
+"21066": {
+"final": 83.46,
+"votants": 424,
+"escrutat": 100
+},
+"21067": {
+"final": 77.05,
+"votants": 319,
+"escrutat": 100
+},
+"21076": {
+"final": 80.61,
+"votants": 1726,
+"escrutat": 100
+},
+"21078": {
+"final": 73.76,
+"votants": 1864,
+"escrutat": 100
+},
+"21902": {
+"final": 74.56,
+"votants": 771,
+"escrutat": 100
+},
+"22035": {
+"final": 72.72,
+"votants": 152,
+"escrutat": 100
+},
+"22057": {
+"final": 75.79,
+"votants": 285,
+"escrutat": 100
+},
+"22067": {
+"final": 76.11,
+"votants": 51,
+"escrutat": 100
+},
+"22188": {
+"final": 82.08,
+"votants": 55,
+"escrutat": 100
+},
+"22223": {
+"final": 86.76,
+"votants": 59,
+"escrutat": 100
+},
+"22247": {
+"final": 85.18,
+"votants": 23,
+"escrutat": 100
+},
+"23008": {
+"final": 79.45,
+"votants": 1114,
+"escrutat": 100
+},
+"23018": {
+"final": 77.39,
+"votants": 1630,
+"escrutat": 100
+},
+"23031": {
+"final": 90.13,
+"votants": 658,
+"escrutat": 100
+},
+"23032": {
+"final": 85.05,
+"votants": 444,
+"escrutat": 100
+},
+"23040": {
+"final": 86.4,
+"votants": 1169,
+"escrutat": 100
+},
+"23049": {
+"final": 78.64,
+"votants": 1293,
+"escrutat": 100
+},
+"23053": {
+"final": 72.41,
+"votants": 6661,
+"escrutat": 100
+},
+"23057": {
+"final": 85.6,
+"votants": 565,
+"escrutat": 100
+},
+"23094": {
+"final": 84.67,
+"votants": 2956,
+"escrutat": 100
+},
+"23096": {
+"final": 85.82,
+"votants": 2047,
+"escrutat": 100
+},
+"23902": {
+"final": 84.05,
+"votants": 1824,
+"escrutat": 100
+},
+"24011": {
+"final": 53.54,
+"votants": 68,
+"escrutat": 100
+},
+"24070": {
+"final": 86.41,
+"votants": 2984,
+"escrutat": 100
+},
+"24112": {
+"final": 76.66,
+"votants": 207,
+"escrutat": 100
+},
+"24169": {
+"final": 78.3,
+"votants": 1967,
+"escrutat": 100
+},
+"25010": {
+"final": 76.75,
+"votants": 142,
+"escrutat": 100
+},
+"25021": {
+"final": 71.32,
+"votants": 1771,
+"escrutat": 100
+},
+"25024": {
+"final": 67.61,
+"votants": 261,
+"escrutat": 100
+},
+"25032": {
+"final": 79.72,
+"votants": 59,
+"escrutat": 100
+},
+"25039": {
+"final": 79.65,
+"votants": 231,
+"escrutat": 100
+},
+"25043": {
+"final": 66.55,
+"votants": 587,
+"escrutat": 100
+},
+"25086": {
+"final": 76.3,
+"votants": 438,
+"escrutat": 100
+},
+"25089": {
+"final": 75.92,
+"votants": 82,
+"escrutat": 100
+},
+"25126": {
+"final": 80.35,
+"votants": 225,
+"escrutat": 100
+},
+"25127": {
+"final": 69.74,
+"votants": 166,
+"escrutat": 100
+},
+"25128": {
+"final": 68.75,
+"votants": 77,
+"escrutat": 100
+},
+"25131": {
+"final": 73.35,
+"votants": 256,
+"escrutat": 100
+},
+"25139": {
+"final": 73.61,
+"votants": 360,
+"escrutat": 100
+},
+"25161": {
+"final": 70.58,
+"votants": 228,
+"escrutat": 100
+},
+"25171": {
+"final": 73.18,
+"votants": 1231,
+"escrutat": 76.97
+},
+"25173": {
+"final": 74.47,
+"votants": 1304,
+"escrutat": 100
+},
+"25190": {
+"final": 74.73,
+"votants": 210,
+"escrutat": 100
+},
+"25200": {
+"final": 67.73,
+"votants": 212,
+"escrutat": 100
+},
+"25202": {
+"final": 76.79,
+"votants": 96,
+"escrutat": 100
+},
+"25208": {
+"final": 75.85,
+"votants": 267,
+"escrutat": 100
+},
+"25211": {
+"final": 70.53,
+"votants": 474,
+"escrutat": 100
+},
+"25224": {
+"final": 74.1,
+"votants": 83,
+"escrutat": 100
+},
+"25245": {
+"final": 76.99,
+"votants": 318,
+"escrutat": 100
+},
+"25906": {
+"final": 69.46,
+"votants": 157,
+"escrutat": 100
+},
+"26045": {
+"final": 92.3,
+"votants": 12,
+"escrutat": 100
+},
+"26095": {
+"final": 91.57,
+"votants": 87,
+"escrutat": 100
+},
+"26119": {
+"final": 82.94,
+"votants": 141,
+"escrutat": 100
+},
+"26153": {
+"final": 100,
+"votants": 8,
+"escrutat": 100
+},
+"29001": {
+"final": 79.06,
+"votants": 3422,
+"escrutat": 100
+},
+"29009": {
+"final": 74.15,
+"votants": 1050,
+"escrutat": 100
+},
+"29022": {
+"final": 74.85,
+"votants": 125,
+"escrutat": 100
+},
+"29030": {
+"final": 81.73,
+"votants": 631,
+"escrutat": 100
+},
+"29031": {
+"final": 76.87,
+"votants": 1127,
+"escrutat": 100
+},
+"29035": {
+"final": 77.03,
+"votants": 1067,
+"escrutat": 100
+},
+"29047": {
+"final": 82.05,
+"votants": 878,
+"escrutat": 100
+},
+"29048": {
+"final": 81.45,
+"votants": 1076,
+"escrutat": 100
+},
+"29049": {
+"final": 77.28,
+"votants": 2225,
+"escrutat": 100
+},
+"29059": {
+"final": 79.96,
+"votants": 2215,
+"escrutat": 100
+},
+"29089": {
+"final": 81.16,
+"votants": 2499,
+"escrutat": 100
+},
+"29904": {
+"final": 81.7,
+"votants": 317,
+"escrutat": 100
+},
+"31001": {
+"final": 87.5,
+"votants": 56,
+"escrutat": 100
+},
+"31003": {
+"final": 88.39,
+"votants": 99,
+"escrutat": 100
+},
+"31009": {
+"final": 76.31,
+"votants": 493,
+"escrutat": 100
+},
+"31010": {
+"final": 77.8,
+"votants": 4112,
+"escrutat": 91.97
+},
+"31013": {
+"final": 74.25,
+"votants": 473,
+"escrutat": 100
+},
+"31016": {
+"final": 80.8,
+"votants": 6681,
+"escrutat": 100
+},
+"31017": {
+"final": 79.36,
+"votants": 323,
+"escrutat": 100
+},
+"31019": {
+"final": 86.15,
+"votants": 1724,
+"escrutat": 100
+},
+"31020": {
+"final": 67.77,
+"votants": 286,
+"escrutat": 100
+},
+"31021": {
+"final": 71.92,
+"votants": 41,
+"escrutat": 100
+},
+"31022": {
+"final": 77.39,
+"votants": 363,
+"escrutat": 100
+},
+"31024": {
+"final": 66.27,
+"votants": 57,
+"escrutat": 100
+},
+"31025": {
+"final": 82.22,
+"votants": 643,
+"escrutat": 100
+},
+"31027": {
+"final": 77.92,
+"votants": 653,
+"escrutat": 100
+},
+"31028": {
+"final": 84.25,
+"votants": 198,
+"escrutat": 100
+},
+"31030": {
+"final": 80.71,
+"votants": 113,
+"escrutat": 100
+},
+"31031": {
+"final": 74.87,
+"votants": 155,
+"escrutat": 100
+},
+"31033": {
+"final": 75.55,
+"votants": 34,
+"escrutat": 100
+},
+"31034": {
+"final": 90.9,
+"votants": 30,
+"escrutat": 100
+},
+"31037": {
+"final": 86.73,
+"votants": 85,
+"escrutat": 100
+},
+"31039": {
+"final": 78.72,
+"votants": 74,
+"escrutat": 100
+},
+"31044": {
+"final": 81.11,
+"votants": 232,
+"escrutat": 100
+},
+"31045": {
+"final": 81.62,
+"votants": 391,
+"escrutat": 100
+},
+"31049": {
+"final": 78.16,
+"votants": 562,
+"escrutat": 100
+},
+"31050": {
+"final": 73.28,
+"votants": 4410,
+"escrutat": 100
+},
+"31054": {
+"final": 73.9,
+"votants": 371,
+"escrutat": 100
+},
+"31055": {
+"final": 77.97,
+"votants": 223,
+"escrutat": 100
+},
+"31058": {
+"final": 80.62,
+"votants": 154,
+"escrutat": 100
+},
+"31059": {
+"final": 79.87,
+"votants": 127,
+"escrutat": 100
+},
+"31060": {
+"final": 78.32,
+"votants": 12317,
+"escrutat": 100
+},
+"31073": {
+"final": 80.28,
+"votants": 228,
+"escrutat": 100
+},
+"31074": {
+"final": 81.21,
+"votants": 320,
+"escrutat": 100
+},
+"31080": {
+"final": 84.1,
+"votants": 402,
+"escrutat": 100
+},
+"31081": {
+"final": 75,
+"votants": 276,
+"escrutat": 100
+},
+"31082": {
+"final": 73.5,
+"votants": 466,
+"escrutat": 100
+},
+"31084": {
+"final": 77.28,
+"votants": 1490,
+"escrutat": 100
+},
+"31085": {
+"final": 85.27,
+"votants": 469,
+"escrutat": 100
+},
+"31087": {
+"final": 78.03,
+"votants": 135,
+"escrutat": 100
+},
+"31090": {
+"final": 70,
+"votants": 98,
+"escrutat": 100
+},
+"31091": {
+"final": 72.89,
+"votants": 242,
+"escrutat": 100
+},
+"31092": {
+"final": 78.18,
+"votants": 534,
+"escrutat": 100
+},
+"31093": {
+"final": 86.3,
+"votants": 208,
+"escrutat": 100
+},
+"31095": {
+"final": 93.84,
+"votants": 61,
+"escrutat": 100
+},
+"31102": {
+"final": 63.39,
+"votants": 71,
+"escrutat": 100
+},
+"31110": {
+"final": 80.85,
+"votants": 76,
+"escrutat": 100
+},
+"31111": {
+"final": 81.37,
+"votants": 83,
+"escrutat": 100
+},
+"31112": {
+"final": 76.25,
+"votants": 61,
+"escrutat": 100
+},
+"31113": {
+"final": 74.13,
+"votants": 86,
+"escrutat": 100
+},
+"31114": {
+"final": 77.21,
+"votants": 322,
+"escrutat": 100
+},
+"31115": {
+"final": 77.84,
+"votants": 123,
+"escrutat": 100
+},
+"31117": {
+"final": 78.81,
+"votants": 424,
+"escrutat": 100
+},
+"31119": {
+"final": 84.37,
+"votants": 27,
+"escrutat": 100
+},
+"31120": {
+"final": 67.42,
+"votants": 267,
+"escrutat": 100
+},
+"31122": {
+"final": 81.51,
+"votants": 4793,
+"escrutat": 100
+},
+"31123": {
+"final": 74.14,
+"votants": 453,
+"escrutat": 100
+},
+"31126": {
+"final": 79.1,
+"votants": 284,
+"escrutat": 100
+},
+"31128": {
+"final": 75.66,
+"votants": 255,
+"escrutat": 100
+},
+"31129": {
+"final": 80.2,
+"votants": 312,
+"escrutat": 100
+},
+"31130": {
+"final": 75,
+"votants": 252,
+"escrutat": 100
+},
+"31133": {
+"final": 84.84,
+"votants": 28,
+"escrutat": 100
+},
+"31136": {
+"final": 71.7,
+"votants": 332,
+"escrutat": 100
+},
+"31137": {
+"final": 65.94,
+"votants": 122,
+"escrutat": 100
+},
+"31138": {
+"final": 78.97,
+"votants": 770,
+"escrutat": 100
+},
+"31144": {
+"final": 71.52,
+"votants": 520,
+"escrutat": 100
+},
+"31148": {
+"final": 68.08,
+"votants": 64,
+"escrutat": 100
+},
+"31149": {
+"final": 78.55,
+"votants": 1821,
+"escrutat": 100
+},
+"31150": {
+"final": 76.96,
+"votants": 147,
+"escrutat": 100
+},
+"31153": {
+"final": 75.59,
+"votants": 1657,
+"escrutat": 100
+},
+"31154": {
+"final": 69.65,
+"votants": 140,
+"escrutat": 100
+},
+"31156": {
+"final": 79.75,
+"votants": 197,
+"escrutat": 100
+},
+"31158": {
+"final": 77.15,
+"votants": 206,
+"escrutat": 100
+},
+"31161": {
+"final": 78.93,
+"votants": 281,
+"escrutat": 100
+},
+"31162": {
+"final": 76.74,
+"votants": 33,
+"escrutat": 100
+},
+"31170": {
+"final": 71.11,
+"votants": 32,
+"escrutat": 100
+},
+"31171": {
+"final": 77.84,
+"votants": 527,
+"escrutat": 100
+},
+"31181": {
+"final": 76.78,
+"votants": 86,
+"escrutat": 100
+},
+"31186": {
+"final": 81.12,
+"votants": 245,
+"escrutat": 100
+},
+"31187": {
+"final": 65.71,
+"votants": 69,
+"escrutat": 100
+},
+"31189": {
+"final": 75.5,
+"votants": 817,
+"escrutat": 100
+},
+"31194": {
+"final": 79.79,
+"votants": 308,
+"escrutat": 100
+},
+"31195": {
+"final": 81.98,
+"votants": 132,
+"escrutat": 100
+},
+"31196": {
+"final": 80,
+"votants": 20,
+"escrutat": 100
+},
+"31197": {
+"final": 83.33,
+"votants": 55,
+"escrutat": 100
+},
+"31198": {
+"final": 86.36,
+"votants": 38,
+"escrutat": 100
+},
+"31199": {
+"final": 77.95,
+"votants": 99,
+"escrutat": 100
+},
+"31200": {
+"final": 76.05,
+"votants": 575,
+"escrutat": 100
+},
+"31207": {
+"final": 77.84,
+"votants": 253,
+"escrutat": 100
+},
+"31209": {
+"final": 78.8,
+"votants": 119,
+"escrutat": 100
+},
+"31213": {
+"final": 75,
+"votants": 69,
+"escrutat": 100
+},
+"31214": {
+"final": 78.26,
+"votants": 72,
+"escrutat": 100
+},
+"31221": {
+"final": 75.96,
+"votants": 986,
+"escrutat": 100
+},
+"31222": {
+"final": 76.78,
+"votants": 43,
+"escrutat": 100
+},
+"31225": {
+"final": 100,
+"votants": 30,
+"escrutat": 100
+},
+"31226": {
+"final": 77.3,
+"votants": 453,
+"escrutat": 100
+},
+"31227": {
+"final": 80.63,
+"votants": 6480,
+"escrutat": 100
+},
+"31235": {
+"final": 86.2,
+"votants": 125,
+"escrutat": 100
+},
+"31238": {
+"final": 83.45,
+"votants": 111,
+"escrutat": 100
+},
+"31240": {
+"final": 76.07,
+"votants": 407,
+"escrutat": 100
+},
+"31243": {
+"final": 77.84,
+"votants": 253,
+"escrutat": 100
+},
+"31244": {
+"final": 65.33,
+"votants": 98,
+"escrutat": 100
+},
+"31247": {
+"final": 80.32,
+"votants": 98,
+"escrutat": 100
+},
+"31250": {
+"final": 74.46,
+"votants": 2094,
+"escrutat": 100
+},
+"31252": {
+"final": 79.1,
+"votants": 53,
+"escrutat": 100
+},
+"31253": {
+"final": 92.25,
+"votants": 131,
+"escrutat": 100
+},
+"31256": {
+"final": 71.59,
+"votants": 63,
+"escrutat": 100
+},
+"31258": {
+"final": 80.83,
+"votants": 5238,
+"escrutat": 83.41
+},
+"31259": {
+"final": 75.05,
+"votants": 340,
+"escrutat": 100
+},
+"31262": {
+"final": 86.07,
+"votants": 204,
+"escrutat": 100
+},
+"31263": {
+"final": 71.3,
+"votants": 159,
+"escrutat": 100
+},
+"31264": {
+"final": 65.36,
+"votants": 117,
+"escrutat": 100
+},
+"31903": {
+"final": 77.48,
+"votants": 6066,
+"escrutat": 100
+},
+"31904": {
+"final": 77.47,
+"votants": 1235,
+"escrutat": 100
+},
+"31908": {
+"final": 80.74,
+"votants": 1023,
+"escrutat": 100
+},
+"33006": {
+"final": 74.13,
+"votants": 1055,
+"escrutat": 100
+},
+"33058": {
+"final": 78.77,
+"votants": 1173,
+"escrutat": 100
+},
+"33060": {
+"final": 75.44,
+"votants": 10020,
+"escrutat": 100
+},
+"37195": {
+"final": 68.42,
+"votants": 26,
+"escrutat": 100
+},
+"41008": {
+"final": 82.54,
+"votants": 818,
+"escrutat": 100
+},
+"41011": {
+"final": 81.08,
+"votants": 12694,
+"escrutat": 100
+},
+"41013": {
+"final": 75.07,
+"votants": 3651,
+"escrutat": 100
+},
+"41014": {
+"final": 83.36,
+"votants": 2064,
+"escrutat": 100
+},
+"41018": {
+"final": 79.18,
+"votants": 7698,
+"escrutat": 100
+},
+"41022": {
+"final": 76.61,
+"votants": 2847,
+"escrutat": 89.39
+},
+"41026": {
+"final": 82.78,
+"votants": 3477,
+"escrutat": 100
+},
+"41031": {
+"final": 73.63,
+"votants": 958,
+"escrutat": 100
+},
+"41036": {
+"final": 77.44,
+"votants": 2953,
+"escrutat": 100
+},
+"41037": {
+"final": 79,
+"votants": 2499,
+"escrutat": 100
+},
+"41042": {
+"final": 82.92,
+"votants": 4925,
+"escrutat": 100
+},
+"41046": {
+"final": 85.36,
+"votants": 2555,
+"escrutat": 100
+},
+"41056": {
+"final": 83.11,
+"votants": 3126,
+"escrutat": 100
+},
+"41061": {
+"final": 84.35,
+"votants": 1779,
+"escrutat": 100
+},
+"41062": {
+"final": 84.94,
+"votants": 1828,
+"escrutat": 100
+},
+"41066": {
+"final": 80.19,
+"votants": 992,
+"escrutat": 100
+},
+"41072": {
+"final": 85.63,
+"votants": 3470,
+"escrutat": 100
+},
+"41074": {
+"final": 81.9,
+"votants": 2435,
+"escrutat": 100
+},
+"41901": {
+"final": 84.71,
+"votants": 2422,
+"escrutat": 100
+},
+"41904": {
+"final": 72.36,
+"votants": 1304,
+"escrutat": 100
+},
+"43004": {
+"final": 72.91,
+"votants": 4924,
+"escrutat": 100
+},
+"43006": {
+"final": 74.96,
+"votants": 491,
+"escrutat": 100
+},
+"43014": {
+"final": 71.85,
+"votants": 10726,
+"escrutat": 100
+},
+"43015": {
+"final": 80,
+"votants": 84,
+"escrutat": 100
+},
+"43016": {
+"final": 79.74,
+"votants": 2835,
+"escrutat": 100
+},
+"43017": {
+"final": 77.5,
+"votants": 93,
+"escrutat": 100
+},
+"43023": {
+"final": 75,
+"votants": 165,
+"escrutat": 100
+},
+"43025": {
+"final": 74.43,
+"votants": 393,
+"escrutat": 100
+},
+"43029": {
+"final": 81.87,
+"votants": 253,
+"escrutat": 100
+},
+"43033": {
+"final": 74.4,
+"votants": 654,
+"escrutat": 100
+},
+"43039": {
+"final": 75.25,
+"votants": 73,
+"escrutat": 100
+},
+"43040": {
+"final": 80.18,
+"votants": 267,
+"escrutat": 100
+},
+"43046": {
+"final": 75.55,
+"votants": 68,
+"escrutat": 100
+},
+"43049": {
+"final": 73.99,
+"votants": 572,
+"escrutat": 100
+},
+"43052": {
+"final": 73.85,
+"votants": 678,
+"escrutat": 100
+},
+"43053": {
+"final": 72.04,
+"votants": 134,
+"escrutat": 100
+},
+"43055": {
+"final": 78.95,
+"votants": 1553,
+"escrutat": 100
+},
+"43056": {
+"final": 72.56,
+"votants": 500,
+"escrutat": 100
+},
+"43058": {
+"final": 92.7,
+"votants": 89,
+"escrutat": 100
+},
+"43060": {
+"final": 75.76,
+"votants": 1838,
+"escrutat": 100
+},
+"43070": {
+"final": 79.48,
+"votants": 186,
+"escrutat": 100
+},
+"43075": {
+"final": 65,
+"votants": 65,
+"escrutat": 100
+},
+"43076": {
+"final": 74.21,
+"votants": 331,
+"escrutat": 100
+},
+"43077": {
+"final": 80.04,
+"votants": 325,
+"escrutat": 100
+},
+"43084": {
+"final": 76.07,
+"votants": 388,
+"escrutat": 100
+},
+"43085": {
+"final": 74.66,
+"votants": 168,
+"escrutat": 100
+},
+"43086": {
+"final": 74.49,
+"votants": 4039,
+"escrutat": 100
+},
+"43091": {
+"final": 75.18,
+"votants": 103,
+"escrutat": 100
+},
+"43102": {
+"final": 81.83,
+"votants": 356,
+"escrutat": 100
+},
+"43104": {
+"final": 73.12,
+"votants": 1339,
+"escrutat": 100
+},
+"43105": {
+"final": 71.25,
+"votants": 114,
+"escrutat": 100
+},
+"43106": {
+"final": 76.17,
+"votants": 537,
+"escrutat": 100
+},
+"43107": {
+"final": 73.51,
+"votants": 297,
+"escrutat": 100
+},
+"43112": {
+"final": 72.34,
+"votants": 204,
+"escrutat": 100
+},
+"43114": {
+"final": 74.85,
+"votants": 253,
+"escrutat": 100
+},
+"43116": {
+"final": 68.04,
+"votants": 330,
+"escrutat": 100
+},
+"43121": {
+"final": 70.56,
+"votants": 374,
+"escrutat": 100
+},
+"43122": {
+"final": 86.17,
+"votants": 106,
+"escrutat": 100
+},
+"43125": {
+"final": 75.96,
+"votants": 648,
+"escrutat": 100
+},
+"43128": {
+"final": 76.75,
+"votants": 743,
+"escrutat": 100
+},
+"43133": {
+"final": 72.87,
+"votants": 4323,
+"escrutat": 100
+},
+"43136": {
+"final": 69.21,
+"votants": 7798,
+"escrutat": 100
+},
+"43146": {
+"final": 91.42,
+"votants": 32,
+"escrutat": 100
+},
+"43154": {
+"final": 85.71,
+"votants": 84,
+"escrutat": 100
+},
+"43169": {
+"final": 82.37,
+"votants": 360,
+"escrutat": 100
+},
+"43170": {
+"final": 77.82,
+"votants": 765,
+"escrutat": 100
+},
+"43172": {
+"final": 72.72,
+"votants": 288,
+"escrutat": 100
+},
+"43173": {
+"final": 71.13,
+"votants": 69,
+"escrutat": 100
+},
+"43174": {
+"final": 82.06,
+"votants": 119,
+"escrutat": 100
+},
+"43901": {
+"final": 66.6,
+"votants": 6032,
+"escrutat": 100
+},
+"43902": {
+"final": 70.98,
+"votants": 2055,
+"escrutat": 100
+},
+"43903": {
+"final": 69.84,
+"votants": 1737,
+"escrutat": 100
+},
+"44113": {
+"final": 70.78,
+"votants": 63,
+"escrutat": 100
+},
+"45184": {
+"final": 73.7,
+"votants": 157,
+"escrutat": 100
+},
+"46059": {
+"final": 85.27,
+"votants": 498,
+"escrutat": 47.79
+},
+"46077": {
+"final": 81.71,
+"votants": 6181,
+"escrutat": 100
+},
+"46086": {
+"final": 86.36,
+"votants": 76,
+"escrutat": 100
+},
+"46160": {
+"final": 85.09,
+"votants": 1662,
+"escrutat": 100
+},
+"46185": {
+"final": 89.5,
+"votants": 324,
+"escrutat": 100
+},
+"46201": {
+"final": 75,
+"votants": 33,
+"escrutat": 100
+},
+"46215": {
+"final": 84.22,
+"votants": 1239,
+"escrutat": 100
+},
+"46222": {
+"final": 88.96,
+"votants": 379,
+"escrutat": 100
+},
+"46226": {
+"final": 92.85,
+"votants": 26,
+"escrutat": 100
+},
+"46227": {
+"final": 81.73,
+"votants": 734,
+"escrutat": 100
+},
+"46263": {
+"final": 83.01,
+"votants": 215,
+"escrutat": 100
+},
+"48047": {
+"final": 85.31,
+"votants": 122,
+"escrutat": 100
+},
+"48070": {
+"final": 75.09,
+"votants": 380,
+"escrutat": 100
+},
+"48083": {
+"final": 78.58,
+"votants": 5469,
+"escrutat": 100
+},
+"48088": {
+"final": 81.81,
+"votants": 108,
+"escrutat": 100
+},
+"50035": {
+"final": 88.57,
+"votants": 62,
+"escrutat": 100
+},
+"50041": {
+"final": 64.28,
+"votants": 9,
+"escrutat": 100
+},
+"50048": {
+"final": 92.85,
+"votants": 26,
+"escrutat": 100
+},
+"50142": {
+"final": 92,
+"votants": 23,
+"escrutat": 100
+},
+"50196": {
+"final": 78.16,
+"votants": 68,
+"escrutat": 100
+},
+"50215": {
+"final": 76.92,
+"votants": 10,
+"escrutat": 100
+},
+"50255": {
+"final": 77.56,
+"votants": 121,
+"escrutat": 100
+},
+"50261": {
+"final": 84.95,
+"votants": 175,
+"escrutat": 100
+},
+"50279": {
+"final": 94.36,
+"votants": 67,
+"escrutat": 100
+}
+}
+}

@@ -65,7 +65,8 @@
 
 {% if off %}
   <p class="note">{% if es %}<b>Resultado{{ ' provisional' if off.provisional }}.</b> Escaños por
-    candidatura del recuento del Ministerio del Interior (consultado el {{ off.retrieved[8:10]|int }}/{{ off.retrieved[5:7]|int }}/{{ off.retrieved[:4] }}).
+    candidatura del recuento del Ministerio del Interior (consultado el {{ off.retrieved[8:10]|int }}/{{ off.retrieved[5:7]|int }}/{{ off.retrieved[:4] }}){% if v.constituencies | selectattr('elected') | list %};
+    los nombres, los de los candidatos que el Ministerio da como elegidos{% endif %}.
     El total cuenta cada escaño con el partido que encabeza la candidatura: Senado de Progreso,
     el PSC y las demás listas del PSOE van con el PSOE; la lista conjunta de ERC y EH Bildu, con
     ERC en Cataluña y con EH Bildu en el País Vasco; UPN-PP, con el PP. Los {{ v.designated }}
@@ -73,7 +74,8 @@
     Con ellos, {{ lead.name }} tiene {{ lead.total }} de {{ v.house }} escaños{% if lead.total >= v.majority %},
     por encima de la mayoría absoluta ({{ v.majority }}){% else %}; la mayoría absoluta es {{ v.majority }}{% endif %}.
     {% else %}<b>Resultat{{ ' provisional' if off.provisional }}.</b> Escons per candidatura del
-    recompte del Ministeri de l'Interior (consultat el {{ off.retrieved[8:10]|int }}/{{ off.retrieved[5:7]|int }}/{{ off.retrieved[:4] }}).
+    recompte del Ministeri de l'Interior (consultat el {{ off.retrieved[8:10]|int }}/{{ off.retrieved[5:7]|int }}/{{ off.retrieved[:4] }}){% if v.constituencies | selectattr('elected') | list %};
+    els noms, els dels candidats que el Ministeri dona com a escollits{% endif %}.
     El total compta cada escó amb el partit que encapçala la candidatura: Senado de Progreso, el
     PSC i les altres llistes del PSOE van amb el PSOE; la llista conjunta d'ERC i EH Bildu, amb ERC
     a Catalunya i amb EH Bildu al País Basc; UPN-PP, amb el PP. Els {{ v.designated }} designats
@@ -135,7 +137,7 @@
     {% for c in consts %}
     <tr{% if c.changed %} class="chg"{% endif %}>
       <td>{% if c.url %}<a href="{{ root }}{{ c.url.lstrip('/') }}">{{ c.name[lang] }}</a>{% else %}{{ c.name[lang] }}{% endif %} <span class="fine">{{ c.seats }}</span></td>
-      <td>{% if off %}{% for l in c.official %}<span class="sen"><span class="sw" style="background:{{ l.color }}"></span>{{ l.sigla }} <b>{{ l.n }}</b></span>{% endfor %}{% endif %}{% for e in c.elected %}<span class="sen"><span class="sw" style="background:{{ e.color }}"></span>{{ e.person }}</span>{% endfor %}
+      <td>{% if off and not c.elected %}{% for l in c.official %}<span class="sen"><span class="sw" style="background:{{ l.color }}"></span>{{ l.sigla }} <b>{{ l.n }}</b></span>{% endfor %}{% endif %}{% for e in c.elected %}<span class="sen"><span class="sw" style="background:{{ e.color }}"></span>{{ e.person }}</span>{% endfor %}
         {% if c.held %}<span class="fine">({{ 'se mantiene el de 2023' if es else 'es manté el del 2023' }})</span>{% endif %}</td>
       <td class="n">{% if off and c.totalized is not none %}{{ ('%.2f'|format(c.totalized))|replace('.', ',') }}&nbsp;%{% elif c.margin is not none %}{{ n1(c.margin) }}{% else %}—{% endif %}</td>
       <td>{% if c.merged_2023 %}<span class="fine">{{ 'Ibiza y Formentera juntas' if es else 'Eivissa i Formentera juntes' }}</span>{% else %}{% for b in c.before %}<span class="sw" style="background:{{ b.color }}" title="{{ b.name }}"></span>{{ b.n }} {% endfor %}{% endif %}</td>

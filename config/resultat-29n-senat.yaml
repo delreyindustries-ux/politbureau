@@ -7,64 +7,66 @@
 source: "https://resultados.29neleccionesgenerales.es/escrutinio/senado"
 retrieved: 2026-12-02
 provisional: true
+# `electes`: els candidats que el Ministeri marca com a «Elegido/a», amb els
+# seus vots (noms en minuscules amb majuscula inicial; el Ministeri els dona en majuscules).
 circumscripcions:
-  "15": {nom: "A Coruña", totalitzat: 98.96, escons: {"PP": 3, "SDP (PSOE-MS)": 1}}
-  "03": {nom: "Alacant/Alicante", totalitzat: 100, escons: {"PP": 3, "SDP (PSOE-COMPROMIS-EUPV)": 1}}
-  "02": {nom: "Albacete", totalitzat: 99.56, escons: {"PP": 3, "SDP (PSOE-IU-MS)": 1}}
-  "04": {nom: "Almería", totalitzat: 100, escons: {"PP": 3, "SDP (PSOE-IU-MS)": 1}}
-  "01": {nom: "Araba/Álava", totalitzat: 100, escons: {"SDP (PSOE-EZAN IU-MS)": 3, "EH BILDU-ERC": 1}}
-  "33": {nom: "Asturias", totalitzat: 99.38, escons: {"SDP (PSOE-IU-MS)": 2, "PP": 2}}
-  "05": {nom: "Ávila", totalitzat: 100, escons: {"PP": 3, "SDP (PSOE-IU-MS)": 1}}
-  "06": {nom: "Badajoz", totalitzat: 99.87, escons: {"PP": 3, "SDP (PSOE-IU-MS)": 1}}
-  "08": {nom: "Barcelona", totalitzat: 98.60, escons: {"PSC": 3, "ERC-EH BILDU": 1}}
-  "48": {nom: "Bizkaia", totalitzat: 99.09, escons: {"SDP (PSOE-EZAN IU-MS)": 3, "EH BILDU-ERC": 1}}
-  "09": {nom: "Burgos", totalitzat: 99.17, escons: {"PP": 3, "SDP (PSOE-IU-MS)": 1}}
-  "10": {nom: "Cáceres", totalitzat: 99.45, escons: {"PP": 3, "SDP (PSOE-IU-MS)": 1}}
-  "11": {nom: "Cádiz", totalitzat: 99.07, escons: {"PP": 3, "SDP (PSOE-IU-MS)": 1}}
-  "39": {nom: "Cantabria", totalitzat: 98.71, escons: {"PP": 3, "SDP (PSOE-IU-MS)": 1}}
-  "12": {nom: "Castelló/Castellón", totalitzat: 100, escons: {"PP": 3, "SDP (PSOE-COMPROMIS-EUPV)": 1}}
-  "51": {nom: "Ceuta", totalitzat: 100, escons: {"PP": 2}}
-  "13": {nom: "Ciudad Real", totalitzat: 99.28, escons: {"PP": 3, "SDP (PSOE-IU-MS)": 1}}
-  "14": {nom: "Córdoba", totalitzat: 97.48, escons: {"PP": 3, "SDP (PSOE-IU-MS)": 1}}
-  "16": {nom: "Cuenca", totalitzat: 100, escons: {"PP": 3, "SDP (PSOE-IU-MS)": 1}}
-  "07-EI": {nom: "Eivissa", totalitzat: 99.30, escons: {"PP": 1}}
-  "38-EH": {nom: "El Hierro", totalitzat: 100, escons: {"A.H.I.": 1}}
-  "07-FO": {nom: "Formentera", totalitzat: 100, escons: {"PSOE-GxF-M.SUMAR": 1}}
-  "35-FV": {nom: "Fuerteventura", totalitzat: 98.60, escons: {"PP": 1}}
-  "20": {nom: "Gipuzkoa", totalitzat: 99.05, escons: {"EH BILDU-ERC": 3, "SDP (PSOE-EZAN IU-MS)": 1}}
-  "17": {nom: "Girona", totalitzat: 99.06, escons: {"PSC": 3, "ERC-EH BILDU": 1}}
-  "35-GC": {nom: "Gran Canaria", totalitzat: 98.98, escons: {"PP": 2, "PSOE": 1}}
-  "18": {nom: "Granada", totalitzat: 99.75, escons: {"PP": 3, "SDP (PSOE-IU-MS)": 1}}
-  "19": {nom: "Guadalajara", totalitzat: 98.76, escons: {"PP": 3, "SDP (PSOE-IU-MS)": 1}}
-  "21": {nom: "Huelva", totalitzat: 99.85, escons: {"PP": 3, "SDP (PSOE-IU-MS)": 1}}
-  "22": {nom: "Huesca", totalitzat: 100, escons: {"PP": 2, "SDP (PSOE-CHA-IU-MS)": 2}}
-  "23": {nom: "Jaén", totalitzat: 100, escons: {"PP": 3, "SDP (PSOE-IU-MS)": 1}}
-  "38-LG": {nom: "La Gomera", totalitzat: 96.76, escons: {"ASG": 1}}
-  "38-LP": {nom: "La Palma", totalitzat: 98.34, escons: {"PP": 1}}
-  "26": {nom: "La Rioja", totalitzat: 98.88, escons: {"PP": 3, "SDP (PSOE-IU-MS)": 1}}
-  "35-LZ": {nom: "Lanzarote", totalitzat: 98.48, escons: {"PP": 1}}
-  "24": {nom: "León", totalitzat: 99.28, escons: {"PP": 3, "SDP (PSOE-IU-MS)": 1}}
-  "25": {nom: "Lleida", totalitzat: 98.86, escons: {"PSC": 3, "ERC-EH BILDU": 1}}
-  "27": {nom: "Lugo", totalitzat: 99.66, escons: {"PP": 3, "SDP (PSOE-MS)": 1}}
-  "28": {nom: "Madrid", totalitzat: 99.95, escons: {"PP": 3, "SDP (PSOE-MM-IU-MS)": 1}}
-  "29": {nom: "Málaga", totalitzat: 99.45, escons: {"PP": 3, "SDP (PSOE-IU-MS)": 1}}
-  "07-MA": {nom: "Mallorca", totalitzat: 99.61, escons: {"PP": 2, "PSIB-PSOE-MÉS PER MALLORCA-SUMAR-EUIB": 1}}
-  "52": {nom: "Melilla", totalitzat: 97.07, escons: {"SDP (PSOE-IU-MS)": 2}}
-  "07-ME": {nom: "Menorca", totalitzat: 98.17, escons: {"PP": 1}}
-  "30": {nom: "Murcia", totalitzat: 99.79, escons: {"PP": 3, "SDP (PSOE-IU-MS)": 1}}
-  "31": {nom: "Navarra", totalitzat: 99.15, escons: {"UPN-PP": 2, "SDP (PSOE-IUN NEB-MS-BATZARRE)": 2}}
-  "32": {nom: "Ourense", totalitzat: 98.91, escons: {"PP": 3, "SDP (PSOE-MS)": 1}}
-  "34": {nom: "Palencia", totalitzat: 100, escons: {"PP": 3, "SDP (PSOE-IU-MS)": 1}}
-  "36": {nom: "Pontevedra", totalitzat: 99.42, escons: {"PP": 3, "PSOE-MS": 1}}
-  "37": {nom: "Salamanca", totalitzat: 98.97, escons: {"PP": 3, "SDP (PSOE-IU-MS)": 1}}
-  "40": {nom: "Segovia", totalitzat: 100, escons: {"PP": 3, "SDP (PSOE-IU-MS)": 1}}
-  "41": {nom: "Sevilla", totalitzat: 99.32, escons: {"SDP (PSOE-IU-MS)": 2, "PP": 2}}
-  "42": {nom: "Soria", totalitzat: 99.59, escons: {"PP": 3, "SDP (PSOE-IU-MS)": 1}}
-  "43": {nom: "Tarragona", totalitzat: 98.77, escons: {"PSC": 3, "ERC-EH BILDU": 1}}
-  "38-TF": {nom: "Tenerife", totalitzat: 99.25, escons: {"PP": 2, "PSOE": 1}}
-  "44": {nom: "Teruel", totalitzat: 100, escons: {"PP": 3, "SDP (PSOE-CHA-IU-MS)": 1}}
-  "45": {nom: "Toledo", totalitzat: 98.78, escons: {"PP": 3, "SDP (PSOE-IU-MS)": 1}}
-  "46": {nom: "València/Valencia", totalitzat: 99.59, escons: {"PP": 3, "SDP (PSOE-COMPROMIS-EUPV)": 1}}
-  "47": {nom: "Valladolid", totalitzat: 99.62, escons: {"PP": 3, "SDP (PSOE-IU-MS)": 1}}
-  "49": {nom: "Zamora", totalitzat: 99.55, escons: {"PP": 3, "SDP (PSOE-IU-MS)": 1}}
-  "50": {nom: "Zaragoza", totalitzat: 100, escons: {"PP": 2, "SDP (PSOE-CHA-IU-MS)": 2}}
+  "15": {nom: "A Coruña", totalitzat: 98.96, escons: {"PP": 3, "SDP (PSOE-MS)": 1}, electes: [{nom: "José Manuel Rey Varela", sigla: "PP", vots: 301329}, {nom: "Marta González Vázquez", sigla: "PP", vots: 296416}, {nom: "Adrián Pardo López", sigla: "PP", vots: 290070}, {nom: "Gumersindo Guinarte Cabada", sigla: "SDP (PSOE-MS)", vots: 229601}]}
+  "03": {nom: "Alacant/Alicante", totalitzat: 100, escons: {"PP": 3, "SDP (PSOE-COMPROMIS-EUPV)": 1}, electes: [{nom: "Eva Ortiz Vilella", sigla: "PP", vots: 469089}, {nom: "Agustín Almodóbar Barceló", sigla: "PP", vots: 457695}, {nom: "María Francisca Sempere Ripoll", sigla: "PP", vots: 386751}, {nom: "Inmaculada Orozco Ripoll", sigla: "SDP (PSOE-COMPROMIS-EUPV)", vots: 375734}]}
+  "02": {nom: "Albacete", totalitzat: 99.56, escons: {"PP": 3, "SDP (PSOE-IU-MS)": 1}, electes: [{nom: "Miriam García Navarro", sigla: "PP", vots: 102252}, {nom: "Antonio Martínez Gómez", sigla: "PP", vots: 100427}, {nom: "Pilar Milagros Rojo Noguera", sigla: "PP", vots: 97941}, {nom: "Isabel Belén Iniesta Egido", sigla: "SDP (PSOE-IU-MS)", vots: 80668}]}
+  "04": {nom: "Almería", totalitzat: 100, escons: {"PP": 3, "SDP (PSOE-IU-MS)": 1}, electes: [{nom: "Miguel Ángel Castellón Rubio", sigla: "PP", vots: 150646}, {nom: "Ana María Martínez Labella", sigla: "PP", vots: 148307}, {nom: "Juan José Matarí Sáez", sigla: "PP", vots: 142404}, {nom: "José María Martín Fernández", sigla: "SDP (PSOE-IU-MS)", vots: 101948}]}
+  "01": {nom: "Araba/Álava", totalitzat: 100, escons: {"SDP (PSOE-EZAN IU-MS)": 3, "EH BILDU-ERC": 1}, electes: [{nom: "Daniel Senderos Oraá", sigla: "SDP (PSOE-EZAN IU-MS)", vots: 63251}, {nom: "Paula Somalo García", sigla: "SDP (PSOE-EZAN IU-MS)", vots: 62050}, {nom: "Adolfo Lander Vera", sigla: "SDP (PSOE-EZAN IU-MS)", vots: 59179}, {nom: "Josu Estarrona Elizondo", sigla: "EH BILDU-ERC", vots: 53816}]}
+  "33": {nom: "Asturias", totalitzat: 99.38, escons: {"SDP (PSOE-IU-MS)": 2, "PP": 2}, electes: [{nom: "María del Pilar Fernández Pardo", sigla: "PP", vots: 283907}, {nom: "Silverio Argüelles García", sigla: "PP", vots: 281646}, {nom: "Iván González Espina", sigla: "SDP (PSOE-IU-MS)", vots: 271914}, {nom: "Antona Luengo Sánchez", sigla: "SDP (PSOE-IU-MS)", vots: 269033}]}
+  "05": {nom: "Ávila", totalitzat: 100, escons: {"PP": 3, "SDP (PSOE-IU-MS)": 1}, electes: [{nom: "Carlos García González", sigla: "PP", vots: 46281}, {nom: "Alicia García Rodríguez", sigla: "PP", vots: 46270}, {nom: "María Pilar Rodríguez Aparicio", sigla: "PP", vots: 44349}, {nom: "Carlos Montesino Garro", sigla: "SDP (PSOE-IU-MS)", vots: 31687}]}
+  "06": {nom: "Badajoz", totalitzat: 99.87, escons: {"PP": 3, "SDP (PSOE-IU-MS)": 1}, electes: [{nom: "Ana Fernández Salguero Elena", sigla: "PP", vots: 190212}, {nom: "José Antonio Monago Terraza", sigla: "PP", vots: 186461}, {nom: "Manuel Lavado Barroso", sigla: "PP", vots: 163844}, {nom: "José Luis Quintana Álvarez", sigla: "SDP (PSOE-IU-MS)", vots: 159196}]}
+  "08": {nom: "Barcelona", totalitzat: 98.60, escons: {"PSC": 3, "ERC-EH BILDU": 1}, electes: [{nom: "Raquel Sánchez Jimenez", sigla: "PSC", vots: 1027524}, {nom: "Gabriel Colomé Garcia", sigla: "PSC", vots: 931850}, {nom: "Cristobalina Albéndiz Pérez", sigla: "PSC", vots: 894814}, {nom: "Francesc-Marc Álvaro i Vidal", sigla: "ERC-EH BILDU", vots: 683271}]}
+  "48": {nom: "Bizkaia", totalitzat: 99.09, escons: {"SDP (PSOE-EZAN IU-MS)": 3, "EH BILDU-ERC": 1}, electes: [{nom: "Txema Oleaga Zalvidea", sigla: "SDP (PSOE-EZAN IU-MS)", vots: 214051}, {nom: "Alba Gutierrez Gomez", sigla: "SDP (PSOE-EZAN IU-MS)", vots: 209745}, {nom: "Juan Carlos (Txitxo) Abascal Candas", sigla: "SDP (PSOE-EZAN IU-MS)", vots: 202074}, {nom: "Idurre Bideguren Gabantxo", sigla: "EH BILDU-ERC", vots: 198701}]}
+  "09": {nom: "Burgos", totalitzat: 99.17, escons: {"PP": 3, "SDP (PSOE-IU-MS)": 1}, electes: [{nom: "Francisco Javier Lacalle Lacalle", sigla: "PP", vots: 89485}, {nom: "María Sandra Moneo Díez", sigla: "PP", vots: 89008}, {nom: "Salvador de Foronda Vaquero", sigla: "PP", vots: 86519}, {nom: "María Aitana Hernando Ruiz", sigla: "SDP (PSOE-IU-MS)", vots: 79424}]}
+  "10": {nom: "Cáceres", totalitzat: 99.45, escons: {"PP": 3, "SDP (PSOE-IU-MS)": 1}, electes: [{nom: "Fernando Pizarro García", sigla: "PP", vots: 110328}, {nom: "María Inés Rubio Díaz", sigla: "PP", vots: 109040}, {nom: "Emilio José Borrega Romero", sigla: "PP", vots: 94127}, {nom: "Joaquín Cuello Martínez-Pereda", sigla: "SDP (PSOE-IU-MS)", vots: 94033}]}
+  "11": {nom: "Cádiz", totalitzat: 99.07, escons: {"PP": 3, "SDP (PSOE-IU-MS)": 1}, electes: [{nom: "Jacinto Muñoz Madrid", sigla: "PP", vots: 365633}, {nom: "María del Carmen Pérez Becerra", sigla: "PP", vots: 362425}, {nom: "Enrique José García-Máiquez López", sigla: "PP", vots: 353886}, {nom: "Juan Carlos Ruiz Boix", sigla: "SDP (PSOE-IU-MS)", vots: 208133}]}
+  "39": {nom: "Cantabria", totalitzat: 98.71, escons: {"PP": 3, "SDP (PSOE-IU-MS)": 1}, electes: [{nom: "Luis Venancio Martínez Abad", sigla: "PP", vots: 156677}, {nom: "Gema Igual Ortiz", sigla: "PP", vots: 155232}, {nom: "María Carmen Bedoya Morton", sigla: "PP", vots: 154548}, {nom: "Paz Mercedes de la Cuesta Aguado", sigla: "SDP (PSOE-IU-MS)", vots: 133584}]}
+  "12": {nom: "Castelló/Castellón", totalitzat: 100, escons: {"PP": 3, "SDP (PSOE-COMPROMIS-EUPV)": 1}, electes: [{nom: "Alberto Fabra Part", sigla: "PP", vots: 182054}, {nom: "María Nieves Martínez Tarazona", sigla: "PP", vots: 179818}, {nom: "Miguel Rovira de la Fuente", sigla: "PP", vots: 176696}, {nom: "Eva María Redondo Gamero", sigla: "SDP (PSOE-COMPROMIS-EUPV)", vots: 140858}]}
+  "51": {nom: "Ceuta", totalitzat: 100, escons: {"PP": 2}, electes: [{nom: "Cristina Díaz Moreno", sigla: "PP", vots: 20372}, {nom: "Abdelhakim Abdeselam Al-Lal", sigla: "PP", vots: 19205}]}
+  "13": {nom: "Ciudad Real", totalitzat: 99.28, escons: {"PP": 3, "SDP (PSOE-IU-MS)": 1}, electes: [{nom: "Raúl Dalmacio Valero Mejía", sigla: "PP", vots: 130747}, {nom: "Rosa María Romero Sánchez", sigla: "PP", vots: 129739}, {nom: "Leopoldo Jerónimo Sierra Gallardo", sigla: "PP", vots: 127526}, {nom: "Rosa Melchor Quiralte", sigla: "SDP (PSOE-IU-MS)", vots: 104171}]}
+  "14": {nom: "Córdoba", totalitzat: 97.48, escons: {"PP": 3, "SDP (PSOE-IU-MS)": 1}, electes: [{nom: "Salvador Fuentes Lopera", sigla: "PP", vots: 183346}, {nom: "María Dolores Blanco López", sigla: "PP", vots: 180491}, {nom: "Florentino Santos Porras", sigla: "PP", vots: 174007}, {nom: "Rafaela Crespín Rubio", sigla: "SDP (PSOE-IU-MS)", vots: 148316}]}
+  "16": {nom: "Cuenca", totalitzat: 100, escons: {"PP": 3, "SDP (PSOE-IU-MS)": 1}, electes: [{nom: "María Jesús Bonilla Domínguez", sigla: "PP", vots: 57992}, {nom: "Daniel Pérez Osma", sigla: "PP", vots: 57658}, {nom: "Alejo Joaquín Miranda de Larra Arnaiz", sigla: "PP", vots: 47971}, {nom: "José López Carrizo", sigla: "SDP (PSOE-IU-MS)", vots: 42869}]}
+  "07-EI": {nom: "Eivissa", totalitzat: 99.30, escons: {"PP": 1}, electes: [{nom: "María del Carmen Ferrer Torres", sigla: "PP", vots: 37577}]}
+  "38-EH": {nom: "El Hierro", totalitzat: 100, escons: {"A.H.I.": 1}, electes: [{nom: "Aniceto Javier Armas González", sigla: "A.H.I.", vots: 2508}]}
+  "07-FO": {nom: "Formentera", totalitzat: 100, escons: {"PSOE-GxF-M.SUMAR": 1}, electes: [{nom: "Neus Massanet Florit", sigla: "PSOE-GxF-M.SUMAR", vots: 2101}]}
+  "35-FV": {nom: "Fuerteventura", totalitzat: 98.60, escons: {"PP": 1}, electes: [{nom: "María Esther Hernández Marrero", sigla: "PP", vots: 23141}]}
+  "20": {nom: "Gipuzkoa", totalitzat: 99.05, escons: {"EH BILDU-ERC": 3, "SDP (PSOE-EZAN IU-MS)": 1}, electes: [{nom: "Sonia Jacinto Garcia", sigla: "EH BILDU-ERC", vots: 166690}, {nom: "Mario Zubiaga Garate", sigla: "EH BILDU-ERC", vots: 161879}, {nom: "Olaia Duarte Lopez", sigla: "EH BILDU-ERC", vots: 161144}, {nom: "Alberto Albistegui Zamacola", sigla: "SDP (PSOE-EZAN IU-MS)", vots: 112097}]}
+  "17": {nom: "Girona", totalitzat: 99.06, escons: {"PSC": 3, "ERC-EH BILDU": 1}, electes: [{nom: "Gael Rodríguez Garrido", sigla: "PSC", vots: 119707}, {nom: "Consol Cantenys Arbolí", sigla: "PSC", vots: 113996}, {nom: "Moisès Tomàs Alcobé", sigla: "PSC", vots: 106912}, {nom: "Etna Estrems Fayos", sigla: "ERC-EH BILDU", vots: 97726}]}
+  "35-GC": {nom: "Gran Canaria", totalitzat: 98.98, escons: {"PP": 2, "PSOE": 1}, electes: [{nom: "Carlos Alberto Sánchez Ojeda", sigla: "PP", vots: 226240}, {nom: "Alba Moreno Santa", sigla: "PP", vots: 218323}, {nom: "Juan Jesús Facundo Suárez", sigla: "PSOE", vots: 147452}]}
+  "18": {nom: "Granada", totalitzat: 99.75, escons: {"PP": 3, "SDP (PSOE-IU-MS)": 1}, electes: [{nom: "María Eva Martín Pérez", sigla: "PP", vots: 258471}, {nom: "Carlos Rojas García", sigla: "PP", vots: 258025}, {nom: "Pablo Hispán Iglesias de Ussel", sigla: "PP", vots: 201499}, {nom: "Pedro Fernández Peñalver", sigla: "SDP (PSOE-IU-MS)", vots: 182031}]}
+  "19": {nom: "Guadalajara", totalitzat: 98.76, escons: {"PP": 3, "SDP (PSOE-IU-MS)": 1}, electes: [{nom: "Lucas Castillo Rodríguez", sigla: "PP", vots: 61971}, {nom: "María Patricio Zafra", sigla: "PP", vots: 61075}, {nom: "Antonio Román Jasanada", sigla: "PP", vots: 59759}, {nom: "Rafael Esteban Santamaría", sigla: "SDP (PSOE-IU-MS)", vots: 56296}]}
+  "21": {nom: "Huelva", totalitzat: 99.85, escons: {"PP": 3, "SDP (PSOE-IU-MS)": 1}, electes: [{nom: "Bella Verano Domínguez", sigla: "PP", vots: 128899}, {nom: "Manuel Alberto Fernández Rodríguez", sigla: "PP", vots: 128561}, {nom: "Juan Manuel González Camacho", sigla: "PP", vots: 105804}, {nom: "María Eugenia Limón Bayo", sigla: "SDP (PSOE-IU-MS)", vots: 97859}]}
+  "22": {nom: "Huesca", totalitzat: 100, escons: {"PP": 2, "SDP (PSOE-CHA-IU-MS)": 2}, electes: [{nom: "José Antonio Lagüens Martín", sigla: "PP", vots: 56015}, {nom: "Melania Mur Sangra", sigla: "PP", vots: 55949}, {nom: "Tania Solans Raluy", sigla: "SDP (PSOE-CHA-IU-MS)", vots: 51187}, {nom: "Rubén Cabañas Aranda", sigla: "SDP (PSOE-CHA-IU-MS)", vots: 49948}]}
+  "23": {nom: "Jaén", totalitzat: 100, escons: {"PP": 3, "SDP (PSOE-IU-MS)": 1}, electes: [{nom: "Juan Diego Requena Ruiz", sigla: "PP", vots: 180529}, {nom: "Encarnación Bienvenida Castro Cano", sigla: "PP", vots: 179058}, {nom: "Francisco Javier Márquez Sánchez", sigla: "PP", vots: 145147}, {nom: "José Latorre Ruiz", sigla: "SDP (PSOE-IU-MS)", vots: 138624}]}
+  "38-LG": {nom: "La Gomera", totalitzat: 96.76, escons: {"ASG": 1}, electes: [{nom: "Yaiza Castilla Herrera", sigla: "ASG", vots: 5195}]}
+  "38-LP": {nom: "La Palma", totalitzat: 98.34, escons: {"PP": 1}, electes: [{nom: "Jacob Qadri Hijazo", sigla: "PP", vots: 19220}]}
+  "26": {nom: "La Rioja", totalitzat: 98.88, escons: {"PP": 3, "SDP (PSOE-IU-MS)": 1}, electes: [{nom: "Javier Merino Martínez", sigla: "PP", vots: 79176}, {nom: "María del Mar San Martín Ibarra", sigla: "PP", vots: 78404}, {nom: "Carlos Yécora Roca", sigla: "PP", vots: 76098}, {nom: "Concepción Andreu Rodríguez", sigla: "SDP (PSOE-IU-MS)", vots: 71334}]}
+  "35-LZ": {nom: "Lanzarote", totalitzat: 98.48, escons: {"PP": 1}, electes: [{nom: "José Francisco Hernández García", sigla: "PP", vots: 31429}]}
+  "24": {nom: "León", totalitzat: 99.28, escons: {"PP": 3, "SDP (PSOE-IU-MS)": 1}, electes: [{nom: "Silvia Franco González", sigla: "PP", vots: 117424}, {nom: "Antonio Silván Rodríguez", sigla: "PP", vots: 115067}, {nom: "María Asunción Mayo Fernández", sigla: "PP", vots: 112488}, {nom: "Salvador Vidal Varela", sigla: "SDP (PSOE-IU-MS)", vots: 106906}]}
+  "25": {nom: "Lleida", totalitzat: 98.86, escons: {"PSC": 3, "ERC-EH BILDU": 1}, electes: [{nom: "Jan Pomés López", sigla: "PSC", vots: 62630}, {nom: "Pasión Gador Romero García", sigla: "PSC", vots: 58848}, {nom: "Carlos Trinidad Ortega", sigla: "PSC", vots: 57244}, {nom: "Sílvia Martínez i Fuentes", sigla: "ERC-EH BILDU", vots: 56095}]}
+  "27": {nom: "Lugo", totalitzat: 99.66, escons: {"PP": 3, "SDP (PSOE-MS)": 1}, electes: [{nom: "José Manuel Barreiro Fernández", sigla: "PP", vots: 101774}, {nom: "Dolores Castro Ochoa", sigla: "PP", vots: 100472}, {nom: "Juan Carlos Serrano López", sigla: "PP", vots: 99084}, {nom: "César Alejandro Mogo Zaro", sigla: "SDP (PSOE-MS)", vots: 64249}]}
+  "28": {nom: "Madrid", totalitzat: 99.95, escons: {"PP": 3, "SDP (PSOE-MM-IU-MS)": 1}, electes: [{nom: "Pedro Rollán Ojeda", sigla: "PP", vots: 1738413}, {nom: "María Inmaculada Sanz Otero", sigla: "PP", vots: 1719627}, {nom: "Carlos García Adanero", sigla: "PP", vots: 1662760}, {nom: "Antonio Hernando Vera", sigla: "SDP (PSOE-MM-IU-MS)", vots: 1513282}]}
+  "29": {nom: "Málaga", totalitzat: 99.45, escons: {"PP": 3, "SDP (PSOE-IU-MS)": 1}, electes: [{nom: "José Francisco Salado Escaño", sigla: "PP", vots: 341447}, {nom: "Margarita del Carmen del Cid Muñoz", sigla: "PP", vots: 332289}, {nom: "Mario Cortés Carballo", sigla: "PP", vots: 317179}, {nom: "Francisco Javier García León", sigla: "SDP (PSOE-IU-MS)", vots: 245031}]}
+  "07-MA": {nom: "Mallorca", totalitzat: 99.61, escons: {"PP": 2, "PSIB-PSOE-MÉS PER MALLORCA-SUMAR-EUIB": 1}, electes: [{nom: "Sebastià Sagreras Ballester", sigla: "PP", vots: 254408}, {nom: "María Belén Bordils Girona", sigla: "PP", vots: 242840}, {nom: "Catalina Cladera Crespí", sigla: "PSIB-PSOE-MÉS PER MALLORCA-SUMAR-EUIB", vots: 181897}]}
+  "52": {nom: "Melilla", totalitzat: 97.07, escons: {"SDP (PSOE-IU-MS)": 2}, electes: [{nom: "Lucía Rubio Cruz", sigla: "SDP (PSOE-IU-MS)", vots: 18786}, {nom: "Manuel García Alonso", sigla: "SDP (PSOE-IU-MS)", vots: 18254}]}
+  "07-ME": {nom: "Menorca", totalitzat: 98.17, escons: {"PP": 1}, electes: [{nom: "Ramón Sintes Villalonga", sigla: "PP", vots: 25237}]}
+  "30": {nom: "Murcia", totalitzat: 99.79, escons: {"PP": 3, "SDP (PSOE-IU-MS)": 1}, electes: [{nom: "Francisco Martín Bernabé Pérez", sigla: "PP", vots: 357967}, {nom: "María Hernández Benítez", sigla: "PP", vots: 353448}, {nom: "Antonio Luengo Zapata", sigla: "PP", vots: 343339}, {nom: "Irene Jódar Pérez", sigla: "SDP (PSOE-IU-MS)", vots: 251247}]}
+  "31": {nom: "Navarra", totalitzat: 99.15, escons: {"UPN-PP": 2, "SDP (PSOE-IUN NEB-MS-BATZARRE)": 2}, electes: [{nom: "Ane María Sánchez Jiménez", sigla: "SDP (PSOE-IUN NEB-MS-BATZARRE)", vots: 142550}, {nom: "José Javier Esparza Abaurrea", sigla: "UPN-PP", vots: 136858}, {nom: "María Isabel García Malo", sigla: "UPN-PP", vots: 136016}, {nom: "Antonio Ángel Moleón Segura", sigla: "SDP (PSOE-IUN NEB-MS-BATZARRE)", vots: 134785}]}
+  "32": {nom: "Ourense", totalitzat: 98.91, escons: {"PP": 3, "SDP (PSOE-MS)": 1}, electes: [{nom: "Miguel Ángel Santalices Vieira", sigla: "PP", vots: 95132}, {nom: "Rosa María Sánchez Gándara", sigla: "PP", vots: 93724}, {nom: "José Antonio Cerdeira Pérez", sigla: "PP", vots: 92100}, {nom: "María Fernández Ojea", sigla: "SDP (PSOE-MS)", vots: 57902}]}
+  "34": {nom: "Palencia", totalitzat: 100, escons: {"PP": 3, "SDP (PSOE-IU-MS)": 1}, electes: [{nom: "Roberto Martín Casado", sigla: "PP", vots: 44724}, {nom: "Cristina Sandino Vallejo", sigla: "PP", vots: 43789}, {nom: "Jorge Domingo Martínez Antolín", sigla: "PP", vots: 42752}, {nom: "Rosa María Aldea Gómez", sigla: "SDP (PSOE-IU-MS)", vots: 35617}]}
+  "36": {nom: "Pontevedra", totalitzat: 99.42, escons: {"PP": 3, "PSOE-MS": 1}, electes: [{nom: "Nidia María Arévalo Gómez", sigla: "PP", vots: 246000}, {nom: "José Crespo Iglesias", sigla: "PP", vots: 242972}, {nom: "Mónica Domínguez Estévez", sigla: "PP", vots: 229046}, {nom: "María del Carmen «Carmela» Silva Rego", sigla: "PSOE-MS", vots: 216661}]}
+  "37": {nom: "Salamanca", totalitzat: 98.97, escons: {"PP": 3, "SDP (PSOE-IU-MS)": 1}, electes: [{nom: "Bienvenido de Arriba Sánchez", sigla: "PP", vots: 100324}, {nom: "Marta Labrador Gutiérrez", sigla: "PP", vots: 99837}, {nom: "Pedro Samuel Martín García", sigla: "PP", vots: 97534}, {nom: "Carlos Fernández Chanca", sigla: "SDP (PSOE-IU-MS)", vots: 64141}]}
+  "40": {nom: "Segovia", totalitzat: 100, escons: {"PP": 3, "SDP (PSOE-IU-MS)": 1}, electes: [{nom: "Juan José Sanz Vitorio", sigla: "PP", vots: 42536}, {nom: "María Ángeles García Herrero", sigla: "PP", vots: 42033}, {nom: "José María Bravo Gozalo", sigla: "PP", vots: 40907}, {nom: "María del Lirio Martín García", sigla: "SDP (PSOE-IU-MS)", vots: 31756}]}
+  "41": {nom: "Sevilla", totalitzat: 99.32, escons: {"SDP (PSOE-IU-MS)": 2, "PP": 2}, electes: [{nom: "Juan Manuel Ávila Gutiérrez", sigla: "PP", vots: 502842}, {nom: "María Teresa Astolfi González-Mogena", sigla: "PP", vots: 493185}, {nom: "Rosario Andújar Torrejón", sigla: "SDP (PSOE-IU-MS)", vots: 402559}, {nom: "Antonio Gutiérrez Limones", sigla: "SDP (PSOE-IU-MS)", vots: 389535}]}
+  "42": {nom: "Soria", totalitzat: 99.59, escons: {"PP": 3, "SDP (PSOE-IU-MS)": 1}, electes: [{nom: "Benito Serrano Mata", sigla: "PP", vots: 24179}, {nom: "María Yolanda de Gregorio Pachón", sigla: "PP", vots: 23828}, {nom: "Javier Jiménez Santamaría", sigla: "PP", vots: 22812}, {nom: "Ana Alegre Martínez", sigla: "SDP (PSOE-IU-MS)", vots: 16462}]}
+  "43": {nom: "Tarragona", totalitzat: 98.77, escons: {"PSC": 3, "ERC-EH BILDU": 1}, electes: [{nom: "Manel de la Vega Carrera", sigla: "PSC", vots: 139535}, {nom: "Montse García Biosca", sigla: "PSC", vots: 135372}, {nom: "Xavier Lorenzo Torres", sigla: "PSC", vots: 126916}, {nom: "Noemí Llauradó Sans", sigla: "ERC-EH BILDU", vots: 111866}]}
+  "38-TF": {nom: "Tenerife", totalitzat: 99.25, escons: {"PP": 2, "PSOE": 1}, electes: [{nom: "María Inés Vera Goya", sigla: "PP", vots: 239103}, {nom: "Francisco José García Paramio", sigla: "PP", vots: 231716}, {nom: "Pedro Martín Domínguez", sigla: "PSOE", vots: 152090}]}
+  "44": {nom: "Teruel", totalitzat: 100, escons: {"PP": 3, "SDP (PSOE-CHA-IU-MS)": 1}, electes: [{nom: "Emma Buj Sánchez", sigla: "PP", vots: 29981}, {nom: "Carlos Boné Amela", sigla: "PP", vots: 28988}, {nom: "Celia Durbán Solaz", sigla: "PP", vots: 27911}, {nom: "María José Villalba Chavarría", sigla: "SDP (PSOE-CHA-IU-MS)", vots: 25013}]}
+  "45": {nom: "Toledo", totalitzat: 98.78, escons: {"PP": 3, "SDP (PSOE-IU-MS)": 1}, electes: [{nom: "Agustín Conde Bajén", sigla: "PP", vots: 169349}, {nom: "María Pilar Alía Aguado", sigla: "PP", vots: 167765}, {nom: "Vicente Tirado Ochoa", sigla: "PP", vots: 162532}, {nom: "José Manuel Tofiño Pérez", sigla: "SDP (PSOE-IU-MS)", vots: 145912}]}
+  "46": {nom: "València/Valencia", totalitzat: 99.59, escons: {"PP": 3, "SDP (PSOE-COMPROMIS-EUPV)": 1}, electes: [{nom: "Susana Camarero Benítez", sigla: "PP", vots: 826737}, {nom: "José Luís Aguirre Larrauri", sigla: "PP", vots: 809770}, {nom: "Rut Sánchez Férriz", sigla: "PP", vots: 800041}, {nom: "Juan Antonio Sagredo Marco", sigla: "SDP (PSOE-COMPROMIS-EUPV)", vots: 664166}]}
+  "47": {nom: "Valladolid", totalitzat: 99.62, escons: {"PP": 3, "SDP (PSOE-IU-MS)": 1}, electes: [{nom: "María Mercedes Cantalapiedra Álvarez", sigla: "PP", vots: 150318}, {nom: "Jesús Julio Carnero García", sigla: "PP", vots: 150081}, {nom: "José Ángel Alonso Pérez", sigla: "PP", vots: 146952}, {nom: "Sara Maria Galván Lobato", sigla: "SDP (PSOE-IU-MS)", vots: 119220}]}
+  "49": {nom: "Zamora", totalitzat: 99.55, escons: {"PP": 3, "SDP (PSOE-IU-MS)": 1}, electes: [{nom: "José María Barrios Tejero", sigla: "PP", vots: 47427}, {nom: "Elvira Velasco Morillo", sigla: "PP", vots: 47081}, {nom: "Óscar Ramajo Prada", sigla: "PP", vots: 45883}, {nom: "José Fernández Blanco", sigla: "SDP (PSOE-IU-MS)", vots: 34910}]}
+  "50": {nom: "Zaragoza", totalitzat: 100, escons: {"PP": 2, "SDP (PSOE-CHA-IU-MS)": 2}, electes: [{nom: "María Elena Bondía Pinós", sigla: "PP", vots: 269974}, {nom: "Luis María Beamonte Mesa", sigla: "PP", vots: 269129}, {nom: "Miguel Dalmau Blanco", sigla: "SDP (PSOE-CHA-IU-MS)", vots: 224866}, {nom: "Ruth Pina Jiménez", sigla: "SDP (PSOE-CHA-IU-MS)", vots: 223615}]}

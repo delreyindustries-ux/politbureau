@@ -25,6 +25,16 @@
   {% if live.updated %}
   <p class="note">{{ 'Última actualización' if lang == 'es' else 'Darrera actualització' }}:
     <b>{{ live.updated }}</b> · {{ live.stage_label }}</p>
+  {% if live.munis %}
+  <p class="note">{% if lang == 'es' %}Participación final de cada municipio: escrutinio provisional del
+    Ministerio del Interior{% if live.retrieved %} (consultado el {{ live.retrieved[8:10]|int }}/{{ live.retrieved[5:7]|int }}/{{ live.retrieved[:4] }}){% endif %}.
+    Los avances de las 14:00 y las 18:00 solo están para el total de España.{% if live.missing %}
+    {{ live.missing }} {{ 'municipio no tiene' if live.missing == 1 else 'municipios no tienen' }} el dato todavía.{% endif %}
+    {% else %}Participació final de cada municipi: escrutini provisional del Ministeri de
+    l'Interior{% if live.retrieved %} (consultat el {{ live.retrieved[8:10]|int }}/{{ live.retrieved[5:7]|int }}/{{ live.retrieved[:4] }}){% endif %}.
+    Els avanços de les 14:00 i les 18:00 només hi són per al total d'Espanya.{% if live.missing %}
+    {{ live.missing }} {{ 'municipi encara no té' if live.missing == 1 else 'municipis encara no tenen' }} la dada.{% endif %}{% endif %}</p>
+  {% endif %}
   {% if not live.munis %}
   <p class="note">{{ 'La participación del 29N municipio a municipio todavía no se ha incorporado: el resumen de toda España sí es el oficial, pero las columnas «29N» de cada municipio estarán vacías hasta que se carguen los datos por municipio del Ministerio del Interior.'
       if lang == 'es' else

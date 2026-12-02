@@ -269,6 +269,13 @@ def participation_page(env, cfg, urls):
              "now": {k: (live.get("national") or {}).get(k) for k in ("t14", "t18", "final")}},
         ]
         stage = stages.get(live.get("stage"), ("", ""))[0 if lang == "es" else 1]
+        # L'hora de la darrera dada, llegible (al fitxer va en ISO 8601).
+        upd = live.get("updated")
+        try:
+            import datetime as _dt
+            upd = _dt.datetime.fromisoformat(upd).strftime("%d/%m/%Y %H:%M") if upd else upd
+        except (TypeError, ValueError):
+            pass
         html = render_page(
             env, cfg, "participation.html.j2", lang, canonical,
             {lg: i18n.page_url("participation", lg) for lg in i18n.LANGS},
@@ -279,7 +286,8 @@ def participation_page(env, cfg, urls):
              f"Participació als {len(rows)} municipis amb més vot d'esquerres de les darreres "
              "generals, hora a hora el 29N i comparada amb el 2023."),
             rows=view, summary=summary, cut=cut, pct=fmt_pct, diff=fmt_diff,
-            live={**live, "stage_label": stage})
+            live={**live, "stage_label": stage, "updated": upd,
+                  "missing": sum(1 for r in rows if r["code"] not in munis) if munis else 0})
         write(DIST / canonical.strip("/") / "index.html", html)
         n += 1
     return len(rows)
@@ -521,6 +529,10 @@ METHOD_LOG = [
      "Previsió: l'error de cada partit ja no és una hipòtesi (0,59 × √%, mesurat amb l'error de les mitjanes a l'última elecció de 26 països); s'hi afegeix un error comú per comunitat autònoma (0,50) i el provincial baixa a 0,27, mesurats amb 2016-2023; els partits regionals fan servir el seu % al seu territori; i cada simulació sorteja la participació. Escenaris de participació: probabilitat de votar logística calibrada amb el vot declarat del 2023, factors per comunitat i interval per remostreig."),
     ("2026-11-21", "Perfiles de votantes: para cada colectivo, sus temas, cuánto se mueve su voto y qué partidos compiten por él; para cada partido, los votantes a su alcance (segunda opción o indecisos que lo sienten cercano) y de qué hablan. Microdatos del CIS.",
      "Perfils de votants: per a cada col·lectiu, els seus temes, quant es mou el seu vot i quins partits s'hi disputen; per a cada partit, els votants a l'abast (segona opció o indecisos que el senten proper) i de què parlen. Microdades del CIS."),
+    ("2026-12-02", "Participación del 29N en los 500 feudos progresistas: la participación final de cada municipio, del escrutinio provisional del Ministerio del Interior, sustituye a las columnas vacías. Los avances de las 14:00 y las 18:00 solo están para el total de España.",
+     "Participació del 29N als 500 feus progressistes: la participació final de cada municipi, de l'escrutini provisional del Ministeri de l'Interior, substitueix les columnes buides. Els avanços de les 14:00 i les 18:00 només hi són per al total d'Espanya."),
+    ("2026-12-02", "Senadores elegidos el 29N: la página del Senado y las fichas de provincia dan el nombre de los 209 senadores elegidos, los candidatos que el recuento provisional del Ministerio del Interior marca como elegidos, en lugar de solo los escaños de cada candidatura.",
+     "Senadors escollits el 29N: la pàgina del Senat i les fitxes de província donen el nom dels 209 senadors escollits, els candidats que el recompte provisional del Ministeri de l'Interior marca com a escollits, en lloc de només els escons de cada candidatura."),
     ("2026-12-02", "Diputados elegidos el 29N: con los escaños de cada provincia del recuento provisional del Ministerio del Interior y las listas cerradas proclamadas en el BOE, la ficha de cada provincia y la página de España dicen quién ha salido elegido, en lugar de quién entraría con la estimación. En las fichas de provincia ya no se muestra el reparto de escaños por cocientes, que se calculaba con la estimación y no con los votos reales.",
      "Diputats escollits el 29N: amb els escons de cada província del recompte provisional del Ministeri de l'Interior i les llistes tancades proclamades al BOE, la fitxa de cada província i la pàgina d'Espanya diuen qui ha sortit escollit, en lloc de qui entraria amb l'estimació. A les fitxes de província ja no es mostra el repartiment d'escons per quocients, que es calculava amb l'estimació i no amb els vots reals."),
     ("2026-12-02", "Senado del 29N: la página y las fichas de provincia mostraban todavía la estimación (130 escaños para Senado de Progreso y 68 para el PP, calculados con el resultado del Congreso). Ahora muestran el recuento provisional del Ministerio del Interior, circunscripción a circunscripción: PP 126 y UPN-PP 2; Senado de Progreso y las demás listas del PSOE, 70; ERC-EH Bildu 9; AHI y ASG, 1 cada una. Con los designados, el PP tiene 152 de 266 escaños. El simulador avisa de que, con el 29N como punto de partida, el reparto por provincia es una estimación, y la página de participación, de que la participación del 29N por municipio todavía no se ha incorporado.",

@@ -448,8 +448,9 @@ def view(conn) -> dict | None:
         })
     consts.sort(key=lambda c: _fold(c["name"]["es"]))
 
-    # Eleccio feta: el recompte oficial substitueix l'estimacio. No hi ha noms
-    # (el Ministeri dona escons per candidatura), ni marges.
+    # Eleccio feta: el recompte oficial substitueix l'estimacio, sense marges.
+    # Els noms, si el YAML els porta (`electes`, 2/12/2026), son els candidats
+    # que el Ministeri marca com a escollits.
     off = official()
     meta = None
     if off:
@@ -465,7 +466,9 @@ def view(conn) -> dict | None:
                 now[f] = now.get(f, 0) + int(n)
                 lists.append({**_meta(f), "sigla": sig, "n": int(n)})
             prev = {b["code"]: b["n"] for b in c["before"]}
-            c.update({"elected": [], "lists": [], "unmeasured": [], "margin": None, "held": False,
+            people = [{**_meta(family(e["sigla"], "")), "person": e["nom"], "list": e["sigla"],
+                       "votes": e.get("vots")} for e in (r.get("electes") or [])]
+            c.update({"elected": people, "lists": [], "unmeasured": [], "margin": None, "held": False,
                       "official": lists, "totalized": r.get("totalitzat"),
                       "won": [{**_meta(f), "n": n} for f, n in sorted(won.items(), key=lambda x: -x[1])],
                       "changed": won != prev and not c["merged_2023"]})
