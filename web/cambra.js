@@ -284,6 +284,16 @@
         flag(180, 4, 'it');
       },
     },
+    'it-senato': {
+      name: { es: 'Palacio Madama', ca: 'Palau Madama' }, city: 'Roma', lay: 'hemi',
+      draw() {
+        body(34, 326, 50); cornice(34, 326, 50);
+        wins(42, 318, 58, 10, 13, 3, 19);
+        R(160, 92, 40, 28); P('M168 120V104a12 12 0 0 1 24 0V120Z', 'wn');
+        R(150, 88, 60, 3);
+        flag(180, 20, 'it');
+      },
+    },
     at: {
       name: { es: 'Parlamento', ca: 'Parlament' }, city: 'Viena', lay: 'hemi',
       draw() {

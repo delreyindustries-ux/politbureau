@@ -529,6 +529,8 @@ METHOD_LOG = [
      "Previsió: l'error de cada partit ja no és una hipòtesi (0,59 × √%, mesurat amb l'error de les mitjanes a l'última elecció de 26 països); s'hi afegeix un error comú per comunitat autònoma (0,50) i el provincial baixa a 0,27, mesurats amb 2016-2023; els partits regionals fan servir el seu % al seu territori; i cada simulació sorteja la participació. Escenaris de participació: probabilitat de votar logística calibrada amb el vot declarat del 2023, factors per comunitat i interval per remostreig."),
     ("2026-11-21", "Perfiles de votantes: para cada colectivo, sus temas, cuánto se mueve su voto y qué partidos compiten por él; para cada partido, los votantes a su alcance (segunda opción o indecisos que lo sienten cercano) y de qué hablan. Microdatos del CIS.",
      "Perfils de votants: per a cada col·lectiu, els seus temes, quant es mou el seu vot i quins partits s'hi disputen; per a cada partit, els votants a l'abast (segona opció o indecisos que el senten proper) i de què parlen. Microdades del CIS."),
+    ("2026-12-03", "Italia: los escaños orientativos se calculan con la ley electoral de 2026 (el «Stabilicum», aprobado el 8 de octubre), que sustituye al Rosatellum: reparto proporcional nacional con umbrales del 3 % por lista y del 10 % por coalición, premio de 70 escaños a quien llegue al 42 % y un máximo de 220. Las coaliciones son las de hoy, como en la simulación del CISE (Luiss): centroderecha (FdI, Lega, Forza Italia y Noi Moderati) y centroizquierda (PD, M5S y AVS). Con la media del 3 de diciembre nadie llega al 42 % y no hay premio. Nuevo: los escaños por región (cada región con los escaños que tuvo en 2022 y el voto estimado del mapa) y el Senado, que se reparte región por región como manda la Constitución, con un premio de 35 escaños y un máximo de 113. Los escaños del extranjero (8 y 4) y los del Valle de Aosta no se modelan.",
+     "Itàlia: els escons orientatius es calculen amb la llei electoral del 2026 (l'«Stabilicum», aprovat el 8 d'octubre), que substitueix el Rosatellum: repartiment proporcional estatal amb llindars del 3 % per llista i del 10 % per coalició, premi de 70 escons a qui arribi al 42 % i un màxim de 220. Les coalicions són les d'avui, com a la simulació del CISE (Luiss): centredreta (FdI, Lega, Forza Italia i Noi Moderati) i centreesquerra (PD, M5S i AVS). Amb la mitjana del 3 de desembre ningú no arriba al 42 % i no hi ha premi. Nou: els escons per regió (cada regió amb els escons que va tenir el 2022 i el vot estimat del mapa) i el Senat, que es reparteix regió per regió com mana la Constitució, amb un premi de 35 escons i un màxim de 113. Els escons de l'estranger (8 i 4) i els de la Vall d'Aosta no es modelen."),
     ("2026-12-02", "Las encuestas del CIS dejan de contar 10 veces más: desde hoy todas las casas encuestadoras pesan igual en la media (decisión editorial). La comparación con el resultado del 29N no cambia: es la media tal como estaba antes de la veda.",
      "Les enquestes del CIS deixen de comptar 10 vegades més: des d'avui totes les cases enquestadores pesen igual a la mitjana (decisió editorial). La comparació amb el resultat del 29N no canvia: és la mitjana tal com era abans de la veda."),
     ("2026-12-02", "Participación del 29N en los 500 feudos progresistas: la participación final de cada municipio, del escrutinio provisional del Ministerio del Interior, sustituye a las columnas vacías. Los avances de las 14:00 y las 18:00 solo están para el total de España.",
@@ -1092,8 +1094,23 @@ def _average(conn, eid, scope_code, country, names, persons, colors, chamber=Non
     # Aixi la publicacio no ha de fer `build --country IT`, que baixaria cada
     # hora el resultat del 2022 municipi a municipi per a un mapa que la web no te.
     seats, margins, extra, fptp = {}, None, {}, None
-    extra_districts, project = None, None
-    if chamber and chamber.get("method") == "fptp" and not scope_code:
+    extra_districts, project, stab, sim_project = None, None, None, None
+    if chamber and chamber.get("system") == "stabilicum" and not scope_code:
+        # Italia, llei electoral del 2026: coalicions, premi del 42 % i sostre (systems.py).
+        from .. import systems
+        stab = {}
+        seats = {p: n for p, n in systems.stabilicum(
+            {r["party"]: r["share"] for r in rows}, chamber, stab).items() if n}
+        if seats.get("ESTERO"):
+            extra["ESTERO"] = ("Circoscrizione Estero", "#BDBDBD")
+        if seats.get("AOSTA"):
+            extra["AOSTA"] = ("Valle d'Aosta", "#D9D9D9")
+
+        def sim_project(sim, detail=None):
+            return systems.stabilicum(sim, chamber)
+        for c in stab.get("coalitions", []):
+            c["members"] = [parties.meta(p, country, eid) for p in c["parties"]]
+    elif chamber and chamber.get("method") == "fptp" and not scope_code:
         # Majoritari uninominal (Regne Unit): circumscripcio per circumscripcio,
         # amb les mitjanes d'Escocia, Gal.les i Londres on n'hi ha (systems.py).
         from .. import systems
@@ -1165,7 +1182,7 @@ def _average(conn, eid, scope_code, country, names, persons, colors, chamber=Non
         try:
             fc = forecastlib.simulate_chamber(
                 {r["party"]: r["share"] for r in rows}, chamber, n_polls=len(used), seed=2911,
-                project=project)
+                project=project or sim_project)
         except Exception:                              # noqa: BLE001
             fc = None
         if fc:
@@ -1186,7 +1203,7 @@ def _average(conn, eid, scope_code, country, names, persons, colors, chamber=Non
     return {"avg": avg, "stale": stale,
             "order": [next(a for a in avg if a["code"] == c) for c in order],
             "seat_extra": seat_extra, "seatrows": avg + seat_extra, "fptp": fptp,
-            "forecast": fc, "bydist": extra_districts,
+            "forecast": fc, "bydist": extra_districts, "stab": stab,
             "polls": polls, "seats": bool(seats),
             "seat_total": sum(seats.values()) if seats else 0,
             "chamber": chamber if seats else None, "margins": margins,
@@ -1196,6 +1213,79 @@ def _average(conn, eid, scope_code, country, names, persons, colors, chamber=Non
 def abroad_regions():
     """{eleccio: [regio, ...]} de `regions:` a sources.yaml."""
     return load_sources().get("regions") or {}
+
+
+def _stab_regions(election, national):
+    """Italia (llei del 2026): els escons de la mitjana, regio per regio.
+
+    El vot de cada regio s'estima com al mapa (swing sobre el 2022) i es
+    multiplica pels vots valids del 2022; els escons de cada regio son els del
+    2022 (`region_seats` a sources.yaml). Sense la Vall d'Aosta (esco propi)."""
+    from .. import systems
+    from ..model import seats as seatlib
+    cfg = election.get("departments") or {}
+    ch = election.get("chamber") or {}
+    want = ch.get("region_seats") or {}
+    if not cfg or not want:
+        return None
+    try:
+        geo = json.loads((WEB / cfg["geo"]).read_text(encoding="utf-8"))
+        base = json.loads((WEB / cfg["base"]).read_text(encoding="utf-8"))
+    except (OSError, ValueError):
+        return None
+    now = {a["code"]: a["share"] for a in national["avg"]}
+    meta = {a["code"]: a for a in national["avg"]}
+    family = parties.families().get(election["country"]) or {}
+    seats = {a["code"]: a["seats"] for a in national["avg"] if a.get("seats")}
+    votes = {}
+    for code in want:
+        b = base["dep"].get(code)
+        if not b:
+            return None
+        proj = seatlib.proportional_swing(b, now, base["national"], family=family)
+        proj = {p: s for p, s in proj.items() if p in now and p != "OTHER"}
+        tot = sum(proj.values()) or 1
+        valid = (base.get("valid") or {}).get(code) or 0
+        votes[code] = {p: s / tot * valid for p, s in proj.items()}
+    got = systems.by_region(seats, votes, want)
+    if not got:
+        return None
+    cols = [meta[p] for p in now if any(p in g for g in got.values()) and p in meta]
+    rows = [{"name": geo["dep"].get(r, {}).get("n", r), "seats": want[r], "got": got[r]}
+            for r in sorted(got, key=lambda r: -want[r])]
+    return {"cols": cols, "rows": rows, "votes": votes, "geo": geo}
+
+
+def _stab_senate(election, national):
+    """Italia (llei del 2026): el Senat amb la mitjana, regio per regio."""
+    from .. import systems
+    senate = election.get("senate") or {}
+    reg = (national.get("stab") or {}).get("regions") or {}
+    if not senate or not reg.get("votes"):
+        return None
+    shares = {a["code"]: a["share"] for a in national["avg"]}
+    meta = {a["code"]: a for a in national["avg"]}
+    info = {}
+    seats = systems.stabilicum_senate(shares, reg["votes"], election["chamber"], senate, info)
+    if not seats:
+        return None
+    rows = [{**meta[p], "seats": n} for p, n in sorted(seats.items(), key=lambda x: -x[1]) if p in meta]
+    extra = [{"code": "ESTERO", "name": "Circoscrizione Estero", "color": "#BDBDBD",
+              "seats": seats.get("ESTERO"), "person": None},
+             {"code": "AOSTA", "name": "Valle d'Aosta", "color": "#D9D9D9",
+              "seats": seats.get("AOSTA"), "person": None}]
+    extra = [e for e in extra if e["seats"]]
+    geo = reg["geo"]
+    cols = [meta[p] for p in shares if p in meta and any(p in g for g in info["regions"].values())]
+    regions = [{"name": geo["dep"].get(r, {}).get("n", r), "seats": info["region_seats"][r],
+                "got": info["regions"][r]}
+               for r in sorted(info["regions"], key=lambda r: -info["region_seats"][r])]
+    total = int(senate.get("seats", 200))
+    return {"rows": rows + extra, "total": total, "majority": total // 2 + 1,
+            "premium": info["premium"], "bonus": info["bonus"], "cap": info["cap"],
+            "premium_seats": [{**meta[p], "n": n} for p, n in info["premium_seats"].items() if p in meta],
+            "cols": cols, "regions": regions, "abroad": info["abroad"], "aosta": info["aosta"],
+            "life": senate.get("life")}
 
 
 def _departments(election, national, polled=None):
@@ -1371,6 +1461,9 @@ def abroad_data(conn, eid):
     depmap = (_departments(election, national,
                            {str(r.get("unit") or r["key"]): r for r in regions})
               if national or (regional and regions) else None)
+    if national and national.get("stab"):
+        national["stab"]["regions"] = _stab_regions(election, national)
+        national["stab"]["senate"] = _stab_senate(election, national)
     for g in (depmap or {}).get("deps", []):
         if g.get("slug"):
             g["url"] = {lg: abroad_url(election, lg) + g["slug"] + "/" for lg in i18n.LANGS}

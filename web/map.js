@@ -834,9 +834,9 @@ async function loadSeats(id) {
   }
   const avis = [];
   if (d.approximate) avis.push(`<div class="warn">${tr(`<b>Repartiment aproximat.</b>
-     El Rosatellum reparteix un 37% dels escons en districtes uninominals i això no es modela.
+     La llei italiana del 2026 té premi de majoria i coalicions, i el càlcul és simplificat.
      El gràfic dona l'ordre de magnitud, no l'escó exacte.`, `<b>Reparto aproximado.</b>
-     El Rosatellum reparte un 37% de los escaños en distritos uninominales y eso no se modela.
+     La ley italiana de 2026 tiene prima de mayoría y coaliciones, y el cálculo es simplificado.
      El gráfico da el orden de magnitud, no el escaño exacto.`)}</div>`);
   if (d.partial) avis.push(`<div class="warn">${tr(`<b>Cambra parcial.</b>
      El 2026 se'n renoven ${d.in_play} dels ${d.seats}, i només ${d.allocated} tenen enquestes.

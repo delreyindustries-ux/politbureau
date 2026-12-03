@@ -756,7 +756,7 @@ def project_states(conn, election_id):
     return len(rows)
 
 
-def project_seats_proportional(conn, election_id, chamber_seats, threshold=0.03):
+def project_seats_proportional(conn, election_id, chamber_seats, threshold=0.03, chamber=None):
     """Repartiment purament proporcional d'una cambra a escala estatal.
 
     S'aplica alla on no tenim ni circumscripcions ni projeccions publicades
@@ -770,7 +770,13 @@ def project_seats_proportional(conn, election_id, chamber_seats, threshold=0.03)
               if not p.startswith("?") and p != "OTHER"}
     if not shares:
         return 0
-    got = seatlib.dhondt(shares, chamber_seats, threshold)
+    if chamber and chamber.get("system") == "stabilicum":
+        # Italia, llei del 2026: premi de majoria i coalicions (systems.py).
+        from . import systems
+        got = {p: n for p, n in systems.stabilicum(shares, chamber).items()
+               if p not in ("ESTERO", "AOSTA")}
+    else:
+        got = seatlib.dhondt(shares, chamber_seats, threshold)
     now = dt.datetime.now(dt.timezone.utc).isoformat(timespec="seconds")
     conn.execute("DELETE FROM seat_projection WHERE election_id = ?", (election_id,))
     conn.executemany(
@@ -1013,7 +1019,7 @@ def run(conn, countries=None):
 
     print("\n4/4  Repartiment d'escons")
     labels = {"dhondt_province": "llei d'Hondt per circumscripcio",
-              "proportional": "proporcional estatal, NO el Rosatellum",
+              "proportional": "proporcional estatal (Italia: llei del 2026, amb premi)",
               "fptp_state": "majoritari per estat"}
     for election in cfg["elections"]:
         chamber = election.get("chamber")
@@ -1022,8 +1028,8 @@ def run(conn, countries=None):
         eid, method = election["id"], chamber.get("method", "dhondt_province")
         if method == "dhondt_province":
             n = project_seats(conn, eid, (election.get("baseline") or {}).get("election"))
-        elif method == "proportional":
-            n = project_seats_proportional(conn, eid, chamber["seats"])
+        elif method == "proportional" or chamber.get("system") == "stabilicum":
+            n = project_seats_proportional(conn, eid, chamber["seats"], chamber=chamber)
         elif method == "fptp_state":
             n = project_seats_states(conn, eid)
         else:

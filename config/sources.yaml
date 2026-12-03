@@ -373,16 +373,48 @@ elections:
     # (geo/subnational.py, web/it/). La Vall d'Aosta te un sistema propi: en gris.
     departments: {geo: "it/regioni.json", base: "it/politiche-2022.json", units_es: regiones,
                   units_ca: regions, base_es: "las generales de 2022", base_ca: "les generals del 2022"}
+    # Llei electoral del 2026 («Stabilicum», aprovada el 8/10/2026), en lloc del
+    # Rosatellum: proporcional amb premi de majoria (systems.stabilicum). Les
+    # coalicions son els perimetres actuals que fa servir el CISE (Luiss,
+    # 23/07/2026): centredreta = partits del govern Meloni; centreesquerra =
+    # PD, M5S i AVS. Les coalicions reals es tancaran abans del 2027: quan
+    # canviin, s'actualitzen aqui.
     chamber:
       name: "Camera dei Deputati"
       seats: 400
-      method: proportional
+      method: hare
+      system: stabilicum
       threshold: 0.03
-      note_es: "La ley electoral italiana (el Rosatellum) elige un 37% de los diputados en distritos uninominales, que suelen premiar a las coaliciones, y eso aquí no se modela."
-      note_ca: "La llei electoral italiana (el Rosatellum) tria un 37% dels diputats en districtes uninominals, que acostumen a premiar les coalicions, i això aquí no es modela."
-      # Avis honest: el Rosatellum reparteix un 37% dels escons en districtes
-      # uninominals, i aixo no es modela. El grafic dona l'ordre de magnitud,
-      # no l'escon exacte, i ho ha de dir a la pantalla.
+      coalition_threshold: 0.10
+      abroad: 8
+      # La Vall d'Aosta tria el seu diputat a part (col.legi uninominal propi).
+      aosta: 1
+      premium: {seats: 70, threshold: 42, cap: 220}
+      coalitions:
+        - {id: cdx, name_es: "Centroderecha", name_ca: "Centredreta", parties: [FDI, LEGA, FI, NM]}
+        - {id: csx, name_es: "Centroizquierda", name_ca: "Centreesquerra", parties: [PD, M5S, AVS]}
+      # Escons de cada regio a la Camera del 2022 (taules A del DPR de convocatoria,
+      # via it.wikipedia «Elezioni politiche in Italia del 2022»), sumant les
+      # circumscripcions de cada regio. Sense la Vall d'Aosta. El decret del 2027
+      # els pot moure una mica (cens nou).
+      region_seats: {"01": 29, "03": 64, "04": 7, "05": 32, "06": 8, "07": 10, "08": 29,
+                     "09": 24, "10": 6, "11": 10, "12": 36, "13": 9, "14": 2, "15": 38,
+                     "16": 27, "17": 4, "18": 13, "19": 32, "20": 11}
+    # Senat (3/12/2026): mateixa llei, repartiment regio per regio (art. 57 de la
+    # Constitucio). 200 electes: 4 a l'estranger, 1 a la Vall d'Aosta i 195 a les
+    # altres regions (escons del 2022, mateixa font que la Camera). Premi de 35
+    # amb el 42 % a totes dues cambres; maxim 113. Les enquestes son les de la
+    # Camera: des del 2021 el Senat tambe el voten els majors de 18 anys.
+    senate:
+      name: "Senato della Repubblica"
+      seats: 200
+      abroad: 4
+      aosta: 1
+      life: 5
+      premium: {seats: 35, cap: 113}
+      region_seats: {"01": 14, "03": 31, "04": 6, "05": 16, "06": 4, "07": 5, "08": 14,
+                     "09": 12, "10": 3, "11": 5, "12": 18, "13": 4, "14": 2, "15": 18,
+                     "16": 13, "17": 3, "18": 6, "19": 16, "20": 5}
 
   # ---------- ESTATS UNITS: midterms 2026, estat per estat ----------
   # Sense resultat de base: als EUA les enquestes ja son per estat, aixi que el

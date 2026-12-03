@@ -110,6 +110,106 @@
     per a Westminster i es queda com el {{ d.fptp.date[:4] }}; l'escó del Speaker no es disputa. Amb aquesta
     mitjana canvien de mans {{ d.fptp.changed }} escons. La majoria absoluta és de {{ d.majority }}.
     Resultats per circumscripció: House of Commons Library (Open Parliament Licence v3.0).{% endif %}</p>
+{% elif d.stab %}
+  {% set st = d.stab %}
+  <h3 id="llei">{{ 'Cómo se vota: la ley electoral de 2026' if es else 'Com es vota: la llei electoral del 2026' }}</h3>
+  <p class="note">{% if es %}Desde octubre de 2026 Italia tiene una ley electoral nueva (el «Stabilicum», que
+    la oposición llama «Melonellum»), en lugar del Rosatellum: ya no hay distritos uninominales. De los
+    {{ c.seats }} diputados, {{ st.abroad }} los eligen los italianos en el extranjero y {{ st.domestic + st.aosta }} se reparten
+    en proporción a los votos, con un umbral del 3 % por lista y del 10 % por coalición (de cada coalición
+    cuenta también la primera lista que se queda por debajo del 3 %). Si la lista o coalición ganadora llega
+    al <b>{{ st.need|int }} %</b>, recibe un premio de {{ st.bonus }} escaños, con un máximo de {{ st.cap }}; si nadie
+    llega, todo es proporcional y la mayoría se pacta después de votar. El premio solo se da si se gana
+    con el {{ st.need|int }} % en las dos cámaras.{% else %}Des de l'octubre del 2026 Itàlia té una llei
+    electoral nova (l'«Stabilicum», que l'oposició anomena «Melonellum»), en lloc del Rosatellum: ja no hi ha
+    districtes uninominals. Dels {{ c.seats }} diputats, {{ st.abroad }} els trien els italians a l'estranger i
+    {{ st.domestic + st.aosta }} es reparteixen en proporció als vots, amb un llindar del 3 % per llista i del 10 % per
+    coalició (de cada coalició també compta la primera llista que queda per sota del 3 %). Si la llista o
+    coalició guanyadora arriba al <b>{{ st.need|int }} %</b>, rep un premi de {{ st.bonus }} escons, amb un màxim de
+    {{ st.cap }}; si no hi arriba ningú, tot és proporcional i la majoria es pacta després de votar. El premi
+    només es dona si es guanya amb el {{ st.need|int }} % a totes dues cambres.{% endif %}</p>
+  <div class="tablewrap"><table class="results">
+    <thead><tr><th>{{ 'Coalición' if es else 'Coalició' }}</th><th class="n">{{ 'Voto' if es else 'Vot' }}</th>
+      <th class="n">{{ 'Cuenta para el premio' if es else 'Compta per al premi' }}</th></tr></thead>
+    <tbody>{% for co in st.coalitions %}<tr>
+      <td><b>{{ co.name_es if es else co.name_ca }}</b> <span class="fine">({% for m in co.members %}{{ m.name }}{{ ', ' if not loop.last }}{% endfor %})</span></td>
+      <td class="n">{{ fmt(co.votes) }} %</td>
+      <td class="n">{{ (fmt(co.cifra) ~ ' %') if co.cifra is not none else '—' }}</td>
+    </tr>{% endfor %}</tbody>
+  </table></div>
+  <p class="note">{% if es %}{% if st.premium %}<b>Con esta media habría premio</b>:
+    {{ (st.coalitions | selectattr('id', 'equalto', st.winner) | first).name_es if st.winner_is_coalition else st.winner }}
+    llega al {{ fmt(st.winner_cifra) }} % y sumaría {{ st.cap if st.capped else 'los escaños de arriba' }}.{% else %}<b>Con esta
+    media no habría premio</b>: nadie llega al {{ st.need|int }} % (al primero le faltan {{ fmt(st.gap) }} puntos) y los
+    {{ st.domestic }} escaños se reparten en proporción.{% endif %} Las coaliciones son las de hoy, como en la simulación
+    del <a href="https://cise.luiss.it/2026/07/23/la-nuova-legge-elettorale-garantisce-davvero-stabilita-analisi-e-simulazioni-della-riforma-approvata-alla-camera/">CISE (Luiss)</a>:
+    el centroderecha, los partidos del Gobierno Meloni; el centroizquierda, PD, M5S y AVS. Las candidaturas
+    se cerrarán antes de las elecciones, y cualquier alianza nueva (Futuro Nazionale, Italia Viva, +Europa...)
+    lo puede cambiar todo. Los escaños son solo un orden de magnitud: no se modela el Senado ni el reparto en
+    colegios, ni los {{ st.abroad }} escaños del extranjero, ni el del Valle de Aosta, que se elige aparte. La mayoría absoluta es de {{ d.majority }}.{% else %}{% if st.premium %}<b>Amb
+    aquesta mitjana hi hauria premi</b>:
+    {{ (st.coalitions | selectattr('id', 'equalto', st.winner) | first).name_ca if st.winner_is_coalition else st.winner }}
+    arriba al {{ fmt(st.winner_cifra) }} % i sumaria {{ st.cap if st.capped else 'els escons de dalt' }}.{% else %}<b>Amb aquesta
+    mitjana no hi hauria premi</b>: ningú no arriba al {{ st.need|int }} % (al primer li falten {{ fmt(st.gap) }} punts)
+    i els {{ st.domestic }} escons es reparteixen en proporció.{% endif %} Les coalicions són les d'avui, com a la
+    simulació del <a href="https://cise.luiss.it/2026/07/23/la-nuova-legge-elettorale-garantisce-davvero-stabilita-analisi-e-simulazioni-della-riforma-approvata-alla-camera/">CISE (Luiss)</a>:
+    el centredreta, els partits del Govern Meloni; el centreesquerra, PD, M5S i AVS. Les candidatures es
+    tancaran abans de les eleccions, i qualsevol aliança nova (Futuro Nazionale, Italia Viva, +Europa...) ho
+    pot canviar tot. Els escons només són un ordre de magnitud: no es modelen el Senat ni el repartiment en
+    col·legis, ni els {{ st.abroad }} escons de l'estranger, ni el de la Vall d'Aosta, que s'escull a part. La majoria absoluta és de {{ d.majority }}.{% endif %}</p>
+  {% if st.regions %}{% set sr = st.regions %}
+  <details class="bydist"><summary>{{ 'Escaños por región' if es else 'Escons per regió' }}</summary>
+  <p class="fine">{% if es %}La ley reparte los escaños de cada partido entre las circunscripciones según
+    dónde ha sacado los votos. Aquí se hace región por región: el voto de cada región es la estimación del
+    mapa (la media de hoy sobre el resultado de 2022) y cada región tiene los escaños que tuvo en 2022.
+    Primero cada partido reparte sus escaños entre las regiones y después las regiones que tienen de más
+    los pasan a las que tienen de menos, como hace la ley.{% else %}La llei reparteix els escons de cada
+    partit entre les circumscripcions segons on ha tret els vots. Aquí es fa regió per regió: el vot de cada
+    regió és l'estimació del mapa (la mitjana d'avui sobre el resultat del 2022) i cada regió té els escons
+    que va tenir el 2022. Primer cada partit reparteix els seus escons entre les regions i després les
+    regions que en tenen de més els passen a les que en tenen de menys, com fa la llei.{% endif %}</p>
+  <div class="tablewrap"><table class="results">
+    <thead><tr><th>{{ 'Región' if es else 'Regió' }}</th><th class="n">{{ 'Escaños' if es else 'Escons' }}</th>{% for a in sr.cols %}<th class="n"><span class="sw" style="background:{{ a.color }}"></span>{{ a.name }}</th>{% endfor %}</tr></thead>
+    <tbody>{% for row in sr.rows %}<tr><td>{{ row.name }}</td><td class="n"><b>{{ row.seats }}</b></td>{% for a in sr.cols %}<td class="n">{{ row.got.get(a.code, 0) or '–' }}</td>{% endfor %}</tr>{% endfor %}</tbody>
+  </table></div>
+  <p class="fine">{{ 'Escaños de cada región: tablas del decreto de convocatoria de 2022, vía' if es else "Escons de cada regió: taules del decret de convocatòria del 2022, via" }}
+    <a href="https://it.wikipedia.org/wiki/Elezioni_politiche_in_Italia_del_2022">Wikipedia</a> (CC BY-SA 4.0).</p>
+  </details>{% endif %}
+  {% if st.senate %}{% set sn = st.senate %}
+  <h3 id="senat">{{ 'Senado: escaños orientativos' if es else 'Senat: escons orientatius' }}</h3>
+  {{ chamber('it-senato', sn.rows, d.iso, sn.majority, sn.total, lang, 'seats',
+             ('Escaños orientativos: ' if es else 'Escons orientatius: ') ~ 'Senato della Repubblica') }}
+  <div class="tablewrap"><table class="results">
+    <thead><tr><th>{{ 'Partido' if es else 'Partit' }}</th><th class="n">{{ 'Escaños' if es else 'Escons' }}</th></tr></thead>
+    <tbody>{% for r in sn.rows %}<tr{% if r.code in ('ESTERO', 'AOSTA') %} class="fine"{% endif %}><td><span class="sw" style="background:{{ r.color }}"></span>{{ r.name }}</td><td class="n">{{ r.seats }}</td></tr>{% endfor %}</tbody>
+  </table></div>
+  <p class="note">{% if es %}<b>Los escaños son solo un orden de magnitud.</b> El Senado se vota con la misma
+    ley, los mismos umbrales y las mismas coaliciones, pero la Constitución (art. 57) manda elegirlo por regiones:
+    cada región reparte sus escaños según el voto de la región. Aquí el voto de cada región es la estimación del
+    mapa y cada región tiene los escaños de 2022. Hay {{ sn.total }} senadores electivos ({{ sn.abroad }} del extranjero
+    y {{ sn.aosta }} del Valle de Aosta, que no se modelan) y, además, los senadores vitalicios. La mayoría absoluta de los
+    electivos es de {{ sn.majority }}. {% if sn.premium %}Con esta media habría premio: {{ sn.bonus }} escaños, sacados aquí de las
+    regiones en proporción (la ley no se modela al detalle), con un máximo de {{ sn.cap }}.{% else %}Con esta media no
+    habría premio ({{ sn.bonus }} escaños con el {{ st.need|int }} %, con un máximo de {{ sn.cap }}).{% endif %} Como el Senado se
+    reparte región por región, los partidos medianos pierden escaños en las regiones pequeñas.{% else %}<b>Els escons
+    només són un ordre de magnitud.</b> El Senat es vota amb la mateixa llei, els mateixos llindars i les mateixes
+    coalicions, però la Constitució (art. 57) mana triar-lo per regions: cada regió reparteix els seus escons segons el
+    vot de la regió. Aquí el vot de cada regió és l'estimació del mapa i cada regió té els escons del 2022. Hi ha
+    {{ sn.total }} senadors electius ({{ sn.abroad }} de l'estranger i {{ sn.aosta }} de la Vall d'Aosta, que no es modelen) i, a més,
+    els senadors vitalicis. La majoria absoluta dels electius és de {{ sn.majority }}. {% if sn.premium %}Amb aquesta mitjana hi
+    hauria premi: {{ sn.bonus }} escons, trets aquí de les regions en proporció (la llei no es modela al detall), amb un màxim
+    de {{ sn.cap }}.{% else %}Amb aquesta mitjana no hi hauria premi ({{ sn.bonus }} escons amb el {{ st.need|int }} %, amb un màxim de
+    {{ sn.cap }}).{% endif %} Com que el Senat es reparteix regió per regió, els partits mitjans perden escons a les regions
+    petites.{% endif %}</p>
+  <details class="bydist"><summary>{{ 'Senado: escaños por región' if es else 'Senat: escons per regió' }}</summary>
+  <div class="tablewrap"><table class="results">
+    <thead><tr><th>{{ 'Región' if es else 'Regió' }}</th><th class="n">{{ 'Escaños' if es else 'Escons' }}</th>{% for a in sn.cols %}<th class="n"><span class="sw" style="background:{{ a.color }}"></span>{{ a.name }}</th>{% endfor %}</tr></thead>
+    <tbody>{% for row in sn.regions %}<tr><td>{{ row.name }}</td><td class="n"><b>{{ row.seats }}</b></td>{% for a in sn.cols %}<td class="n">{{ row.got.get(a.code, 0) or '–' }}</td>{% endfor %}</tr>{% endfor %}
+    {% if sn.premium_seats %}<tr><td>{{ 'Premio (nacional)' if es else 'Premi (estatal)' }}</td><td class="n"><b>{{ sn.bonus }}</b></td>{% for a in sn.cols %}<td class="n">{{ (sn.premium_seats | selectattr('code', 'equalto', a.code) | map(attribute='n') | first) or '–' }}</td>{% endfor %}</tr>{% endif %}</tbody>
+  </table></div>
+  <p class="fine">{{ 'Escaños de cada región: tablas del decreto de convocatoria de 2022, vía' if es else "Escons de cada regió: taules del decret de convocatòria del 2022, via" }}
+    <a href="https://it.wikipedia.org/wiki/Elezioni_politiche_in_Italia_del_2022">Wikipedia</a> (CC BY-SA 4.0).</p>
+  </details>{% endif %}
 {% elif d.bydist %}
   {% set bd = d.bydist %}
   {% set thr = fmt((c.district_threshold if c.district_threshold is defined else c.threshold) * 100) %}

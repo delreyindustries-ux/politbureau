@@ -173,6 +173,225 @@ PRESIDENTIAL = {
 }
 
 
+# ---------------------------------------------------------------- Italia
+# Llei electoral del 2026 («Stabilicum», aprovada el 8/10/2026; substitueix el
+# Rosatellum): proporcional estatal amb premi de majoria. Cambra: 400 escons,
+# 8 de la circumscripcio Estero (no es modelen) i 392 a Italia. Llindars: 3 %
+# per llista i 10 % per coalicio; de cada coalicio compta, a mes de les llistes
+# del 3 %, la primera que queda per sota. Si la llista o coalicio guanyadora
+# arriba al 42 % (sobre la seva «cifra elettorale», sense els vots de les altres
+# llistes sota el llindar), s'emporta 70 escons de premi i els altres 322 es
+# reparteixen en proporcio; el guanyador no pot passar de 220. Sense el 42 %,
+# els 392 son proporcionals. Repartiment: quocient enter i restes mes grans
+# (Hare), primer entre coalicions i llistes soles i despres dins de cada
+# coalicio. Fonts: askanews 08/10/2026; CISE (Luiss) 23/07/2026.
+
+
+def _hare(votes: dict, seats: int) -> dict:
+    out = {k: 0 for k in votes}
+    total = sum(v for v in votes.values() if v > 0)
+    if seats <= 0 or total <= 0:
+        return out
+    quota = total / seats
+    for k, v in votes.items():
+        out[k] = int(v // quota) if v > 0 else 0
+    left = seats - sum(out.values())
+    for k in sorted(votes, key=lambda k: -(votes[k] / quota - out[k]))[:max(left, 0)]:
+        out[k] += 1
+    return out
+
+
+def stabilicum(shares: dict, chamber: dict, info: dict | None = None) -> dict:
+    """{partit: escons} amb la llei italiana del 2026. `info` (opcional) rep el
+    detall per a la pagina: coalicions, % que compta per al premi i si hi ha premi."""
+    prem = chamber.get("premium") or {}
+    abroad = int(chamber.get("abroad", 0))
+    aosta = int(chamber.get("aosta", 0))
+    domestic = int(chamber["seats"]) - abroad - aosta
+    bonus, need, cap = int(prem.get("seats", 70)), float(prem.get("threshold", 42)), int(prem.get("cap", 220))
+    shares = {p: v for p, v in shares.items() if p != "OTHER" and v and v > 0}
+    blocks, rows = _blocks(shares, chamber)
+    if not blocks:
+        return {}
+    return _stab_alloc(shares, blocks, rows, chamber, info, domestic, abroad, aosta,
+                       bonus, need, cap)
+
+
+def _blocks(shares: dict, chamber: dict):
+    """Coalicions i llistes que passen els llindars estatals de la llei del 2026:
+    ({bloc: {llista: %}}, files de coalicio per a la pagina)."""
+    thr = float(chamber.get("threshold", 0.03)) * 100
+    cthr = float(chamber.get("coalition_threshold", 0.10)) * 100
+    blocks, rows, inside = {}, [], set()
+    for c in chamber.get("coalitions") or []:
+        members = {p: shares[p] for p in c["parties"] if p in shares}
+        inside |= set(members)
+        if not members:
+            continue
+        above = {p: v for p, v in members.items() if v >= thr}
+        below = sorted((p for p in members if members[p] < thr), key=lambda p: -members[p])
+        lists = dict(above)
+        if below:
+            lists[below[0]] = members[below[0]]
+        total = sum(members.values())
+        ok = total >= cthr and bool(above)
+        rows.append({"id": c["id"], "name_es": c.get("name_es", c["id"]), "name_ca": c.get("name_ca", c["id"]),
+                     "parties": list(members), "votes": round(total, 2),
+                     "cifra": round(sum(lists.values()), 2) if ok else None, "ok": ok})
+        if ok:
+            blocks[c["id"]] = lists
+        else:
+            # Coalicio sota el 10 %: les llistes del 3 % hi van soles.
+            for p, v in above.items():
+                blocks[p] = {p: v}
+    for p, v in shares.items():
+        if p not in inside and v >= thr:
+            blocks[p] = {p: v}
+    return blocks, rows
+
+
+def _stab_alloc(shares, blocks, rows, chamber, info, domestic, abroad, aosta, bonus, need, cap):
+    cifra = {b: sum(l.values()) for b, l in blocks.items()}
+    winner = max(cifra, key=cifra.get)
+    premium = cifra[winner] >= need
+    capped = False
+    if premium:
+        got = _hare(cifra, domestic - bonus)
+        got[winner] += bonus
+        if got[winner] > cap:
+            capped = True
+            rest = _hare({b: v for b, v in cifra.items() if b != winner}, domestic - cap)
+            got = {**rest, winner: cap}
+    else:
+        got = _hare(cifra, domestic)
+    seats = {}
+    for b, lists in blocks.items():
+        for p, n in _hare(lists, got.get(b, 0)).items():
+            if n:
+                seats[p] = seats.get(p, 0) + n
+    if abroad:
+        seats["ESTERO"] = abroad
+    if aosta:
+        seats["AOSTA"] = aosta
+    if info is not None:
+        info.update({"coalitions": rows, "winner": winner, "winner_cifra": round(cifra[winner], 2),
+                     "winner_is_coalition": winner in {r["id"] for r in rows},
+                     "premium": premium, "capped": capped, "need": need, "bonus": bonus, "cap": cap,
+                     "abroad": abroad, "domestic": domestic, "aosta": aosta,
+                     "gap": round(need - max([r["cifra"] or 0 for r in rows] + [0]), 2)})
+    return seats
+
+def stabilicum_senate(shares: dict, votes: dict, chamber: dict, senate: dict,
+                      info: dict | None = None) -> dict:
+    """Senat amb la llei del 2026. Els llindars i les coalicions son els de la
+    Camera (estatals); el repartiment es fa regio per regio (art. 57 de la
+    Constitucio): a cada regio, entre coalicions i llistes amb quocient i restes
+    mes grans, i despres dins de cada coalicio. Si la guanyadora arriba al 42 %,
+    35 escons de premi: aqui es treuen de les regions en proporcio als seus
+    escons (la manera exacta no es modela) i el guanyador no passa de 113.
+    `votes`: {regio: {partit: vots}}. Torna {partit: escons} i, a `info`, el
+    detall per regio."""
+    prem = senate.get("premium") or {}
+    bonus, cap = int(prem.get("seats", 35)), int(prem.get("cap", 113))
+    need = float((chamber.get("premium") or {}).get("threshold", 42))
+    shares = {p: v for p, v in shares.items() if p != "OTHER" and v and v > 0}
+    blocks, rows = _blocks(shares, chamber)
+    want = {r: int(n) for r, n in (senate.get("region_seats") or {}).items() if r in votes}
+    if not blocks or not want:
+        return {}
+    cifra = {b: sum(l.values()) for b, l in blocks.items()}
+    winner = max(cifra, key=cifra.get)
+    premium = cifra[winner] >= need
+    if premium:
+        want = _hare(want, sum(want.values()) - bonus)
+    detail, seats = {}, {}
+    for r, n in want.items():
+        v = votes[r]
+        bv = {b: sum(v.get(p, 0) for p in lists) for b, lists in blocks.items()}
+        got = {}
+        for b, k in _hare(bv, n).items():
+            for p, m in _hare({p: v.get(p, 0) for p in blocks[b]}, k).items():
+                if m:
+                    got[p] = got.get(p, 0) + m
+                    seats[p] = seats.get(p, 0) + m
+        detail[r] = got
+    extra_win = {}
+    if premium:
+        extra_win = {p: m for p, m in _hare(blocks[winner], bonus).items() if m}
+        for p, m in extra_win.items():
+            seats[p] = seats.get(p, 0) + m
+        over = sum(seats.get(p, 0) for p in blocks[winner]) - cap
+        if over > 0:
+            # Sostre: el que passa de 113 va a la resta, en proporcio al vot estatal.
+            mine = {p: seats.get(p, 0) for p in blocks[winner]}
+            keep = _hare(mine, cap)
+            for p in mine:
+                seats[p] = keep[p]
+            others = {b: c for b, c in cifra.items() if b != winner}
+            for b, k in _hare(others, over).items():
+                for p, m in _hare(blocks[b], k).items():
+                    seats[p] = seats.get(p, 0) + m
+    seats = {p: n for p, n in seats.items() if n}
+    if senate.get("abroad"):
+        seats["ESTERO"] = int(senate["abroad"])
+    if senate.get("aosta"):
+        seats["AOSTA"] = int(senate["aosta"])
+    if info is not None:
+        info.update({"regions": detail, "region_seats": want, "premium": premium,
+                     "bonus": bonus, "cap": cap, "premium_seats": extra_win,
+                     "abroad": int(senate.get("abroad", 0)), "aosta": int(senate.get("aosta", 0))})
+    return seats
+
+
+def by_region(seats: dict, votes: dict, region_seats: dict) -> dict:
+    """Reparteix els escons estatals de cada partit entre les regions.
+
+    `seats`: {partit: escons a tot Italia}; `votes`: {regio: {partit: vots}};
+    `region_seats`: {regio: escons que li toquen}. Com fa la llei (art. 83 del
+    DPR 361/1957), primer cada partit reparteix els seus escons entre les regions
+    amb el quocient i les restes mes grans; despres, les regions que en tenen de
+    mes els passen a les que en tenen de menys, movent cada cop l'esco del partit
+    que hi perd menys. Torna {regio: {partit: escons}}."""
+    regions = [r for r in region_seats if r in votes]
+    want = {r: int(region_seats[r]) for r in regions}
+    if sum(want.values()) != sum(seats.values()):
+        return {}
+    x = {r: {} for r in regions}
+    ideal = {r: {} for r in regions}
+    for p, n in seats.items():
+        tot = sum(votes[r].get(p, 0) for r in regions)
+        if n <= 0 or tot <= 0:
+            continue
+        q = tot / n
+        for r in regions:
+            ideal[r][p] = votes[r].get(p, 0) / q
+        got = _hare({r: votes[r].get(p, 0) for r in regions}, n)
+        for r, k in got.items():
+            if k:
+                x[r][p] = k
+    for _ in range(1000):
+        have = {r: sum(x[r].values()) for r in regions}
+        over = [r for r in regions if have[r] > want[r]]
+        under = [r for r in regions if have[r] < want[r]]
+        if not over or not under:
+            break
+        best = None
+        for ro in over:
+            for p, k in x[ro].items():
+                if k <= 0:
+                    continue
+                for ru in under:
+                    gain = (ideal[ru].get(p, 0) - x[ru].get(p, 0)) - (ideal[ro].get(p, 0) - k)
+                    if best is None or gain > best[0]:
+                        best = (gain, p, ro, ru)
+        if best is None:
+            break
+        _, p, ro, ru = best
+        x[ro][p] -= 1
+        x[ru][p] = x[ru].get(p, 0) + 1
+    return {r: {p: k for p, k in x[r].items() if k} for r in regions}
+
+
 def presidential(country: str, avg: list[dict]) -> dict | None:
     """Que passaria amb la mitjana: guanyador a la primera volta o segona volta.
 
