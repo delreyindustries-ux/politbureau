@@ -343,6 +343,18 @@ elections:
     # Els de l'estimacio surten de les enquestes (el mes preguntat de cada linia
     # als ultims 90 dies); els del 2022, del fitxer oficial de resultats.
     display: candidates
+    # Acord de coalicio LFI - Les Ecologistes (anunciat el 30/11/2026): Marine
+    # Tondelier es retira a favor de Melenchon. Esborrany pendent del vot de la
+    # militancia ecologista (10-13/12/2026). Hipotesi (decisio editorial,
+    # 06/12/2026): TOT el vot de Tondelier va a Melenchon, sumat dins de cada
+    # enquesta. Es el sostre: cap enquesta no mesura aquest traspas. Revisar
+    # quan es conegui el resultat del vot i quan les enquestes la treguin.
+    merge: {EELV: LFI}
+    notice:
+      ca: "<b>Hipòtesi: el vot de Marine Tondelier sumat al de Jean-Luc Mélenchon.</b> Les Écologistes i La France insoumise han anunciat un acord de coalició (30/11/2026) pel qual Tondelier es retiraria a favor de Mélenchon. És un esborrany que la militància ecologista vota del 10 al 13 de desembre, i les enquestes encara pregunten per tots dos. Aquí, a cada enquesta, el percentatge de Tondelier se suma al de Mélenchon: és el màxim que podria treure'n, no una mesura."
+      es: "<b>Hipótesis: el voto de Marine Tondelier sumado al de Jean-Luc Mélenchon.</b> Les Écologistes y La France insoumise han anunciado un acuerdo de coalición (30/11/2026) por el que Tondelier se retiraría a favor de Mélenchon. Es un borrador que la militancia ecologista vota del 10 al 13 de diciembre, y las encuestas todavía preguntan por los dos. Aquí, en cada encuesta, el porcentaje de Tondelier se suma al de Mélenchon: es lo máximo que podría sacar de ello, no una medida."
+    # Segona volta: els duels de la mateixa pagina (duels.py, 06/12/2026).
+    second_round: true
     pub: {es: francia, ca: franca, name_es: Francia, name_ca: França}
     # Intencio de vot per departament (03/11/2026): swing proporcional de la
     # mitjana d'avui sobre la primera volta del 2022 (web/fr/, geo/france.py).

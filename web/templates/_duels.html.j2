@@ -1,0 +1,46 @@
+{# Segona volta de les presidencials: duels de les enquestes (duels.py, 06/12/2026). #}
+{% set du = d.duels %}
+{% if du %}
+{% set es = lang == 'es' %}
+  <section class="duels">
+    <h2 id="segona-volta">{{ 'Segunda vuelta' if es else 'Segona volta' }}</h2>
+{% set lk = du.likely %}
+{% if lk %}
+    <p>{% if es %}Con la media de la primera vuelta pasarían <b>{{ lk.a.name }} y {{ lk.b.name }}</b>. En las
+      encuestas de ese duelo, <b>{{ (lk.a if lk.a.share > lk.b.share else lk.b).name }}</b> ganaría con el
+      {{ fmt([lk.a.share, lk.b.share] | max) }} % ({{ lk.n }} encuestas de los últimos 90 días; la última, del {{ fdate(lk.last) }}).
+      {% else %}Amb la mitjana de la primera volta hi passarien <b>{{ lk.a.name }} i {{ lk.b.name }}</b>. A les
+      enquestes d'aquest duel, <b>{{ (lk.a if lk.a.share > lk.b.share else lk.b).name }}</b> guanyaria amb el
+      {{ fmt([lk.a.share, lk.b.share] | max) }} % ({{ lk.n }} enquestes dels últims 90 dies; l'última, del {{ fdate(lk.last) }}).{% endif %}</p>
+{% endif %}
+    <div class="tablewrap">
+    <table class="results duel">
+      <thead><tr>
+        <th>{{ 'Duelo' if es else 'Duel' }}</th>
+        <th aria-hidden="true"></th>
+        <th class="n">{{ 'Encuestas' if es else 'Enquestes' }}</th>
+        <th class="n">{{ 'Última' if es else 'Última' }}</th>
+      </tr></thead>
+      <tbody>
+      {% for x in du.all %}
+      <tr{% if lk and x.duel == lk.duel %} class="lead"{% endif %}>
+        <td>{% if x.a.share >= x.b.share %}<b>{{ x.a.name }} {{ fmt(x.a.share) }} %</b> · {{ x.b.name }} {{ fmt(x.b.share) }} %{% else %}{{ x.a.name }} {{ fmt(x.a.share) }} % · <b>{{ x.b.name }} {{ fmt(x.b.share) }} %</b>{% endif %}{% if lk and x.duel == lk.duel %} <span class="fine">{{ '(el más probable)' if es else '(el més probable)' }}</span>{% endif %}</td>
+        <td class="barcell" aria-hidden="true"><span class="duelbar"><span style="width:{{ '%.1f'|format(x.a.share) }}%;background:{{ (x.a.color or '#9aa0a6') | vis }}"></span><span style="width:{{ '%.1f'|format(x.b.share) }}%;background:{{ (x.b.color or '#9aa0a6') | vis }}"></span></span></td>
+        <td class="n">{{ x.n }}</td>
+        <td class="n">{{ fdate(x.last) }}</td>
+      </tr>
+      {% endfor %}
+      </tbody>
+    </table>
+    </div>
+    <p class="fine">{% if es %}Cada duelo es una pregunta distinta de las encuestas («¿y si la segunda vuelta
+      fuera entre X e Y?»), con su propia media: misma fórmula que la primera vuelta, últimos 90 días. Los
+      porcentajes son sobre los dos candidatos, sin abstención ni voto en blanco. Las encuestas de segunda
+      vuelta ya preguntan por cada candidato tal cual: la hipótesis sobre Tondelier de la primera vuelta no
+      las cambia. Fuente: Wikipedia (CC BY-SA 4.0).{% else %}Cada duel és una pregunta diferent de les
+      enquestes («i si la segona volta fos entre X i Y?»), amb la seva pròpia mitjana: la mateixa fórmula que
+      la primera volta, últims 90 dies. Els percentatges són sobre els dos candidats, sense abstenció ni vot
+      en blanc. Les enquestes de segona volta ja pregunten per cada candidat tal com és: la hipòtesi sobre
+      Tondelier de la primera volta no les canvia. Font: Wikipedia (CC BY-SA 4.0).{% endif %}</p>
+  </section>
+{% endif %}

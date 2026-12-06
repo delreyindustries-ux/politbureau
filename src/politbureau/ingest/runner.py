@@ -201,6 +201,17 @@ def run(conn, only=None):
             unmapped.update(unk)
             summary.append((eid, election["page"], n))
 
+        # Segona volta de les presidencials (`second_round`, 06/12/2026): els duels
+        # de la mateixa pagina (duels.py). Una fallada no atura la resta.
+        if election.get("second_round"):
+            from .. import duels
+            try:
+                n7 = duels.ingest(conn, session, election)
+            except Exception as exc:                  # noqa: BLE001
+                n7 = 0
+                print(f"   AVIS {eid} segona volta: {type(exc).__name__}: {exc}", flush=True)
+            summary.append((eid, f"{election['page']} (segona volta)", n7))
+
         # Properes eleccions (`next_page`, 1/12/2026): la pagina de Wikipedia de
         # les enquestes de la propera eleccio. Mentre sigui una redireccio a
         # `page` (passa just despres d'unes eleccions) no es llegeix, per no

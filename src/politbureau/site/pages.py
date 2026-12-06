@@ -536,6 +536,8 @@ METHOD_LOG = [
      "Previsió: l'error de cada partit ja no és una hipòtesi (0,59 × √%, mesurat amb l'error de les mitjanes a l'última elecció de 26 països); s'hi afegeix un error comú per comunitat autònoma (0,50) i el provincial baixa a 0,27, mesurats amb 2016-2023; els partits regionals fan servir el seu % al seu territori; i cada simulació sorteja la participació. Escenaris de participació: probabilitat de votar logística calibrada amb el vot declarat del 2023, factors per comunitat i interval per remostreig."),
     ("2026-11-21", "Perfiles de votantes: para cada colectivo, sus temas, cuánto se mueve su voto y qué partidos compiten por él; para cada partido, los votantes a su alcance (segunda opción o indecisos que lo sienten cercano) y de qué hablan. Microdatos del CIS.",
      "Perfils de votants: per a cada col·lectiu, els seus temes, quant es mou el seu vot i quins partits s'hi disputen; per a cada partit, els votants a l'abast (segona opció o indecisos que el senten proper) i de què parlen. Microdades del CIS."),
+    ("2026-12-06", "Francia: segunda vuelta de las presidenciales, con la media de cada duelo que preguntan las encuestas (misma fórmula que la primera vuelta, últimos 90 días) y el duelo de los dos primeros destacado. Primera vuelta: hipótesis del acuerdo de coalición entre Les Écologistes y La France insoumise (30/11/2026, pendiente del voto de la militancia ecologista del 10 al 13 de diciembre): en cada encuesta, el porcentaje de Marine Tondelier se suma al de Jean-Luc Mélenchon. Es el máximo que podría sacar de ello, no una medida, y la página lo avisa.",
+     "França: segona volta de les presidencials, amb la mitjana de cada duel que pregunten les enquestes (la mateixa fórmula que la primera volta, últims 90 dies) i el duel dels dos primers destacat. Primera volta: hipòtesi de l'acord de coalició entre Les Écologistes i La France insoumise (30/11/2026, pendent del vot de la militància ecologista del 10 al 13 de desembre): a cada enquesta, el percentatge de Marine Tondelier se suma al de Jean-Luc Mélenchon. És el màxim que en podria treure, no una mesura, i la pàgina ho avisa."),
     ("2026-12-06", "Primera encuesta posterior al 29N (EM-Analytics, del 30 de noviembre al 4 de diciembre): desde ahora la estimación de cada territorio parte del resultado real del 29N en ese lugar y le aplica el cambio entre la media de encuestas y el resultado estatal del 29N, no el cambio respecto al 23J. Corrección: la proyección territorial y los escaños usaban todas las encuestas, también las de antes del 29N, aunque la media publicada ya solo contaba las posteriores; ahora usan las mismas. La tabla de mesas sigue siendo la del 29N.",
      "Primera enquesta posterior al 29N (EM-Analytics, del 30 de novembre al 4 de desembre): des d'ara l'estimació de cada territori parteix del resultat real del 29N en aquell lloc i hi aplica el canvi entre la mitjana d'enquestes i el resultat estatal del 29N, no el canvi respecte del 23J. Correcció: la projecció territorial i els escons feien servir totes les enquestes, també les d'abans del 29N, tot i que la mitjana publicada ja només comptava les posteriors; ara fan servir les mateixes. La taula de meses continua sent la del 29N."),
     ("2026-12-06", "Resultado del 29N territorio a territorio: el mapa, las fichas de cada municipio, provincia y comunidad y la tabla de mesas usan el recuento provisional del Ministerio del Interior municipio a municipio (100 % escrutado), tal como lo republica votomunicipal.es (CC BY 4.0), en lugar de repartir el cambio estatal sobre el voto de 2023. Las mesas, que el Ministerio todavía no ha publicado, reciben el cambio real de su municipio. Municipales de 2027: cada candidatura se mueve como su partido en su provincia (y no en toda España) entre el 23J y el 29N; en Andalucía, Adelante Andalucía cuenta dentro del espacio de Sumar. Mapa: nueva capa de cambio (cuánto sube o baja un partido entre el resultado real y el 29N o la estimación), bloques (izquierda estatal, nacionalistas y regionalistas, derecha estatal y, en las municipales, listas locales) en el panel lateral de las tres elecciones y escaños de cada parlamento autonómico, el de la última elección y el de la media de encuestas.",
@@ -1570,6 +1572,11 @@ def abroad_data(conn, eid):
             # Regla de cada pais per guanyar a la primera volta (systems.py).
             "pres": (_pres(country, national) if election.get("display") == "candidates"
                      and election.get("group") != "sub" else None),
+            # Segona volta (duels.py, 06/12/2026): la mitjana de cada duel i el dels
+            # dos primers de la primera volta.
+            "duels": _duels(conn, eid, election, national, colors),
+            # Avis d'hipotesi de l'eleccio (`notice` a sources.yaml, 06/12/2026).
+            "notice": election.get("notice"),
             # Com va encertar la mitjana a l'ultima eleccio (pla de ruta, 14/11/2026).
             "lasterror": (None if election.get("group") == "sub"
                           else _lasterror(eid, country, national, names, colors)),
@@ -1584,6 +1591,20 @@ def abroad_data(conn, eid):
                         else _history_world(country)),
             "wiki": (f"https://{election.get('lang', 'en')}.wikipedia.org/wiki/"
                      + election["page"].replace(" ", "_"))}
+
+
+def _duels(conn, eid, election, national, colors):
+    """{"all": [...], "likely": {...} o None} de la segona volta, o None."""
+    if not election.get("second_round"):
+        return None
+    from .. import duels
+    # Els colors de la taula de primera volta, perque cada candidat es vegi igual a
+    # les dues; "OTHER" (Lisnard, sense partit) en gris.
+    avg_colors = {a["code"]: a["color"] for a in (national or {}).get("avg") or [] if a.get("code") != "OTHER"}
+    got = duels.averages(conn, eid, colors=avg_colors)
+    if not got:
+        return None
+    return {"all": got, "likely": duels.likely(got, (national or {}).get("avg") or [])}
 
 
 _SEAT_PALETTE = ["#6D8BA8", "#B9855B", "#8E7CA8", "#5E9E8E", "#A8686D", "#9A9A55", "#5F7F5F", "#A07898"]

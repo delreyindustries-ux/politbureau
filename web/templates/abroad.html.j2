@@ -23,6 +23,9 @@
     {{ 'generals' if d.general else 'legislatives' }}. La mitjana de totes les enquestes publicades,
     partit a partit.{% endif %}</p>
 {% endif %}
+{% if d.notice %}
+  <p class="warn">{{ d.notice[lang] | safe }}</p>
+{% endif %}
 {% if not d.national %}
   <p class="note">{% if es %}<b>No hay media nacional.</b> En {{ name }} los partidos solo se presentan
     en una de las regiones, y las encuestas se hacen región por región. Las tres medias están más
@@ -84,6 +87,7 @@
   <h3>{{ 'Cómo ha cambiado en el último año' if es else "Com ha canviat l'últim any" }}</h3>
   {{ trendchart(d.trend, lang, fdate, root) }}{% endif %}
 {% include "_pres.html.j2" %}
+{% include "_duels.html.j2" %}
 {% if d.sysnote %}
   <p class="note"><b>{{ 'Cómo se vota.' if es else 'Com es vota.' }}</b> {{ d.sysnote.note_es if es else d.sysnote.note_ca }}</p>
 {% endif %}

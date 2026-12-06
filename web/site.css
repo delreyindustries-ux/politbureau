@@ -902,3 +902,8 @@ figure.fchart rect.maj{fill:var(--ink)}
 
 /* Partit darrere de les sigles municipals (06/12/2026) */
 .results .brand { color: var(--dim); font-size: .88em; white-space: nowrap; }
+
+/* Segona volta (duels, 06/12/2026) */
+.duelbar { display: flex; width: 100%; min-width: 120px; height: 10px; border-radius: 2px; overflow: hidden; }
+.duelbar span { display: block; height: 100%; }
+table.duel tr.lead td { background: rgba(0, 0, 0, .035); }
