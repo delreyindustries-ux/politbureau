@@ -43,6 +43,7 @@ PAGES = {
     "media": {"es": "para-medios", "ca": "per-a-mitjans"},
     "guide": {"es": "como-se-vota", "ca": "com-es-vota"},
     "accuracy": {"es": "acierto-29n", "ca": "encert-29n"},
+    "municipals": {"es": "municipales-2027", "ca": "municipals-2027"},
     "legal":   {"es": "aviso-legal", "ca": "avis-legal"},
     "privacy": {"es": "privacidad", "ca": "privadesa"},
     "cookies": {"es": "cookies", "ca": "galetes"},
@@ -151,11 +152,13 @@ T = {
     "mesa_first": {"es": "1.ª fuerza", "ca": "1a força"},
     "mesas_lede": {
         "es": "Censo, participación de 2023 y estimación de voto para el 29N de cada mesa. "
-              "La estimación aplica a cada mesa el mismo cambio que el modelo prevé para "
-              "todo el municipio, a partir de su resultado del 23J.",
+              "La estimación aplica a cada mesa el cambio que tuvo cada partido en todo el "
+              "municipio entre el 23J y el 29N (resultado real), a partir de su resultado del 23J: "
+              "el Ministerio aún no ha publicado el 29N mesa a mesa.",
         "ca": "Cens, participació del 2023 i estimació de vot per al 29N de cada mesa. "
-              "L'estimació aplica a cada mesa el mateix canvi que el model preveu per a "
-              "tot el municipi, a partir del seu resultat del 23J."},
+              "L'estimació aplica a cada mesa el canvi que va tenir cada partit a tot el "
+              "municipi entre el 23J i el 29N (resultat real), a partir del seu resultat del 23J: "
+              "el Ministeri encara no ha publicat el 29N mesa per mesa."},
     "mesas_note": {
         "es": "* Estimado: el INE publica el censo del 29N por municipio, no por mesa. Es el "
               "censo de cada mesa en 2023 multiplicado por el crecimiento de los residentes del "
@@ -337,6 +340,32 @@ T = {
               "xifra aplica el resultat estatal provisional del 29N al vot real del 2023 "
               "d'aquest lloc: pot ser lluny del que s'hi va votar.",
     },
+    # 06/12/2026: resultat real del 29N per municipi (vm29n.py).
+    "estimate_warning_29n": {
+        "es": "<b>Esto es una estimación, no un resultado.</b> Nadie encuesta este lugar. La cifra "
+              "parte del resultado real del 29N aquí (recuento provisional del Ministerio del Interior, "
+              "vía <a href=\"https://votomunicipal.es/datos-abiertos/\" rel=\"noopener\" target=\"_blank\">votomunicipal.es</a>, "
+              "CC BY 4.0) y le aplica el cambio que marcan las encuestas nacionales hechas después.",
+        "ca": "<b>Això és una estimació, no un resultat.</b> Ningú no enquesta aquest lloc. La xifra "
+              "parteix del resultat real del 29N aquí (recompte provisional del Ministeri de l'Interior, "
+              "via <a href=\"https://votomunicipal.es/datos-abiertos/\" rel=\"noopener\" target=\"_blank\">votomunicipal.es</a>, "
+              "CC BY 4.0) i hi aplica el canvi que marquen les enquestes estatals fetes després.",
+    },
+    "result_29n_note": {
+        "es": "<b>La columna «29N» es el resultado real</b> de las generales del 29 de noviembre "
+              "en este lugar: el recuento provisional del Ministerio del Interior (100 % escrutado), "
+              "municipio a municipio, tal como lo republica "
+              "<a href=\"https://votomunicipal.es/datos-abiertos/\" rel=\"noopener\" target=\"_blank\">votomunicipal.es</a> "
+              "(CC BY 4.0). Los ficheros oficiales del escrutinio general todavía no están publicados; "
+              "si cambian, se actualizará.",
+        "ca": "<b>La columna «29N» és el resultat real</b> de les generals del 29 de novembre en "
+              "aquest lloc: el recompte provisional del Ministeri de l'Interior (100 % escrutat), "
+              "municipi per municipi, tal com el republica "
+              "<a href=\"https://votomunicipal.es/datos-abiertos/\" rel=\"noopener\" target=\"_blank\">votomunicipal.es</a> "
+              "(CC BY 4.0). Els fitxers oficials de l'escrutini general encara no són publicats; "
+              "si canvien, s'actualitzarà.",
+    },
+    "col_29n": {"es": "29N", "ca": "29N"},
     "deputies_warning_2026": {
         "es": "Los nombres son reales, pero los escaños son una estimación: si un partido "
               "saca un escaño más o menos, entra o se queda fuera el siguiente de la lista. "

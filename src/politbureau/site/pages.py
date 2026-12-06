@@ -223,6 +223,12 @@ def legal_pages(env, cfg):
             write(DIST / canonical.strip("/") / "index.html", html)
 
 
+def _switcher(tab, lang):
+    """Selector Generals · Municipals · Autonomiques de dalt de les pestanyes (05/12/2026)."""
+    from . import tipus
+    return tipus.switcher(tab, "general", lang)
+
+
 def participation_page(env, cfg, urls):
     """Participacio als 500 municipis de tradicio progressista (nit del 29N)."""
     from .. import participation
@@ -286,6 +292,7 @@ def participation_page(env, cfg, urls):
              f"Participació als {len(rows)} municipis amb més vot d'esquerres de les darreres "
              "generals, hora a hora el 29N i comparada amb el 2023."),
             rows=view, summary=summary, cut=cut, pct=fmt_pct, diff=fmt_diff,
+            sw=_switcher("participation", lang),
             live={**live, "stage_label": stage, "updated": upd,
                   "missing": sum(1 for r in rows if r["code"] not in munis) if munis else 0})
         write(DIST / canonical.strip("/") / "index.html", html)
@@ -317,7 +324,7 @@ def strongholds_page(env, cfg, urls):
              "2019 y 2023, con su porcentaje en cada elección." if lang == "es" else
              f"Els {len(rows)} municipis amb més vot a l'esquerra a les generals del 2016, "
              "2019 i 2023, amb el seu percentatge a cada elecció."),
-            rows=view, pct=fmt_pct, cut=min(r["left_avg"] for r in rows),
+            rows=view, pct=fmt_pct, cut=min(r["left_avg"] for r in rows), sw=_switcher("strongholds", lang),
             total_census=sum(int(r["census_2026"] or 0) for r in rows))
         write(DIST / canonical.strip("/") / "index.html", html)
     return len(rows)
@@ -529,6 +536,20 @@ METHOD_LOG = [
      "Previsió: l'error de cada partit ja no és una hipòtesi (0,59 × √%, mesurat amb l'error de les mitjanes a l'última elecció de 26 països); s'hi afegeix un error comú per comunitat autònoma (0,50) i el provincial baixa a 0,27, mesurats amb 2016-2023; els partits regionals fan servir el seu % al seu territori; i cada simulació sorteja la participació. Escenaris de participació: probabilitat de votar logística calibrada amb el vot declarat del 2023, factors per comunitat i interval per remostreig."),
     ("2026-11-21", "Perfiles de votantes: para cada colectivo, sus temas, cuánto se mueve su voto y qué partidos compiten por él; para cada partido, los votantes a su alcance (segunda opción o indecisos que lo sienten cercano) y de qué hablan. Microdatos del CIS.",
      "Perfils de votants: per a cada col·lectiu, els seus temes, quant es mou el seu vot i quins partits s'hi disputen; per a cada partit, els votants a l'abast (segona opció o indecisos que el senten proper) i de què parlen. Microdades del CIS."),
+    ("2026-12-06", "Primera encuesta posterior al 29N (EM-Analytics, del 30 de noviembre al 4 de diciembre): desde ahora la estimación de cada territorio parte del resultado real del 29N en ese lugar y le aplica el cambio entre la media de encuestas y el resultado estatal del 29N, no el cambio respecto al 23J. Corrección: la proyección territorial y los escaños usaban todas las encuestas, también las de antes del 29N, aunque la media publicada ya solo contaba las posteriores; ahora usan las mismas. La tabla de mesas sigue siendo la del 29N.",
+     "Primera enquesta posterior al 29N (EM-Analytics, del 30 de novembre al 4 de desembre): des d'ara l'estimació de cada territori parteix del resultat real del 29N en aquell lloc i hi aplica el canvi entre la mitjana d'enquestes i el resultat estatal del 29N, no el canvi respecte del 23J. Correcció: la projecció territorial i els escons feien servir totes les enquestes, també les d'abans del 29N, tot i que la mitjana publicada ja només comptava les posteriors; ara fan servir les mateixes. La taula de meses continua sent la del 29N."),
+    ("2026-12-06", "Resultado del 29N territorio a territorio: el mapa, las fichas de cada municipio, provincia y comunidad y la tabla de mesas usan el recuento provisional del Ministerio del Interior municipio a municipio (100 % escrutado), tal como lo republica votomunicipal.es (CC BY 4.0), en lugar de repartir el cambio estatal sobre el voto de 2023. Las mesas, que el Ministerio todavía no ha publicado, reciben el cambio real de su municipio. Municipales de 2027: cada candidatura se mueve como su partido en su provincia (y no en toda España) entre el 23J y el 29N; en Andalucía, Adelante Andalucía cuenta dentro del espacio de Sumar. Mapa: nueva capa de cambio (cuánto sube o baja un partido entre el resultado real y el 29N o la estimación), bloques (izquierda estatal, nacionalistas y regionalistas, derecha estatal y, en las municipales, listas locales) en el panel lateral de las tres elecciones y escaños de cada parlamento autonómico, el de la última elección y el de la media de encuestas.",
+     "Resultat del 29N territori per territori: el mapa, les fitxes de cada municipi, província i comunitat i la taula de meses fan servir el recompte provisional del Ministeri de l'Interior municipi per municipi (100 % escrutat), tal com el republica votomunicipal.es (CC BY 4.0), en lloc de repartir el canvi estatal sobre el vot del 2023. Les meses, que el Ministeri encara no ha publicat, reben el canvi real del seu municipi. Municipals del 2027: cada candidatura es mou com el seu partit a la seva província (i no a tot Espanya) entre el 23J i el 29N; a Andalusia, Adelante Andalucía compta dins de l'espai de Sumar. Mapa: nova capa de canvi (quant puja o baixa un partit entre el resultat real i el 29N o l'estimació), blocs (esquerra estatal, nacionalistes i regionalistes, dreta estatal i, a les municipals, llistes locals) al plafó lateral de les tres eleccions i escons de cada parlament autonòmic, el de la darrera elecció i el de la mitjana d'enquestes."),
+    ("2026-12-06", "Municipales de 2027: 119 candidaturas de los Comuns en Cataluña solo se llamaban por sus siglas («ECPM-C» en Mataró, «LHECP - C» en L'Hospitalet) y la estimación las trataba como listas locales, con el voto quieto. Ahora se reconocen por el nombre completo que publica el Ministerio del Interior («… en Comú Podem - Confluència») y se mueven como Sumar, igual que las demás candidaturas de su espacio. En la tabla de cada municipio, al lado de las siglas sale el partido cuando no se ve en ellas: «CM · Junts», «ECPM-C · Comuns», «Acord per guanyar · Compromís».",
+     "Municipals del 2027: 119 candidatures dels Comuns a Catalunya només es deien per les sigles («ECPM-C» a Mataró, «LHECP - C» a l'Hospitalet) i l'estimació les tractava com a llistes locals, amb el vot quiet. Ara es reconeixen pel nom complet que publica el Ministeri de l'Interior («… en Comú Podem - Confluència») i es mouen com Sumar, igual que la resta de candidatures del seu espai. A la taula de cada municipi, al costat de les sigles surt el partit quan no s'hi veu: «CM · Junts», «ECPM-C · Comuns», «Acord per guanyar · Compromís»."),
+    ("2026-12-05", "Mapa, feudos y participación para cada tipo de elección: un mismo selector arriba (generales, municipales, autonómicas) cambia las tres pestañas a la vez, y cambiar de pestaña conserva la elección. Municipales: el mapa pinta la candidatura más votada en 2023 en cada municipio (en los de listas abiertas, por concejales) y la estimación de 2027; los feudos son los 500 municipios con más voto a la izquierda en las municipales de 2023 donde se presentaron dos listas o más, con su participación de aquel día y la de las generales. Autonómicas: el mapa pinta, por provincia y por comunidad, la última elección de cada comunidad y la media de encuestas de hoy; los feudos son las circunscripciones de los parlamentos autonómicos ordenadas por voto a la izquierda; la participación, la de la última elección de cada comunidad comparada con la anterior y con las generales de 2023. Datos: Ministerio del Interior (municipales y generales de 2023) y Wikipedia (CC BY-SA 4.0) para las autonómicas.",
+     "Mapa, feus i participació per a cada tipus d'elecció: un mateix selector a dalt (generals, municipals, autonòmiques) canvia les tres pestanyes alhora, i canviar de pestanya conserva l'elecció. Municipals: el mapa pinta la candidatura més votada el 2023 a cada municipi (als de llistes obertes, pels regidors) i l'estimació del 2027; els feus són els 500 municipis amb més vot a l'esquerra a les municipals del 2023 on es van presentar dues llistes o més, amb la seva participació d'aquell dia i la de les generals. Autonòmiques: el mapa pinta, per província i per comunitat, la darrera elecció de cada comunitat i la mitjana d'enquestes d'avui; els feus són les circumscripcions dels parlaments autonòmics ordenades pel vot a l'esquerra; la participació, la de la darrera elecció de cada comunitat comparada amb l'anterior i amb les generals del 2023. Dades: Ministeri de l'Interior (municipals i generals del 2023) i Wikipedia (CC BY-SA 4.0) per a les autonòmiques."),
+    ("2026-12-05", "Europa: los escaños orientativos de Polonia, Portugal, Finlandia, Croacia, Suiza, Noruega, Islandia, Luxemburgo y Turquía se reparten circunscripción a circunscripción, como manda la ley de cada país, y no con la media nacional en una sola circunscripción. En cada circunscripción, el resultado de la última elección de cada partido se multiplica por lo que ha subido o bajado en la media. Umbral nacional en Polonia (5 %) y Turquía (7 %); umbral del 5 % en cada circunscripción en Croacia; Sainte-Laguë modificado en Noruega; escaños de compensación para los partidos que pasan el umbral nacional en Noruega (19, con el 4 %) e Islandia (9, con el 5 %). Con el resultado de la elección anterior, el cálculo reproduce los escaños de cada partido en Polonia, Noruega, Islandia, Luxemburgo, Finlandia y Croacia, falla por uno en Portugal y por hasta 3 en Turquía y Suiza (las alianzas de listas suizas no se modelan). En Turquía, Estambul, Ankara, Esmirna y Bursa van como una sola circunscripción cada una, y el Yeni Parti de Özgür Özel, escisión del CHP, se proyecta sobre el voto del CHP de 2023. Austria y Chequia siguen con el reparto nacional, porque su ley acaba repartiendo los restos en todo el país. Nuevo: escaños por circunscripción en cada uno de estos países. Datos: tablas por circunscripción de Wikipedia (CC BY-SA 4.0).",
+     "Europa: els escons orientatius de Polònia, Portugal, Finlàndia, Croàcia, Suïssa, Noruega, Islàndia, Luxemburg i Turquia es reparteixen circumscripció per circumscripció, com mana la llei de cada país, i no amb la mitjana estatal en una sola circumscripció. A cada circumscripció, el resultat de l'última elecció de cada partit es multiplica pel que ha pujat o baixat a la mitjana. Llindar estatal a Polònia (5 %) i Turquia (7 %); llindar del 5 % a cada circumscripció a Croàcia; Sainte-Laguë modificat a Noruega; escons d'anivellament per als partits que passen el llindar estatal a Noruega (19, amb el 4 %) i Islàndia (9, amb el 5 %). Amb el resultat de l'elecció anterior, el càlcul reprodueix els escons de cada partit a Polònia, Noruega, Islàndia, Luxemburg, Finlàndia i Croàcia, falla per un a Portugal i per fins a 3 a Turquia i Suïssa (les aliances de llistes suïsses no es modelen). A Turquia, Istanbul, Ankara, Esmirna i Bursa hi van com una sola circumscripció cadascuna, i el Yeni Parti d'Özgür Özel, escissió del CHP, es projecta sobre el vot del CHP del 2023. Àustria i Txèquia continuen amb el repartiment estatal, perquè la seva llei acaba repartint les restes a tot el país. Nou: escons per circumscripció a cadascun d'aquests països. Dades: taules per circumscripció de la Viquipèdia (CC BY-SA 4.0)."),
+    ("2026-12-04", "Alemania: los escaños orientativos del Bundestag se calculan con la ley electoral de 2023 y la sentencia del Tribunal Constitucional de julio de 2024: entran los partidos con el 5 % del segundo voto o con tres circunscripciones ganadas, y el SSW (minoría danesa) no tiene umbral; los 630 escaños se reparten con Sainte-Laguë entre partidos y después entre estados federados, y los ganadores de circunscripción que su partido no puede cubrir en su estado se quedan sin escaño. Nuevo: escaños por estado y las 299 circunscripciones, proyectadas con el primer voto de 2025 y el cambio de cada partido en la media. CDU y CSU se cuentan como un solo bloque. Con el resultado de 2025 el cálculo reproduce los escaños de cada partido.",
+     "Alemanya: els escons orientatius del Bundestag es calculen amb la llei electoral del 2023 i la sentència del Tribunal Constitucional del juliol del 2024: hi entren els partits amb el 5 % del segon vot o amb tres circumscripcions guanyades, i l'SSW (minoria danesa) no té llindar; els 630 escons es reparteixen amb Sainte-Laguë entre partits i després entre estats federats, i els guanyadors de circumscripció que el seu partit no pot cobrir al seu estat es queden sense escó. Nou: escons per estat i les 299 circumscripcions, projectades amb el primer vot del 2025 i el canvi de cada partit a la mitjana. CDU i CSU es compten com un sol bloc. Amb el resultat del 2025 el càlcul reprodueix els escons de cada partit."),
+    ("2026-12-03", "Municipales de 2027: estimación de concejales en los municipios con listas cerradas (más de 250 habitantes). Cada candidatura de 2023 se mueve como su partido entre las generales del 23J y las del 29N en toda España y los concejales de 2027 (padrón del INE y escala de la LOREG) se reparten con la ley d'Hondt y la barrera del 5 %. Las listas locales, Ciudadanos y la CUP se quedan como estaban. En Barcelona, Madrid, València y Zaragoza, que tienen encuestas propias, manda la media de encuestas (así se recoge, por ejemplo, que Xavier Trias no repite como candidato de Junts). Las tablas usan el nombre del partido y no el de la lista de 2023. Página nueva, tabla en cada ficha de municipio y datos en /api/v1/municipals-2027.json.",
+     "Municipals del 2027: estimació de regidors als municipis amb llistes tancades (més de 250 habitants). Cada candidatura del 2023 es mou com el seu partit entre les generals del 23J i les del 29N a tot Espanya i els regidors del 2027 (padró de l'INE i escala de la LOREG) es reparteixen amb la llei d'Hondt i la barrera del 5 %. Les llistes locals, Ciutadans i la CUP es queden com estaven. A Barcelona, Madrid, València i Saragossa, que tenen enquestes pròpies, mana la mitjana d'enquestes (així es recull, per exemple, que Xavier Trias no repeteix com a candidat de Junts). Les taules fan servir el nom del partit i no el de la llista del 2023. Pàgina nova, taula a cada fitxa de municipi i dades a /api/v1/municipals-2027.json."),
     ("2026-12-03", "Italia: los escaños orientativos se calculan con la ley electoral de 2026 (el «Stabilicum», aprobado el 8 de octubre), que sustituye al Rosatellum: reparto proporcional nacional con umbrales del 3 % por lista y del 10 % por coalición, premio de 70 escaños a quien llegue al 42 % y un máximo de 220. Las coaliciones son las de hoy, como en la simulación del CISE (Luiss): centroderecha (FdI, Lega, Forza Italia y Noi Moderati) y centroizquierda (PD, M5S y AVS). Con la media del 3 de diciembre nadie llega al 42 % y no hay premio. Nuevo: los escaños por región (cada región con los escaños que tuvo en 2022 y el voto estimado del mapa) y el Senado, que se reparte región por región como manda la Constitución, con un premio de 35 escaños y un máximo de 113. Los escaños del extranjero (8 y 4) y los del Valle de Aosta no se modelan.",
      "Itàlia: els escons orientatius es calculen amb la llei electoral del 2026 (l'«Stabilicum», aprovat el 8 d'octubre), que substitueix el Rosatellum: repartiment proporcional estatal amb llindars del 3 % per llista i del 10 % per coalició, premi de 70 escons a qui arribi al 42 % i un màxim de 220. Les coalicions són les d'avui, com a la simulació del CISE (Luiss): centredreta (FdI, Lega, Forza Italia i Noi Moderati) i centreesquerra (PD, M5S i AVS). Amb la mitjana del 3 de desembre ningú no arriba al 42 % i no hi ha premi. Nou: els escons per regió (cada regió amb els escons que va tenir el 2022 i el vot estimat del mapa) i el Senat, que es reparteix regió per regió com mana la Constitució, amb un premi de 35 escons i un màxim de 113. Els escons de l'estranger (8 i 4) i els de la Vall d'Aosta no es modelen."),
     ("2026-12-02", "Las encuestas del CIS dejan de contar 10 veces más: desde hoy todas las casas encuestadoras pesan igual en la media (decisión editorial). La comparación con el resultado del 29N no cambia: es la media tal como estaba antes de la veda.",
@@ -671,7 +692,8 @@ def map_page(env, cfg):
              "Mapa electoral interactiu d'Espanya: 8.131 municipis"),
             desc,
             map_heading=("Mapa electoral de España" if lang == "es"
-                         else "Mapa electoral d'Espanya"))
+                         else "Mapa electoral d'Espanya"),
+            kind="general", sw=_switcher("map", lang))
         write(DIST / canonical.strip("/") / "index.html", html)
 
 
@@ -1094,7 +1116,7 @@ def _average(conn, eid, scope_code, country, names, persons, colors, chamber=Non
     # Aixi la publicacio no ha de fer `build --country IT`, que baixaria cada
     # hora el resultat del 2022 municipi a municipi per a un mapa que la web no te.
     seats, margins, extra, fptp = {}, None, {}, None
-    extra_districts, project, stab, sim_project = None, None, None, None
+    extra_districts, project, stab, sim_project, bt = None, None, None, None, None
     if chamber and chamber.get("system") == "stabilicum" and not scope_code:
         # Italia, llei electoral del 2026: coalicions, premi del 42 % i sostre (systems.py).
         from .. import systems
@@ -1110,6 +1132,19 @@ def _average(conn, eid, scope_code, country, names, persons, colors, chamber=Non
             return systems.stabilicum(sim, chamber)
         for c in stab.get("coalitions", []):
             c["members"] = [parties.meta(p, country, eid) for p in c["parties"]]
+    elif chamber and chamber.get("system") == "bundestag" and not scope_code:
+        # Alemanya, llei electoral del 2023: estats federats i circumscripcions (systems.py).
+        from .. import systems
+        bt = {}
+        try:
+            seats = systems.bundestag({r["party"]: r["share"] for r in rows}, chamber, bt)
+        except (OSError, ValueError, KeyError):
+            seats, bt = {}, None
+        if seats.get("SSW"):
+            extra["SSW"] = ("SSW", "#003C8F")
+
+        def sim_project(sim, detail=None):
+            return systems.bundestag(sim, chamber)
     elif chamber and chamber.get("method") == "fptp" and not scope_code:
         # Majoritari uninominal (Regne Unit): circumscripcio per circumscripcio,
         # amb les mitjanes d'Escocia, Gal.les i Londres on n'hi ha (systems.py).
@@ -1133,8 +1168,12 @@ def _average(conn, eid, scope_code, country, names, persons, colors, chamber=Non
             detail = {}
             seats = {p: n for p, n in project(shares, detail).items() if n}
             margins = None
+            # Noruega i Islandia: els escons d'anivellament van a part (regional._level).
+            lev = detail.pop("__lev", None)
             extra_districts = {"n": project.n_districts, "base": project.base,
-                               "source": project.source, "detail": detail}
+                               "source": project.source, "detail": detail,
+                               "lev": lev, "n_lev": getattr(project, "levelling", 0),
+                               "eu": eid.startswith("eu-")}
         else:
             seats = {p: n for p, n in seatlib.apportion(
                 shares, chamber["seats"], method, chamber.get("threshold", 0.03),
@@ -1199,15 +1238,42 @@ def _average(conn, eid, scope_code, country, names, persons, colors, chamber=Non
         # Columnes de la taula per circumscripcio: tots els que hi treuen algun
         # esco (ASG a La Gomera, AHI a El Hierro), no nomes els sis primers.
         extra_districts["cols"] = [a for a in avg if any(
-            a["code"] in got for got in extra_districts["detail"].values())]
+            a["code"] in got for got in list(extra_districts["detail"].values())
+            + [extra_districts.get("lev") or {}])]
     return {"avg": avg, "stale": stale,
             "order": [next(a for a in avg if a["code"] == c) for c in order],
             "seat_extra": seat_extra, "seatrows": avg + seat_extra, "fptp": fptp,
             "forecast": fc, "bydist": extra_districts, "stab": stab,
+            "bt": _bt_page(bt, avg, chamber) if bt else None,
             "polls": polls, "seats": bool(seats),
             "seat_total": sum(seats.values()) if seats else 0,
             "chamber": chamber if seats else None, "margins": margins,
             "majority": ((chamber.get("total") or chamber["seats"]) // 2 + 1) if seats else 0}
+
+
+def _bt_page(bt, avg, chamber):
+    """Alemanya: el detall de systems.bundestag llest per a la plantilla."""
+    try:
+        geo = json.loads((WEB / "de" / "laender.json").read_text(encoding="utf-8"))["dep"]
+    except (OSError, ValueError, KeyError):
+        geo = {}
+    meta = {a["code"]: a for a in avg}
+    meta["SSW"] = {"code": "SSW", "name": "SSW", "color": "#003C8F"}
+    cols = [meta[p] for p in bt["inside"] if p in meta]
+    lands = [{"name": (geo.get(l) or {}).get("n", l), "seats": sum(g.values()), "got": g}
+             for l, g in sorted(bt["lands"].items(), key=lambda x: -sum(x[1].values()))]
+    parties_rows = [{**meta[p], "wins": bt["wins"].get(p, 0), "covered": bt["covered"].get(p, 0),
+                     "orphan": bt["wins"].get(p, 0) - bt["covered"].get(p, 0)}
+                    for p in sorted(bt["wins"], key=lambda p: -bt["wins"][p]) if p in meta]
+    orphan = [{**o, "pname": (meta.get(o["party"]) or {}).get("name", o["party"]),
+               "color": (meta.get(o["party"]) or {}).get("color", "#999"),
+               "lname": (geo.get(o["land"]) or {}).get("n", o["land"])} for o in bt["orphan"]]
+    out = [{**meta[p], "share": meta[p].get("share")} for p in meta
+           if p not in bt["inside"] and p != "OTHER" and meta[p].get("share")]
+    return {"cols": cols, "lands": lands, "wk": parties_rows, "orphan": orphan, "out": out,
+            "n_wk": bt["n_wk"], "threshold": bt["threshold"], "need": bt["need"],
+            "by_mandate": [meta[p]["name"] for p in bt["by_mandate"] if p in meta],
+            "seats": chamber["seats"]}
 
 
 def abroad_regions():

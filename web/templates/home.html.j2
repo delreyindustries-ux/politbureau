@@ -185,6 +185,7 @@
 {% if subs %}
 <section class="doc">
   <h2 id="subnacionals">{{ 'Elecciones autonómicas y municipales' if lang == 'es' else 'Eleccions autonòmiques i municipals' }}</h2>
+  {% if mun27 %}<p><a class="btn" href="{{ root }}{{ lang }}/{{ page('municipals') }}/">{{ 'Municipales 2027: estimación de concejales en los 8.131 municipios' if lang == 'es' else 'Municipals 2027: estimació de regidors als 8.131 municipis' }}</a></p>{% endif %}
   <div class="tablewrap">
   <table class="results part">
     <thead><tr>

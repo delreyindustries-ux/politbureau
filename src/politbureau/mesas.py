@@ -64,9 +64,50 @@ def project(conn) -> dict:
     """{id_mesa: {partit: %}} estimat per al 29N."""
     from . import build as model
     now = model.current_national(conn, ELECTION)
-    base = {mid: _shares(r) for mid, r in results().items() if r["cand"]}
+    res = results()
+    base = {mid: _shares(r) for mid, r in res.items() if r["cand"]}
+    # La taula de meses es del 29N: amb el resultat real per municipi, sempre
+    # aquest, encara que ja hi hagi enquestes de la propera eleccio.
+    from . import vm29n
+    local = vm29n.shares("municipality") if vm29n.available() else None
+    if local:
+        return _from_municipality(base, res, local)
     return model.project_shares(conn, BASELINE, now, "municipality", "ES",
                                 election_id=ELECTION, baseline=base)
+
+
+def _from_municipality(base: dict, res: dict, local: dict) -> dict:
+    """06/12/2026: amb el resultat real del 29N per municipi (vm29n.py), cada mesa
+    rep el canvi real del SEU municipi entre el 23J i el 29N, partit a partit. Un
+    partit que el 29N no es presentava hi queda a zero; un de nou hi entra amb el
+    percentatge del municipi. Despres es torna a escalar perque sumi 100."""
+    muni_base: dict = {}
+    weight: dict = {}
+    for mid, sh in base.items():
+        m, w = mid[:5], res[mid]["cand"]
+        weight[m] = weight.get(m, 0) + w
+        acc = muni_base.setdefault(m, {})
+        for party, v in sh.items():
+            acc[party] = acc.get(party, 0) + v * w
+    for m, acc in muni_base.items():
+        for party in acc:
+            acc[party] /= weight[m] or 1
+    out = {}
+    for mid, sh in base.items():
+        m = mid[:5]
+        real = local.get(m)
+        if not real:
+            continue
+        mb = muni_base.get(m, {})
+        est = {}
+        for party, v29 in real.items():
+            b = mb.get(party)
+            est[party] = sh.get(party, 0) * v29 / b if b else v29
+        tot = sum(est.values())
+        if tot:
+            k = sum(real.values()) / tot
+            out[mid] = {p: round(v * k, 2) for p, v in est.items() if v * k >= 0.05}
+    return out
 
 
 def by_municipality(conn) -> dict:

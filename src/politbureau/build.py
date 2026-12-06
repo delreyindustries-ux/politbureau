@@ -620,10 +620,20 @@ def project_shares(conn, baseline_election, national_now, level, country="ES",
 
 
 def current_national(conn, election_id) -> dict:
-    """{partit: %} estatal d'avui segons la mitjana d'enquestes."""
+    """{partit: %} estatal d'avui segons la mitjana d'enquestes.
+
+    Amb les mateixes enquestes que la mitjana publicada (veda.select_polls,
+    06/12/2026): abans es feia amb TOTES, i despres del 29N la projeccio i els
+    escons barrejaven les enquestes d'abans de l'eleccio amb les de despres,
+    mentre la taula de la mitjana nomes ensenyava les posteriors."""
+    election = next((e for e in _config()["elections"] if e["id"] == election_id), None)
+    polls, mode = veda.select_polls(election, load_polls(conn, election_id))
+    if mode == "resultat":
+        official = (veda.result(election) or {}).get("shares") or {}
+        if official:
+            return {p: float(v) for p, v in official.items()}
     return {p: v["share"] for p, v in
-            drop_not_standing(election_id,
-                              agg.aggregate(load_polls(conn, election_id))).items()}
+            drop_not_standing(election_id, agg.aggregate(polls)).items()}
 
 
 def project(conn, election_id, baseline_election,
@@ -652,6 +662,17 @@ def project(conn, election_id, baseline_election,
         report = {}
         shares = project_shares(conn, baseline_election, national_now, level,
                                 country, report, election_id=election_id)
+        # Despres del 29N i sense cap enquesta posterior (06/12/2026): a cada
+        # territori, el resultat real del 29N (vm29n.py) i no el swing estatal.
+        real = _real_29n(conn, election_id, level)
+        if real:
+            shares = real
+        else:
+            # I quan ja hi ha enquestes posteriors: el seu swing, sobre el 29N
+            # real de cada territori i no sobre el 23J.
+            post = _post_29n(conn, election_id, level, national_now)
+            if post:
+                shares = post
         rows = [(now, election_id, level, code, party, share)
                 for code, projected in shares.items()
                 for party, share in projected.items() if share >= 0.05]
@@ -665,6 +686,52 @@ def project(conn, election_id, baseline_election,
                 print(f"        avis [{level}] {kind}: {', '.join(sorted(who))}")
     conn.commit()
     return total
+
+
+def _real_29n(conn, election_id, level):
+    """{codi: {partit: %}} del 29N per a `level`, nomes per a es-general i nomes
+    mentre la mitjana estatal sigui el resultat oficial (cap enquesta posterior)."""
+    if election_id != "es-general":
+        return None
+    from . import vm29n
+    if not vm29n.available():
+        return None
+    rows = conn.execute(
+        """SELECT MAX(COALESCE(n_polls, 0)) FROM aggregate
+           WHERE election_id = ? AND COALESCE(scope_code, '') = ''""", (election_id,)).fetchone()
+    if not rows or rows[0] is None or rows[0] > 0:
+        return None
+    return vm29n.shares(level) or None
+
+
+def _post_29n(conn, election_id, level, national_now):
+    """{codi: {partit: %}} amb enquestes posteriors al 29N (06/12/2026): swing
+    proporcional de la mitjana d'avui respecte del 29N estatal, aplicat al 29N
+    real de cada territori (vm29n.py). Sense les regles de base del 23J
+    (baseline_fill, baseline_split, withdraw...): eren correccions d'aquell
+    resultat i el del 29N ja porta cada partit tal com es va presentar."""
+    if election_id != "es-general" or not national_now:
+        return None
+    from . import vm29n
+    if not vm29n.available():
+        return None
+    row = conn.execute(
+        """SELECT MAX(COALESCE(n_polls, 0)) FROM aggregate
+           WHERE election_id = ? AND COALESCE(scope_code, '') = ''""", (election_id,)).fetchone()
+    if not row or not row[0]:
+        return None
+    before = vm29n.shares("national").get("00") or {}
+    base = vm29n.shares(level)
+    if not before or not base:
+        return None
+    fam = parties.families().get("ES")
+    out = {}
+    for code, local in base.items():
+        projected = seatlib.proportional_swing(local, national_now, before, None, None, fam)
+        total = sum(projected.values())
+        out[code] = ({p: round(v * 100.0 / total, 2) for p, v in projected.items()}
+                     if total else projected)
+    return out
 
 
 def magnitudes_for(conn, election_id, baseline_election):

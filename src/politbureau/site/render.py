@@ -3,6 +3,7 @@ from __future__ import annotations
 
 import datetime as dt
 import json
+import re
 from pathlib import Path
 
 from jinja2 import Environment, FileSystemLoader, select_autoescape
@@ -18,6 +19,31 @@ from .build import (BASELINE_YEAR, DIST, LEVEL_NAME, SECCIONS, WEB, area_rows, d
                     dhondt_for, lede_for, pct, thousands)
 
 
+def _brand(name, pcode, code, fam):
+    """Partit que hi ha darrere d'unes sigles municipals (06/12/2026): «CM» es
+    Junts i «ECPM-C», els Comuns. None si les sigles ja el diuen."""
+    from .. import municipals
+    if not fam or fam == "CS":
+        return None
+    if fam == "SUMAR":
+        n = municipals._norm(name)
+        prov = code[:2]
+        if prov in municipals.CAT and ("COMU" in n or n.strip() in municipals._confluencia()):
+            brand = "Comuns"
+        elif prov in municipals.VAL and ("COMPROMIS" in n or "ACORD PER GUANYAR" in n):
+            brand = "Compromís"
+        elif prov == "28" and re.search(r"MM|MM-VQ|MAS MADRID", n):
+            brand = "Más Madrid"
+        elif "PODEM" in n:
+            brand = "Podemos"
+        else:
+            return None
+    else:
+        brand = municipals.label(name, pcode, code)
+    key = municipals._norm(brand).replace(" ", "")
+    return None if key in municipals._norm(name).replace(" ", "") else brand
+
+
 def _municipal(code):
     """Municipals 2027 (19/11/2026): resultat i regidors del 2023 i regidors que
     tocaran el 2027 segons el padro (municipals.py)."""
@@ -26,15 +52,40 @@ def _municipal(code):
     m = (d.get("munis") or {}).get(code)
     if not m or not m.get("s27"):
         return None
+    # Estimacio del 2027 (03/12/2026): municipals.prepare() l'ha calculada abans.
+    proj = ((municipals.projected() or {}).get("munis") or {}).get(code)
     rows = []
-    for name, pcode, votes, seats in m.get("r") or []:
+    for i, (name, pcode, votes, seats) in enumerate(m.get("r") or []):
         pct = 100.0 * votes / m["v"] if votes is not None and m.get("v") else None
-        if not seats and (pct is None or pct < 1):
+        p27, s27 = proj["p"][i] if proj else (None, None)
+        if not seats and not s27 and (pct is None or pct < 1):
             continue
+        fam = municipals.family(name, pcode, code)
         color = (parties.meta(pcode, "ES").get("color") if pcode and not pcode.startswith("?")
-                 else None) or "#9e9e9e"
-        rows.append({"name": name, "pct": pct, "seats": seats, "color": color})
-    return {**m, "rows": rows, "pop_year": d.get("pop_year")}
+                 else parties.meta(fam, "ES").get("color") if fam and fam != "CS" else None) or "#9e9e9e"
+        rows.append({"name": name, "pct": pct, "seats": seats, "color": color,
+                     "pct27": p27, "seats27": s27, "brand": _brand(name, pcode, code, fam)})
+    est = None
+    poll = ((municipals.projected() or {}).get("polls") or {}).get(code)
+    if poll:
+        # Amb enquestes propies: la mitjana d'enquestes, no el swing.
+        half = poll["total"] // 2 + 1
+        prow = [r for r in poll["rows"] if r["seats"] or r["share"] >= 1]
+        maj = next((r["name"] for r in prow if r["seats"] >= half), None)
+        est = {"poll": True, "rows": prow, "maj": maj, "half": half,
+               "first": max(prow, key=lambda r: r["share"])["name"] if prow else None,
+               "polls": poll["polls"], "stale": poll["stale"],
+               "last": "/".join(reversed(poll["last"].split("-"))) if poll["last"] else None}
+        for r in rows:
+            r["pct27"] = r["seats27"] = None
+    elif proj:
+        r = m["r"]
+        est = {"maj": municipals.label(r[proj["maj"]][0], r[proj["maj"]][1], code)
+               if proj["maj"] is not None else None,
+               "first": municipals.label(r[proj["first"]][0], r[proj["first"]][1], code),
+               "half": m["s27"] // 2 + 1}
+    return {**m, "rows": rows, "pop_year": d.get("pop_year"), "est": est,
+            "polled": municipals.polled().get(code)}
 
 
 def _social(code, lang):
@@ -62,6 +113,20 @@ def make_env():
     # Despres del 29N sense enquestes noves (veda.py, 1/12/2026): els avisos
     # d'estimacio diuen que la xifra parteix del resultat estatal.
     env.globals["result_anchor"] = _anchor
+
+    def _real29():
+        # 06/12/2026: amb el recompte del 29N per municipi (vm29n.py), la columna
+        # «Avui» de les fitxes es el resultat real del 29N i no una estimacio.
+        from .. import vm29n
+        return _anchor() and vm29n.available()
+    env.globals["real29"] = _real29
+
+    def _base29():
+        # Amb enquestes posteriors al 29N: la projeccio parteix del 29N real de
+        # cada territori (build._post_29n) i l'avis ho ha de dir.
+        from .. import vm29n
+        return (not _anchor()) and vm29n.available()
+    env.globals["base29"] = _base29
     return env
 
 

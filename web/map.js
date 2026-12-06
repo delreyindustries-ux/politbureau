@@ -17,7 +17,7 @@ const pc = (x, d = 1) => (x == null ? '—' : num(x, d) + '%');
 const tr = (ca, es) => (LANG === 'ca' ? ca : es);
 /* Eleccio ja feta i sense enquestes posteriors: el servidor envia `official`
    i el mapa ensenya el resultat, no l'estimacio (2/12/2026). */
-const official = () => (state.election && state.election.official) || null;
+const official = () => (KIND === 'general' && state.election && state.election.official) || null;
 const offDay = () => {
   const d = (official() || {}).date || '';
   return d ? `${+d.slice(8, 10)}/${+d.slice(5, 7)}/${d.slice(0, 4)}` : '';
@@ -35,7 +35,10 @@ const LEVEL_LABELS = {
   es: { municipality: 'Municipios', province: 'Provincias', region: 'Comunidades' },
   ca: { municipality: 'Municipis', province: 'Províncies', region: 'Comunitats' },
 };
-const ORDER = ['municipality', 'province', 'region'];
+/* Tipus d'eleccio (5/12/2026): generals, municipals o autonomiques. Cada un te
+   els seus fitxers de dades; les autonomiques no tenen nivell municipal. */
+const KIND = (document.querySelector('#mapapp') || { dataset: {} }).dataset.kind || 'general';
+const ORDER = KIND === 'autonomic' ? ['province', 'region'] : ['municipality', 'province', 'region'];
 
 /* ------------------------------------------------------------ TopoJSON */
 
@@ -195,8 +198,27 @@ function rgba(hex, alpha) {
   return `rgba(${n >> 16 & 255},${n >> 8 & 255},${n & 255},${alpha.toFixed(3)})`;
 }
 
-function colourOf(row) {
+/* Capa de canvi (06/12/2026): colourBy >= SWING vol dir «canvi del partit
+   colourBy - SWING» entre el resultat real i l'estimacio (o el 29N), en punts.
+   Verd on puja, vermell on baixa; la intensitat, fins a 12 punts. */
+const SWING = 1000;
+function deltaOf(id, i) {
+  const row = state.areas[id], o = state.other;
+  if (!row || !o || !o.areas[id]) return null;
+  const p = state.parties[i];
+  const j = p ? o.idx[p.code] : undefined;
+  const a = row[2 + i] || 0, b = (j !== undefined ? o.areas[id][2 + j] : 0) || 0;
+  return state.layer === 'real' ? b - a : a - b;
+}
+function swingColour(d) {
+  if (d == null) return '#1c202b';
+  if (Math.abs(d) < 0.25) return '#2a2f3b';
+  return rgba(d > 0 ? '#2e9e5b' : '#d64545', Math.max(0.18, Math.min(1, Math.abs(d) / 12)));
+}
+
+function colourOf(row, id) {
   if (!row) return '#1c202b';
+  if (state.colourBy >= SWING) return swingColour(deltaOf(id, state.colourBy - SWING));
   if (state.colourBy < 0) {
     // Mode guanyador: el marge sobre el segon gradua la intensitat, perque un
     // municipi guanyat per mig punt no sembli igual de rotund que un de guanyat
@@ -244,7 +266,7 @@ function cacheFills() {
   for (const k in stripeCache) delete stripeCache[k];   // els colors poden canviar amb la capa
   const ties = state.ties || {};
   state.fills = state.shapes.map((s) =>
-    (state.colourBy < 0 && ties[s.id]) ? stripes(ties[s.id]) : colourOf(state.areas[s.id]));
+    (state.colourBy < 0 && ties[s.id]) ? stripes(ties[s.id]) : colourOf(state.areas[s.id], s.id));
   state.picks = state.shapes.map((_, i) => `rgb(${i >> 16 & 255},${i >> 8 & 255},${i & 255})`);
 }
 
@@ -456,7 +478,10 @@ function tooltipHTML(shape) {
   const tie = (state.ties || {})[shape.id];
   const tieLine = tie ? `<div class="tipfoot">${LANG === 'ca' ? 'Empat en escons' : 'Empate en escaños'}: ${
     tie.map((i) => nameIn(state.parties[i], i, shape.id)).join(' = ')}</div>` : '';
-  return `<b>${shape.name}</b>${tieLine}
+  const sw = state.colourBy >= SWING ? deltaOf(shape.id, state.colourBy - SWING) : null;
+  const swLine = sw != null ? `<div class="tipfoot">${tr('Canvi de', 'Cambio de')} ${nameIn(state.parties[state.colourBy - SWING], state.colourBy - SWING, shape.id)}:
+    <b>${sw > 0 ? '+' : ''}${num(sw)}</b> ${tr('punts', 'puntos')}</div>` : '';
+  return `<b>${shape.name}</b>${tieLine}${swLine}
     <div class="tiprows">${ranked.map((p, i) => `
       <div class="tiprow${i === 0 ? ' first' : ''}">
         <span class="sw" style="background:${p.color}"></span>
@@ -464,7 +489,8 @@ function tooltipHTML(shape) {
         <span class="track"><i style="width:${p.share / max * 100}%;background:${p.color}"></i></span>
         <span class="pc">${num(p.share)}</span>
       </div>`).join('')}</div>
-    <div class="tipfoot">${censusLine(shape.id)}${LANG === 'ca' ? 'marge del primer' : 'margen del primero'}: ${num(row[1], 2)} ${LANG === 'ca' ? 'punts' : 'puntos'}</div>`;
+    <div class="tipfoot">${(state.open || {})[shape.id] ? tr('% de regidors, no de vots (llistes obertes)', '% de concejales, no de votos (listas abiertas)') + '<br>' : ''}${
+      (state.foot || {})[shape.id] ? (state.foot[shape.id][LANG] || state.foot[shape.id].es) + '<br>' : ''}${censusLine(shape.id)}${LANG === 'ca' ? 'marge del primer' : 'margen del primero'}: ${num(row[1], 2)} ${LANG === 'ca' ? 'punts' : 'puntos'}</div>`;
 }
 
 /* -------------------------------------------------------------- dades */
@@ -482,7 +508,8 @@ function api(u) {
   else if (u.startsWith('/geo/')) file = 'assets/es.json';
   else if (u.startsWith('/api/map/')) {
     const p = new URLSearchParams(u.split('?')[1]);
-    file = `data/map-${p.get('level')}-${p.get('layer')}.json`;
+    file = KIND === 'general' ? `data/map-${p.get('level')}-${p.get('layer')}.json`
+      : `data/map-${KIND}-${p.get('level')}-${p.get('layer')}.json`;
   } else {
     const name = u.split('/api/')[1].split('/')[0].split('?')[0];
     file = `data/${name}.json`;
@@ -529,7 +556,7 @@ async function selectElection(id) {
   state.view = { k: 0, x: 0, y: 0 };      // reenquadra en canviar de pais
 
   const off = official();
-  $('#freshness').innerHTML = off
+  $('#freshness').innerHTML = KIND !== 'general' ? ($('#mapapp').dataset.fresh || '') : off
     ? tr(`resultat oficial del ${offDay()}${off.provisional ? ' (provisional)' : ''}<br>encara cap enquesta posterior`,
          `resultado oficial del ${offDay()}${off.provisional ? ' (provisional)' : ''}<br>todavía ninguna encuesta posterior`)
     : tr(`darrer treball de camp: ${state.election.last_fieldwork}<br>${state.election.polls} enquestes · ${state.election.pollsters} cases`,
@@ -538,13 +565,15 @@ async function selectElection(id) {
   // (2023) i la projeccio es el resultat nou repartit per territori.
   const yr = (state.election.baseline || '').match(/\d{4}/);
   const bReal = $('#layer [data-layer="real"]'), bProj = $('#layer [data-layer="projection"]');
-  if (bReal && bProj) {
+  if (bReal && bProj && KIND === 'general') {
     if (!bReal.dataset.orig) { bReal.dataset.orig = bReal.textContent; bProj.dataset.orig = bProj.textContent; }
     bReal.textContent = off && yr ? tr(`Resultat ${yr[0]}`, `Resultado ${yr[0]}`) : bReal.dataset.orig;
     bProj.textContent = off ? tr(`${offDay()} per territori`, `${offDay()} por territorio`) : bProj.dataset.orig;
   }
 
-  await Promise.all([loadGeometry(country), loadSummary(id), loadTrend(id), loadSeats(id)]);
+  await Promise.all(KIND === 'general'
+    ? [loadGeometry(country), loadSummary(id), loadTrend(id), loadSeats(id)]
+    : [loadGeometry(country)]);
   await loadMap();
 }
 
@@ -590,21 +619,31 @@ async function loadMap() {
   fittedAt = null;
   state.view = fit(state.bounds, cv.clientWidth, cv.clientHeight) || state.view;
 
-  const d = await api(`/api/map/${state.election.id}?level=${state.level}&layer=${state.layer}`);
+  const other = state.layer === 'real' ? 'projection' : 'real';
+  const [d, o] = await Promise.all([
+    api(`/api/map/${state.election.id}?level=${state.level}&layer=${state.layer}`),
+    api(`/api/map/${state.election.id}?level=${state.level}&layer=${other}`).catch(() => null),
+  ]);
+  state.other = o && o.areas ? { areas: o.areas, idx: Object.fromEntries(o.parties.map((p, i) => [p.code, i])) } : null;
   state.areas = d.areas;
   state.ties = d.ties || {};
-  state.parties = d.parties;
+  state.parties = d.parties.map((p) => ({ ...p, name: (LANG === 'ca' && p.name_ca) || p.name }));
+  state.open = d.open || {};
+  state.foot = d.foot || {};
   state.palette = d.palette;
   state.regional = d.regional || {};
   state.census = d.census || {};
   state.censusYear = (String(d.census_of || '').match(/\d{4}/) || [''])[0];
   state.provRegion = d.prov_region || {};
   state.fills = null;                    // colors nous: cal recalcular-los
-  if (state.colourBy >= state.parties.length) state.colourBy = -1;
+  if ((state.colourBy >= SWING ? state.colourBy - SWING : state.colourBy) >= state.parties.length) state.colourBy = -1;
 
   const sel = $('#colourby');
   sel.innerHTML = (LANG === 'ca' ? '<option value="-1">Acolorir: partit guanyador</option>' : '<option value="-1">Colorear: partido ganador</option>') +
-    state.parties.map((p, i) => `<option value="${i}">${LANG === 'ca' ? 'Acolorir: vot a' : 'Colorear: voto a'} ${p.name}</option>`).join('');
+    state.parties.map((p, i) => `<option value="${i}">${LANG === 'ca' ? 'Acolorir: vot a' : 'Colorear: voto a'} ${p.name}</option>`).join('') +
+    (state.other ? `<optgroup label="${tr('Canvi entre les dues capes', 'Cambio entre las dos capas')}">` +
+      state.parties.map((p, i) => `<option value="${SWING + i}">${tr('Canvi de', 'Cambio de')} ${p.name}</option>`).join('') +
+      '</optgroup>' : '');
   sel.value = String(state.colourBy);
   sel.onchange = () => { state.colourBy = +sel.value; cacheFills(); renderLegend(); paint(); };
 
@@ -614,7 +653,14 @@ async function loadMap() {
       Serveix per veure on és fort cada partit.` }[country] || '';
 
   const offn = official();
-  $('#mapnote').innerHTML = (state.layer === 'projection' && offn
+  $('#mapnote').innerHTML = d.note ? (d.note[LANG] || d.note.es) : (state.layer === 'projection' && offn && offn.local
+    ? tr(`<b>Resultat del ${offDay()}, territori per territori.</b> Recompte${offn.provisional ? ' provisional' : ''}
+           del Ministeri de l'Interior, municipi per municipi, tal com el republica
+           <a href="${offn.local.url}" rel="noopener" target="_blank">votomunicipal.es</a> (CC BY 4.0).`,
+         `<b>Resultado del ${offDay()}, territorio a territorio.</b> Recuento${offn.provisional ? ' provisional' : ''}
+           del Ministerio del Interior, municipio a municipio, tal como lo republica
+           <a href="${offn.local.url}" rel="noopener" target="_blank">votomunicipal.es</a> (CC BY 4.0).`)
+    : state.layer === 'projection' && offn
     ? tr(`<b>Repartiment estimat del resultat del ${offDay()}.</b> El total estatal és
            l'oficial${offn.provisional ? ' (provisional)' : ''}, però el resultat per territori encara
            no s'ha incorporat: aquest mapa reparteix el canvi estatal respecte del 2023 sobre
@@ -664,6 +710,12 @@ function renderLegend() {
       leg.innerHTML += `<div class="row"><span class="sw tie"></span>${LANG === 'ca'
         ? 'Empat en escons al capdavant (franges)' : 'Empate en escaños en cabeza (franjas)'}<span class="n">${nTies}</span></div>`;
     }
+  } else if (state.colourBy >= SWING) {
+    const p = state.parties[state.colourBy - SWING];
+    const bR = $('#layer [data-layer="real"]'), bP = $('#layer [data-layer="projection"]');
+    leg.innerHTML = `<div class="legtitle">${tr('Canvi de', 'Cambio de')} ${p.name}</div>
+      <div class="fine" style="margin:-2px 0 4px">${tr('de', 'de')} «${bR ? bR.textContent : ''}» ${tr('a', 'a')} «${bP ? bP.textContent : ''}», ${tr('en punts', 'en puntos')}</div>` +
+      [12, 6, 2, -2, -6, -12].map((v) => `<div class="row"><span class="sw" style="background:${swingColour(v)}"></span>${v > 0 ? '+' : ''}${v}</div>`).join('');
   } else {
     // En mode d'un sol partit la llegenda ha de ser una escala, no un recompte.
     const p = state.parties[state.colourBy];
@@ -814,6 +866,30 @@ function hemicycle(groups, total, majority) {
     data-t="${total}" data-g="${g}">${svg}</figure>`;
 }
 
+/* Blocs (06/12/2026): esquerra estatal, nacionalistes i regionalistes, dreta
+   estatal, amb la ratlla de la majoria. Les mateixes etiquetes que blocs.py. */
+const BLOCS = [
+  ['left', '#d8443a', 'Esquerra estatal', 'Izquierda estatal'],
+  ['nat', '#d9a227', 'Nacionalistes i regionalistes', 'Nacionalistas y regionalistas'],
+  ['right', '#2f6fd0', 'Dreta estatal', 'Derecha estatal'],
+  ['local', '#8a8f9c', 'Llistes locals', 'Listas locales'],
+];
+function blocBar(acc, total, majority) {
+  if (!acc || !total) return '';
+  const segs = BLOCS.filter((b) => acc[b[0]]);
+  return `<div class="blocs">
+    <div class="blocbar">${segs.map((b) => `<span style="width:${100 * acc[b[0]] / total}%;background:${b[1]}"
+      title="${tr(b[2], b[3])}: ${acc[b[0]]}"></span>`).join('')}
+      ${majority ? `<i style="left:${100 * majority / total}%"></i>` : ''}</div>
+    <ul>${segs.map((b) => `<li><span class="sw" style="background:${b[1]}"></span>${tr(b[2], b[3])}
+      <b>${acc[b[0]]}</b></li>`).join('')}</ul>
+    <p class="fine">${tr(`Blocs per àmbit, no per ideologia: ERC, EH Bildu o el BNG són d'esquerra, però compten
+      amb els nacionalistes i regionalistes.${majority ? ` La ratlla marca la majoria (${majority}).` : ''}`,
+      `Bloques por ámbito, no por ideología: ERC, EH Bildu o BNG son de izquierda, pero cuentan con los
+      nacionalistas y regionalistas.${majority ? ` La raya marca la mayoría (${majority}).` : ''}`)}</p>
+  </div>`;
+}
+
 function seatTable(groups, majority) {
   return `<table><thead><tr><th>${tr('Partit', 'Partido')}</th><th style="text-align:right">${tr('Escons', 'Escaños')}</th>
     <th style="text-align:right">${tr('% cambra', '% cámara')}</th></tr></thead><tbody>` +
@@ -852,6 +928,7 @@ async function loadSeats(id) {
            `Resultado oficial del ${offDay()}${off.provisional ? ' (provisional)' : ''}`)
       : tr("Estimació d'avui", 'Estimación de hoy')}</h3>
     ${hemicycle(d.projection, d.allocated, d.partial ? 0 : d.majority)}
+    ${d.blocs ? blocBar(d.blocs.projection, d.allocated, d.majority) : ''}
     ${seatTable(d.projection, d.majority)}
     ${d.real.length ? `<h3>${tr('Resultat real', 'Resultado real')} · ${(String(d.baseline).match(/\d{4}/) || [d.baseline])[0]}</h3>
       ${hemicycle(d.real, d.real.reduce((a, g) => a + g.seats, 0), d.majority)}

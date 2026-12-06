@@ -392,6 +392,129 @@ def by_region(seats: dict, votes: dict, region_seats: dict) -> dict:
     return {r: {p: k for p, k in x[r].items() if k} for r in regions}
 
 
+# ---------------------------------------------------------------- Alemanya
+# Bundestag amb la llei del 2023 (BWahlG reformada el 17/03/2023) i la sentencia
+# del Tribunal Constitucional del 30/07/2024, que va mantenir la clausula dels
+# tres mandats directes. 630 escons i prou: ja no hi ha escons excedentaris ni de
+# compensacio. Entren al repartiment els partits amb el 5 % del segon vot a tot
+# l'Estat o amb 3 circumscripcions guanyades; els partits de minories nacionals
+# (SSW) no tenen llindar. Repartiment amb Sainte-Laguë: primer els 630 entre
+# partits amb el vot estatal (Oberverteilung) i despres els de cada partit entre
+# els estats federats (Unterverteilung). A cada estat, els guanyadors de
+# circumscripcio del partit entren per ordre de % de primer vot fins on arriben
+# els escons del partit en aquell estat (Zweitstimmendeckung); els altres
+# guanyadors es queden sense esco. CDU i CSU es tracten com un sol bloc (la CSU
+# nomes es presenta a Baviera, i el bloc te els mateixos escons a un esco de
+# rodoneig com a molt). Dades del 2025: kerg2.csv de la Bundeswahlleiterin
+# (dl-de/by-2-0): segon vot per estat (web/de/bundestag-2025.json) i primer vot
+# per circumscripcio (web/de/wahlkreise-2025.json).
+
+import heapq as _heapq
+
+
+def _sainte_lague(votes: dict, seats: int) -> dict:
+    out = {k: 0 for k in votes}
+    heap = [(-v, k) for k, v in votes.items() if v > 0]
+    _heapq.heapify(heap)
+    for _ in range(max(seats, 0)):
+        if not heap:
+            break
+        _, k = _heapq.heappop(heap)
+        out[k] += 1
+        _heapq.heappush(heap, (-votes[k] / (2 * out[k] + 1), k))
+    return out
+
+
+_DE = {}
+
+
+def _de_data(chamber: dict):
+    key = (chamber.get("base"), chamber.get("wk"))
+    if key not in _DE:
+        import json
+        from pathlib import Path
+        web = Path(__file__).resolve().parents[2] / "web"
+        _DE[key] = (json.loads((web / chamber["base"]).read_text(encoding="utf-8")),
+                    json.loads((web / chamber["wk"]).read_text(encoding="utf-8")))
+    return _DE[key]
+
+
+def _de_factors(shares: dict, before: dict) -> dict:
+    return {p: (shares.get(p, 0) / before[p]) if before.get(p) else 1.0
+            for p in before if p != "OTHER"}
+
+
+def bundestag(shares: dict, chamber: dict, info: dict | None = None) -> dict:
+    """{partit: escons} del Bundestag amb la mitjana `shares` ({partit: %}).
+    `info` (opcional) rep el detall per a la pagina: estats, circumscripcions
+    guanyades i guanyadors sense esco."""
+    base, wkdata = _de_data(chamber)
+    before = base["national"]
+    minority = set(chamber.get("minority") or [])
+    shares = {p: v for p, v in shares.items() if p != "OTHER" and v and v > 0}
+    for p in minority:
+        # La SSW no surt a les enquestes: es queda amb el vot del 2025.
+        shares.setdefault(p, wkdata.get("ssw_share", 0.15) if p == "SSW" else 0)
+    fac = _de_factors(shares, before)
+    # Circumscripcions: el primer vot del 2025 de cada partit, multiplicat pel
+    # que ha pujat o baixat a la mitjana (swing proporcional, com al Regne Unit).
+    wins, won_by = {}, {}
+    for k, w in wkdata["wk"].items():
+        proj = {p: n * fac.get(p, 1.0) for p, n in w["e"].items()}
+        tot = sum(proj.values()) or 1
+        top = max((p for p in proj if p != "OTHER"), key=lambda p: proj[p])
+        won_by[k] = (top, 100 * proj[top] / tot)
+        wins[top] = wins.get(top, 0) + 1
+    thr = float(chamber.get("threshold", 0.05)) * 100
+    need = int(chamber.get("grundmandat", 3))
+    inside = {p: v for p, v in shares.items()
+              if v >= thr or wins.get(p, 0) >= need or p in minority}
+    seats = _sainte_lague(inside, int(chamber["seats"]))
+    seats = {p: n for p, n in seats.items() if n}
+    if info is None:
+        return seats
+    # Estats federats: el segon vot de cada estat (swing sobre el 2025) per
+    # repartir els escons de cada partit entre els estats.
+    from .model import seats as seatlib
+    votes = {}
+    for land, b in base["dep"].items():
+        proj = seatlib.proportional_swing(b, shares, before)
+        proj = {p: s for p, s in proj.items() if p != "OTHER"}
+        tot = sum(proj.values()) or 1
+        valid = base["valid"].get(land, 0)
+        votes[land] = {p: s / tot * valid for p, s in proj.items()}
+    for p in minority:
+        # La SSW nomes es presenta a Slesvig-Holstein.
+        for land in votes:
+            votes[land][p] = 0
+        if "01" in votes:
+            votes["01"][p] = 1
+    lands = {l: {} for l in votes}
+    for p, n in seats.items():
+        for l, k in _sainte_lague({l: v.get(p, 0) for l, v in votes.items()}, n).items():
+            if k:
+                lands[l][p] = k
+    # Zweitstimmendeckung: a cada estat, els guanyadors del partit per ordre de %.
+    covered, orphan = {}, []
+    for p in {t for t, _ in won_by.values()}:
+        for l in lands:
+            mine = sorted((k for k, (t, _) in won_by.items()
+                           if t == p and wkdata["wk"][k]["l"] == l),
+                          key=lambda k: -won_by[k][1])
+            quota = lands[l].get(p, 0) if p in inside else 0
+            covered[p] = covered.get(p, 0) + min(len(mine), quota)
+            for k in mine[quota:]:
+                orphan.append({"wk": k, "name": wkdata["wk"][k]["n"], "land": l, "party": p,
+                               "pct": round(won_by[k][1], 1)})
+    orphan.sort(key=lambda o: (o["land"], o["wk"]))
+    info.update({"lands": lands, "wins": wins, "covered": covered, "orphan": orphan,
+                 "inside": sorted(inside, key=lambda p: -inside[p]),
+                 "by_mandate": [p for p in inside if shares[p] < thr and p not in minority],
+                 "minority": sorted(minority), "threshold": thr, "need": need,
+                 "n_wk": len(wkdata["wk"]), "won_by": won_by})
+    return seats
+
+
 def presidential(country: str, avg: list[dict]) -> dict | None:
     """Que passaria amb la mitjana: guanyador a la primera volta o segona volta.
 

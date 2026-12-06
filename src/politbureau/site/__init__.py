@@ -137,6 +137,15 @@ def run(clean=True):
     # s'escriu tombaria la revisio.
     cfg["_abroad"] = [e for e in pagemod.abroad_elections() if pagemod.abroad_data(conn, e)]
 
+    # Municipals del 2027 (03/12/2026): l'estimacio es calcula abans de les fitxes
+    # de municipi, que la mostren, i de la portada, que enllaca a la pagina.
+    from .. import municipals as _mun
+    try:
+        _mun.prepare(conn)
+    except Exception as exc:                           # noqa: BLE001
+        print(f"     avis: estimacio de les municipals no calculada ({type(exc).__name__}: {exc})")
+    env.globals["mun27"] = bool(_mun.projected())
+
     print("2/6  Fitxes de territori")
     written = territory_pages(env, cfg, data, urls, prov_region)
     langs = len(cfg["site"]["languages"])
@@ -155,6 +164,14 @@ def run(clean=True):
     pagemod.method_page(env, cfg, site_stats(conn))
     n_part = pagemod.participation_page(env, cfg, urls)
     pagemod.strongholds_page(env, cfg, urls)
+    # Les tres pestanyes per a municipals i autonomiques (05/12/2026).
+    from . import tipus
+    try:
+        kinds = tipus.map_pages(env, cfg)
+        n_k = tipus.strongholds_pages(env, cfg, urls) + tipus.participation_pages(env, cfg, urls)
+        print(f"     mapa, feus i participacio per tipus d'eleccio: {', '.join(kinds)} ({n_k + 2 * len(kinds)} pagines mes)")
+    except Exception as exc:                              # noqa: BLE001
+        print(f"     avis: pestanyes per tipus d'eleccio no generades ({type(exc).__name__}: {exc})")
     pagemod.senate_page(env, cfg, urls, data.get("senate"))
     pagemod.society_page(env, cfg, conn)
     from . import sandbox
@@ -204,10 +221,24 @@ def run(clean=True):
              "fields": {"n": "nom", "pop": "habitants (padro)", "s27": "regidors 2027",
                         "s23": "regidors 2023", "v": "vots valids 2023",
                         "open": "llistes obertes (250 habitants o menys)",
-                        "r": "[sigles, codi de partit, vots, regidors] del 2023"},
-             **{k: v for k, v in mun.items() if k != "munis"}, "munis": mun["munis"]},
+                        "r": "[sigles, codi de partit, vots, regidors] del 2023",
+                        "e27": "estimacio 2027: [% estimat, regidors estimats] per a cada fila de r"},
+             **{k: v for k, v in mun.items() if k != "munis"},
+             "estimate": ({"method": "swing proporcional 23J -> 29N per partit; llei d'Hondt, barrera del 5 %",
+                           "factors": (_mun.projected() or {}).get("factors"),
+                           "polls": {c: {"polls": v["polls"], "last": v["last"],
+                                         "rows": [[r["name"], r["share"], r["seats"]] for r in v["rows"]]}
+                                     for c, v in ((_mun.projected() or {}).get("polls") or {}).items()},
+                           "polls_note": "als ajuntaments de 'polls' mana la mitjana d'enquestes, no e27"}
+                          if _mun.projected() else None),
+             "munis": {c: ({**m, "e27": ((_mun.projected() or {}).get("munis") or {})[c]["p"]}
+                           if c in ((_mun.projected() or {}).get("munis") or {}) else m)
+                       for c, m in mun["munis"].items()}},
             ensure_ascii=False, separators=(",", ":")).encode("utf-8"))
         print(f"     municipals 2027: {len(mun['munis'])} municipis a l'API")
+    from . import municipal27
+    if municipal27.municipals_page(env, cfg, urls):
+        print("     municipals 2027: pagina de l'estimacio generada")
     n_rated = rating.rating_page(env, cfg)
     print(f"     valoracio d'instituts: {n_rated} instituts")
     n_files = opendata.opendata_page(env, cfg, conn, fc)

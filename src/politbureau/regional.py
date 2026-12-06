@@ -31,6 +31,10 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1].parent
 OUT = ROOT / "config" / "regional_districts.json"
+# Parlaments europeus amb circumscripcions (05/12/2026): el resultat de l'ultima
+# eleccio a cada circumscripcio, tret de les taules de Wikipedia (CC BY-SA 4.0)
+# amb els codis de partit de les enquestes. Es fa a ma un cop per eleccio.
+EU = ROOT / "config" / "europe_districts.json"
 API = "https://en.wikipedia.org/w/api.php"
 UA = {"User-Agent": "politbureau (politbureau.es)"}
 SECTION = re.compile(r"^(Distribution|Results) by constituency$", re.I)
@@ -156,11 +160,35 @@ _CACHE = None
 def load() -> dict:
     global _CACHE
     if _CACHE is None:
-        try:
-            _CACHE = json.loads(OUT.read_text(encoding="utf-8"))
-        except (OSError, ValueError):
-            _CACHE = {}
+        _CACHE = {}
+        for f in (OUT, EU):
+            try:
+                _CACHE.update(json.loads(f.read_text(encoding="utf-8")))
+            except (OSError, ValueError):
+                pass
     return _CACHE
+
+
+def _level(district: dict, now: dict, total: int, lev: dict) -> dict:
+    """Escons d'anivellament (Noruega, Islandia): els partits que passen el
+    llindar estatal reben, sumats als de circumscripcio, els que els tocarien amb
+    el vot estatal. Qui ja en te mes amb els de circumscripcio es queda fora del
+    calcul amb els seus, i es torna a repartir la resta."""
+    from .model import seats as seatlib
+    tot = sum(now.values()) or 1.0
+    qual = {p for p, v in now.items() if v * 100.0 / tot >= lev["threshold"] * 100}
+    pool = total - sum(n for p, n in district.items() if p not in qual)
+    cand = set(qual)
+    while cand:
+        alloc = seatlib.apportion({p: now[p] for p in cand}, pool, lev.get("method", "dhondt"),
+                                  0.0, lev.get("first_divisor", 1.0))
+        over = [p for p in cand if district.get(p, 0) > alloc[p]]
+        if not over:
+            return {p: alloc[p] - district.get(p, 0) for p in cand if alloc[p] > district.get(p, 0)}
+        for p in over:
+            pool -= district.get(p, 0)
+            cand.discard(p)
+    return {}
 
 
 def projector(eid: str, chamber: dict):
@@ -185,7 +213,15 @@ def projector(eid: str, chamber: dict):
         return None                       # la llei ha canviat: millor no inventar
     local = chamber.get("district_threshold", chamber.get("threshold", 0.03))
     region = chamber.get("region_threshold")
+    # "national" (Polonia, Turquia) es el mateix que "region": el llindar es
+    # compara amb el vot de tot el territori.
     scope = chamber.get("threshold_scope", "district")
+    # `family`: partits que el dia de l'eleccio de base anaven junts (Tercera
+    # Via a Polonia) es projecten sobre el resultat de la llista comuna.
+    family = chamber.get("family") or {}
+    # `district_method`: Sainte-Laguë modificat a Noruega; D'Hondt a la resta.
+    dmethod = chamber.get("district_method", "dhondt")
+    lev = chamber.get("levelling")
 
     def project(shares: dict, detail: dict | None = None) -> dict:
         now = {p: v for p, v in shares.items() if p != "OTHER" and v and v > 0}
@@ -195,9 +231,9 @@ def projector(eid: str, chamber: dict):
         regional = {p: v * 100.0 / tot for p, v in now.items()}
         totals: dict = {}
         for d in dists:
-            sh = seatlib.proportional_swing(d["shares"], now, before)
+            sh = seatlib.proportional_swing(d["shares"], now, before, family=family)
             sh = {p: v for p, v in sh.items() if p in now and v > 0}
-            if scope == "region":
+            if scope in ("region", "national"):
                 lim = chamber.get("threshold", 0.03) * 100
                 running = {p: v for p, v in sh.items() if regional.get(p, 0) >= lim}
             else:
@@ -205,14 +241,28 @@ def projector(eid: str, chamber: dict):
                 running = {p: v for p, v in sh.items()
                            if v * 100.0 / s >= local * 100
                            or (region is not None and regional.get(p, 0) >= region * 100)}
-            got = seatlib.dhondt(running, d["seats"], 0.0) if running else {}
+            mag = d["seats"] - (d.get("lev", 0) if lev else 0)
+            if not running:
+                got = {}
+            elif dmethod == "dhondt":
+                got = seatlib.dhondt(running, mag, 0.0)
+            else:
+                got = seatlib.apportion(running, mag, dmethod, 0.0,
+                                        chamber.get("first_divisor", 1.0))
             if detail is not None:
                 detail[d["name"]] = {p: n for p, n in got.items() if n}
             for p, n in got.items():
                 if n:
                     totals[p] = totals.get(p, 0) + n
+        if lev:
+            extra = _level(totals, now, chamber["seats"], lev)
+            if detail is not None:
+                detail["__lev"] = extra
+            for p, n in extra.items():
+                totals[p] = totals.get(p, 0) + n
         return totals
     project.n_districts = len(dists)
     project.source = base.get("source")
     project.base = base.get("base")
+    project.levelling = sum(d.get("lev", 0) for d in dists) if lev else 0
     return project

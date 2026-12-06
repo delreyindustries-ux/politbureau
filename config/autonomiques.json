@@ -1,0 +1,1343 @@
+{
+ "retrieved": "2026-12-05",
+ "note": "Darreres autonomiques de cada comunitat: participacio (infobox) i resultat per circumscripcio. Wikipedia, CC BY-SA 4.0.",
+ "regions": {
+  "01": {
+   "eid": "sub-es-an",
+   "base": "2026 Andalusian regional election",
+   "date": "2026-05-17",
+   "source": "https://en.wikipedia.org/wiki/2026_Andalusian_regional_election",
+   "turnout": 62.3,
+   "turnout_change": 6.2,
+   "total": {
+    "PP": 41.6,
+    "PSOE": 22.8,
+    "VOX": 13.8,
+    "AA": 9.6,
+    "?PORA": 6.3
+   },
+   "districts": [
+    {
+     "name": "Almería",
+     "province": "04",
+     "seats": 12,
+     "shares": {
+      "PP": 42.7,
+      "PSOE": 21.7,
+      "VOX": 23.2,
+      "AA": 3.1,
+      "?PORA": 3.8
+     },
+     "won": {
+      "PP": 6,
+      "PSOE": 3,
+      "VOX": 3
+     }
+    },
+    {
+     "name": "Cádiz",
+     "province": "11",
+     "seats": 15,
+     "shares": {
+      "PP": 38.9,
+      "PSOE": 20.2,
+      "VOX": 13.0,
+      "AA": 14.3,
+      "?PORA": 5.3
+     },
+     "won": {
+      "PP": 7,
+      "PSOE": 3,
+      "VOX": 2,
+      "AA": 2,
+      "?PORA": 1
+     }
+    },
+    {
+     "name": "Córdoba",
+     "province": "14",
+     "seats": 12,
+     "shares": {
+      "PP": 43.2,
+      "PSOE": 22.3,
+      "VOX": 12.6,
+      "AA": 8.3,
+      "?PORA": 8.8
+     },
+     "won": {
+      "PP": 6,
+      "PSOE": 3,
+      "VOX": 1,
+      "AA": 1,
+      "?PORA": 1
+     }
+    },
+    {
+     "name": "Granada",
+     "province": "18",
+     "seats": 13,
+     "shares": {
+      "PP": 42.4,
+      "PSOE": 24.3,
+      "VOX": 15.1,
+      "AA": 6.8,
+      "?PORA": 6.5
+     },
+     "won": {
+      "PP": 6,
+      "PSOE": 3,
+      "VOX": 2,
+      "AA": 1,
+      "?PORA": 1
+     }
+    },
+    {
+     "name": "Huelva",
+     "province": "21",
+     "seats": 11,
+     "shares": {
+      "PP": 40.8,
+      "PSOE": 25.2,
+      "VOX": 14.9,
+      "AA": 8.0,
+      "?PORA": 5.6
+     },
+     "won": {
+      "PP": 5,
+      "PSOE": 3,
+      "VOX": 2,
+      "AA": 1
+     }
+    },
+    {
+     "name": "Jaén",
+     "province": "23",
+     "seats": 11,
+     "shares": {
+      "PP": 43.7,
+      "PSOE": 27.3,
+      "VOX": 13.6,
+      "AA": 4.4,
+      "?PORA": 5.1
+     },
+     "won": {
+      "PP": 6,
+      "PSOE": 4,
+      "VOX": 1
+     }
+    },
+    {
+     "name": "Málaga",
+     "province": "29",
+     "seats": 17,
+     "shares": {
+      "PP": 44.0,
+      "PSOE": 20.0,
+      "VOX": 14.6,
+      "AA": 9.3,
+      "?PORA": 6.0
+     },
+     "won": {
+      "PP": 9,
+      "PSOE": 4,
+      "VOX": 2,
+      "AA": 1,
+      "?PORA": 1
+     }
+    },
+    {
+     "name": "Seville",
+     "province": "41",
+     "seats": 18,
+     "shares": {
+      "PP": 39.4,
+      "PSOE": 24.0,
+      "VOX": 10.8,
+      "AA": 12.9,
+      "?PORA": 7.5
+     },
+     "won": {
+      "PP": 8,
+      "PSOE": 5,
+      "VOX": 2,
+      "AA": 2,
+      "?PORA": 1
+     }
+    }
+   ]
+  },
+  "02": {
+   "eid": "sub-es-ar",
+   "base": "2026 Aragonese regional election",
+   "date": "2026-02-08",
+   "source": "https://en.wikipedia.org/wiki/2026_Aragonese_regional_election",
+   "turnout": 65.1,
+   "turnout_change": -1.4,
+   "total": {
+    "PP": 34.2,
+    "PSOE": 24.4,
+    "VOX": 17.8,
+    "CHA": 9.7,
+    "EXISTE": 3.5,
+    "?IUMS": 3.0
+   },
+   "districts": [
+    {
+     "name": "Huesca",
+     "province": "22",
+     "seats": 18,
+     "shares": {
+      "PP": 32.7,
+      "PSOE": 26.9,
+      "VOX": 18.7,
+      "CHA": 9.8,
+      "EXISTE": 2.2,
+      "?IUMS": 2.6
+     },
+     "won": {
+      "PP": 7,
+      "PSOE": 5,
+      "VOX": 4,
+      "CHA": 2
+     }
+    },
+    {
+     "name": "Teruel",
+     "province": "44",
+     "seats": 14,
+     "shares": {
+      "PP": 28.7,
+      "PSOE": 23.7,
+      "VOX": 20.3,
+      "CHA": 3.9,
+      "EXISTE": 12.9,
+      "?IUMS": 1.8
+     },
+     "won": {
+      "PP": 5,
+      "PSOE": 4,
+      "VOX": 3,
+      "EXISTE": 2
+     }
+    },
+    {
+     "name": "Zaragoza",
+     "province": "50",
+     "seats": 35,
+     "shares": {
+      "PP": 35.2,
+      "PSOE": 23.9,
+      "VOX": 17.3,
+      "CHA": 10.5,
+      "EXISTE": 2.5,
+      "?IUMS": 3.2
+     },
+     "won": {
+      "PP": 14,
+      "PSOE": 9,
+      "VOX": 7,
+      "CHA": 4,
+      "?IUMS": 1
+     }
+    }
+   ]
+  },
+  "03": {
+   "eid": "sub-es-as",
+   "base": "2023 Asturian regional election",
+   "date": "2023-05-28",
+   "source": "https://en.wikipedia.org/wiki/2023_Asturian_regional_election",
+   "turnout": 56.8,
+   "turnout_change": 1.7,
+   "total": {
+    "PSOE": 36.5,
+    "PP": 32.6,
+    "VOX": 10.1,
+    "?CXAST": 7.6,
+    "PODEMOS": 3.9,
+    "?FORO": 3.7
+   },
+   "districts": [
+    {
+     "name": "Central",
+     "province": null,
+     "seats": 34,
+     "shares": {
+      "PSOE": 36.2,
+      "PP": 32.0,
+      "VOX": 10.7,
+      "?CXAST": 8.2,
+      "PODEMOS": 4.3,
+      "?FORO": 3.2
+     },
+     "won": {
+      "PSOE": 13,
+      "PP": 12,
+      "VOX": 4,
+      "?CXAST": 3,
+      "PODEMOS": 1,
+      "?FORO": 1
+     }
+    },
+    {
+     "name": "Eastern",
+     "province": null,
+     "seats": 5,
+     "shares": {
+      "PSOE": 38.3,
+      "PP": 36.4,
+      "VOX": 9.5,
+      "?CXAST": 4.7,
+      "PODEMOS": 2.6,
+      "?FORO": 3.9
+     },
+     "won": {
+      "PSOE": 3,
+      "PP": 2
+     }
+    },
+    {
+     "name": "Western",
+     "province": null,
+     "seats": 6,
+     "shares": {
+      "PSOE": 37.0,
+      "PP": 35.0,
+      "VOX": 6.5,
+      "?CXAST": 5.4,
+      "PODEMOS": 1.7,
+      "?FORO": 6.7
+     },
+     "won": {
+      "PSOE": 3,
+      "PP": 3
+     }
+    }
+   ]
+  },
+  "04": {
+   "eid": "sub-es-ib",
+   "base": "2023 Balearic regional election",
+   "date": "2023-05-28",
+   "source": "https://en.wikipedia.org/wiki/2023_Balearic_regional_election",
+   "turnout": 55.1,
+   "turnout_change": 1.2,
+   "total": {
+    "PP": 35.8,
+    "PSOE": 26.5,
+    "VOX": 13.9,
+    "MESPM": 9.8,
+    "PODEMOS": 4.4,
+    "?SAUNIO": 0.4
+   },
+   "districts": [
+    {
+     "name": "Formentera",
+     "province": null,
+     "seats": 1,
+     "shares": {
+      "VOX": 3.3,
+      "?SAUNIO": 46.5
+     },
+     "won": {
+      "?SAUNIO": 1
+     }
+    },
+    {
+     "name": "Ibiza",
+     "province": null,
+     "seats": 12,
+     "shares": {
+      "PP": 48.8,
+      "PSOE": 25.6,
+      "VOX": 9.2,
+      "PODEMOS": 6.4
+     },
+     "won": {
+      "PP": 7,
+      "PSOE": 4,
+      "VOX": 1
+     }
+    },
+    {
+     "name": "Mallorca",
+     "province": null,
+     "seats": 33,
+     "shares": {
+      "PP": 34.2,
+      "PSOE": 26.9,
+      "VOX": 15.3,
+      "MESPM": 10.4,
+      "PODEMOS": 4.0
+     },
+     "won": {
+      "PP": 13,
+      "PSOE": 10,
+      "VOX": 6,
+      "MESPM": 4
+     }
+    },
+    {
+     "name": "Menorca",
+     "province": null,
+     "seats": 13,
+     "shares": {
+      "PP": 38.7,
+      "PSOE": 26.7,
+      "VOX": 7.2,
+      "PODEMOS": 6.8,
+      "MESPM": 16.6
+     },
+     "won": {
+      "PP": 5,
+      "PSOE": 4,
+      "VOX": 1,
+      "PODEMOS": 1,
+      "MESPM": 2
+     }
+    }
+   ]
+  },
+  "05": {
+   "eid": "sub-es-cn",
+   "base": "2023 Canarian regional election",
+   "date": "2023-05-28",
+   "source": "https://en.wikipedia.org/wiki/2023_Canarian_regional_election",
+   "turnout": 51.9,
+   "turnout_change": -0.6,
+   "total": {
+    "PSOE": 27.2,
+    "CC": 22.1,
+    "PP": 19.3,
+    "NC": 7.9,
+    "VOX": 7.9,
+    "?ASG": 0.7,
+    "?AHI": 0.2
+   },
+   "districts": [
+    {
+     "name": "El Hierro",
+     "province": null,
+     "seats": 3,
+     "shares": {
+      "PSOE": 26.5,
+      "PP": 20.2,
+      "VOX": 1.6,
+      "?AHI": 26.3
+     },
+     "won": {
+      "PSOE": 1,
+      "PP": 1,
+      "?AHI": 1
+     }
+    },
+    {
+     "name": "Fuerteventura",
+     "province": null,
+     "seats": 8,
+     "shares": {
+      "PSOE": 21.4,
+      "CC": 25.7,
+      "PP": 19.2,
+      "NC": 10.8,
+      "VOX": 6.0
+     },
+     "won": {
+      "PSOE": 2,
+      "CC": 3,
+      "PP": 2,
+      "NC": 1
+     }
+    },
+    {
+     "name": "Gran Canaria",
+     "province": null,
+     "seats": 15,
+     "shares": {
+      "PSOE": 28.1,
+      "CC": 9.5,
+      "PP": 21.3,
+      "NC": 14.5,
+      "VOX": 9.9
+     },
+     "won": {
+      "PSOE": 5,
+      "CC": 1,
+      "PP": 4,
+      "NC": 3,
+      "VOX": 2
+     }
+    },
+    {
+     "name": "La Gomera",
+     "province": null,
+     "seats": 4,
+     "shares": {
+      "PSOE": 17.9,
+      "CC": 9.3,
+      "PP": 4.5,
+      "VOX": 2.0,
+      "?ASG": 54.7
+     },
+     "won": {
+      "PSOE": 1,
+      "?ASG": 3
+     }
+    },
+    {
+     "name": "La Palma",
+     "province": null,
+     "seats": 8,
+     "shares": {
+      "PSOE": 23.9,
+      "CC": 42.4,
+      "PP": 20.0,
+      "NC": 3.0,
+      "VOX": 3.0
+     },
+     "won": {
+      "PSOE": 2,
+      "CC": 4,
+      "PP": 2
+     }
+    },
+    {
+     "name": "Lanzarote",
+     "province": null,
+     "seats": 8,
+     "shares": {
+      "PSOE": 29.0,
+      "CC": 27.3,
+      "PP": 17.2,
+      "NC": 8.8,
+      "VOX": 6.9
+     },
+     "won": {
+      "PSOE": 3,
+      "CC": 3,
+      "PP": 1,
+      "NC": 1
+     }
+    },
+    {
+     "name": "Tenerife",
+     "province": null,
+     "seats": 15,
+     "shares": {
+      "PSOE": 27.3,
+      "CC": 31.3,
+      "PP": 18.1,
+      "NC": 2.4,
+      "VOX": 7.1
+     },
+     "won": {
+      "PSOE": 5,
+      "CC": 6,
+      "PP": 3,
+      "VOX": 1
+     }
+    },
+    {
+     "name": "Regional",
+     "province": null,
+     "seats": 9,
+     "shares": {
+      "PSOE": 32.4,
+      "CC": 19.2,
+      "PP": 20.1,
+      "NC": 7.1,
+      "VOX": 7.9
+     },
+     "won": {
+      "PSOE": 4,
+      "CC": 2,
+      "PP": 2,
+      "VOX": 1
+     }
+    }
+   ]
+  },
+  "06": {
+   "eid": "sub-es-cb",
+   "base": "2023 Cantabrian regional election",
+   "date": "2023-05-28",
+   "source": "https://en.wikipedia.org/wiki/2023_Cantabrian_regional_election",
+   "turnout": 65.3,
+   "turnout_change": -0.4,
+   "total": {
+    "PP": 35.78,
+    "?PRC": 20.79,
+    "PSOE": 20.61,
+    "VOX": 11.08,
+    "PODEMOS": 4.12,
+    "CS": 2.32,
+    "?CANTABRISTAS": 1.7,
+    "?ANIMALISTPAR": 0.57,
+    "?EQUO": 0.48,
+    "?OLACANTABRIA": 0.35,
+    "?PCTE": 0.23,
+    "?CANTABRIADIS": 0.18
+   }
+  },
+  "07": {
+   "eid": "sub-es-cl",
+   "base": "2026 Castilian-Leonese regional election",
+   "date": "2026-03-15",
+   "source": "https://en.wikipedia.org/wiki/2026_Castilian-Leonese_regional_election",
+   "turnout": 60.6,
+   "turnout_change": 1.8,
+   "total": {
+    "PP": 35.4,
+    "PSOE": 30.8,
+    "VOX": 18.9,
+    "UPL": 4.3,
+    "XAV": 0.9,
+    "SY": 0.7
+   },
+   "districts": [
+    {
+     "name": "Ávila",
+     "province": "05",
+     "seats": 7,
+     "shares": {
+      "PP": 36.1,
+      "PSOE": 24.7,
+      "VOX": 19.3,
+      "XAV": 13.9
+     },
+     "won": {
+      "PP": 3,
+      "PSOE": 2,
+      "VOX": 1,
+      "XAV": 1
+     }
+    },
+    {
+     "name": "Burgos",
+     "province": "09",
+     "seats": 11,
+     "shares": {
+      "PP": 35.1,
+      "PSOE": 34.2,
+      "VOX": 18.4
+     },
+     "won": {
+      "PP": 5,
+      "PSOE": 4,
+      "VOX": 2
+     }
+    },
+    {
+     "name": "León",
+     "province": "24",
+     "seats": 13,
+     "shares": {
+      "PP": 28.1,
+      "PSOE": 28.4,
+      "VOX": 16.5,
+      "UPL": 20.8
+     },
+     "won": {
+      "PP": 4,
+      "PSOE": 4,
+      "VOX": 2,
+      "UPL": 3
+     }
+    },
+    {
+     "name": "Palencia",
+     "province": "34",
+     "seats": 7,
+     "shares": {
+      "PP": 35.6,
+      "PSOE": 34.2,
+      "VOX": 20.4
+     },
+     "won": {
+      "PP": 3,
+      "PSOE": 3,
+      "VOX": 1
+     }
+    },
+    {
+     "name": "Salamanca",
+     "province": "37",
+     "seats": 10,
+     "shares": {
+      "PP": 42.8,
+      "PSOE": 29.3,
+      "VOX": 18.8,
+      "UPL": 1.5
+     },
+     "won": {
+      "PP": 5,
+      "PSOE": 3,
+      "VOX": 2
+     }
+    },
+    {
+     "name": "Segovia",
+     "province": "40",
+     "seats": 7,
+     "shares": {
+      "PP": 39.2,
+      "PSOE": 31.3,
+      "VOX": 19.4
+     },
+     "won": {
+      "PP": 3,
+      "PSOE": 3,
+      "VOX": 1
+     }
+    },
+    {
+     "name": "Soria",
+     "province": "42",
+     "seats": 5,
+     "shares": {
+      "PP": 28.6,
+      "PSOE": 32.2,
+      "VOX": 15.8,
+      "SY": 19.9
+     },
+     "won": {
+      "PP": 1,
+      "PSOE": 2,
+      "VOX": 1,
+      "SY": 1
+     }
+    },
+    {
+     "name": "Valladolid",
+     "province": "47",
+     "seats": 15,
+     "shares": {
+      "PP": 36.2,
+      "PSOE": 32.0,
+      "VOX": 20.7,
+      "XAV": 0.1
+     },
+     "won": {
+      "PP": 6,
+      "PSOE": 6,
+      "VOX": 3
+     }
+    },
+    {
+     "name": "Zamora",
+     "province": "49",
+     "seats": 7,
+     "shares": {
+      "PP": 38.0,
+      "PSOE": 30.6,
+      "VOX": 19.9,
+      "UPL": 2.8
+     },
+     "won": {
+      "PP": 3,
+      "PSOE": 3,
+      "VOX": 1
+     }
+    }
+   ]
+  },
+  "08": {
+   "eid": "sub-es-cm",
+   "base": "2023 Castilian-Manchegan regional election",
+   "date": "2023-05-28",
+   "source": "https://en.wikipedia.org/wiki/2023_Castilian-Manchegan_regional_election",
+   "turnout": 69.6,
+   "turnout_change": 0.2,
+   "total": {
+    "PSOE": 45.0,
+    "PP": 33.7,
+    "VOX": 12.8
+   },
+   "districts": [
+    {
+     "name": "Albacete",
+     "province": "02",
+     "seats": 7,
+     "shares": {
+      "PSOE": 42.6,
+      "PP": 35.5,
+      "VOX": 12.4
+     },
+     "won": {
+      "PSOE": 3,
+      "PP": 3,
+      "VOX": 1
+     }
+    },
+    {
+     "name": "Ciudad Real",
+     "province": "13",
+     "seats": 7,
+     "shares": {
+      "PSOE": 46.6,
+      "PP": 34.5,
+      "VOX": 12.0
+     },
+     "won": {
+      "PSOE": 4,
+      "PP": 2,
+      "VOX": 1
+     }
+    },
+    {
+     "name": "Cuenca",
+     "province": "16",
+     "seats": 5,
+     "shares": {
+      "PSOE": 47.4,
+      "PP": 33.6,
+      "VOX": 10.5
+     },
+     "won": {
+      "PSOE": 3,
+      "PP": 2
+     }
+    },
+    {
+     "name": "Guadalajara",
+     "province": "19",
+     "seats": 5,
+     "shares": {
+      "PSOE": 42.2,
+      "PP": 30.3,
+      "VOX": 16.1
+     },
+     "won": {
+      "PSOE": 2,
+      "PP": 2,
+      "VOX": 1
+     }
+    },
+    {
+     "name": "Toledo",
+     "province": "45",
+     "seats": 9,
+     "shares": {
+      "PSOE": 45.6,
+      "PP": 33.2,
+      "VOX": 13.3
+     },
+     "won": {
+      "PSOE": 5,
+      "PP": 3,
+      "VOX": 1
+     }
+    }
+   ]
+  },
+  "09": {
+   "eid": "sub-es-ct",
+   "base": "2024 Catalan regional election",
+   "date": "2024-05-12",
+   "source": "https://en.wikipedia.org/wiki/2024_Catalan_regional_election",
+   "turnout": 55.3,
+   "turnout_change": 4.0,
+   "total": {
+    "PSOE": 28.0,
+    "JUNTS": 21.6,
+    "ERC": 13.7,
+    "PP": 11.0,
+    "VOX": 8.0,
+    "COMUNS": 5.8,
+    "CUP": 4.1,
+    "ALIANCA": 3.8
+   },
+   "districts": [
+    {
+     "name": "Barcelona",
+     "province": "08",
+     "seats": 85,
+     "shares": {
+      "PSOE": 29.9,
+      "JUNTS": 19.3,
+      "ERC": 13.4,
+      "PP": 11.6,
+      "VOX": 8.0,
+      "COMUNS": 6.7,
+      "CUP": 4.0,
+      "ALIANCA": 2.9
+     },
+     "won": {
+      "PSOE": 28,
+      "JUNTS": 18,
+      "ERC": 12,
+      "PP": 11,
+      "VOX": 7,
+      "COMUNS": 6,
+      "CUP": 3
+     }
+    },
+    {
+     "name": "Girona",
+     "province": "17",
+     "seats": 17,
+     "shares": {
+      "PSOE": 19.6,
+      "JUNTS": 34.8,
+      "ERC": 12.0,
+      "PP": 6.6,
+      "VOX": 6.4,
+      "COMUNS": 3.3,
+      "CUP": 4.9,
+      "ALIANCA": 9.0
+     },
+     "won": {
+      "PSOE": 4,
+      "JUNTS": 7,
+      "ERC": 2,
+      "PP": 1,
+      "VOX": 1,
+      "CUP": 1,
+      "ALIANCA": 1
+     }
+    },
+    {
+     "name": "Lleida",
+     "province": "25",
+     "seats": 15,
+     "shares": {
+      "PSOE": 20.6,
+      "JUNTS": 30.3,
+      "ERC": 16.3,
+      "PP": 9.2,
+      "VOX": 6.2,
+      "COMUNS": 2.2,
+      "CUP": 4.2,
+      "ALIANCA": 7.8
+     },
+     "won": {
+      "PSOE": 4,
+      "JUNTS": 5,
+      "ERC": 3,
+      "PP": 1,
+      "VOX": 1,
+      "ALIANCA": 1
+     }
+    },
+    {
+     "name": "Tarragona",
+     "province": "43",
+     "seats": 18,
+     "shares": {
+      "PSOE": 25.5,
+      "JUNTS": 21.2,
+      "ERC": 16.0,
+      "PP": 11.8,
+      "VOX": 10.2,
+      "COMUNS": 3.9,
+      "CUP": 4.0,
+      "ALIANCA": 3.5
+     },
+     "won": {
+      "PSOE": 6,
+      "JUNTS": 5,
+      "ERC": 3,
+      "PP": 2,
+      "VOX": 2
+     }
+    }
+   ]
+  },
+  "10": {
+   "eid": "sub-es-vc",
+   "base": "2023 Valencian regional election",
+   "date": "2023-05-28",
+   "source": "https://en.wikipedia.org/wiki/2023_Valencian_regional_election",
+   "turnout": 67.0,
+   "turnout_change": -6.7,
+   "total": {
+    "PP": 35.7,
+    "PSOE": 28.7,
+    "SUMAR": 14.5,
+    "VOX": 12.6
+   },
+   "districts": [
+    {
+     "name": "Alicante",
+     "province": "03",
+     "seats": 35,
+     "shares": {
+      "PP": 39.3,
+      "PSOE": 29.5,
+      "SUMAR": 10.2,
+      "VOX": 12.3
+     },
+     "won": {
+      "PP": 15,
+      "PSOE": 11,
+      "SUMAR": 4,
+      "VOX": 5
+     }
+    },
+    {
+     "name": "Castellón",
+     "province": "12",
+     "seats": 24,
+     "shares": {
+      "PP": 36.0,
+      "PSOE": 30.2,
+      "SUMAR": 13.1,
+      "VOX": 13.1
+     },
+     "won": {
+      "PP": 10,
+      "PSOE": 8,
+      "SUMAR": 3,
+      "VOX": 3
+     }
+    },
+    {
+     "name": "Valencia",
+     "province": "46",
+     "seats": 40,
+     "shares": {
+      "PP": 33.6,
+      "PSOE": 27.9,
+      "SUMAR": 17.4,
+      "VOX": 12.6
+     },
+     "won": {
+      "PP": 15,
+      "PSOE": 12,
+      "SUMAR": 8,
+      "VOX": 5
+     }
+    }
+   ]
+  },
+  "11": {
+   "eid": "sub-es-ex",
+   "base": "2025 Extremaduran regional election",
+   "date": "2025-12-21",
+   "source": "https://en.wikipedia.org/wiki/2025_Extremaduran_regional_election",
+   "turnout": 60.8,
+   "turnout_change": -9.6,
+   "total": {
+    "PP": 43.1,
+    "PSOE": 25.8,
+    "VOX": 16.9,
+    "?UXE": 10.3
+   },
+   "districts": [
+    {
+     "name": "Badajoz",
+     "province": "06",
+     "seats": 36,
+     "shares": {
+      "PP": 42.6,
+      "PSOE": 26.1,
+      "VOX": 17.2,
+      "?UXE": 10.4
+     },
+     "won": {
+      "PP": 16,
+      "PSOE": 10,
+      "VOX": 6,
+      "?UXE": 4
+     }
+    },
+    {
+     "name": "Cáceres",
+     "province": "10",
+     "seats": 29,
+     "shares": {
+      "PP": 43.9,
+      "PSOE": 25.3,
+      "VOX": 16.4,
+      "?UXE": 10.1
+     },
+     "won": {
+      "PP": 13,
+      "PSOE": 8,
+      "VOX": 5,
+      "?UXE": 3
+     }
+    }
+   ]
+  },
+  "12": {
+   "eid": "sub-es-ga",
+   "base": "2024 Galician regional election",
+   "date": "2024-02-18",
+   "source": "https://en.wikipedia.org/wiki/2024_Galician_regional_election",
+   "turnout": 56.3,
+   "turnout_change": 7.3,
+   "total": {
+    "PP": 47.4,
+    "BNG": 31.3,
+    "PSOE": 14.1,
+    "?DO": 1.0
+   },
+   "districts": [
+    {
+     "name": "A Coruña",
+     "province": "15",
+     "seats": 25,
+     "shares": {
+      "PP": 47.7,
+      "BNG": 32.5,
+      "PSOE": 13.0
+     },
+     "won": {
+      "PP": 13,
+      "BNG": 9,
+      "PSOE": 3
+     }
+    },
+    {
+     "name": "Lugo",
+     "province": "27",
+     "seats": 14,
+     "shares": {
+      "PP": 53.3,
+      "BNG": 25.0,
+      "PSOE": 17.3
+     },
+     "won": {
+      "PP": 8,
+      "BNG": 4,
+      "PSOE": 2
+     }
+    },
+    {
+     "name": "Ourense",
+     "province": "32",
+     "seats": 14,
+     "shares": {
+      "PP": 50.1,
+      "BNG": 25.0,
+      "PSOE": 12.4,
+      "?DO": 8.7
+     },
+     "won": {
+      "PP": 8,
+      "BNG": 4,
+      "PSOE": 1,
+      "?DO": 1
+     }
+    },
+    {
+     "name": "Pontevedra",
+     "province": "36",
+     "seats": 22,
+     "shares": {
+      "PP": 44.0,
+      "BNG": 34.4,
+      "PSOE": 14.8
+     },
+     "won": {
+      "PP": 11,
+      "BNG": 8,
+      "PSOE": 3
+     }
+    }
+   ]
+  },
+  "13": {
+   "eid": "sub-es-md",
+   "base": "2023 Madrilenian regional election",
+   "date": "2023-05-28",
+   "source": "https://en.wikipedia.org/wiki/2023_Madrilenian_regional_election",
+   "turnout": 65.5,
+   "turnout_change": -6.2,
+   "total": {
+    "PP": 47.32,
+    "MASMADRID": 18.36,
+    "PSOE": 18.18,
+    "VOX": 7.35,
+    "PODEMOS": 4.76,
+    "CS": 1.57,
+    "?ANIMALISTPAR": 0.69,
+    "?PUMJ": 0.21,
+    "?PFE": 0.16,
+    "?PCTE": 0.12,
+    "FE": 0.08,
+    "?ULEG": 0.08,
+    "?PH": 0.07
+   }
+  },
+  "14": {
+   "eid": "sub-es-mc",
+   "base": "2023 Murcian regional election",
+   "date": "2023-05-28",
+   "source": "https://en.wikipedia.org/wiki/2023_Murcian_regional_election",
+   "turnout": 63.3,
+   "turnout_change": 1.0,
+   "total": {
+    "PP": 42.79,
+    "PSOE": 25.62,
+    "VOX": 17.71,
+    "PODEMOS": 4.69,
+    "?MCC": 2.95,
+    "CS": 1.53,
+    "?MRVE": 1.3,
+    "?ANIMALISTPAR": 0.86,
+    "?FORMYREGION4": 0.35,
+    "?SENIORSINACT": 0.21,
+    "?ML": 0.21,
+    "?VALORES": 0.19,
+    "?PCPE": 0.16,
+    "FE": 0.08,
+    "?PCAN": 0.07
+   }
+  },
+  "15": {
+   "eid": "sub-es-nc",
+   "base": "2023 Navarrese regional election",
+   "date": "2023-05-28",
+   "source": "https://en.wikipedia.org/wiki/2023_Navarrese_regional_election",
+   "turnout": 64.4,
+   "turnout_change": -4.1,
+   "total": {
+    "UPN": 28.01,
+    "PSOE": 20.69,
+    "EHB": 17.14,
+    "GBAI": 13.24,
+    "PP": 7.28,
+    "?WECANUNITEDL": 6.09,
+    "VOX": 4.3,
+    "?PUMJ": 0.53,
+    "?CITIZENSPART": 0.39,
+    "?EGUZKILORE": 0.38,
+    "?VOLUNTADFORA": 0.18
+   }
+  },
+  "16": {
+   "eid": "sub-es-pv",
+   "base": "2024 Basque regional election",
+   "date": "2024-04-21",
+   "source": "https://en.wikipedia.org/wiki/2024_Basque_regional_election",
+   "turnout": 60.0,
+   "turnout_change": 9.2,
+   "total": {
+    "PNV": 34.8,
+    "EHB": 32.1,
+    "PSOE": 14.1,
+    "PP": 9.2,
+    "SUMAR": 3.3,
+    "VOX": 2.0
+   },
+   "districts": [
+    {
+     "name": "Álava",
+     "province": "01",
+     "seats": 25,
+     "shares": {
+      "PNV": 26.7,
+      "EHB": 29.1,
+      "PSOE": 16.2,
+      "PP": 15.9,
+      "SUMAR": 3.7,
+      "VOX": 3.7
+     },
+     "won": {
+      "PNV": 7,
+      "EHB": 8,
+      "PSOE": 4,
+      "PP": 4,
+      "SUMAR": 1,
+      "VOX": 1
+     }
+    },
+    {
+     "name": "Biscay",
+     "province": "48",
+     "seats": 25,
+     "shares": {
+      "PNV": 39.1,
+      "EHB": 28.3,
+      "PSOE": 13.9,
+      "PP": 9.0,
+      "SUMAR": 3.3,
+      "VOX": 1.9
+     },
+     "won": {
+      "PNV": 11,
+      "EHB": 8,
+      "PSOE": 4,
+      "PP": 2
+     }
+    },
+    {
+     "name": "Gipuzkoa",
+     "province": "20",
+     "seats": 25,
+     "shares": {
+      "PNV": 31.4,
+      "EHB": 39.8,
+      "PSOE": 13.4,
+      "PP": 6.4,
+      "SUMAR": 3.1,
+      "VOX": 1.5
+     },
+     "won": {
+      "PNV": 9,
+      "EHB": 11,
+      "PSOE": 4,
+      "PP": 1
+     }
+    }
+   ]
+  },
+  "17": {
+   "eid": "sub-es-ri",
+   "base": "2023 Riojan regional election",
+   "date": "2023-05-28",
+   "source": "https://en.wikipedia.org/wiki/2023_Riojan_regional_election",
+   "turnout": 67.8,
+   "turnout_change": 1.9,
+   "total": {
+    "PP": 45.38,
+    "PSOE": 31.9,
+    "VOX": 7.61,
+    "PODEMOS": 5.09,
+    "?PR": 3.58,
+    "?PLRI": 2.59,
+    "CS": 0.88,
+    "?ANIMALISTPAR": 0.63,
+    "?VINEA": 0.57
+   }
+  },
+  "18": {
+   "eid": "sub-es-ce",
+   "base": "2023 Ceuta Assembly election",
+   "date": "2023-05-28",
+   "source": "https://en.wikipedia.org/wiki/2023_Ceuta_Assembly_election",
+   "turnout": 54.8,
+   "turnout_change": 0.3,
+   "total": {
+    "PP": 34.34,
+    "PSOE": 21.0,
+    "VOX": 20.63,
+    "?MOVEMENTFORD": 11.22,
+    "?CEUTAYA": 10.04,
+    "CS": 0.7,
+    "PODEMOS": 0.56,
+    "?LB": 0.36
+   }
+  },
+  "19": {
+   "eid": "sub-es-ml",
+   "base": "2023 Melilla Assembly election",
+   "date": "2023-05-28",
+   "source": "https://en.wikipedia.org/wiki/2023_Melilla_Assembly_election",
+   "turnout": 49.5,
+   "turnout_change": -8.4,
+   "total": {
+    "PP": 52.57,
+    "?CPM": 18.79,
+    "PSOE": 10.78,
+    "VOX": 9.94,
+    "?SOMOSMELILLA": 5.12,
+    "PODEMOS": 0.97,
+    "?ADEME": 0.26,
+    "?CREAME": 0.25
+   }
+  }
+ }
+}

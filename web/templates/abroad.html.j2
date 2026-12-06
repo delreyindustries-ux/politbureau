@@ -210,9 +210,104 @@
   <p class="fine">{{ 'Escaños de cada región: tablas del decreto de convocatoria de 2022, vía' if es else "Escons de cada regió: taules del decret de convocatòria del 2022, via" }}
     <a href="https://it.wikipedia.org/wiki/Elezioni_politiche_in_Italia_del_2022">Wikipedia</a> (CC BY-SA 4.0).</p>
   </details>{% endif %}
+{% elif d.bt %}
+  {% set bt = d.bt %}
+  <h3 id="llei">{{ 'Cómo se vota: la ley electoral de 2023' if es else 'Com es vota: la llei electoral del 2023' }}</h3>
+  <p class="note">{% if es %}Cada elector tiene dos votos: el <b>primer voto</b> elige al candidato de su
+    circunscripción ({{ bt.n_wk }} en total) y el <b>segundo voto</b>, una lista de partido. Los {{ bt.seats }} escaños se
+    reparten con el segundo voto: entran los partidos con el {{ bt.threshold|int }} % en toda Alemania o con
+    {{ bt.need }} circunscripciones ganadas (la cláusula que el Tribunal Constitucional mantuvo en julio de 2024), y
+    los partidos de minorías nacionales, como el SSW danés, no tienen umbral. Primero se reparten los {{ bt.seats }}
+    escaños entre partidos con el método Sainte-Laguë y después los de cada partido entre los estados federados.
+    Desde 2025 ya no hay escaños excedentarios: si un partido gana en un estado más circunscripciones que escaños
+    le tocan, los ganadores con menos porcentaje se quedan <b>sin escaño</b>.{% else %}Cada elector té dos vots:
+    el <b>primer vot</b> tria el candidat de la seva circumscripció ({{ bt.n_wk }} en total) i el <b>segon vot</b>, una
+    llista de partit. Els {{ bt.seats }} escons es reparteixen amb el segon vot: hi entren els partits amb el
+    {{ bt.threshold|int }} % a tota Alemanya o amb {{ bt.need }} circumscripcions guanyades (la clàusula que el Tribunal
+    Constitucional va mantenir el juliol del 2024), i els partits de minories nacionals, com l'SSW danès, no tenen
+    llindar. Primer es reparteixen els {{ bt.seats }} escons entre partits amb el mètode Sainte-Laguë i després els de
+    cada partit entre els estats federats. Des del 2025 ja no hi ha escons excedentaris: si un partit guanya en un
+    estat més circumscripcions que escons li toquen, els guanyadors amb menys percentatge es queden <b>sense
+    escó</b>.{% endif %}</p>
+  <div class="tablewrap"><table class="results">
+    <thead><tr><th>{{ 'Partido' if es else 'Partit' }}</th><th class="n">{{ 'Circunscripciones ganadas' if es else 'Circumscripcions guanyades' }}</th>
+      <th class="n">{{ 'Con escaño' if es else 'Amb escó' }}</th><th class="n">{{ 'Sin escaño' if es else 'Sense escó' }}</th></tr></thead>
+    <tbody>{% for r in bt.wk %}<tr><td><span class="sw" style="background:{{ r.color }}"></span>{{ r.name }}</td>
+      <td class="n">{{ r.wins }}</td><td class="n">{{ r.covered }}</td><td class="n">{{ r.orphan or '–' }}</td></tr>{% endfor %}</tbody>
+  </table></div>
+  <p class="note">{% if es %}<b>Los escaños son solo un orden de magnitud.</b> El segundo voto de cada estado es la
+    estimación del mapa (la media de hoy sobre el resultado de 2025) y el primer voto de cada circunscripción es el de
+    2025 multiplicado por lo que cada partido ha subido o bajado en la media.{% if bt.out %} Se quedan fuera
+    {% for o in bt.out %}{{ o.name }} ({{ fmt(o.share) }} %){{ ', ' if not loop.last else '' }}{% endfor %}: no llegan
+    al {{ bt.threshold|int }} % ni ganan {{ bt.need }} circunscripciones.{% endif %}{% if bt.by_mandate %} Entra{{ 'n' if bt.by_mandate|length > 1 }}
+    por las circunscripciones: {{ bt.by_mandate | join(', ') }}.{% endif %} CDU y CSU se cuentan como un solo bloque
+    (la CSU solo se presenta en Baviera). El SSW no sale en las encuestas y se queda con el voto de 2025. Con el
+    resultado de 2025 este cálculo da exactamente los escaños de cada partido. La mayoría absoluta es de
+    {{ d.majority }}.{% else %}<b>Els escons només són un ordre de magnitud.</b> El segon vot de cada estat és
+    l'estimació del mapa (la mitjana d'avui sobre el resultat del 2025) i el primer vot de cada circumscripció és el
+    del 2025 multiplicat pel que cada partit ha pujat o baixat a la mitjana.{% if bt.out %} Queden fora
+    {% for o in bt.out %}{{ o.name }} ({{ fmt(o.share) }} %){{ ', ' if not loop.last else '' }}{% endfor %}: no arriben
+    al {{ bt.threshold|int }} % ni guanyen {{ bt.need }} circumscripcions.{% endif %}{% if bt.by_mandate %} Hi
+    entra{{ 'n' if bt.by_mandate|length > 1 }} per les circumscripcions: {{ bt.by_mandate | join(', ') }}.{% endif %} CDU i
+    CSU es compten com un sol bloc (la CSU només es presenta a Baviera). L'SSW no surt a les enquestes i es queda amb
+    el vot del 2025. Amb el resultat del 2025 aquest càlcul dona exactament els escons de cada partit. La majoria
+    absoluta és de {{ d.majority }}.{% endif %}</p>
+  <details class="bydist"><summary>{{ 'Escaños por estado federado' if es else 'Escons per estat federat' }}</summary>
+  <div class="tablewrap"><table class="results">
+    <thead><tr><th>{{ 'Estado' if es else 'Estat' }}</th><th class="n">{{ 'Escaños' if es else 'Escons' }}</th>{% for a in bt.cols %}<th class="n"><span class="sw" style="background:{{ a.color }}"></span>{{ a.name }}</th>{% endfor %}</tr></thead>
+    <tbody>{% for row in bt.lands %}<tr><td>{{ row.name }}</td><td class="n"><b>{{ row.seats }}</b></td>{% for a in bt.cols %}<td class="n">{{ row.got.get(a.code, 0) or '–' }}</td>{% endfor %}</tr>{% endfor %}</tbody>
+  </table></div>
+  <p class="fine">{% if es %}Con la ley de 2023 los estados no tienen un número fijo de escaños: salen del reparto de
+    cada partido.{% else %}Amb la llei del 2023 els estats no tenen un nombre fix d'escons: surten del repartiment de
+    cada partit.{% endif %}</p>
+  </details>
+  {% if bt.orphan %}
+  <details class="bydist"><summary>{{ 'Ganadores de circunscripción sin escaño' if es else 'Guanyadors de circumscripció sense escó' }} ({{ bt.orphan|length }})</summary>
+  <div class="tablewrap"><table class="results">
+    <thead><tr><th>{{ 'Circunscripción' if es else 'Circumscripció' }}</th><th>{{ 'Estado' if es else 'Estat' }}</th><th>{{ 'Ganador' if es else 'Guanyador' }}</th><th class="n">{{ 'Primer voto' if es else 'Primer vot' }}</th></tr></thead>
+    <tbody>{% for o in bt.orphan %}<tr><td>{{ o.wk|int }} {{ o.name }}</td><td>{{ o.lname }}</td><td><span class="sw" style="background:{{ o.color }}"></span>{{ o.pname }}</td><td class="n">{{ fmt(o.pct) }} %</td></tr>{% endfor %}</tbody>
+  </table></div></details>
+  {% endif %}
+  <p class="fine">{% if es %}Fuentes: resultados de 2025 por estado y por circunscripción, Die Bundeswahlleiterin
+    (<a href="https://www.bundeswahlleiterin.de/bundestagswahlen/2025/ergebnisse/opendata.html">kerg2.csv</a>, licencia
+    dl-de/by-2-0); ley electoral federal (<a href="https://www.gesetze-im-internet.de/bwahlg/">BWahlG</a>), reformada en 2023;
+    sentencia del Tribunal Constitucional Federal del 30 de julio de 2024 (2 BvF 1/23).{% else %}Fonts: resultats del 2025
+    per estat i per circumscripció, Die Bundeswahlleiterin
+    (<a href="https://www.bundeswahlleiterin.de/bundestagswahlen/2025/ergebnisse/opendata.html">kerg2.csv</a>, llicència
+    dl-de/by-2-0); llei electoral federal (<a href="https://www.gesetze-im-internet.de/bwahlg/">BWahlG</a>), reformada el 2023;
+    sentència del Tribunal Constitucional Federal del 30 de juliol del 2024 (2 BvF 1/23).{% endif %}</p>
 {% elif d.bydist %}
   {% set bd = d.bydist %}
   {% set thr = fmt((c.district_threshold if c.district_threshold is defined else c.threshold) * 100) %}
+  {% if bd.eu %}
+  {% set lv = c.levelling %}
+  {% set dthr = c.district_threshold if c.district_threshold is defined else c.threshold %}
+  {% set meth_es = 'el método Sainte-Laguë modificado (primer divisor ' ~ fmt(c.first_divisor) ~ ')' if c.district_method == 'sainte_lague' else "el método D'Hondt" %}
+  {% set meth_ca = 'el mètode Sainte-Laguë modificat (primer divisor ' ~ fmt(c.first_divisor) ~ ')' if c.district_method == 'sainte_lague' else "el mètode D'Hondt" %}
+  <p class="note">{% if es %}<b>Los escaños son solo un orden de magnitud.</b> Se reparten los
+    {{ c.seats }} escaños {{ ('de ' ~ c.total ~ ' ') if c.total }}({{ cname }}) circunscripción a circunscripción, como
+    manda la ley. En cada una de las {{ bd.n }}, el resultado de {{ bd.base[:4] }} de cada partido se multiplica por lo
+    que ha subido o bajado en la media y se aplica {{ meth_es }}{% if c.threshold_scope == 'national' %}, con el umbral
+    del {{ '%g'|format(c.threshold * 100) }} % en todo el país{% elif not dthr %}, sin
+    umbral{% else %}, con el umbral del {{ thr }} % en cada circunscripción{% endif %}.{% if lv %} Además hay
+    {{ lv.seats }} escaños de compensación: los partidos con el {{ '%g'|format(lv.threshold * 100) }} % en todo el país reciben los
+    que hagan falta para que su total se ajuste a su voto nacional{% if lv.method == 'sainte_lague' %} (Sainte-Laguë
+    modificado){% else %} (D'Hondt){% endif %}. Si un partido ya tiene más con los de circunscripción, se los queda.{% endif %} {% if c.family %}Los partidos que en {{ bd.base[:4] }} se presentaron en una lista común, o que han salido de otro partido,
+    se mueven sobre el resultado de esa lista o de ese partido. {% endif %}Un partido nuevo recibe la misma cuota en todas. La mayoría absoluta es de
+    {{ d.majority }}.{% if c.note_es %} {{ c.note_es }}{% endif %} Resultado de {{ bd.base[:4] }} por circunscripción:
+    <a href="{{ bd.source }}">Wikipedia</a> (CC BY-SA 4.0).{% else %}<b>Els escons només són un ordre de magnitud.</b>
+    Es reparteixen els {{ c.seats }} escons {{ ('dels ' ~ c.total ~ ' ') if c.total }}({{ cname }}) circumscripció per
+    circumscripció, com mana la llei. A cadascuna de les {{ bd.n }}, el resultat del {{ bd.base[:4] }} de cada partit es
+    multiplica pel que ha pujat o baixat a la mitjana i s'aplica {{ meth_ca }}{% if c.threshold_scope == 'national' %}, amb
+    el llindar del {{ '%g'|format(c.threshold * 100) }} % a tot el país{% elif not dthr %},
+    sense llindar{% else %}, amb el llindar del {{ thr }} % a cada circumscripció{% endif %}.{% if lv %} A més, hi ha
+    {{ lv.seats }} escons d'anivellament: els partits amb el {{ '%g'|format(lv.threshold * 100) }} % a tot el país en reben els que
+    calguin perquè el total s'ajusti al seu vot estatal{% if lv.method == 'sainte_lague' %} (Sainte-Laguë
+    modificat){% else %} (D'Hondt){% endif %}. Si un partit ja en té més amb els de circumscripció, se'ls queda.{% endif %} {% if c.family %}Els partits que el {{ bd.base[:4] }} es van presentar en una llista comuna, o que han sortit d'un altre
+    partit, es mouen sobre el resultat d'aquella llista o d'aquell partit. {% endif %}Un partit nou rep la mateixa quota a totes. La majoria absoluta és de
+    {{ d.majority }}.{% if c.note_ca %} {{ c.note_ca }}{% endif %} Resultat del {{ bd.base[:4] }} per circumscripció:
+    <a href="{{ bd.source }}">Viquipèdia</a> (CC BY-SA 4.0).{% endif %}</p>
+  {% else %}
   <p class="note">{% if es %}<b>Los escaños son solo un orden de magnitud.</b> Se reparten los
     {{ c.seats }} escaños ({{ cname }}) circunscripción a circunscripción, como manda la ley. En cada una de
     las {{ bd.n }}, el resultado de {{ bd.base[:4] }} de cada partido se multiplica por lo que ha subido o
@@ -231,10 +326,12 @@
     circumscripció{% endif %}. Un partit nou, o que no s'hi va presentar, rep la mateixa quota a totes. La
     majoria absoluta és de {{ d.majority }}. Resultat del {{ bd.base[:4] }} per circumscripció:
     <a href="{{ bd.source }}">Viquipèdia</a> (CC BY-SA 4.0).{% endif %}</p>
+  {% endif %}
   <details class="bydist"><summary>{{ 'Escaños por circunscripción' if es else 'Escons per circumscripció' }}</summary>
   <div class="tablewrap"><table class="results">
     <thead><tr><th>{{ 'Circunscripción' if es else 'Circumscripció' }}</th>{% for a in bd.cols %}<th>{{ a.person or a.name }}</th>{% endfor %}</tr></thead>
-    <tbody>{% for dn, got in bd.detail.items() %}<tr><td>{{ dn }}</td>{% for a in bd.cols %}<td>{{ got.get(a.code, 0) or '–' }}</td>{% endfor %}</tr>{% endfor %}</tbody>
+    <tbody>{% for dn, got in bd.detail.items() %}<tr><td>{{ dn }}</td>{% for a in bd.cols %}<td>{{ got.get(a.code, 0) or '–' }}</td>{% endfor %}</tr>{% endfor %}
+    {% if bd.lev is not none %}<tr><td><i>{{ 'Compensación (nacional)' if es else 'Anivellament (estatal)' }}</i></td>{% for a in bd.cols %}<td>{{ bd.lev.get(a.code, 0) or '–' }}</td>{% endfor %}</tr>{% endif %}</tbody>
   </table></div></details>
 {% else %}
   {% set m = c.method if c.method != 'proportional' else 'dhondt' %}

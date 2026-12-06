@@ -113,3 +113,17 @@ h1.maptitle{font-size:20px;margin:0 0 12px}
 }
 /* Mostra de la llegenda per als empats en escons (franges a 45 graus). */
 .sw.tie{background:repeating-linear-gradient(45deg,#9aa3b8 0 3px,#3a4152 3px 6px)}
+
+/* Blocs i escons per parlament al plafó lateral (06/12/2026) */
+.blocs { margin: 12px 0 14px; }
+.blocbar, .parlbar { position: relative; display: flex; height: 14px; border-radius: 4px; overflow: hidden; background: var(--line); }
+.parlbar { height: 10px; border-radius: 3px; }
+.blocbar span, .parlbar span { display: block; height: 100%; }
+.blocbar i, .parlbar i { position: absolute; top: 0; bottom: 0; width: 2px; background: var(--ink); transform: translateX(-1px); opacity: .85; }
+.blocs ul { list-style: none; padding: 0; margin: 6px 0 4px; display: flex; flex-wrap: wrap; gap: 3px 12px; font-size: .85em; }
+.blocs ul b { margin-left: 4px; }
+.blocs table { width: 100%; font-size: .85em; }
+.parl { margin: 9px 0; }
+.parl .lbl { display: flex; justify-content: space-between; gap: 8px; font-size: .84em; margin-bottom: 3px; }
+.parl .lbl em { font-style: normal; color: var(--dim); white-space: nowrap; }
+.parl .row2 { display: grid; grid-template-columns: 64px 1fr; align-items: center; gap: 6px; font-size: .75em; color: var(--dim); margin-top: 2px; }

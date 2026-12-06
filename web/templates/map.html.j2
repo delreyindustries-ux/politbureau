@@ -4,11 +4,12 @@
 {% endblock %}
 {% block content %}
 <h1 class="maptitle">{{ map_heading }}</h1>
-<div id="mapapp" data-root="{{ root }}" data-lang="{{ lang }}">
+{% include "_elecsw.html.j2" %}
+<div id="mapapp" data-root="{{ root }}" data-lang="{{ lang }}" data-kind="{{ kind or 'general' }}"{% if fresh %} data-fresh="{{ fresh }}"{% endif %}>
   <div class="bar">
     <div class="seg" id="layer" role="group">
-      <button data-layer="real">{{ t('real_result') }}</button>
-      <button data-layer="projection" class="on">{{ t('estimate_today') }}</button>
+      <button data-layer="real">{{ layer_labels[0] if layer_labels else t('real_result') }}</button>
+      <button data-layer="projection" class="on">{{ layer_labels[1] if layer_labels else t('estimate_today') }}</button>
     </div>
     <div class="seg" id="level" role="group"></div>
     <select id="colourby" aria-label="Color"></select>
@@ -23,7 +24,47 @@
       <div id="mapnote" class="note"></div>
       <div id="loading">…</div>
     </section>
-    <aside id="side"></aside>
+    <aside id="side">{% if side %}
+      <div class="pane">
+        <h2>{{ side.title }}</h2>
+        {% if side.blocs %}
+        <div class="blocs">
+          <h3>{{ 'Por bloques' if lang == 'es' else 'Per blocs' }}</h3>
+          <div class="blocbar">{% for r in side.blocs.rows %}<span style="width:{{ '%.2f' | format(100 * r.b / side.blocs.total) }}%;background:{{ r.color }}" title="{{ r.name }}: {{ r.b | thousands }}"></span>{% endfor %}</div>
+          <table><thead><tr><th></th>{% for c in side.blocs.cols %}<th style="text-align:right">{{ c }}</th>{% endfor %}</tr></thead>
+            <tbody>{% for r in side.blocs.rows %}<tr><td><span class="sw" style="background:{{ r.color }}"></span>{{ r.name }}</td>
+              <td class="num">{{ r.a | thousands }}</td><td class="num"><b>{{ r.b | thousands }}</b></td><td class="num">{{ r.maj | thousands }}</td></tr>{% endfor %}</tbody></table>
+          <p class="fine">{{ side.blocs.note }}</p>
+        </div>
+        {% endif %}
+        {% if side.rows %}
+        <table><thead><tr><th>{{ 'Partido' if lang == 'es' else 'Partit' }}</th>
+          <th style="text-align:right">{{ side.cols[0] }}</th><th style="text-align:right">{{ side.cols[1] }}</th></tr></thead>
+          <tbody>{% for r in side.rows %}<tr><td><span class="sw" style="background:{{ r.color }}"></span>{{ r.name }}</td>
+            <td class="num">{{ r.a | thousands }}</td><td class="num">{{ r.b | thousands }}</td></tr>{% endfor %}</tbody></table>
+        {% endif %}
+        {% if side.regions and not side.parliaments %}
+        <table><thead><tr><th>{{ 'Comunidad' if lang == 'es' else 'Comunitat' }}</th>
+          <th style="text-align:right">{{ 'Elección' if lang == 'es' else 'Elecció' }}</th><th>{{ 'Más votado' if lang == 'es' else 'Més votat' }}</th></tr></thead>
+          <tbody>{% for r in side.regions %}<tr><td>{% if r.url %}<a href="{{ root }}{{ r.url.lstrip('/') }}">{{ r.name }}</a>{% else %}{{ r.name }}{% endif %}</td>
+            <td class="num">{{ r.date }}</td><td><span class="sw" style="background:{{ r.color }}"></span>{{ r.first }}</td></tr>{% endfor %}</tbody></table>
+        {% endif %}
+        {% if side.parliaments %}
+        <h3>{{ 'Escaños de cada parlamento' if lang == 'es' else 'Escons de cada parlament' }}</h3>
+        {% for p in side.parliaments %}
+        <div class="parl">
+          <div class="lbl">{% if p.url %}<a href="{{ root }}{{ p.url.lstrip('/') }}">{{ p.name }}</a>{% else %}<span>{{ p.name }}</span>{% endif %}
+            <em>{{ p.size_est or p.size }} · {{ 'mayoría' if lang == 'es' else 'majoria' }} {{ p.majority_est or p.majority }}</em></div>
+          <div class="row2"><span>{{ p.date }}</span><div class="parlbar">{% for s in p.real %}<span style="width:{{ '%.2f' | format(100 * s.seats / p.size) }}%;background:{{ s.color }}" title="{{ s.name }}: {{ s.seats }}"></span>{% endfor %}<i style="left:{{ '%.2f' | format(100 * p.majority / p.size) }}%"></i></div></div>
+          {% if p.est %}<div class="row2"><span>{{ 'Hoy' if lang == 'es' else 'Avui' }}</span><div class="parlbar">{% for s in p.est %}<span style="width:{{ '%.2f' | format(100 * s.seats / p.size_est) }}%;background:{{ s.color }}" title="{{ s.name }}: {{ s.seats }}"></span>{% endfor %}<i style="left:{{ '%.2f' | format(100 * p.majority_est / p.size_est) }}%"></i></div></div>{% endif %}
+        </div>
+        {% endfor %}
+        <p class="fine">{{ ('Cada barra, de izquierda a derecha: izquierda estatal, nacionalistas y regionalistas, derecha estatal. La raya marca la mayoría absoluta. «Hoy»: escaños orientativos con la media de encuestas; sin encuestas, solo la última elección. Pasa el ratón por encima para ver cada partido.') if lang == 'es' else ("Cada barra, d'esquerra a dreta: esquerra estatal, nacionalistes i regionalistes, dreta estatal. La ratlla marca la majoria absoluta. «Avui»: escons orientatius amb la mitjana d'enquestes; sense enquestes, només la darrera elecció. Passa el ratolí per sobre per veure cada partit.") }}</p>
+        {% endif %}
+        {% if side.link %}<p><a href="{{ root }}{{ side.link.url.lstrip('/') }}">{{ side.link.label }} →</a></p>{% endif %}
+        <p class="fine">{{ side.fine }}</p>
+      </div>
+    {% endif %}</aside>
   </div>
 </div>
 {% endblock %}

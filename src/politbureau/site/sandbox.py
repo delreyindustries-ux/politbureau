@@ -375,7 +375,7 @@ def regional_pages(env, cfg, conn, names) -> list[dict]:
     for eid, base in regional.load().items():
         e = els.get(eid)
         ch = (e or {}).get("chamber") or {}
-        if eid in SKIP or not e or not ch.get("districts"):
+        if eid in SKIP or eid.startswith("eu-") or not e or not ch.get("districts"):
             continue
         ren = ch.get("rename") or {}
 

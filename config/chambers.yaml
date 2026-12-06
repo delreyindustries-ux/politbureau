@@ -22,28 +22,60 @@ eu-gb: {name: Cambra dels Comuns, name_es: Cámara de los Comunes, seats: 650, m
 
 eu-nl: {name: Tweede Kamer, seats: 150, method: dhondt, threshold: 0.00667}
 eu-sk: {name: Národná rada, seats: 150, method: droop, threshold: 0.05}
-eu-at: {name: Nationalrat, seats: 183, method: dhondt, threshold: 0.04, districts: true}
+# Austria i Txequia (05/12/2026): la llei reparteix per circumscripcions, pero les
+# restes van a un repartiment estatal que fa el resultat (gairebe) proporcional al
+# vot de tot el pais. Per aixo n'hi ha prou amb el repartiment estatal.
+# Font: seccio "Electoral system" de l'article de Wikipedia de l'ultima eleccio.
+eu-at: {name: Nationalrat, seats: 183, method: dhondt, threshold: 0.04,
+        note_ca: "La llei reparteix primer a les 39 circumscripcions regionals i als 9 estats, però el repartiment final es fa a tot el país amb el mètode D'Hondt, i per això el resultat estatal és el que compta. També hi entra un partit que guanyi un escó en una circumscripció regional sense el 4 %, i això aquí no es modela.",
+        note_es: "La ley reparte primero en las 39 circunscripciones regionales y en los 9 estados, pero el reparto final se hace en todo el país con el método D'Hondt, y por eso el resultado nacional es el que cuenta. También entra un partido que gane un escaño en una circunscripción regional sin el 4 %, y eso aquí no se modela."}
 eu-se: {name: Riksdag, seats: 349, method: sainte_lague, first_divisor: 1.2, threshold: 0.04}
 eu-dk: {name: Folketing, seats: 175, total: 179, method: hare, threshold: 0.02}
-eu-cz: {name: Poslanecká sněmovna, seats: 200, method: droop, threshold: 0.05, districts: true}
+eu-cz: {name: Poslanecká sněmovna, seats: 200, method: droop, threshold: 0.05,
+        note_ca: "La llei reparteix primer a les 14 regions (quota Imperiali) i els escons que queden, amb la suma de les restes de tot el país (quota Hagenbach-Bischoff). El resultat és gairebé el d'un repartiment estatal. Les coalicions necessiten el 8 % (dos partits) o l'11 % (tres o més).",
+        note_es: "La ley reparte primero en las 14 regiones (cuota Imperiali) y los escaños que quedan, con la suma de los restos de todo el país (cuota Hagenbach-Bischoff). El resultado es casi el de un reparto nacional. Las coaliciones necesitan el 8 % (dos partidos) o el 11 % (tres o más)."}
 eu-ee: {name: Riigikogu, seats: 101, method: dhondt, threshold: 0.05}
 eu-si: {name: Državni zbor, seats: 88, total: 90, method: dhondt, threshold: 0.04}
 eu-md: {name: Parlament, seats: 101, method: dhondt, threshold: 0.05}
-eu-no: {name: Storting, seats: 169, method: sainte_lague, first_divisor: 1.4, threshold: 0.04, districts: true}
-eu-de: {name: Bundestag, seats: 630, method: sainte_lague, threshold: 0.05}
+eu-no: {name: Storting, seats: 169, method: sainte_lague, first_divisor: 1.4, threshold: 0.04, districts: true,
+        district_threshold: 0, district_method: sainte_lague,
+        levelling: {seats: 19, threshold: 0.04, method: sainte_lague, first_divisor: 1.4}}
+# Alemanya (04/12/2026): llei electoral del 2023 (systems.bundestag): clausula dels
+# tres mandats directes, Sainte-Laguë estatal i per estats, i guanyadors de
+# circumscripcio sense esco si el partit no en te prou a l'estat. SSW sense llindar.
+eu-de: {name: Bundestag, seats: 630, method: sainte_lague, threshold: 0.05, system: bundestag,
+        grundmandat: 3, minority: [SSW], base: de/bundestag-2025.json, wk: de/wahlkreise-2025.json}
 eu-me: {name: Skupština, seats: 81, method: dhondt, threshold: 0.03}
-eu-is: {name: Alþingi, seats: 63, method: dhondt, threshold: 0.05, districts: true}
+eu-is: {name: Alþingi, seats: 63, method: dhondt, threshold: 0.05, districts: true,
+        district_threshold: 0, levelling: {seats: 9, threshold: 0.05, method: dhondt}}
 eu-bg: {name: Narodno sabranie, seats: 240, method: hare, threshold: 0.04}
 eu-ro: {name: Camera Deputaților, seats: 313, total: 331, method: dhondt, threshold: 0.05}
 eu-gr: {name: Vouli, seats: 300, method: hare, threshold: 0.03, bonus: gr}
-eu-pl: {name: Sejm, seats: 460, method: dhondt, threshold: 0.05, districts: true}
+eu-pl: {name: Sejm, seats: 460, method: dhondt, threshold: 0.05, districts: true, threshold_scope: national,
+        family: {"?POLISHPEOPLESPARTY": "?THIRDWAY", "?POLAND2050": "?THIRDWAY", "?LEFTTOGETHER": "?THELEFT",
+                 "?CONFEDERATIONOFTHEPOLISHCROWN": "?CONFEDERATIONLIBERTYANDINDEPENDENCE"}}
 eu-pt: {name: Assembleia da República, seats: 230, method: dhondt, threshold: 0.0, districts: true}
-eu-fi: {name: Eduskunta, seats: 200, method: dhondt, threshold: 0.0, districts: true}
-eu-hr: {name: Sabor, seats: 140, total: 151, method: dhondt, threshold: 0.05, districts: true}
+eu-fi: {name: Eduskunta, seats: 199, total: 200, method: dhondt, threshold: 0.0, districts: true,
+        note_ca: "L'escó d'Åland, que té partits propis, no es modela.",
+        note_es: "El escaño de Åland, que tiene partidos propios, no se modela."}
+eu-hr: {name: Sabor, seats: 140, total: 151, method: dhondt, threshold: 0.05, districts: true,
+        note_ca: "Els 3 escons de la diàspora i els 8 de les minories nacionals no es modelen.",
+        note_es: "Los 3 escaños de la diáspora y los 8 de las minorías nacionales no se modelan."}
 eu-lu: {name: Chambre des Députés, seats: 60, method: dhondt, threshold: 0.0, districts: true}
-eu-ch: {name: Conseil national, seats: 200, method: dhondt, threshold: 0.0, districts: true}
+eu-ch: {name: Conseil national, seats: 200, method: dhondt, threshold: 0.0, districts: true,
+        note_ca: "Cada cantó és una circumscripció; la quota Hagenbach-Bischoff de la llei dona els mateixos escons que D'Hondt, i als cantons d'un sol escó guanya el més votat. Les aliances de llistes (apparentements) no es modelen: amb el resultat del 2023, aquest càlcul s'equivoca en fins a 3 escons per partit.",
+        note_es: "Cada cantón es una circunscripción; la cuota Hagenbach-Bischoff de la ley da los mismos escaños que D'Hondt, y en los cantones de un solo escaño gana el más votado. Las alianzas de listas (apparentements) no se modelan: con el resultado de 2023, este cálculo se equivoca en hasta 3 escaños por partido."}
 # Turquia: el llindar del 7 % es de l'alianca, no del partit; aqui es per partit.
-eu-tr: {name: Gran Assemblea Nacional, seats: 600, method: dhondt, threshold: 0.07, districts: true,
+# Circumscripcions europees (05/12/2026): config/europe_districts.json porta el
+# resultat de l'ultima eleccio a cada circumscripcio (regional.py). `threshold_scope:
+# national`: el llindar es compara amb el vot estatal (Polonia, Turquia).
+# `levelling`: escons d'anivellament per als partits que passen el llindar estatal
+# (Noruega, Islandia); a les circumscripcions no hi ha llindar (`district_threshold: 0`).
+# `family`: partits que el dia de l'eleccio de base anaven en una llista comuna, o
+# escissions: Yeni Parti (Ozgur Ozel, juliol del 2026) surt del CHP.
+# Finlandia: l'esco d'Aland, amb un sistema de partits propi, no es modela.
+eu-tr: {name: Gran Assemblea Nacional, seats: 600, method: dhondt, threshold: 0.07, districts: true, threshold_scope: national,
+        family: {"?YENIPARTI": "?CUMHURIYETHALKPARTISI"},
         note_es: "El umbral del 7 % se aplica a las alianzas: un partido aliado (el MHP con el AKP) puede entrar por debajo, y eso aquí no se modela.",
         note_ca: "El llindar del 7 % s'aplica a les aliances: un partit aliat (el MHP amb l'AKP) pot entrar-hi per sota, i això aquí no es modela."}
 

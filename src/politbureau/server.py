@@ -65,13 +65,29 @@ def create_app():
             (election_id,)).fetchone()[0]
         return None if n else veda.result(meta)
 
+    def _bloc_seats(seats):
+        from . import blocs
+        acc = {}
+        for code, n in seats.items():
+            if n:
+                b = blocs.bloc(code)
+                acc[b] = acc.get(b, 0) + n
+        return acc
+
     def official_meta(election_id):
         r = official(election_id)
         if not r:
             return None
-        return {"date": elections[election_id].get("election_date"),
-                "provisional": bool(r.get("provisional")),
-                "source": r.get("source"), "retrieved": str(r.get("retrieved") or "")}
+        out = {"date": elections[election_id].get("election_date"),
+               "provisional": bool(r.get("provisional")),
+               "source": r.get("source"), "retrieved": str(r.get("retrieved") or "")}
+        # 06/12/2026: amb el recompte per municipi (vm29n.py), el mapa ja no
+        # reparteix el canvi estatal: pinta el resultat real de cada territori.
+        if election_id == "es-general":
+            from . import vm29n
+            if vm29n.available():
+                out["local"] = vm29n.CREDIT
+        return out
 
     # ---------------------------------------------------------------- pagina
     @app.get("/")
@@ -445,6 +461,9 @@ def create_app():
             "real": block(real),
             "projection": block(proj),
             "baseline": base,
+            # Blocs (blocs.py, 06/12/2026): nomes a Espanya, on hi ha la classificacio.
+            "blocs": ({"projection": _bloc_seats(proj), "real": _bloc_seats(real)}
+                      if country == "ES" else None),
         })
 
     @app.get("/api/area/<election_id>/<code>")

@@ -38,7 +38,7 @@
         <th>{{ t('party') }}</th>
         <th class="n">{{ t('votes') }}</th>
         <th class="n">{{ t('share') }}</th>
-        <th class="n">{{ t('today') }}</th>
+        <th class="n">{{ t('col_29n') if real29() else t('today') }}</th>
         <th class="n">{{ t('change') }}</th>
       </tr></thead>
       <tbody>
@@ -54,7 +54,7 @@
       {%- endfor %}
       </tbody>
     </table>
-    <p class="warn">{{ t('estimate_warning_post' if result_anchor() else 'estimate_warning') | safe }}</p>
+    <p class="warn">{{ t('result_29n_note' if real29() else ('estimate_warning_29n' if base29() else ('estimate_warning_post' if result_anchor() else 'estimate_warning'))) | safe }}</p>
   </section>
 
   {%- if minor_rows %}
@@ -67,7 +67,7 @@
           <th>{{ t('party') }}</th>
           <th class="n">{{ t('votes') }}</th>
           <th class="n">{{ t('share') }}</th>
-          <th class="n">{{ t('today') }}</th>
+          <th class="n">{{ t('col_29n') if real29() else t('today') }}</th>
         </tr></thead>
         <tbody>
         {%- for r in minor_rows %}
@@ -94,7 +94,7 @@
         <th>{{ t('party') }}</th>
         <th class="n">{{ t('votes') }}</th>
         <th class="n">{{ t('share') }}</th>
-        <th class="n">{{ t('today') }}</th>
+        <th class="n">{{ t('col_29n') if real29() else t('today') }}</th>
       </tr></thead>
       <tbody>
       {%- for r in no_seat.rows %}
@@ -201,18 +201,38 @@
       {{ municipal['pop'] | thousands }} habitants que tenia l'1 de gener del {{ municipal.pop_year }}, amb l'escala de la llei
       electoral.{% if municipal.pop_year and municipal.pop_year < 2026 %} El nombre definitiu surt del padró de l'1 de gener del 2026, que l'INE publica al desembre.{% endif %}{% endif %}
       {% if municipal.open %}{{ 'Con 250 habitantes o menos se vota con listas abiertas: cada elector puede marcar varios candidatos, y por eso no hay porcentaje por partido.' if es else 'Amb 250 habitants o menys es vota amb llistes obertes: cada elector pot marcar diversos candidats, i per això no hi ha percentatge per partit.' }}{% endif %}</p>
+    {%- set est = municipal.est %}
+    {%- set swing = est and not est.poll %}
     {%- if municipal.rows %}
     <div class="tablewrap">
     <table class="results part">
-      <caption>{{ 'Resultado de las municipales del 28 de mayo de 2023' if es else 'Resultat de les municipals del 28 de maig del 2023' }}</caption>
-      <thead><tr><th>{{ 'Candidatura' }}</th>{% if not municipal.open %}<th class="num">{{ '% voto' if es else '% vot' }}</th>{% endif %}<th class="num">{{ 'Concejales' if es else 'Regidors' }}</th></tr></thead>
+      <caption>{% if swing %}{{ 'Resultado de 2023 y estimación para 2027' if es else 'Resultat del 2023 i estimació per al 2027' }}{% else %}{{ 'Resultado de las municipales del 28 de mayo de 2023' if es else 'Resultat de les municipals del 28 de maig del 2023' }}{% endif %}</caption>
+      <thead><tr><th>{{ 'Candidatura' }}</th>{% if not municipal.open %}<th class="num">{{ '% voto 2023' if es else '% vot 2023' }}</th>{% endif %}<th class="num">{{ 'Concejales 2023' if es else 'Regidors 2023' }}</th>{% if swing %}<th class="num">{{ '% estimado 2027' if es else '% estimat 2027' }}</th><th class="num">{{ 'Concejales 2027' if es else 'Regidors 2027' }}</th>{% endif %}</tr></thead>
       <tbody>
       {%- for r in municipal.rows %}
-        <tr><td><span class="sw" style="background:{{ r.color }}"></span>{{ r.name }}</td>{% if not municipal.open %}<td class="num">{{ r.pct | pct if r.pct is not none else '—' }}</td>{% endif %}<td class="num">{{ r.seats or '—' }}</td></tr>
+        <tr><td><span class="sw" style="background:{{ r.color }}"></span>{{ r.name }}{% if r.brand %} <span class="brand">· {{ r.brand }}</span>{% endif %}</td>{% if not municipal.open %}<td class="num">{{ r.pct | pct if r.pct is not none else '—' }}</td>{% endif %}<td class="num">{{ r.seats or '—' }}</td>{% if swing %}<td class="num">{{ r.pct27 | pct if r.pct27 is not none else '—' }}</td><td class="num"><b>{{ r.seats27 or '—' }}</b></td>{% endif %}</tr>
       {%- endfor %}
       </tbody>
     </table>
     </div>
+    {%- endif %}
+    {%- if est and est.poll %}
+    <div class="tablewrap">
+    <table class="results part">
+      <caption>{{ 'Media de encuestas para 2027' if es else 'Mitjana d\'enquestes per al 2027' }}</caption>
+      <thead><tr><th>{{ 'Partido' if es else 'Partit' }}</th><th class="num">{{ '% voto' if es else '% vot' }}</th><th class="num">{{ 'Concejales' if es else 'Regidors' }}</th></tr></thead>
+      <tbody>
+      {%- for r in est.rows %}
+        <tr><td><span class="sw" style="background:{{ r.color }}"></span>{{ r.name }}</td><td class="num">{{ r.share | pct }}</td><td class="num"><b>{{ r.seats or '—' }}</b></td></tr>
+      {%- endfor %}
+      </tbody>
+    </table>
+    </div>
+    <p>{% if es %}Con la media de {{ est.polls }} encuestas{% if est.last %} (la última, del {{ est.last }}){% endif %}, {% if est.maj %}<b>{{ est.maj }}</b> tendría mayoría absoluta ({{ est.half }} concejales).{% else %}nadie llega a la mayoría absoluta ({{ est.half }} concejales); la lista más votada sería <b>{{ est.first }}</b>.{% endif %}{% else %}Amb la mitjana de {{ est.polls }} enquestes{% if est.last %} (l'última, del {{ est.last }}){% endif %}, {% if est.maj %}<b>{{ est.maj }}</b> tindria majoria absoluta ({{ est.half }} regidors).{% else %}ningú no arriba a la majoria absoluta ({{ est.half }} regidors); la llista més votada seria <b>{{ est.first }}</b>.{% endif %}{% endif %}
+      {% if municipal.polled %} <a href="{{ root }}{{ municipal.polled[lang].lstrip('/') }}">{{ 'Todas las encuestas' if es else 'Totes les enquestes' }}</a>.{% endif %}</p>
+    {%- elif est %}
+    <p>{% if es %}Con la estimación, {% if est.maj %}<b>{{ est.maj }}</b> tendría mayoría absoluta ({{ est.half }} de {{ municipal.s27 }} concejales).{% else %}nadie llega a la mayoría absoluta ({{ est.half }} concejales); la lista más votada sería <b>{{ est.first }}</b>, que se queda la alcaldía si ningún otro candidato reúne la mayoría absoluta en el pleno.{% endif %}{% else %}Amb l'estimació, {% if est.maj %}<b>{{ est.maj }}</b> tindria majoria absoluta ({{ est.half }} de {{ municipal.s27 }} regidors).{% else %}ningú no arriba a la majoria absoluta ({{ est.half }} regidors); la llista més votada seria <b>{{ est.first }}</b>, que es queda l'alcaldia si cap altre candidat no reuneix la majoria absoluta al ple.{% endif %}{% endif %}</p>
+    <p class="note">{% if es %}<b>Es una estimación, no una encuesta.</b> Nadie encuesta este municipio. Se parte del resultado de 2023 y cada candidatura se mueve como su partido en la provincia entre las generales del 23J y las del 29N (resultado real). Las listas locales se quedan como estaban, y se supone que vuelven a presentarse las mismas candidaturas: un cabeza de lista que se retira o un partido nuevo no se pueden ver. <a href="{{ root }}{{ lang }}/{{ page('municipals') }}/">Cómo se calcula</a>.{% else %}<b>És una estimació, no una enquesta.</b> Ningú no enquesta aquest municipi. Es parteix del resultat del 2023 i cada candidatura es mou com el seu partit a la província entre les generals del 23J i les del 29N (resultat real). Les llistes locals es queden com estaven, i se suposa que es tornen a presentar les mateixes candidatures: un cap de llista que plega o un partit nou no es poden veure. <a href="{{ root }}{{ lang }}/{{ page('municipals') }}/">Com es calcula</a>.{% endif %}</p>
     {%- endif %}
     <p class="note">{% if es %}Fuentes: Ministerio del Interior (resultados de 2023), INE (padrón a 1/1/{{ municipal.pop_year }}) y LOREG, art. 179.{% else %}Fonts: Ministeri de l'Interior (resultats del 2023), INE (padró a 1/1/{{ municipal.pop_year }}) i LOREG, art. 179.{% endif %}</p>
   </section>

@@ -4,6 +4,7 @@
 {% if lang == 'es' %}
   <nav class="crumbs"><a href="{{ root }}{{ lang }}/">{{ t('world') }}</a> <span>›</span>
     <a href="{{ root }}{{ lang }}/{{ page('spain') }}/">{{ t('nav_spain') }}</a></nav>
+  {% include "_elecsw.html.j2" %}
   <h1>Participación en los feudos progresistas</h1>
   <p class="lede">Los {{ rows | length }} municipios que más han votado a la izquierda en las
   últimas cuatro elecciones generales, ordenados de más a menos electores. El 29 de noviembre
@@ -12,6 +13,7 @@
 {% else %}
   <nav class="crumbs"><a href="{{ root }}{{ lang }}/">{{ t('world') }}</a> <span>›</span>
     <a href="{{ root }}{{ lang }}/{{ page('spain') }}/">{{ t('nav_spain') }}</a></nav>
+  {% include "_elecsw.html.j2" %}
   <h1>Participació als feus progressistes</h1>
   <p class="lede">Els {{ rows | length }} municipis que més han votat l'esquerra a les darreres
   quatre eleccions generals, ordenats de més a menys electors. El 29 de novembre aquesta taula

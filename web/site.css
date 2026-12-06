@@ -888,3 +888,17 @@ figure.fchart rect.maj{fill:var(--ink)}
 .wlinks a{color:#ece7dc;text-decoration:none}
 .wtip,.wcard{border-radius:2px;box-shadow:none;background:rgba(21,20,17,.96)}
 .wcard .go{background:#ece7dc;color:#151411;border-radius:2px;text-decoration:none}
+
+/* ------------------------------------------- selector d'eleccio i pestanya */
+/* Generals · Municipals · Autonomiques, i a sota Mapa · Feus · Participacio. */
+.elecsw{display:flex;flex-wrap:wrap;gap:8px 14px;margin:0 0 16px}
+.elecsw-row{display:flex;flex-wrap:wrap;border:1px solid var(--line);border-radius:7px;overflow:hidden;background:var(--panel)}
+.elecsw-row a{padding:6px 13px;color:var(--dim);font-size:14px;border-right:1px solid var(--line);white-space:nowrap}
+.elecsw-row a:last-child{border-right:0}
+.elecsw-row a.on{background:var(--accent);color:var(--accent-ink);font-weight:600}
+.elecsw-row a:hover:not(.on){color:var(--ink)}
+.elecsw-row.tabs a{font-size:13px}
+@media (max-width:560px){.elecsw-row{width:100%}.elecsw-row a{flex:1;text-align:center;padding:6px 6px}}
+
+/* Partit darrere de les sigles municipals (06/12/2026) */
+.results .brand { color: var(--dim); font-size: .88em; white-space: nowrap; }

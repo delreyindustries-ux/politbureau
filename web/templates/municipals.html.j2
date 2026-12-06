@@ -1,0 +1,157 @@
+{% extends "base.html.j2" %}
+{% block content %}
+{% set es = lang == 'es' %}
+<article class="doc wide">
+  <nav class="crumbs"><a href="{{ root }}{{ lang }}/">{{ t('world') }}</a> › <a href="{{ root }}{{ lang }}/{{ page('spain') }}/">{{ 'España' if es else 'Espanya' }}</a></nav>
+  <h1>{{ 'Elecciones municipales del 23 de mayo de 2027' if es else 'Eleccions municipals del 23 de maig del 2027' }}</h1>
+  <p class="lede">{% if es %}Estimación de los concejales de cada partido en los {{ n_est | thousands }} municipios que votan con
+    listas cerradas, a partir del resultado de 2023 y de cómo ha cambiado el voto de cada partido entre las generales del 23J
+    y las del 29N, o de su media de encuestas en las ciudades que las tienen.{% else %}Estimació dels regidors de cada partit als {{ n_est | thousands }} municipis que voten amb llistes
+    tancades, a partir del resultat del 2023 i de com ha canviat el vot de cada partit entre les generals del 23J i les del
+    29N, o de la seva mitjana d'enquestes a les ciutats que en tenen.{% endif %}</p>
+  <p class="note">{% if es %}<b>Es una estimación, no una encuesta ni una predicción.</b> No hay encuestas municipales de ámbito
+    estatal: solo de algunas ciudades. En {% for c in polled_cities %}{{ c.name }}{{ ', ' if loop.revindex > 2 else (' y ' if loop.revindex == 2) }}{% endfor %},
+    que sí tienen encuestas propias, se usa su media en lugar del modelo.{% else %}<b>És una estimació, no una enquesta ni una predicció.</b> No hi ha enquestes municipals d'àmbit
+    estatal: només d'algunes ciutats. A {% for c in polled_cities %}{{ c.name }}{{ ', ' if loop.revindex > 2 else (' i ' if loop.revindex == 2) }}{% endfor %},
+    que sí que tenen enquestes pròpies, es fa servir la seva mitjana en lloc del model.{% endif %}</p>
+
+  <h2 id="regidors">{{ 'Concejales por partido' if es else 'Regidors per partit' }}</h2>
+  <div class="tablewrap">
+  <table class="results">
+    <thead><tr>
+      <th>{{ 'Partido' if es else 'Partit' }}</th>
+      <th class="n">{{ 'Concejales 2023' if es else 'Regidors 2023' }}</th>
+      <th class="n">{{ 'Estimación 2027' if es else 'Estimació 2027' }}</th>
+      <th class="n">{{ 'Diferencia' if es else 'Diferència' }}</th>
+      <th class="n">{{ 'Mayorías absolutas 2023' if es else 'Majories absolutes 2023' }}</th>
+      <th class="n">{{ 'Mayorías absolutas 2027' if es else 'Majories absolutes 2027' }}</th>
+      <th class="n">{{ 'Lista más votada 2027' if es else 'Llista més votada 2027' }}</th>
+    </tr></thead>
+    <tbody>
+    {% for r in rows %}
+    <tr><td><span class="sw" style="background:{{ r.color }}"></span>{{ r.name }}</td>
+      <td class="n">{{ r.s23 | thousands }}</td><td class="n"><b>{{ r.s27 | thousands }}</b></td>
+      <td class="n">{{ '+' if r.diff > 0 }}{{ r.diff | thousands if r.diff else '=' }}</td>
+      <td class="n">{{ r.maj23 | thousands }}</td><td class="n">{{ r.maj27 | thousands }}</td><td class="n">{{ r.first27 | thousands }}</td></tr>
+    {% endfor %}
+    <tr><td><b>Total</b></td><td class="n"><b>{{ s23_est | thousands }}</b></td><td class="n"><b>{{ s27_est | thousands }}</b></td><td></td>
+      <td class="n" colspan="3">{% if es %}Sin mayoría absoluta: {{ n_none23 | thousands }} (2023) y {{ n_none27 | thousands }} (2027){% else %}Sense majoria absoluta: {{ n_none23 | thousands }} (2023) i {{ n_none27 | thousands }} (2027){% endif %}</td></tr>
+    </tbody>
+  </table>
+  </div>
+  <p class="fine">{% if es %}Solo los {{ n_est | thousands }} municipios con listas cerradas (más de 250 habitantes). Los otros
+    {{ n_open | thousands }} votan con listas abiertas y eligen {{ s27_open | thousands }} concejales: allí se vota a personas y
+    no hay voto por partido que se pueda mover. El total de concejales cambia porque los de 2027 salen del padrón a 1 de
+    enero de {{ pop_year }}, no del de 2023. Cada candidatura cuenta con su partido aunque se presente con otro nombre
+    (PSC, PSdeG, Compromís, Barcelona en Comú, Más Madrid…).{% else %}Només els {{ n_est | thousands }} municipis amb llistes
+    tancades (més de 250 habitants). Els altres {{ n_open | thousands }} voten amb llistes obertes i trien
+    {{ s27_open | thousands }} regidors: allà es vota persones i no hi ha vot per partit que es pugui moure. El total de
+    regidors canvia perquè els del 2027 surten del padró de l'1 de gener del {{ pop_year }}, no del del 2023. Cada candidatura
+    compta amb el seu partit encara que es presenti amb un altre nom (PSC, PSdeG, Compromís, Barcelona en Comú, Más
+    Madrid…).{% endif %}</p>
+
+  <h2 id="ciutats">{{ 'Ciudades de más de 100.000 habitantes' if es else 'Ciutats de més de 100.000 habitants' }}</h2>
+  <div class="tablewrap">
+  <table class="results part">
+    <thead><tr><th>{{ 'Municipio' if es else 'Municipi' }}</th><th class="n">{{ 'Concejales' if es else 'Regidors' }}</th>
+      <th>{{ 'Estimación 2027' if es else 'Estimació 2027' }}</th><th>{{ 'Mayoría absoluta o lista más votada' if es else 'Majoria absoluta o llista més votada' }}</th></tr></thead>
+    <tbody>
+    {% for c in cities %}
+    <tr><td>{% if c.url %}<a href="{{ root }}{{ c.url.lstrip('/') }}">{{ c.name }}</a>{% else %}{{ c.name }}{% endif %}{% if c.poll %}<br><a class="fine" href="{{ root }}{{ c.polled.lstrip('/') }}">{% if es %}media de {{ c.poll.n }} encuestas{% if c.poll.last %}, la última del {{ c.poll.last }}{% endif %}{% else %}mitjana de {{ c.poll.n }} enquestes{% if c.poll.last %}, l'última del {{ c.poll.last }}{% endif %}{% endif %}</a>{% endif %}</td>
+      <td class="n">{{ c.s27 }}</td>
+      <td>{% for s in c.seats %}<span class="sw" style="background:{{ s.color }}"></span>{{ s.name }} {{ s.seats }}{{ ' · ' if not loop.last }}{% endfor %}</td>
+      <td>{% if c.maj %}<b>{{ c.maj }}</b> ({{ 'mayoría absoluta' if es else 'majoria absoluta' }}){% else %}{{ c.first }}{% endif %}</td></tr>
+    {% endfor %}
+    </tbody>
+  </table>
+  </div>
+  {% if cities_mid %}
+  <details class="bydist"><summary>{{ 'Municipios de 50.000 a 100.000 habitantes' if es else 'Municipis de 50.000 a 100.000 habitants' }} ({{ cities_mid | length }})</summary>
+  <div class="tablewrap">
+  <table class="results part">
+    <thead><tr><th>{{ 'Municipio' if es else 'Municipi' }}</th><th class="n">{{ 'Concejales' if es else 'Regidors' }}</th>
+      <th>{{ 'Estimación 2027' if es else 'Estimació 2027' }}</th><th>{{ 'Mayoría absoluta o lista más votada' if es else 'Majoria absoluta o llista més votada' }}</th></tr></thead>
+    <tbody>
+    {% for c in cities_mid %}
+    <tr><td>{% if c.url %}<a href="{{ root }}{{ c.url.lstrip('/') }}">{{ c.name }}</a>{% else %}{{ c.name }}{% endif %}</td>
+      <td class="n">{{ c.s27 }}</td>
+      <td>{% for s in c.seats %}<span class="sw" style="background:{{ s.color }}"></span>{{ s.name }} {{ s.seats }}{{ ' · ' if not loop.last }}{% endfor %}</td>
+      <td>{% if c.maj %}<b>{{ c.maj }}</b> ({{ 'mayoría absoluta' if es else 'majoria absoluta' }}){% else %}{{ c.first }}{% endif %}</td></tr>
+    {% endfor %}
+    </tbody>
+  </table>
+  </div>
+  </details>
+  {% endif %}
+  <p class="fine">{% if es %}Si nadie tiene mayoría absoluta, el alcalde sale de la votación del pleno: si ningún candidato reúne
+    la mayoría absoluta, es alcalde el cabeza de la lista más votada (LOREG, art. 196). Los pactos no se estiman.{% else %}Si
+    ningú no té majoria absoluta, l'alcalde surt de la votació del ple: si cap candidat no reuneix la majoria absoluta, és
+    alcalde el cap de la llista més votada (LOREG, art. 196). Els pactes no s'estimen.{% endif %}</p>
+
+  <h2 id="metode">{{ 'Cómo se calcula' if es else 'Com es calcula' }}</h2>
+  <ol>
+    {% if es %}
+    <li>Se parte del resultado de cada candidatura en cada municipio el 28 de mayo de 2023.</li>
+    <li>Cada candidatura se multiplica por el cambio de su partido <b>en su provincia</b> entre las generales del 23J de 2023 (dos
+      meses después de las municipales) y las del 29N de 2026, con el resultado real de cada provincia. Después se vuelve a
+      escalar el municipio para que sume lo mismo. La tabla de abajo da el cambio en toda España, como referencia. En Andalucía,
+      Adelante Andalucía (que no se presentó el 23J) cuenta dentro del espacio de Sumar.</li>
+    <li>Los concejales del 2027 se reparten con la ley d'Hondt entre las candidaturas que pasan del 5 % (LOREG, arts. 179 y 180).</li>
+    <li>Donde hay encuestas de la ciudad ({% for c in polled_cities %}{{ c.name }}{{ ', ' if not loop.last }}{% endfor %}), manda su media, con los mismos concejales y la misma ley.</li>
+    {% else %}
+    <li>Es parteix del resultat de cada candidatura a cada municipi el 28 de maig del 2023.</li>
+    <li>Cada candidatura es multiplica pel canvi del seu partit <b>a la seva província</b> entre les generals del 23J del 2023 (dos mesos
+      després de les municipals) i les del 29N del 2026, amb el resultat real de cada província. Després es torna a escalar el
+      municipi perquè sumi el mateix. La taula de sota dona el canvi a tot Espanya, com a referència. A Andalusia, Adelante
+      Andalucía (que no es va presentar el 23J) compta dins de l'espai de Sumar.</li>
+    <li>Els regidors del 2027 es reparteixen amb la llei d'Hondt entre les candidatures que passen del 5 % (LOREG, arts. 179 i 180).</li>
+    <li>On hi ha enquestes de la ciutat ({% for c in polled_cities %}{{ c.name }}{{ ', ' if not loop.last }}{% endfor %}), mana la seva mitjana, amb els mateixos regidors i la mateixa llei.</li>
+    {% endif %}
+  </ol>
+  <div class="tablewrap">
+  <table class="results">
+    <thead><tr><th>{{ 'Partido' if es else 'Partit' }}</th><th class="n">{{ 'Generales 23J' if es else 'Generals 23J' }}</th><th class="n">{{ 'Generales 29N' if es else 'Generals 29N' }}</th><th class="n">{{ 'Factor' }}</th></tr></thead>
+    <tbody>
+    {% for s in swing %}
+    <tr><td><span class="sw" style="background:{{ s.color }}"></span>{{ s.name }}</td><td class="n">{{ fmt(s.before) }} %</td><td class="n">{{ fmt(s.after) }} %</td><td class="n">× {{ '%.2f' | format(s.factor) | replace('.', ',') }}</td></tr>
+    {% endfor %}
+    </tbody>
+  </table>
+  </div>
+  <h3>{{ 'Lo que el modelo no sabe' if es else 'El que el model no sap' }}</h3>
+  <ul>
+    {% if es %}
+    <li><b>Las listas locales e independientes</b>, Ciudadanos y la CUP no tienen un resultado en las dos generales con el que
+      medir su cambio: se quedan como estaban en 2023.</li>
+    <li><b>Se supone que vuelven a presentarse las mismas candidaturas.</b> El modelo no ve que un cabeza de lista se
+      retire ni que una lista cambie de nombre: por eso las tablas usan el nombre del partido y no el de la lista de 2023
+      (Junts y no «TriasxBCN»), y por eso donde hay encuestas mandan las encuestas.</li>
+    <li><b>Los partidos que no se presentaron en 2023</b> (Se Acabó La Fiesta, Aliança Catalana en muchos municipios…) no
+      aparecen: no hay base de la que partir. Solo salen donde hay encuestas (Aliança Catalana en Barcelona).</li>
+    <li><b>El cambio es el mismo en toda la provincia.</b> Dentro de una provincia, un partido se mueve igual en la capital y en
+      los pueblos. Y el voto municipal no es el de las generales: alcaldes conocidos y listas locales pesan mucho.</li>
+    <li>El 5 % se calcula sobre el voto a candidaturas, sin el voto en blanco, que el fichero de 2023 no da municipio a municipio.</li>
+    <li>El resultado del 29N es el provisional del Ministerio del Interior{% if pop_year < 2026 %}, y los concejales salen del padrón
+      a 1/1/{{ pop_year }}: el definitivo es el de 1/1/2026, que el INE publica en diciembre{% endif %}.</li>
+    {% else %}
+    <li><b>Les llistes locals i independents</b>, Ciutadans i la CUP no tenen un resultat a les dues generals amb què mesurar-ne
+      el canvi: es queden com estaven el 2023.</li>
+    <li><b>Se suposa que es tornen a presentar les mateixes candidatures.</b> El model no veu que un cap de llista plegui
+      ni que una llista canviï de nom: per això les taules fan servir el nom del partit i no el de la llista del 2023
+      (Junts i no «TriasxBCN»), i per això on hi ha enquestes manen les enquestes.</li>
+    <li><b>Els partits que no es van presentar el 2023</b> (Se Acabó La Fiesta, Aliança Catalana a molts municipis…) no hi
+      surten: no hi ha base de què partir. Només surten on hi ha enquestes (Aliança Catalana a Barcelona).</li>
+    <li><b>El canvi és el mateix a tota la província.</b> Dins d'una província, un partit es mou igual a la capital i als
+      pobles. I el vot municipal no és el de les generals: els alcaldes coneguts i les llistes locals hi pesen molt.</li>
+    <li>El 5 % es calcula sobre el vot a candidatures, sense el vot en blanc, que el fitxer del 2023 no dona municipi a municipi.</li>
+    <li>El resultat del 29N és el provisional del Ministeri de l'Interior{% if pop_year < 2026 %}, i els regidors surten del padró
+      de l'1/1/{{ pop_year }}: el definitiu és el de l'1/1/2026, que l'INE publica al desembre{% endif %}.</li>
+    {% endif %}
+  </ul>
+  <p class="note">{% if es %}Fuentes: Ministerio del Interior (municipales de 2023 y generales del 23J), resultado provisional
+    del 29N por provincia (Ministerio del Interior, vía <a href="https://votomunicipal.es/datos-abiertos/" rel="noopener" target="_blank">votomunicipal.es</a>, CC BY 4.0), INE (padrón) y LOREG. Los datos de cada municipio, en <a href="{{ root }}api/v1/municipals-2027.json">/api/v1/municipals-2027.json</a>
+    (CC BY 4.0).{% else %}Fonts: Ministeri de l'Interior (municipals del 2023 i generals del 23J), resultat provisional del
+    29N per província (Ministeri de l'Interior, via <a href="https://votomunicipal.es/datos-abiertos/" rel="noopener" target="_blank">votomunicipal.es</a>, CC BY 4.0), INE (padró) i LOREG. Les dades de cada municipi, a <a href="{{ root }}api/v1/municipals-2027.json">/api/v1/municipals-2027.json</a>
+    (CC BY 4.0).{% endif %}</p>
+</article>
+{% endblock %}

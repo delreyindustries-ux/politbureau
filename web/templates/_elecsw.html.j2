@@ -1,0 +1,8 @@
+{# Selector d'eleccio i de pestanya (05/12/2026): canviar d'eleccio canvia totes
+   les pestanyes; canviar de pestanya conserva l'eleccio. #}
+{% if sw %}
+<nav class="elecsw" aria-label="{{ sw.aria }}">
+  <div class="elecsw-row">{% for k in sw.kinds %}<a href="{{ root }}{{ k.url.lstrip('/') }}"{% if k.on %} class="on" aria-current="page"{% endif %}>{{ k.label }}</a>{% endfor %}</div>
+  <div class="elecsw-row tabs">{% for t in sw.tabs %}<a href="{{ root }}{{ t.url.lstrip('/') }}"{% if t.on %} class="on" aria-current="page"{% endif %}>{{ t.label }}</a>{% endfor %}</div>
+</nav>
+{% endif %}

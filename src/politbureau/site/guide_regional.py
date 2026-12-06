@@ -137,7 +137,7 @@ def pages(env, cfg, data) -> list[dict]:
     for eid, base in regional.load().items():
         e = els.get(eid)
         ch = (e or {}).get("chamber") or {}
-        if not e or not ch.get("districts") or not e.get("pub"):
+        if eid.startswith("eu-") or not e or not ch.get("districts") or not e.get("pub"):
             continue
         v = _view(eid, base, ch, e, names, census)
         pub = e["pub"]

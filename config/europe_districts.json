@@ -1,0 +1,4036 @@
+{
+ "eu-pt": {
+  "base": "2025 Portuguese legislative election",
+  "source": "https://en.wikipedia.org/wiki/2025_Portuguese_legislative_election",
+  "retrieved": "2026-12-05",
+  "districts": [
+   {
+    "name": "Azores",
+    "seats": 5,
+    "shares": {
+     "?AD": 36.6,
+     "?CH": 22.9,
+     "?PS": 23.6,
+     "?IL": 3.5,
+     "?L": 2.5,
+     "?CDU": 1.2,
+     "?BE": 2.1,
+     "?PAN": 1.3,
+     "?TOGETHERFORTHEPEOPLE": 0.3
+    },
+    "won": {
+     "?AD": 3,
+     "?CH": 1,
+     "?PS": 1
+    }
+   },
+   {
+    "name": "Aveiro",
+    "seats": 16,
+    "shares": {
+     "?AD": 39.5,
+     "?CH": 20.7,
+     "?PS": 21.7,
+     "?IL": 5.7,
+     "?L": 3.1,
+     "?CDU": 1.2,
+     "?BE": 1.7,
+     "?PAN": 1.2
+    },
+    "won": {
+     "?AD": 7,
+     "?CH": 4,
+     "?PS": 4,
+     "?IL": 1
+    }
+   },
+   {
+    "name": "Beja",
+    "seats": 3,
+    "shares": {
+     "?AD": 20.9,
+     "?CH": 27.7,
+     "?PS": 26.5,
+     "?IL": 2.0,
+     "?L": 2.1,
+     "?CDU": 13.6,
+     "?BE": 1.9,
+     "?PAN": 0.9
+    },
+    "won": {
+     "?AD": 1,
+     "?CH": 1,
+     "?PS": 1
+    }
+   },
+   {
+    "name": "Braga",
+    "seats": 19,
+    "shares": {
+     "?AD": 36.3,
+     "?CH": 22.0,
+     "?PS": 23.0,
+     "?IL": 6.7,
+     "?L": 3.1,
+     "?CDU": 1.7,
+     "?BE": 1.8,
+     "?PAN": 1.0,
+     "?TOGETHERFORTHEPEOPLE": 0.1
+    },
+    "won": {
+     "?AD": 8,
+     "?CH": 5,
+     "?PS": 5,
+     "?IL": 1
+    }
+   },
+   {
+    "name": "Bragança",
+    "seats": 3,
+    "shares": {
+     "?AD": 43.7,
+     "?CH": 20.4,
+     "?PS": 25.4,
+     "?IL": 2.2,
+     "?L": 1.1,
+     "?CDU": 1.0,
+     "?BE": 0.8,
+     "?PAN": 0.7
+    },
+    "won": {
+     "?AD": 2,
+     "?PS": 1
+    }
+   },
+   {
+    "name": "Castelo Branco",
+    "seats": 4,
+    "shares": {
+     "?AD": 32.3,
+     "?CH": 23.4,
+     "?PS": 28.6,
+     "?IL": 3.0,
+     "?L": 2.6,
+     "?CDU": 2.1,
+     "?BE": 1.7,
+     "?PAN": 0.9
+    },
+    "won": {
+     "?AD": 2,
+     "?CH": 1,
+     "?PS": 1
+    }
+   },
+   {
+    "name": "Coimbra",
+    "seats": 9,
+    "shares": {
+     "?AD": 34.4,
+     "?CH": 18.4,
+     "?PS": 27.4,
+     "?IL": 4.4,
+     "?L": 4.1,
+     "?CDU": 2.5,
+     "?BE": 2.2,
+     "?PAN": 1.2,
+     "?TOGETHERFORTHEPEOPLE": 0.1
+    },
+    "won": {
+     "?AD": 4,
+     "?CH": 2,
+     "?PS": 3
+    }
+   },
+   {
+    "name": "Évora",
+    "seats": 3,
+    "shares": {
+     "?AD": 24.8,
+     "?CH": 24.8,
+     "?PS": 27.8,
+     "?IL": 2.8,
+     "?L": 2.7,
+     "?CDU": 10.2,
+     "?BE": 1.8,
+     "?PAN": 0.9
+    },
+    "won": {
+     "?AD": 1,
+     "?CH": 1,
+     "?PS": 1
+    }
+   },
+   {
+    "name": "Faro",
+    "seats": 9,
+    "shares": {
+     "?AD": 25.7,
+     "?CH": 33.9,
+     "?PS": 20.5,
+     "?IL": 4.4,
+     "?L": 3.4,
+     "?CDU": 2.7,
+     "?BE": 2.6,
+     "?PAN": 1.8,
+     "?TOGETHERFORTHEPEOPLE": 0.1
+    },
+    "won": {
+     "?AD": 3,
+     "?CH": 4,
+     "?PS": 2
+    }
+   },
+   {
+    "name": "Guarda",
+    "seats": 3,
+    "shares": {
+     "?AD": 39.6,
+     "?CH": 21.1,
+     "?PS": 26.4,
+     "?IL": 2.4,
+     "?L": 1.5,
+     "?CDU": 1.3,
+     "?BE": 1.2,
+     "?PAN": 0.7
+    },
+    "won": {
+     "?AD": 1,
+     "?CH": 1,
+     "?PS": 1
+    }
+   },
+   {
+    "name": "Leiria",
+    "seats": 10,
+    "shares": {
+     "?AD": 37.1,
+     "?CH": 23.1,
+     "?PS": 19.0,
+     "?IL": 6.0,
+     "?L": 3.5,
+     "?CDU": 2.1,
+     "?BE": 1.9,
+     "?PAN": 1.2
+    },
+    "won": {
+     "?AD": 5,
+     "?CH": 3,
+     "?PS": 2
+    }
+   },
+   {
+    "name": "Lisbon",
+    "seats": 48,
+    "shares": {
+     "?AD": 28.5,
+     "?CH": 20.9,
+     "?PS": 23.7,
+     "?IL": 7.6,
+     "?L": 6.9,
+     "?CDU": 3.6,
+     "?BE": 2.4,
+     "?PAN": 1.8,
+     "?TOGETHERFORTHEPEOPLE": 0.1
+    },
+    "won": {
+     "?AD": 15,
+     "?CH": 11,
+     "?PS": 12,
+     "?IL": 4,
+     "?L": 3,
+     "?CDU": 1,
+     "?BE": 1,
+     "?PAN": 1
+    }
+   },
+   {
+    "name": "Madeira",
+    "seats": 6,
+    "shares": {
+     "?AD": 41.4,
+     "?CH": 20.9,
+     "?PS": 13.5,
+     "?IL": 2.6,
+     "?L": 1.3,
+     "?CDU": 1.3,
+     "?BE": 1.4,
+     "?PAN": 1.0,
+     "?TOGETHERFORTHEPEOPLE": 12.3
+    },
+    "won": {
+     "?AD": 3,
+     "?CH": 1,
+     "?PS": 1,
+     "?TOGETHERFORTHEPEOPLE": 1
+    }
+   },
+   {
+    "name": "Portalegre",
+    "seats": 2,
+    "shares": {
+     "?AD": 26.8,
+     "?CH": 29.9,
+     "?PS": 28.0,
+     "?IL": 1.9,
+     "?L": 1.7,
+     "?CDU": 5.2,
+     "?BE": 1.3,
+     "?PAN": 0.7
+    },
+    "won": {
+     "?CH": 1,
+     "?PS": 1
+    }
+   },
+   {
+    "name": "Porto",
+    "seats": 40,
+    "shares": {
+     "?AD": 34.2,
+     "?CH": 20.7,
+     "?PS": 24.0,
+     "?IL": 6.1,
+     "?L": 4.3,
+     "?CDU": 2.3,
+     "?BE": 2.0,
+     "?PAN": 1.5,
+     "?TOGETHERFORTHEPEOPLE": 0.1
+    },
+    "won": {
+     "?AD": 15,
+     "?CH": 9,
+     "?PS": 11,
+     "?IL": 2,
+     "?L": 2,
+     "?CDU": 1
+    }
+   },
+   {
+    "name": "Santarém",
+    "seats": 9,
+    "shares": {
+     "?AD": 30.6,
+     "?CH": 28.1,
+     "?PS": 22.8,
+     "?IL": 3.9,
+     "?L": 3.2,
+     "?CDU": 3.6,
+     "?BE": 1.8,
+     "?PAN": 1.1
+    },
+    "won": {
+     "?AD": 4,
+     "?CH": 3,
+     "?PS": 2
+    }
+   },
+   {
+    "name": "Setúbal",
+    "seats": 19,
+    "shares": {
+     "?AD": 21.0,
+     "?CH": 26.4,
+     "?PS": 25.0,
+     "?IL": 5.5,
+     "?L": 5.8,
+     "?CDU": 7.1,
+     "?BE": 2.7,
+     "?PAN": 1.9,
+     "?TOGETHERFORTHEPEOPLE": 0.1
+    },
+    "won": {
+     "?AD": 5,
+     "?CH": 6,
+     "?PS": 5,
+     "?IL": 1,
+     "?L": 1,
+     "?CDU": 1
+    }
+   },
+   {
+    "name": "Viana do Castelo",
+    "seats": 5,
+    "shares": {
+     "?AD": 39.6,
+     "?CH": 23.0,
+     "?PS": 21.7,
+     "?IL": 3.8,
+     "?L": 2.6,
+     "?CDU": 2.0,
+     "?BE": 1.6,
+     "?PAN": 0.9
+    },
+    "won": {
+     "?AD": 3,
+     "?CH": 1,
+     "?PS": 1
+    }
+   },
+   {
+    "name": "Vila Real",
+    "seats": 5,
+    "shares": {
+     "?AD": 44.4,
+     "?CH": 20.0,
+     "?PS": 24.6,
+     "?IL": 2.2,
+     "?L": 1.5,
+     "?CDU": 1.2,
+     "?BE": 1.0,
+     "?PAN": 0.7
+    },
+    "won": {
+     "?AD": 3,
+     "?CH": 1,
+     "?PS": 1
+    }
+   },
+   {
+    "name": "Viseu",
+    "seats": 8,
+    "shares": {
+     "?AD": 42.7,
+     "?CH": 22.1,
+     "?PS": 21.9,
+     "?IL": 3.1,
+     "?L": 2.1,
+     "?CDU": 1.2,
+     "?BE": 1.2
+    },
+    "won": {
+     "?AD": 4,
+     "?CH": 2,
+     "?PS": 2
+    }
+   },
+   {
+    "name": "Europe",
+    "seats": 2,
+    "shares": {
+     "?AD": 14.7,
+     "?CH": 28.2,
+     "?PS": 13.5,
+     "?IL": 2.5,
+     "?L": 2.2,
+     "?CDU": 0.9,
+     "?BE": 1.9,
+     "?PAN": 1.6,
+     "?TOGETHERFORTHEPEOPLE": 0.2
+    },
+    "won": {
+     "?AD": 1,
+     "?CH": 1
+    }
+   },
+   {
+    "name": "Outside Europe",
+    "seats": 2,
+    "shares": {
+     "?AD": 19.6,
+     "?CH": 20.8,
+     "?PS": 13.5,
+     "?IL": 2.1,
+     "?L": 1.0,
+     "?CDU": 0.6,
+     "?BE": 1.8,
+     "?PAN": 2.1,
+     "?TOGETHERFORTHEPEOPLE": 0.2
+    },
+    "won": {
+     "?AD": 1,
+     "?CH": 1
+    }
+   }
+  ],
+  "total": {
+   "?AD": 31.8,
+   "?CH": 22.8,
+   "?PS": 22.8,
+   "?IL": 5.4,
+   "?L": 4.1,
+   "?CDU": 2.9,
+   "?BE": 2.0,
+   "?PAN": 1.4,
+   "?TOGETHERFORTHEPEOPLE": 0.3
+  },
+  "total_won": {
+   "?AD": 91,
+   "?CH": 60,
+   "?PS": 58,
+   "?IL": 9,
+   "?L": 6,
+   "?CDU": 3,
+   "?BE": 1,
+   "?PAN": 1,
+   "?TOGETHERFORTHEPEOPLE": 1
+  }
+ },
+ "eu-fi": {
+  "base": "2023 Finnish parliamentary election",
+  "source": "https://en.wikipedia.org/wiki/2023_Finnish_parliamentary_election",
+  "retrieved": "2026-12-05",
+  "districts": [
+   {
+    "name": "Helsinki",
+    "seats": 23,
+    "shares": {
+     "?NATIONALCOALITIONPARTY": 26.41,
+     "?FINNSPARTY": 11.29,
+     "?SOCIALDEMOCRATICPARTYOFFINLAND": 20.93,
+     "?CENTREPARTY": 1.57,
+     "?GREENLEAGUE": 15.31,
+     "?LEFTALLIANCE": 11.8,
+     "?SWEDISHPEOPLESPARTYOFFINLAND": 5.07,
+     "?CHRISTIANDEMOCRATS": 1.9,
+     "?MOVEMENTNOW": 2.3
+    },
+    "won": {
+     "?NATIONALCOALITIONPARTY": 7,
+     "?FINNSPARTY": 3,
+     "?SOCIALDEMOCRATICPARTYOFFINLAND": 5,
+     "?GREENLEAGUE": 4,
+     "?LEFTALLIANCE": 3,
+     "?SWEDISHPEOPLESPARTYOFFINLAND": 1
+    }
+   },
+   {
+    "name": "Uusimaa",
+    "seats": 37,
+    "shares": {
+     "?NATIONALCOALITIONPARTY": 26.21,
+     "?FINNSPARTY": 18.17,
+     "?SOCIALDEMOCRATICPARTYOFFINLAND": 19.88,
+     "?CENTREPARTY": 4.77,
+     "?GREENLEAGUE": 7.64,
+     "?LEFTALLIANCE": 4.56,
+     "?SWEDISHPEOPLESPARTYOFFINLAND": 8.66,
+     "?CHRISTIANDEMOCRATS": 3.49,
+     "?MOVEMENTNOW": 3.73
+    },
+    "won": {
+     "?NATIONALCOALITIONPARTY": 11,
+     "?FINNSPARTY": 7,
+     "?SOCIALDEMOCRATICPARTYOFFINLAND": 8,
+     "?CENTREPARTY": 2,
+     "?GREENLEAGUE": 3,
+     "?LEFTALLIANCE": 1,
+     "?SWEDISHPEOPLESPARTYOFFINLAND": 3,
+     "?CHRISTIANDEMOCRATS": 1,
+     "?MOVEMENTNOW": 1
+    }
+   },
+   {
+    "name": "Varsinais-Suomi",
+    "seats": 17,
+    "shares": {
+     "?NATIONALCOALITIONPARTY": 23.02,
+     "?FINNSPARTY": 19.98,
+     "?SOCIALDEMOCRATICPARTYOFFINLAND": 18.13,
+     "?CENTREPARTY": 8.4,
+     "?GREENLEAGUE": 6.96,
+     "?LEFTALLIANCE": 11.55,
+     "?SWEDISHPEOPLESPARTYOFFINLAND": 4.96,
+     "?CHRISTIANDEMOCRATS": 2.82,
+     "?MOVEMENTNOW": 2.35
+    },
+    "won": {
+     "?NATIONALCOALITIONPARTY": 5,
+     "?FINNSPARTY": 4,
+     "?SOCIALDEMOCRATICPARTYOFFINLAND": 3,
+     "?CENTREPARTY": 1,
+     "?GREENLEAGUE": 1,
+     "?LEFTALLIANCE": 2,
+     "?SWEDISHPEOPLESPARTYOFFINLAND": 1
+    }
+   },
+   {
+    "name": "Satakunta",
+    "seats": 8,
+    "shares": {
+     "?NATIONALCOALITIONPARTY": 17.04,
+     "?FINNSPARTY": 26.65,
+     "?SOCIALDEMOCRATICPARTYOFFINLAND": 24.6,
+     "?CENTREPARTY": 13.91,
+     "?GREENLEAGUE": 2.7,
+     "?LEFTALLIANCE": 8.28,
+     "?SWEDISHPEOPLESPARTYOFFINLAND": 0.35,
+     "?CHRISTIANDEMOCRATS": 3.21,
+     "?MOVEMENTNOW": 1.75
+    },
+    "won": {
+     "?NATIONALCOALITIONPARTY": 2,
+     "?FINNSPARTY": 3,
+     "?SOCIALDEMOCRATICPARTYOFFINLAND": 2,
+     "?CENTREPARTY": 1
+    }
+   },
+   {
+    "name": "Häme",
+    "seats": 14,
+    "shares": {
+     "?NATIONALCOALITIONPARTY": 21.5,
+     "?FINNSPARTY": 24.42,
+     "?SOCIALDEMOCRATICPARTYOFFINLAND": 23.71,
+     "?CENTREPARTY": 8.64,
+     "?GREENLEAGUE": 4.74,
+     "?LEFTALLIANCE": 5.87,
+     "?SWEDISHPEOPLESPARTYOFFINLAND": 0.27,
+     "?CHRISTIANDEMOCRATS": 5.52,
+     "?MOVEMENTNOW": 3.14
+    },
+    "won": {
+     "?NATIONALCOALITIONPARTY": 3,
+     "?FINNSPARTY": 4,
+     "?SOCIALDEMOCRATICPARTYOFFINLAND": 4,
+     "?CENTREPARTY": 1,
+     "?LEFTALLIANCE": 1,
+     "?CHRISTIANDEMOCRATS": 1
+    }
+   },
+   {
+    "name": "Pirkanmaa",
+    "seats": 20,
+    "shares": {
+     "?NATIONALCOALITIONPARTY": 21.47,
+     "?FINNSPARTY": 20.16,
+     "?SOCIALDEMOCRATICPARTYOFFINLAND": 25.85,
+     "?CENTREPARTY": 7.1,
+     "?GREENLEAGUE": 7.5,
+     "?LEFTALLIANCE": 6.87,
+     "?SWEDISHPEOPLESPARTYOFFINLAND": 0.3,
+     "?CHRISTIANDEMOCRATS": 5.46,
+     "?MOVEMENTNOW": 2.55
+    },
+    "won": {
+     "?NATIONALCOALITIONPARTY": 5,
+     "?FINNSPARTY": 5,
+     "?SOCIALDEMOCRATICPARTYOFFINLAND": 6,
+     "?CENTREPARTY": 1,
+     "?GREENLEAGUE": 1,
+     "?LEFTALLIANCE": 1,
+     "?CHRISTIANDEMOCRATS": 1
+    }
+   },
+   {
+    "name": "Southeast Finland",
+    "seats": 15,
+    "shares": {
+     "?NATIONALCOALITIONPARTY": 21.96,
+     "?FINNSPARTY": 22.76,
+     "?SOCIALDEMOCRATICPARTYOFFINLAND": 23.67,
+     "?CENTREPARTY": 13.59,
+     "?GREENLEAGUE": 5.13,
+     "?LEFTALLIANCE": 3.75,
+     "?SWEDISHPEOPLESPARTYOFFINLAND": 0.21,
+     "?CHRISTIANDEMOCRATS": 3.51,
+     "?MOVEMENTNOW": 3.51
+    },
+    "won": {
+     "?NATIONALCOALITIONPARTY": 4,
+     "?FINNSPARTY": 4,
+     "?SOCIALDEMOCRATICPARTYOFFINLAND": 4,
+     "?CENTREPARTY": 2,
+     "?GREENLEAGUE": 1
+    }
+   },
+   {
+    "name": "Savo-Karelia",
+    "seats": 15,
+    "shares": {
+     "?NATIONALCOALITIONPARTY": 16.35,
+     "?FINNSPARTY": 20.04,
+     "?SOCIALDEMOCRATICPARTYOFFINLAND": 19.12,
+     "?CENTREPARTY": 19.7,
+     "?GREENLEAGUE": 5.66,
+     "?LEFTALLIANCE": 5.47,
+     "?SWEDISHPEOPLESPARTYOFFINLAND": 0.06,
+     "?CHRISTIANDEMOCRATS": 9.82,
+     "?MOVEMENTNOW": 2.09
+    },
+    "won": {
+     "?NATIONALCOALITIONPARTY": 3,
+     "?FINNSPARTY": 3,
+     "?SOCIALDEMOCRATICPARTYOFFINLAND": 3,
+     "?CENTREPARTY": 3,
+     "?GREENLEAGUE": 1,
+     "?LEFTALLIANCE": 1,
+     "?CHRISTIANDEMOCRATS": 1
+    }
+   },
+   {
+    "name": "Vaasa",
+    "seats": 16,
+    "shares": {
+     "?NATIONALCOALITIONPARTY": 14.22,
+     "?FINNSPARTY": 21.27,
+     "?SOCIALDEMOCRATICPARTYOFFINLAND": 11.74,
+     "?CENTREPARTY": 17.93,
+     "?GREENLEAGUE": 2.73,
+     "?LEFTALLIANCE": 2.42,
+     "?SWEDISHPEOPLESPARTYOFFINLAND": 19.27,
+     "?CHRISTIANDEMOCRATS": 6.93,
+     "?MOVEMENTNOW": 1.5
+    },
+    "won": {
+     "?NATIONALCOALITIONPARTY": 2,
+     "?FINNSPARTY": 4,
+     "?SOCIALDEMOCRATICPARTYOFFINLAND": 2,
+     "?CENTREPARTY": 3,
+     "?SWEDISHPEOPLESPARTYOFFINLAND": 4,
+     "?CHRISTIANDEMOCRATS": 1
+    }
+   },
+   {
+    "name": "Central Finland",
+    "seats": 10,
+    "shares": {
+     "?NATIONALCOALITIONPARTY": 16.26,
+     "?FINNSPARTY": 20.46,
+     "?SOCIALDEMOCRATICPARTYOFFINLAND": 22.81,
+     "?CENTREPARTY": 17.74,
+     "?GREENLEAGUE": 7.62,
+     "?LEFTALLIANCE": 6.52,
+     "?SWEDISHPEOPLESPARTYOFFINLAND": 0.12,
+     "?CHRISTIANDEMOCRATS": 5.29,
+     "?MOVEMENTNOW": 1.33
+    },
+    "won": {
+     "?NATIONALCOALITIONPARTY": 2,
+     "?FINNSPARTY": 2,
+     "?SOCIALDEMOCRATICPARTYOFFINLAND": 3,
+     "?CENTREPARTY": 2,
+     "?GREENLEAGUE": 1
+    }
+   },
+   {
+    "name": "Oulu",
+    "seats": 18,
+    "shares": {
+     "?NATIONALCOALITIONPARTY": 14.99,
+     "?FINNSPARTY": 25.47,
+     "?SOCIALDEMOCRATICPARTYOFFINLAND": 13.75,
+     "?CENTREPARTY": 25.04,
+     "?GREENLEAGUE": 5.03,
+     "?LEFTALLIANCE": 9.44,
+     "?SWEDISHPEOPLESPARTYOFFINLAND": 0.19,
+     "?CHRISTIANDEMOCRATS": 2.75,
+     "?MOVEMENTNOW": 1.07
+    },
+    "won": {
+     "?NATIONALCOALITIONPARTY": 3,
+     "?FINNSPARTY": 5,
+     "?SOCIALDEMOCRATICPARTYOFFINLAND": 2,
+     "?CENTREPARTY": 5,
+     "?GREENLEAGUE": 1,
+     "?LEFTALLIANCE": 2
+    }
+   },
+   {
+    "name": "Lapland",
+    "seats": 6,
+    "shares": {
+     "?NATIONALCOALITIONPARTY": 12.23,
+     "?FINNSPARTY": 26.76,
+     "?SOCIALDEMOCRATICPARTYOFFINLAND": 18.06,
+     "?CENTREPARTY": 24.84,
+     "?GREENLEAGUE": 3.46,
+     "?LEFTALLIANCE": 9.94,
+     "?SWEDISHPEOPLESPARTYOFFINLAND": 0.3,
+     "?CHRISTIANDEMOCRATS": 1.1,
+     "?MOVEMENTNOW": 0.65
+    },
+    "won": {
+     "?NATIONALCOALITIONPARTY": 1,
+     "?FINNSPARTY": 2,
+     "?SOCIALDEMOCRATICPARTYOFFINLAND": 1,
+     "?CENTREPARTY": 2
+    }
+   }
+  ],
+  "total": {
+   "?NATIONALCOALITIONPARTY": 20.82,
+   "?FINNSPARTY": 20.06,
+   "?SOCIALDEMOCRATICPARTYOFFINLAND": 19.95,
+   "?CENTREPARTY": 11.29,
+   "?GREENLEAGUE": 7.06,
+   "?LEFTALLIANCE": 7.04,
+   "?SWEDISHPEOPLESPARTYOFFINLAND": 4.31,
+   "?CHRISTIANDEMOCRATS": 4.22,
+   "?MOVEMENTNOW": 2.42,
+   "?ALAND": 0.37
+  },
+  "total_won": {
+   "?NATIONALCOALITIONPARTY": 48,
+   "?FINNSPARTY": 46,
+   "?SOCIALDEMOCRATICPARTYOFFINLAND": 43,
+   "?CENTREPARTY": 23,
+   "?GREENLEAGUE": 13,
+   "?LEFTALLIANCE": 11,
+   "?SWEDISHPEOPLESPARTYOFFINLAND": 9,
+   "?CHRISTIANDEMOCRATS": 5,
+   "?MOVEMENTNOW": 1,
+   "?ALAND": 1
+  },
+  "excluded": [
+   "Åland"
+  ]
+ },
+ "eu-hr": {
+  "base": "2024 Croatian parliamentary election",
+  "source": "https://en.wikipedia.org/wiki/2024_Croatian_parliamentary_election",
+  "retrieved": "2026-12-05",
+  "districts": [
+   {
+    "name": "I",
+    "seats": 14,
+    "shares": {
+     "?CROATIANDEMOCRATICUNION": 27.65,
+     "?SOCIALDEMOCRATICPARTYOFCROATIA": 24.37,
+     "?HOMELANDMOVEMENT": 9.29,
+     "?THEBRIDGE": 7.34,
+     "?WECAN": 19.87,
+     "?OURCROATIA": 0.9,
+     "?FOCUS": 3.4
+    },
+    "won": {
+     "?CROATIANDEMOCRATICUNION": 5,
+     "?SOCIALDEMOCRATICPARTYOFCROATIA": 4,
+     "?HOMELANDMOVEMENT": 1,
+     "?THEBRIDGE": 1,
+     "?WECAN": 3
+    }
+   },
+   {
+    "name": "II",
+    "seats": 14,
+    "shares": {
+     "?CROATIANDEMOCRATICUNION": 35.3,
+     "?SOCIALDEMOCRATICPARTYOFCROATIA": 24.8,
+     "?HOMELANDMOVEMENT": 11.1,
+     "?THEBRIDGE": 9.1,
+     "?WECAN": 8.6,
+     "?OURCROATIA": 1.2,
+     "?FOCUS": 2.8
+    },
+    "won": {
+     "?CROATIANDEMOCRATICUNION": 6,
+     "?SOCIALDEMOCRATICPARTYOFCROATIA": 4,
+     "?HOMELANDMOVEMENT": 2,
+     "?THEBRIDGE": 1,
+     "?WECAN": 1
+    }
+   },
+   {
+    "name": "III",
+    "seats": 14,
+    "shares": {
+     "?CROATIANDEMOCRATICUNION": 27.6,
+     "?SOCIALDEMOCRATICPARTYOFCROATIA": 36.8,
+     "?HOMELANDMOVEMENT": 5.1,
+     "?THEBRIDGE": 3.8,
+     "?WECAN": 6.2,
+     "?OURCROATIA": 12.2,
+     "?FOCUS": 0.9
+    },
+    "won": {
+     "?CROATIANDEMOCRATICUNION": 5,
+     "?SOCIALDEMOCRATICPARTYOFCROATIA": 6,
+     "?WECAN": 1,
+     "?OURCROATIA": 2
+    }
+   },
+   {
+    "name": "IV",
+    "seats": 14,
+    "shares": {
+     "?CROATIANDEMOCRATICUNION": 41.8,
+     "?SOCIALDEMOCRATICPARTYOFCROATIA": 25.2,
+     "?HOMELANDMOVEMENT": 13.1,
+     "?THEBRIDGE": 6.0,
+     "?WECAN": 5.5,
+     "?OURCROATIA": 1.0,
+     "?FOCUS": 1.0
+    },
+    "won": {
+     "?CROATIANDEMOCRATICUNION": 7,
+     "?SOCIALDEMOCRATICPARTYOFCROATIA": 4,
+     "?HOMELANDMOVEMENT": 2,
+     "?THEBRIDGE": 1
+    }
+   },
+   {
+    "name": "V",
+    "seats": 14,
+    "shares": {
+     "?CROATIANDEMOCRATICUNION": 42.8,
+     "?SOCIALDEMOCRATICPARTYOFCROATIA": 19.6,
+     "?HOMELANDMOVEMENT": 17.4,
+     "?THEBRIDGE": 8.5,
+     "?WECAN": 3.6,
+     "?OURCROATIA": 0.4,
+     "?FOCUS": 1.0
+    },
+    "won": {
+     "?CROATIANDEMOCRATICUNION": 7,
+     "?SOCIALDEMOCRATICPARTYOFCROATIA": 3,
+     "?HOMELANDMOVEMENT": 3,
+     "?THEBRIDGE": 1
+    }
+   },
+   {
+    "name": "VI",
+    "seats": 14,
+    "shares": {
+     "?CROATIANDEMOCRATICUNION": 24.8,
+     "?SOCIALDEMOCRATICPARTYOFCROATIA": 23.8,
+     "?HOMELANDMOVEMENT": 8.7,
+     "?THEBRIDGE": 9.5,
+     "?WECAN": 18.1,
+     "?OURCROATIA": 0.6,
+     "?FOCUS": 7.8
+    },
+    "won": {
+     "?CROATIANDEMOCRATICUNION": 4,
+     "?SOCIALDEMOCRATICPARTYOFCROATIA": 4,
+     "?HOMELANDMOVEMENT": 1,
+     "?THEBRIDGE": 1,
+     "?WECAN": 3,
+     "?FOCUS": 1
+    }
+   },
+   {
+    "name": "VII",
+    "seats": 14,
+    "shares": {
+     "?CROATIANDEMOCRATICUNION": 41.3,
+     "?SOCIALDEMOCRATICPARTYOFCROATIA": 25.4,
+     "?HOMELANDMOVEMENT": 8.6,
+     "?THEBRIDGE": 6.6,
+     "?WECAN": 6.9,
+     "?OURCROATIA": 1.0,
+     "?FOCUS": 1.6
+    },
+    "won": {
+     "?CROATIANDEMOCRATICUNION": 7,
+     "?SOCIALDEMOCRATICPARTYOFCROATIA": 4,
+     "?HOMELANDMOVEMENT": 1,
+     "?THEBRIDGE": 1,
+     "?WECAN": 1
+    }
+   },
+   {
+    "name": "VIII",
+    "seats": 14,
+    "shares": {
+     "?CROATIANDEMOCRATICUNION": 21.3,
+     "?SOCIALDEMOCRATICPARTYOFCROATIA": 33.4,
+     "?HOMELANDMOVEMENT": 4.0,
+     "?THEBRIDGE": 5.7,
+     "?WECAN": 10.2,
+     "?OURCROATIA": 15.9,
+     "?FOCUS": 1.9
+    },
+    "won": {
+     "?CROATIANDEMOCRATICUNION": 4,
+     "?SOCIALDEMOCRATICPARTYOFCROATIA": 6,
+     "?THEBRIDGE": 1,
+     "?WECAN": 1,
+     "?OURCROATIA": 2
+    }
+   },
+   {
+    "name": "IX",
+    "seats": 14,
+    "shares": {
+     "?CROATIANDEMOCRATICUNION": 39.7,
+     "?SOCIALDEMOCRATICPARTYOFCROATIA": 19.4,
+     "?HOMELANDMOVEMENT": 10.6,
+     "?THEBRIDGE": 12.1,
+     "?WECAN": 4.4,
+     "?OURCROATIA": 0.9,
+     "?FOCUS": 1.0
+    },
+    "won": {
+     "?CROATIANDEMOCRATICUNION": 7,
+     "?SOCIALDEMOCRATICPARTYOFCROATIA": 3,
+     "?HOMELANDMOVEMENT": 2,
+     "?THEBRIDGE": 2
+    }
+   },
+   {
+    "name": "X",
+    "seats": 14,
+    "shares": {
+     "?CROATIANDEMOCRATICUNION": 37.0,
+     "?SOCIALDEMOCRATICPARTYOFCROATIA": 25.5,
+     "?HOMELANDMOVEMENT": 10.8,
+     "?THEBRIDGE": 11.5,
+     "?WECAN": 5.3,
+     "?OURCROATIA": 0.5,
+     "?FOCUS": 0.5
+    },
+    "won": {
+     "?CROATIANDEMOCRATICUNION": 6,
+     "?SOCIALDEMOCRATICPARTYOFCROATIA": 4,
+     "?HOMELANDMOVEMENT": 2,
+     "?THEBRIDGE": 2
+    }
+   }
+  ],
+  "total": {
+   "?CROATIANDEMOCRATICUNION": 34.4,
+   "?SOCIALDEMOCRATICPARTYOFCROATIA": 25.4,
+   "?HOMELANDMOVEMENT": 9.6,
+   "?THEBRIDGE": 8.0,
+   "?WECAN": 9.1,
+   "?OURCROATIA": 3.5,
+   "?FOCUS": 2.3
+  },
+  "total_won": {
+   "?CROATIANDEMOCRATICUNION": 61,
+   "?SOCIALDEMOCRATICPARTYOFCROATIA": 42,
+   "?HOMELANDMOVEMENT": 14,
+   "?THEBRIDGE": 11,
+   "?WECAN": 10,
+   "?OURCROATIA": 4,
+   "?FOCUS": 1
+  }
+ },
+ "eu-pl": {
+  "base": "2023 Polish parliamentary election",
+  "source": "https://en.wikipedia.org/wiki/2023_Polish_parliamentary_election",
+  "retrieved": "2026-12-05",
+  "districts": [
+   {
+    "name": "Legnica",
+    "seats": 12,
+    "shares": {
+     "?LAWANDJUSTICE": 34.8,
+     "?CIVICCOALITION": 33.78,
+     "?THIRDWAY": 10.75,
+     "?THELEFT": 9.51,
+     "?CONFEDERATIONLIBERTYANDINDEPENDENCE": 6.33,
+     "?NONPARTISANLOCALGOVERNMENTACTIVISTS": 3.34,
+     "?THEREISONEPOLAND": 1.49
+    },
+    "won": {
+     "?LAWANDJUSTICE": 5,
+     "?CIVICCOALITION": 5,
+     "?THIRDWAY": 1,
+     "?THELEFT": 1
+    }
+   },
+   {
+    "name": "Wałbrzych",
+    "seats": 8,
+    "shares": {
+     "?LAWANDJUSTICE": 33.34,
+     "?CIVICCOALITION": 37.17,
+     "?THIRDWAY": 12.13,
+     "?THELEFT": 7.98,
+     "?CONFEDERATIONLIBERTYANDINDEPENDENCE": 6.02,
+     "?NONPARTISANLOCALGOVERNMENTACTIVISTS": 1.8,
+     "?THEREISONEPOLAND": 1.57
+    },
+    "won": {
+     "?LAWANDJUSTICE": 3,
+     "?CIVICCOALITION": 4,
+     "?THIRDWAY": 1
+    }
+   },
+   {
+    "name": "Wrocław",
+    "seats": 14,
+    "shares": {
+     "?LAWANDJUSTICE": 26.66,
+     "?CIVICCOALITION": 36.94,
+     "?THIRDWAY": 13.74,
+     "?THELEFT": 11.35,
+     "?CONFEDERATIONLIBERTYANDINDEPENDENCE": 6.98,
+     "?NONPARTISANLOCALGOVERNMENTACTIVISTS": 2.89,
+     "?THEREISONEPOLAND": 1.44
+    },
+    "won": {
+     "?LAWANDJUSTICE": 4,
+     "?CIVICCOALITION": 6,
+     "?THIRDWAY": 2,
+     "?THELEFT": 1,
+     "?CONFEDERATIONLIBERTYANDINDEPENDENCE": 1
+    }
+   },
+   {
+    "name": "Bydgoszcz",
+    "seats": 12,
+    "shares": {
+     "?LAWANDJUSTICE": 30.45,
+     "?CIVICCOALITION": 35.01,
+     "?THIRDWAY": 15.06,
+     "?THELEFT": 9.92,
+     "?CONFEDERATIONLIBERTYANDINDEPENDENCE": 6.42,
+     "?NONPARTISANLOCALGOVERNMENTACTIVISTS": 1.67,
+     "?THEREISONEPOLAND": 1.47
+    },
+    "won": {
+     "?LAWANDJUSTICE": 4,
+     "?CIVICCOALITION": 5,
+     "?THIRDWAY": 2,
+     "?THELEFT": 1
+    }
+   },
+   {
+    "name": "Toruń",
+    "seats": 13,
+    "shares": {
+     "?LAWANDJUSTICE": 34.06,
+     "?CIVICCOALITION": 29.52,
+     "?THIRDWAY": 15.68,
+     "?THELEFT": 11.25,
+     "?CONFEDERATIONLIBERTYANDINDEPENDENCE": 6.37,
+     "?NONPARTISANLOCALGOVERNMENTACTIVISTS": 1.44,
+     "?THEREISONEPOLAND": 1.25
+    },
+    "won": {
+     "?LAWANDJUSTICE": 5,
+     "?CIVICCOALITION": 4,
+     "?THIRDWAY": 2,
+     "?THELEFT": 1,
+     "?CONFEDERATIONLIBERTYANDINDEPENDENCE": 1
+    }
+   },
+   {
+    "name": "Lublin",
+    "seats": 15,
+    "shares": {
+     "?LAWANDJUSTICE": 45.48,
+     "?CIVICCOALITION": 20.32,
+     "?THIRDWAY": 15.87,
+     "?THELEFT": 5.72,
+     "?CONFEDERATIONLIBERTYANDINDEPENDENCE": 8.38,
+     "?NONPARTISANLOCALGOVERNMENTACTIVISTS": 1.6,
+     "?THEREISONEPOLAND": 2.3
+    },
+    "won": {
+     "?LAWANDJUSTICE": 8,
+     "?CIVICCOALITION": 3,
+     "?THIRDWAY": 2,
+     "?THELEFT": 1,
+     "?CONFEDERATIONLIBERTYANDINDEPENDENCE": 1
+    }
+   },
+   {
+    "name": "Chełm",
+    "seats": 12,
+    "shares": {
+     "?LAWANDJUSTICE": 50.75,
+     "?CIVICCOALITION": 17.4,
+     "?THIRDWAY": 13.04,
+     "?THELEFT": 5.62,
+     "?CONFEDERATIONLIBERTYANDINDEPENDENCE": 7.79,
+     "?NONPARTISANLOCALGOVERNMENTACTIVISTS": 2.08,
+     "?THEREISONEPOLAND": 2.83
+    },
+    "won": {
+     "?LAWANDJUSTICE": 7,
+     "?CIVICCOALITION": 2,
+     "?THIRDWAY": 2,
+     "?CONFEDERATIONLIBERTYANDINDEPENDENCE": 1
+    }
+   },
+   {
+    "name": "Zielona Góra",
+    "seats": 12,
+    "shares": {
+     "?LAWANDJUSTICE": 27.76,
+     "?CIVICCOALITION": 37.73,
+     "?THIRDWAY": 15.07,
+     "?THELEFT": 9.27,
+     "?CONFEDERATIONLIBERTYANDINDEPENDENCE": 6.51,
+     "?NONPARTISANLOCALGOVERNMENTACTIVISTS": 2.31,
+     "?THEREISONEPOLAND": 1.12
+    },
+    "won": {
+     "?LAWANDJUSTICE": 4,
+     "?CIVICCOALITION": 5,
+     "?THIRDWAY": 2,
+     "?THELEFT": 1
+    }
+   },
+   {
+    "name": "Łódź",
+    "seats": 10,
+    "shares": {
+     "?LAWANDJUSTICE": 26.82,
+     "?CIVICCOALITION": 41.07,
+     "?THIRDWAY": 11.89,
+     "?THELEFT": 12.22,
+     "?CONFEDERATIONLIBERTYANDINDEPENDENCE": 5.57,
+     "?NONPARTISANLOCALGOVERNMENTACTIVISTS": 1.23,
+     "?THEREISONEPOLAND": 1.2
+    },
+    "won": {
+     "?LAWANDJUSTICE": 3,
+     "?CIVICCOALITION": 5,
+     "?THIRDWAY": 1,
+     "?THELEFT": 1
+    }
+   },
+   {
+    "name": "Piotrków Trybunalski",
+    "seats": 9,
+    "shares": {
+     "?LAWANDJUSTICE": 46.6,
+     "?CIVICCOALITION": 21.69,
+     "?THIRDWAY": 13.73,
+     "?THELEFT": 6.39,
+     "?CONFEDERATIONLIBERTYANDINDEPENDENCE": 7.62,
+     "?NONPARTISANLOCALGOVERNMENTACTIVISTS": 2.17,
+     "?THEREISONEPOLAND": 1.38
+    },
+    "won": {
+     "?LAWANDJUSTICE": 6,
+     "?CIVICCOALITION": 2,
+     "?THIRDWAY": 1
+    }
+   },
+   {
+    "name": "Sieradz",
+    "seats": 12,
+    "shares": {
+     "?LAWANDJUSTICE": 41.46,
+     "?CIVICCOALITION": 25.89,
+     "?THIRDWAY": 14.5,
+     "?THELEFT": 7.73,
+     "?CONFEDERATIONLIBERTYANDINDEPENDENCE": 6.82,
+     "?NONPARTISANLOCALGOVERNMENTACTIVISTS": 1.62,
+     "?THEREISONEPOLAND": 1.45
+    },
+    "won": {
+     "?LAWANDJUSTICE": 6,
+     "?CIVICCOALITION": 3,
+     "?THIRDWAY": 2,
+     "?THELEFT": 1
+    }
+   },
+   {
+    "name": "Kraków I",
+    "seats": 8,
+    "shares": {
+     "?LAWANDJUSTICE": 42.86,
+     "?CIVICCOALITION": 24.24,
+     "?THIRDWAY": 14.97,
+     "?THELEFT": 6.04,
+     "?CONFEDERATIONLIBERTYANDINDEPENDENCE": 7.88,
+     "?NONPARTISANLOCALGOVERNMENTACTIVISTS": 1.78,
+     "?THEREISONEPOLAND": 2.22
+    },
+    "won": {
+     "?LAWANDJUSTICE": 5,
+     "?CIVICCOALITION": 2,
+     "?THIRDWAY": 1
+    }
+   },
+   {
+    "name": "Kraków II",
+    "seats": 14,
+    "shares": {
+     "?LAWANDJUSTICE": 30.68,
+     "?CIVICCOALITION": 30.73,
+     "?THIRDWAY": 16.86,
+     "?THELEFT": 11.04,
+     "?CONFEDERATIONLIBERTYANDINDEPENDENCE": 7.71,
+     "?NONPARTISANLOCALGOVERNMENTACTIVISTS": 1.51,
+     "?THEREISONEPOLAND": 1.47
+    },
+    "won": {
+     "?LAWANDJUSTICE": 5,
+     "?CIVICCOALITION": 5,
+     "?THIRDWAY": 2,
+     "?THELEFT": 1,
+     "?CONFEDERATIONLIBERTYANDINDEPENDENCE": 1
+    }
+   },
+   {
+    "name": "Nowy Sącz",
+    "seats": 10,
+    "shares": {
+     "?LAWANDJUSTICE": 53.73,
+     "?CIVICCOALITION": 16.1,
+     "?THIRDWAY": 11.58,
+     "?THELEFT": 3.18,
+     "?CONFEDERATIONLIBERTYANDINDEPENDENCE": 8.73,
+     "?NONPARTISANLOCALGOVERNMENTACTIVISTS": 2.49,
+     "?THEREISONEPOLAND": 4.18
+    },
+    "won": {
+     "?LAWANDJUSTICE": 6,
+     "?CIVICCOALITION": 2,
+     "?THIRDWAY": 1,
+     "?CONFEDERATIONLIBERTYANDINDEPENDENCE": 1
+    }
+   },
+   {
+    "name": "Tarnów",
+    "seats": 9,
+    "shares": {
+     "?LAWANDJUSTICE": 48.67,
+     "?CIVICCOALITION": 17.02,
+     "?THIRDWAY": 18.64,
+     "?THELEFT": 4.0,
+     "?CONFEDERATIONLIBERTYANDINDEPENDENCE": 7.99,
+     "?NONPARTISANLOCALGOVERNMENTACTIVISTS": 1.38,
+     "?THEREISONEPOLAND": 2.3
+    },
+    "won": {
+     "?LAWANDJUSTICE": 5,
+     "?CIVICCOALITION": 2,
+     "?THIRDWAY": 2
+    }
+   },
+   {
+    "name": "Płock",
+    "seats": 10,
+    "shares": {
+     "?LAWANDJUSTICE": 44.11,
+     "?CIVICCOALITION": 22.4,
+     "?THIRDWAY": 17.07,
+     "?THELEFT": 6.52,
+     "?CONFEDERATIONLIBERTYANDINDEPENDENCE": 6.52,
+     "?NONPARTISANLOCALGOVERNMENTACTIVISTS": 2.03,
+     "?THEREISONEPOLAND": 1.35
+    },
+    "won": {
+     "?LAWANDJUSTICE": 5,
+     "?CIVICCOALITION": 3,
+     "?THIRDWAY": 2
+    }
+   },
+   {
+    "name": "Radom",
+    "seats": 9,
+    "shares": {
+     "?LAWANDJUSTICE": 48.68,
+     "?CIVICCOALITION": 20.96,
+     "?THIRDWAY": 13.98,
+     "?THELEFT": 5.34,
+     "?CONFEDERATIONLIBERTYANDINDEPENDENCE": 7.31,
+     "?NONPARTISANLOCALGOVERNMENTACTIVISTS": 1.71,
+     "?THEREISONEPOLAND": 1.53
+    },
+    "won": {
+     "?LAWANDJUSTICE": 6,
+     "?CIVICCOALITION": 2,
+     "?THIRDWAY": 1
+    }
+   },
+   {
+    "name": "Siedlce",
+    "seats": 12,
+    "shares": {
+     "?LAWANDJUSTICE": 48.62,
+     "?CIVICCOALITION": 18.71,
+     "?THIRDWAY": 15.51,
+     "?THELEFT": 4.85,
+     "?CONFEDERATIONLIBERTYANDINDEPENDENCE": 8.21,
+     "?NONPARTISANLOCALGOVERNMENTACTIVISTS": 1.86,
+     "?THEREISONEPOLAND": 1.9
+    },
+    "won": {
+     "?LAWANDJUSTICE": 7,
+     "?CIVICCOALITION": 2,
+     "?THIRDWAY": 2,
+     "?CONFEDERATIONLIBERTYANDINDEPENDENCE": 1
+    }
+   },
+   {
+    "name": "Warsaw I",
+    "seats": 20,
+    "shares": {
+     "?LAWANDJUSTICE": 20.14,
+     "?CIVICCOALITION": 43.23,
+     "?THIRDWAY": 13.25,
+     "?THELEFT": 13.45,
+     "?CONFEDERATIONLIBERTYANDINDEPENDENCE": 6.24,
+     "?NONPARTISANLOCALGOVERNMENTACTIVISTS": 1.37,
+     "?THEREISONEPOLAND": 1.32
+    },
+    "won": {
+     "?LAWANDJUSTICE": 4,
+     "?CIVICCOALITION": 9,
+     "?THIRDWAY": 3,
+     "?THELEFT": 3,
+     "?CONFEDERATIONLIBERTYANDINDEPENDENCE": 1
+    }
+   },
+   {
+    "name": "Warsaw II",
+    "seats": 12,
+    "shares": {
+     "?LAWANDJUSTICE": 31.74,
+     "?CIVICCOALITION": 35.23,
+     "?THIRDWAY": 15.06,
+     "?THELEFT": 7.06,
+     "?CONFEDERATIONLIBERTYANDINDEPENDENCE": 7.06,
+     "?NONPARTISANLOCALGOVERNMENTACTIVISTS": 2.27,
+     "?THEREISONEPOLAND": 1.59
+    },
+    "won": {
+     "?LAWANDJUSTICE": 4,
+     "?CIVICCOALITION": 4,
+     "?THIRDWAY": 2,
+     "?THELEFT": 1,
+     "?CONFEDERATIONLIBERTYANDINDEPENDENCE": 1
+    }
+   },
+   {
+    "name": "Opole",
+    "seats": 12,
+    "shares": {
+     "?LAWANDJUSTICE": 31.26,
+     "?CIVICCOALITION": 33.59,
+     "?THIRDWAY": 12.74,
+     "?THELEFT": 7.24,
+     "?CONFEDERATIONLIBERTYANDINDEPENDENCE": 6.49,
+     "?NONPARTISANLOCALGOVERNMENTACTIVISTS": 1.57,
+     "?THEREISONEPOLAND": 1.74
+    },
+    "won": {
+     "?LAWANDJUSTICE": 4,
+     "?CIVICCOALITION": 5,
+     "?THIRDWAY": 1,
+     "?THELEFT": 1,
+     "?CONFEDERATIONLIBERTYANDINDEPENDENCE": 1
+    }
+   },
+   {
+    "name": "Krosno",
+    "seats": 11,
+    "shares": {
+     "?LAWANDJUSTICE": 54.7,
+     "?CIVICCOALITION": 15.85,
+     "?THIRDWAY": 13.79,
+     "?THELEFT": 4.47,
+     "?CONFEDERATIONLIBERTYANDINDEPENDENCE": 8.62,
+     "?NONPARTISANLOCALGOVERNMENTACTIVISTS": 2.07
+    },
+    "won": {
+     "?LAWANDJUSTICE": 7,
+     "?CIVICCOALITION": 2,
+     "?THIRDWAY": 1,
+     "?CONFEDERATIONLIBERTYANDINDEPENDENCE": 1
+    }
+   },
+   {
+    "name": "Rzeszów",
+    "seats": 15,
+    "shares": {
+     "?LAWANDJUSTICE": 51.6,
+     "?CIVICCOALITION": 17.7,
+     "?THIRDWAY": 12.42,
+     "?THELEFT": 4.87,
+     "?CONFEDERATIONLIBERTYANDINDEPENDENCE": 9.48,
+     "?NONPARTISANLOCALGOVERNMENTACTIVISTS": 1.53,
+     "?THEREISONEPOLAND": 2.4
+    },
+    "won": {
+     "?LAWANDJUSTICE": 9,
+     "?CIVICCOALITION": 3,
+     "?THIRDWAY": 2,
+     "?CONFEDERATIONLIBERTYANDINDEPENDENCE": 1
+    }
+   },
+   {
+    "name": "Białystok",
+    "seats": 14,
+    "shares": {
+     "?LAWANDJUSTICE": 42.39,
+     "?CIVICCOALITION": 20.84,
+     "?THIRDWAY": 18.86,
+     "?THELEFT": 4.84,
+     "?CONFEDERATIONLIBERTYANDINDEPENDENCE": 9.79,
+     "?NONPARTISANLOCALGOVERNMENTACTIVISTS": 1.16,
+     "?THEREISONEPOLAND": 1.64
+    },
+    "won": {
+     "?LAWANDJUSTICE": 7,
+     "?CIVICCOALITION": 3,
+     "?THIRDWAY": 3,
+     "?CONFEDERATIONLIBERTYANDINDEPENDENCE": 1
+    }
+   },
+   {
+    "name": "Gdańsk",
+    "seats": 12,
+    "shares": {
+     "?LAWANDJUSTICE": 25.2,
+     "?CIVICCOALITION": 41.7,
+     "?THIRDWAY": 14.7,
+     "?THELEFT": 9.41,
+     "?CONFEDERATIONLIBERTYANDINDEPENDENCE": 6.23,
+     "?NONPARTISANLOCALGOVERNMENTACTIVISTS": 1.44,
+     "?THEREISONEPOLAND": 1.32
+    },
+    "won": {
+     "?LAWANDJUSTICE": 3,
+     "?CIVICCOALITION": 6,
+     "?THIRDWAY": 2,
+     "?THELEFT": 1
+    }
+   },
+   {
+    "name": "Słupsk",
+    "seats": 14,
+    "shares": {
+     "?LAWANDJUSTICE": 29.24,
+     "?CIVICCOALITION": 37.91,
+     "?THIRDWAY": 13.59,
+     "?THELEFT": 8.33,
+     "?CONFEDERATIONLIBERTYANDINDEPENDENCE": 7.21,
+     "?NONPARTISANLOCALGOVERNMENTACTIVISTS": 1.62,
+     "?THEREISONEPOLAND": 2.1
+    },
+    "won": {
+     "?LAWANDJUSTICE": 4,
+     "?CIVICCOALITION": 6,
+     "?THIRDWAY": 2,
+     "?THELEFT": 1,
+     "?CONFEDERATIONLIBERTYANDINDEPENDENCE": 1
+    }
+   },
+   {
+    "name": "Bielsko-Biała I",
+    "seats": 9,
+    "shares": {
+     "?LAWANDJUSTICE": 36.71,
+     "?CIVICCOALITION": 28.67,
+     "?THIRDWAY": 14.55,
+     "?THELEFT": 7.77,
+     "?CONFEDERATIONLIBERTYANDINDEPENDENCE": 7.84,
+     "?NONPARTISANLOCALGOVERNMENTACTIVISTS": 1.73,
+     "?THEREISONEPOLAND": 2.46
+    },
+    "won": {
+     "?LAWANDJUSTICE": 4,
+     "?CIVICCOALITION": 3,
+     "?THIRDWAY": 1,
+     "?CONFEDERATIONLIBERTYANDINDEPENDENCE": 1
+    }
+   },
+   {
+    "name": "Częstochowa",
+    "seats": 7,
+    "shares": {
+     "?LAWANDJUSTICE": 36.35,
+     "?CIVICCOALITION": 29.11,
+     "?THIRDWAY": 14.72,
+     "?THELEFT": 9.41,
+     "?CONFEDERATIONLIBERTYANDINDEPENDENCE": 6.56,
+     "?NONPARTISANLOCALGOVERNMENTACTIVISTS": 2.09,
+     "?THEREISONEPOLAND": 1.74
+    },
+    "won": {
+     "?LAWANDJUSTICE": 3,
+     "?CIVICCOALITION": 3,
+     "?THIRDWAY": 1
+    }
+   },
+   {
+    "name": "Katowice I",
+    "seats": 9,
+    "shares": {
+     "?LAWANDJUSTICE": 30.16,
+     "?CIVICCOALITION": 36.06,
+     "?THIRDWAY": 13.34,
+     "?THELEFT": 9.21,
+     "?CONFEDERATIONLIBERTYANDINDEPENDENCE": 6.95,
+     "?NONPARTISANLOCALGOVERNMENTACTIVISTS": 1.9,
+     "?THEREISONEPOLAND": 2.38
+    },
+    "won": {
+     "?LAWANDJUSTICE": 3,
+     "?CIVICCOALITION": 4,
+     "?THIRDWAY": 1,
+     "?THELEFT": 1
+    }
+   },
+   {
+    "name": "Bielsko-Biała II",
+    "seats": 9,
+    "shares": {
+     "?LAWANDJUSTICE": 38.06,
+     "?CIVICCOALITION": 29.98,
+     "?THIRDWAY": 12.45,
+     "?THELEFT": 6.84,
+     "?CONFEDERATIONLIBERTYANDINDEPENDENCE": 8.0,
+     "?NONPARTISANLOCALGOVERNMENTACTIVISTS": 2.27,
+     "?THEREISONEPOLAND": 2.4
+    },
+    "won": {
+     "?LAWANDJUSTICE": 4,
+     "?CIVICCOALITION": 3,
+     "?THIRDWAY": 1,
+     "?CONFEDERATIONLIBERTYANDINDEPENDENCE": 1
+    }
+   },
+   {
+    "name": "Katowice II",
+    "seats": 12,
+    "shares": {
+     "?LAWANDJUSTICE": 30.88,
+     "?CIVICCOALITION": 36.79,
+     "?THIRDWAY": 13.27,
+     "?THELEFT": 8.46,
+     "?CONFEDERATIONLIBERTYANDINDEPENDENCE": 6.7,
+     "?NONPARTISANLOCALGOVERNMENTACTIVISTS": 1.8,
+     "?THEREISONEPOLAND": 2.1
+    },
+    "won": {
+     "?LAWANDJUSTICE": 4,
+     "?CIVICCOALITION": 5,
+     "?THIRDWAY": 1,
+     "?THELEFT": 1,
+     "?CONFEDERATIONLIBERTYANDINDEPENDENCE": 1
+    }
+   },
+   {
+    "name": "Katowice III",
+    "seats": 9,
+    "shares": {
+     "?LAWANDJUSTICE": 29.74,
+     "?CIVICCOALITION": 30.3,
+     "?THIRDWAY": 9.85,
+     "?THELEFT": 21.6,
+     "?CONFEDERATIONLIBERTYANDINDEPENDENCE": 5.69,
+     "?NONPARTISANLOCALGOVERNMENTACTIVISTS": 1.45,
+     "?THEREISONEPOLAND": 1.37
+    },
+    "won": {
+     "?LAWANDJUSTICE": 3,
+     "?CIVICCOALITION": 3,
+     "?THIRDWAY": 1,
+     "?THELEFT": 2
+    }
+   },
+   {
+    "name": "Kielce",
+    "seats": 16,
+    "shares": {
+     "?LAWANDJUSTICE": 47.07,
+     "?CIVICCOALITION": 20.93,
+     "?THIRDWAY": 13.8,
+     "?THELEFT": 6.83,
+     "?CONFEDERATIONLIBERTYANDINDEPENDENCE": 6.55,
+     "?NONPARTISANLOCALGOVERNMENTACTIVISTS": 2.88,
+     "?THEREISONEPOLAND": 1.38
+    },
+    "won": {
+     "?LAWANDJUSTICE": 8,
+     "?CIVICCOALITION": 4,
+     "?THIRDWAY": 2,
+     "?THELEFT": 1,
+     "?CONFEDERATIONLIBERTYANDINDEPENDENCE": 1
+    }
+   },
+   {
+    "name": "Elbląg",
+    "seats": 8,
+    "shares": {
+     "?LAWANDJUSTICE": 35.2,
+     "?CIVICCOALITION": 31.87,
+     "?THIRDWAY": 15.4,
+     "?THELEFT": 8.11,
+     "?CONFEDERATIONLIBERTYANDINDEPENDENCE": 6.54,
+     "?NONPARTISANLOCALGOVERNMENTACTIVISTS": 1.44,
+     "?THEREISONEPOLAND": 1.12
+    },
+    "won": {
+     "?LAWANDJUSTICE": 4,
+     "?CIVICCOALITION": 3,
+     "?THIRDWAY": 1
+    }
+   },
+   {
+    "name": "Olsztyn",
+    "seats": 10,
+    "shares": {
+     "?LAWANDJUSTICE": 32.33,
+     "?CIVICCOALITION": 33.07,
+     "?THIRDWAY": 16.11,
+     "?THELEFT": 8.09,
+     "?CONFEDERATIONLIBERTYANDINDEPENDENCE": 6.93,
+     "?NONPARTISANLOCALGOVERNMENTACTIVISTS": 1.98,
+     "?THEREISONEPOLAND": 1.48
+    },
+    "won": {
+     "?LAWANDJUSTICE": 4,
+     "?CIVICCOALITION": 4,
+     "?THIRDWAY": 1,
+     "?THELEFT": 1
+    }
+   },
+   {
+    "name": "Kalisz",
+    "seats": 12,
+    "shares": {
+     "?LAWANDJUSTICE": 35.85,
+     "?CIVICCOALITION": 28.85,
+     "?THIRDWAY": 16.16,
+     "?THELEFT": 8.52,
+     "?CONFEDERATIONLIBERTYANDINDEPENDENCE": 6.98,
+     "?NONPARTISANLOCALGOVERNMENTACTIVISTS": 2.39,
+     "?THEREISONEPOLAND": 1.52
+    },
+    "won": {
+     "?LAWANDJUSTICE": 5,
+     "?CIVICCOALITION": 4,
+     "?THIRDWAY": 2,
+     "?THELEFT": 1
+    }
+   },
+   {
+    "name": "Konin",
+    "seats": 9,
+    "shares": {
+     "?LAWANDJUSTICE": 38.69,
+     "?CIVICCOALITION": 23.99,
+     "?THIRDWAY": 16.63,
+     "?THELEFT": 9.48,
+     "?CONFEDERATIONLIBERTYANDINDEPENDENCE": 6.97,
+     "?NONPARTISANLOCALGOVERNMENTACTIVISTS": 2.35,
+     "?THEREISONEPOLAND": 1.38
+    },
+    "won": {
+     "?LAWANDJUSTICE": 4,
+     "?CIVICCOALITION": 2,
+     "?THIRDWAY": 2,
+     "?THELEFT": 1
+    }
+   },
+   {
+    "name": "Piła",
+    "seats": 9,
+    "shares": {
+     "?LAWANDJUSTICE": 29.11,
+     "?CIVICCOALITION": 34.87,
+     "?THIRDWAY": 17.66,
+     "?THELEFT": 7.84,
+     "?CONFEDERATIONLIBERTYANDINDEPENDENCE": 6.87,
+     "?NONPARTISANLOCALGOVERNMENTACTIVISTS": 1.91,
+     "?THEREISONEPOLAND": 1.74
+    },
+    "won": {
+     "?LAWANDJUSTICE": 3,
+     "?CIVICCOALITION": 4,
+     "?THIRDWAY": 2
+    }
+   },
+   {
+    "name": "Poznań",
+    "seats": 10,
+    "shares": {
+     "?LAWANDJUSTICE": 19.57,
+     "?CIVICCOALITION": 44.09,
+     "?THIRDWAY": 16.54,
+     "?THELEFT": 12.31,
+     "?CONFEDERATIONLIBERTYANDINDEPENDENCE": 5.9,
+     "?NONPARTISANLOCALGOVERNMENTACTIVISTS": 1.59
+    },
+    "won": {
+     "?LAWANDJUSTICE": 2,
+     "?CIVICCOALITION": 5,
+     "?THIRDWAY": 2,
+     "?THELEFT": 1
+    }
+   },
+   {
+    "name": "Koszalin",
+    "seats": 8,
+    "shares": {
+     "?LAWANDJUSTICE": 31.36,
+     "?CIVICCOALITION": 38.69,
+     "?THIRDWAY": 12.35,
+     "?THELEFT": 8.72,
+     "?CONFEDERATIONLIBERTYANDINDEPENDENCE": 6.02,
+     "?NONPARTISANLOCALGOVERNMENTACTIVISTS": 1.63,
+     "?THEREISONEPOLAND": 1.24
+    },
+    "won": {
+     "?LAWANDJUSTICE": 3,
+     "?CIVICCOALITION": 4,
+     "?THIRDWAY": 1
+    }
+   },
+   {
+    "name": "Szczecin",
+    "seats": 12,
+    "shares": {
+     "?LAWANDJUSTICE": 28.79,
+     "?CIVICCOALITION": 40.13,
+     "?THIRDWAY": 12.62,
+     "?THELEFT": 9.39,
+     "?CONFEDERATIONLIBERTYANDINDEPENDENCE": 5.94,
+     "?NONPARTISANLOCALGOVERNMENTACTIVISTS": 1.62,
+     "?THEREISONEPOLAND": 1.12
+    },
+    "won": {
+     "?LAWANDJUSTICE": 4,
+     "?CIVICCOALITION": 6,
+     "?THIRDWAY": 1,
+     "?THELEFT": 1
+    }
+   }
+  ],
+  "total": {
+   "?LAWANDJUSTICE": 35.4,
+   "?CIVICCOALITION": 30.7,
+   "?THIRDWAY": 14.4,
+   "?THELEFT": 8.6,
+   "?CONFEDERATIONLIBERTYANDINDEPENDENCE": 7.2,
+   "?NONPARTISANLOCALGOVERNMENTACTIVISTS": 1.9,
+   "?THEREISONEPOLAND": 1.6
+  },
+  "total_won": {
+   "?LAWANDJUSTICE": 194,
+   "?CIVICCOALITION": 157,
+   "?THIRDWAY": 65,
+   "?THELEFT": 26,
+   "?CONFEDERATIONLIBERTYANDINDEPENDENCE": 18
+  }
+ },
+ "eu-ch": {
+  "base": "2023 Swiss federal election",
+  "source": "https://en.wikipedia.org/wiki/2023_Swiss_federal_election",
+  "retrieved": "2026-12-05",
+  "districts": [
+   {
+    "name": "Aargau",
+    "seats": 16,
+    "shares": {
+     "?UNIONDEMOCRATIQUEDUCENTRE": 35.5,
+     "?PARTISOCIALISTESUISSE": 16.4,
+     "?LECENTRE": 12.0,
+     "?PARTILIBERALRADICAL": 13.1,
+     "?LESVERTS": 7.1,
+     "?VERTLIBERAUX": 8.5
+    },
+    "won": {
+     "?UNIONDEMOCRATIQUEDUCENTRE": 7,
+     "?PARTISOCIALISTESUISSE": 3,
+     "?LECENTRE": 2,
+     "?PARTILIBERALRADICAL": 2,
+     "?LESVERTS": 1,
+     "?VERTLIBERAUX": 1
+    },
+    "other_seats": 0
+   },
+   {
+    "name": "Appenzell Ausserrhoden",
+    "seats": 1,
+    "shares": {
+     "?UNIONDEMOCRATIQUEDUCENTRE": 47.7,
+     "?LECENTRE": 15.9,
+     "?PARTILIBERALRADICAL": 35.7
+    },
+    "won": {
+     "?UNIONDEMOCRATIQUEDUCENTRE": 1
+    },
+    "other_seats": 0
+   },
+   {
+    "name": "Appenzell Innerrhoden",
+    "seats": 1,
+    "shares": {
+     "?UNIONDEMOCRATIQUEDUCENTRE": 2.4,
+     "?LECENTRE": 86.7
+    },
+    "won": {
+     "?LECENTRE": 1
+    },
+    "other_seats": 0
+   },
+   {
+    "name": "Basel-Landschaft",
+    "seats": 7,
+    "shares": {
+     "?UNIONDEMOCRATIQUEDUCENTRE": 28.9,
+     "?PARTISOCIALISTESUISSE": 24.7,
+     "?LECENTRE": 10.6,
+     "?PARTILIBERALRADICAL": 14.2,
+     "?LESVERTS": 10.0,
+     "?VERTLIBERAUX": 7.0
+    },
+    "won": {
+     "?UNIONDEMOCRATIQUEDUCENTRE": 2,
+     "?PARTISOCIALISTESUISSE": 2,
+     "?LECENTRE": 1,
+     "?PARTILIBERALRADICAL": 1,
+     "?LESVERTS": 1
+    },
+    "other_seats": 0
+   },
+   {
+    "name": "Basel-Stadt",
+    "seats": 4,
+    "shares": {
+     "?UNIONDEMOCRATIQUEDUCENTRE": 13.6,
+     "?PARTISOCIALISTESUISSE": 31.8,
+     "?LECENTRE": 5.8,
+     "?PARTILIBERALRADICAL": 17.2,
+     "?LESVERTS": 17.1,
+     "?VERTLIBERAUX": 9.1
+    },
+    "won": {
+     "?PARTISOCIALISTESUISSE": 1,
+     "?PARTILIBERALRADICAL": 1,
+     "?LESVERTS": 1,
+     "?VERTLIBERAUX": 1
+    },
+    "other_seats": 0
+   },
+   {
+    "name": "Bern",
+    "seats": 24,
+    "shares": {
+     "?UNIONDEMOCRATIQUEDUCENTRE": 30.9,
+     "?PARTISOCIALISTESUISSE": 20.7,
+     "?LECENTRE": 8.1,
+     "?PARTILIBERALRADICAL": 7.5,
+     "?LESVERTS": 10.8,
+     "?VERTLIBERAUX": 10.5
+    },
+    "won": {
+     "?UNIONDEMOCRATIQUEDUCENTRE": 8,
+     "?PARTISOCIALISTESUISSE": 5,
+     "?LECENTRE": 2,
+     "?PARTILIBERALRADICAL": 1,
+     "?LESVERTS": 3,
+     "?VERTLIBERAUX": 3
+    },
+    "other_seats": 2
+   },
+   {
+    "name": "Fribourg",
+    "seats": 7,
+    "shares": {
+     "?UNIONDEMOCRATIQUEDUCENTRE": 25.8,
+     "?PARTISOCIALISTESUISSE": 20.6,
+     "?LECENTRE": 19.9,
+     "?PARTILIBERALRADICAL": 13.3,
+     "?LESVERTS": 11.8,
+     "?VERTLIBERAUX": 3.7
+    },
+    "won": {
+     "?UNIONDEMOCRATIQUEDUCENTRE": 2,
+     "?PARTISOCIALISTESUISSE": 1,
+     "?LECENTRE": 2,
+     "?PARTILIBERALRADICAL": 1,
+     "?LESVERTS": 1
+    },
+    "other_seats": 0
+   },
+   {
+    "name": "Geneva",
+    "seats": 12,
+    "shares": {
+     "?UNIONDEMOCRATIQUEDUCENTRE": 15.3,
+     "?PARTISOCIALISTESUISSE": 18.4,
+     "?LECENTRE": 8.2,
+     "?PARTILIBERALRADICAL": 15.7,
+     "?LESVERTS": 15.4,
+     "?VERTLIBERAUX": 6.7
+    },
+    "won": {
+     "?UNIONDEMOCRATIQUEDUCENTRE": 2,
+     "?PARTISOCIALISTESUISSE": 3,
+     "?LECENTRE": 1,
+     "?PARTILIBERALRADICAL": 2,
+     "?LESVERTS": 2
+    },
+    "other_seats": 2
+   },
+   {
+    "name": "Glarus",
+    "seats": 1,
+    "shares": {
+     "?UNIONDEMOCRATIQUEDUCENTRE": 42.6,
+     "?PARTISOCIALISTESUISSE": 23.4,
+     "?LECENTRE": 31.2
+    },
+    "won": {
+     "?UNIONDEMOCRATIQUEDUCENTRE": 1
+    },
+    "other_seats": 0
+   },
+   {
+    "name": "Grisons",
+    "seats": 5,
+    "shares": {
+     "?UNIONDEMOCRATIQUEDUCENTRE": 30.6,
+     "?PARTISOCIALISTESUISSE": 17.8,
+     "?LECENTRE": 23.9,
+     "?PARTILIBERALRADICAL": 13.7,
+     "?LESVERTS": 5.2,
+     "?VERTLIBERAUX": 6.3
+    },
+    "won": {
+     "?UNIONDEMOCRATIQUEDUCENTRE": 2,
+     "?PARTISOCIALISTESUISSE": 1,
+     "?LECENTRE": 1,
+     "?PARTILIBERALRADICAL": 1
+    },
+    "other_seats": 0
+   },
+   {
+    "name": "Jura",
+    "seats": 2,
+    "shares": {
+     "?UNIONDEMOCRATIQUEDUCENTRE": 19.1,
+     "?PARTISOCIALISTESUISSE": 29.6,
+     "?LECENTRE": 26.5,
+     "?PARTILIBERALRADICAL": 8.7,
+     "?LESVERTS": 11.1,
+     "?VERTLIBERAUX": 2.4
+    },
+    "won": {
+     "?UNIONDEMOCRATIQUEDUCENTRE": 1,
+     "?PARTISOCIALISTESUISSE": 1
+    },
+    "other_seats": 0
+   },
+   {
+    "name": "Lucerne",
+    "seats": 9,
+    "shares": {
+     "?UNIONDEMOCRATIQUEDUCENTRE": 25.8,
+     "?PARTISOCIALISTESUISSE": 13.7,
+     "?LECENTRE": 27.9,
+     "?PARTILIBERALRADICAL": 15.4,
+     "?LESVERTS": 8.1,
+     "?VERTLIBERAUX": 6.5
+    },
+    "won": {
+     "?UNIONDEMOCRATIQUEDUCENTRE": 2,
+     "?PARTISOCIALISTESUISSE": 2,
+     "?LECENTRE": 3,
+     "?PARTILIBERALRADICAL": 1,
+     "?LESVERTS": 1
+    },
+    "other_seats": 0
+   },
+   {
+    "name": "Neuchâtel",
+    "seats": 4,
+    "shares": {
+     "?UNIONDEMOCRATIQUEDUCENTRE": 17.3,
+     "?PARTISOCIALISTESUISSE": 22.5,
+     "?LECENTRE": 2.6,
+     "?PARTILIBERALRADICAL": 21.0,
+     "?LESVERTS": 16.5,
+     "?VERTLIBERAUX": 6.8
+    },
+    "won": {
+     "?UNIONDEMOCRATIQUEDUCENTRE": 1,
+     "?PARTISOCIALISTESUISSE": 1,
+     "?PARTILIBERALRADICAL": 1,
+     "?LESVERTS": 1
+    },
+    "other_seats": 0
+   },
+   {
+    "name": "Nidwalden",
+    "seats": 1,
+    "shares": {
+     "?UNIONDEMOCRATIQUEDUCENTRE": 39.9,
+     "?LECENTRE": 45.3,
+     "?PARTILIBERALRADICAL": 14.8
+    },
+    "won": {
+     "?LECENTRE": 1
+    },
+    "other_seats": 0
+   },
+   {
+    "name": "Obwalden",
+    "seats": 1,
+    "shares": {
+     "?UNIONDEMOCRATIQUEDUCENTRE": 52.3,
+     "?PARTILIBERALRADICAL": 47.7
+    },
+    "won": {
+     "?UNIONDEMOCRATIQUEDUCENTRE": 1
+    },
+    "other_seats": 0
+   },
+   {
+    "name": "Schaffhausen",
+    "seats": 2,
+    "shares": {
+     "?UNIONDEMOCRATIQUEDUCENTRE": 39.1,
+     "?PARTISOCIALISTESUISSE": 27.4,
+     "?LECENTRE": 2.6,
+     "?PARTILIBERALRADICAL": 12.2,
+     "?LESVERTS": 4.8,
+     "?VERTLIBERAUX": 6.8
+    },
+    "won": {
+     "?UNIONDEMOCRATIQUEDUCENTRE": 1,
+     "?PARTISOCIALISTESUISSE": 1
+    },
+    "other_seats": 0
+   },
+   {
+    "name": "Schwyz",
+    "seats": 4,
+    "shares": {
+     "?UNIONDEMOCRATIQUEDUCENTRE": 35.9,
+     "?PARTISOCIALISTESUISSE": 10.9,
+     "?LECENTRE": 17.6,
+     "?PARTILIBERALRADICAL": 19.6,
+     "?LESVERTS": 2.7,
+     "?VERTLIBERAUX": 3.3
+    },
+    "won": {
+     "?UNIONDEMOCRATIQUEDUCENTRE": 2,
+     "?LECENTRE": 1,
+     "?PARTILIBERALRADICAL": 1
+    },
+    "other_seats": 0
+   },
+   {
+    "name": "Solothurn",
+    "seats": 6,
+    "shares": {
+     "?UNIONDEMOCRATIQUEDUCENTRE": 28.7,
+     "?PARTISOCIALISTESUISSE": 17.2,
+     "?LECENTRE": 17.9,
+     "?PARTILIBERALRADICAL": 17.4,
+     "?LESVERTS": 9.3,
+     "?VERTLIBERAUX": 6.0
+    },
+    "won": {
+     "?UNIONDEMOCRATIQUEDUCENTRE": 2,
+     "?PARTISOCIALISTESUISSE": 1,
+     "?LECENTRE": 1,
+     "?PARTILIBERALRADICAL": 1,
+     "?LESVERTS": 1
+    },
+    "other_seats": 0
+   },
+   {
+    "name": "St. Gallen",
+    "seats": 12,
+    "shares": {
+     "?UNIONDEMOCRATIQUEDUCENTRE": 34.5,
+     "?PARTISOCIALISTESUISSE": 12.7,
+     "?LECENTRE": 18.8,
+     "?PARTILIBERALRADICAL": 14.4,
+     "?LESVERTS": 8.7,
+     "?VERTLIBERAUX": 5.8
+    },
+    "won": {
+     "?UNIONDEMOCRATIQUEDUCENTRE": 5,
+     "?PARTISOCIALISTESUISSE": 2,
+     "?LECENTRE": 2,
+     "?PARTILIBERALRADICAL": 2,
+     "?LESVERTS": 1
+    },
+    "other_seats": 0
+   },
+   {
+    "name": "Thurgau",
+    "seats": 6,
+    "shares": {
+     "?UNIONDEMOCRATIQUEDUCENTRE": 40.3,
+     "?PARTISOCIALISTESUISSE": 10.2,
+     "?LECENTRE": 15.3,
+     "?PARTILIBERALRADICAL": 10.7,
+     "?LESVERTS": 8.5,
+     "?VERTLIBERAUX": 6.6
+    },
+    "won": {
+     "?UNIONDEMOCRATIQUEDUCENTRE": 3,
+     "?PARTISOCIALISTESUISSE": 1,
+     "?LECENTRE": 1,
+     "?PARTILIBERALRADICAL": 1
+    },
+    "other_seats": 0
+   },
+   {
+    "name": "Ticino",
+    "seats": 8,
+    "shares": {
+     "?UNIONDEMOCRATIQUEDUCENTRE": 15.1,
+     "?PARTISOCIALISTESUISSE": 12.5,
+     "?LECENTRE": 17.7,
+     "?PARTILIBERALRADICAL": 21.1,
+     "?LESVERTS": 9.1,
+     "?VERTLIBERAUX": 1.5
+    },
+    "won": {
+     "?UNIONDEMOCRATIQUEDUCENTRE": 2,
+     "?PARTISOCIALISTESUISSE": 1,
+     "?LECENTRE": 1,
+     "?PARTILIBERALRADICAL": 2,
+     "?LESVERTS": 1
+    },
+    "other_seats": 1
+   },
+   {
+    "name": "Uri",
+    "seats": 1,
+    "shares": {
+     "?UNIONDEMOCRATIQUEDUCENTRE": 35.3,
+     "?LECENTRE": 62.4
+    },
+    "won": {
+     "?LECENTRE": 1
+    },
+    "other_seats": 0
+   },
+   {
+    "name": "Valais",
+    "seats": 8,
+    "shares": {
+     "?UNIONDEMOCRATIQUEDUCENTRE": 24.5,
+     "?PARTISOCIALISTESUISSE": 14.3,
+     "?LECENTRE": 35.4,
+     "?PARTILIBERALRADICAL": 14.7,
+     "?LESVERTS": 8.4,
+     "?VERTLIBERAUX": 2.0
+    },
+    "won": {
+     "?UNIONDEMOCRATIQUEDUCENTRE": 2,
+     "?PARTISOCIALISTESUISSE": 1,
+     "?LECENTRE": 3,
+     "?PARTILIBERALRADICAL": 1,
+     "?LESVERTS": 1
+    },
+    "other_seats": 0
+   },
+   {
+    "name": "Vaud",
+    "seats": 19,
+    "shares": {
+     "?UNIONDEMOCRATIQUEDUCENTRE": 19.2,
+     "?PARTISOCIALISTESUISSE": 25.3,
+     "?LECENTRE": 4.5,
+     "?PARTILIBERALRADICAL": 22.4,
+     "?LESVERTS": 13.5,
+     "?VERTLIBERAUX": 7.5
+    },
+    "won": {
+     "?UNIONDEMOCRATIQUEDUCENTRE": 4,
+     "?PARTISOCIALISTESUISSE": 6,
+     "?LECENTRE": 1,
+     "?PARTILIBERALRADICAL": 4,
+     "?LESVERTS": 3,
+     "?VERTLIBERAUX": 1
+    },
+    "other_seats": 0
+   },
+   {
+    "name": "Zug",
+    "seats": 3,
+    "shares": {
+     "?UNIONDEMOCRATIQUEDUCENTRE": 30.2,
+     "?PARTISOCIALISTESUISSE": 5.2,
+     "?LECENTRE": 24.9,
+     "?PARTILIBERALRADICAL": 13.0,
+     "?LESVERTS": 16.2,
+     "?VERTLIBERAUX": 6.2
+    },
+    "won": {
+     "?UNIONDEMOCRATIQUEDUCENTRE": 1,
+     "?LECENTRE": 1,
+     "?LESVERTS": 1
+    },
+    "other_seats": 0
+   },
+   {
+    "name": "Zürich",
+    "seats": 36,
+    "shares": {
+     "?UNIONDEMOCRATIQUEDUCENTRE": 27.4,
+     "?PARTISOCIALISTESUISSE": 21.1,
+     "?LECENTRE": 8.1,
+     "?PARTILIBERALRADICAL": 12.5,
+     "?LESVERTS": 9.9,
+     "?VERTLIBERAUX": 12.4
+    },
+    "won": {
+     "?UNIONDEMOCRATIQUEDUCENTRE": 10,
+     "?PARTISOCIALISTESUISSE": 8,
+     "?LECENTRE": 3,
+     "?PARTILIBERALRADICAL": 5,
+     "?LESVERTS": 4,
+     "?VERTLIBERAUX": 4
+    },
+    "other_seats": 2
+   }
+  ],
+  "total": {
+   "?UNIONDEMOCRATIQUEDUCENTRE": 27.93,
+   "?PARTISOCIALISTESUISSE": 18.27,
+   "?LECENTRE": 14.06,
+   "?PARTILIBERALRADICAL": 14.25,
+   "?LESVERTS": 9.78,
+   "?VERTLIBERAUX": 7.55
+  },
+  "total_won": {
+   "?UNIONDEMOCRATIQUEDUCENTRE": 62,
+   "?PARTISOCIALISTESUISSE": 41,
+   "?LECENTRE": 29,
+   "?PARTILIBERALRADICAL": 28,
+   "?LESVERTS": 23,
+   "?VERTLIBERAUX": 10
+  }
+ },
+ "eu-no": {
+  "base": "2025 Norwegian parliamentary election",
+  "source": "https://en.wikipedia.org/wiki/2025_Norwegian_parliamentary_election",
+  "retrieved": "2026-12-05",
+  "districts": [
+   {
+    "name": "Østfold",
+    "seats": 9,
+    "shares": {
+     "?LABOURPARTY": 29.8,
+     "?PROGRESSPARTY": 28.7,
+     "?CONSERVATIVEPARTY": 12.5,
+     "?SOCIALISTLEFTPARTY": 4.3,
+     "?CENTREPARTY": 4.8,
+     "?REDPARTY": 5.2,
+     "?GREENPARTY": 3.4,
+     "?CHRISTIANDEMOCRATICPARTY": 3.9,
+     "?LIBERALPARTY": 2.5
+    },
+    "won": {
+     "?LABOURPARTY": 4,
+     "?PROGRESSPARTY": 3,
+     "?CONSERVATIVEPARTY": 1,
+     "?REDPARTY": 1
+    },
+    "lev": 1
+   },
+   {
+    "name": "Akershus",
+    "seats": 20,
+    "shares": {
+     "?LABOURPARTY": 27.3,
+     "?PROGRESSPARTY": 23.6,
+     "?CONSERVATIVEPARTY": 19.4,
+     "?SOCIALISTLEFTPARTY": 5.2,
+     "?CENTREPARTY": 2.9,
+     "?REDPARTY": 4.2,
+     "?GREENPARTY": 5.4,
+     "?CHRISTIANDEMOCRATICPARTY": 2.6,
+     "?LIBERALPARTY": 5.4
+    },
+    "won": {
+     "?LABOURPARTY": 6,
+     "?PROGRESSPARTY": 5,
+     "?CONSERVATIVEPARTY": 4,
+     "?SOCIALISTLEFTPARTY": 1,
+     "?REDPARTY": 1,
+     "?GREENPARTY": 1,
+     "?CHRISTIANDEMOCRATICPARTY": 1,
+     "?LIBERALPARTY": 1
+    },
+    "lev": 1
+   },
+   {
+    "name": "Oslo",
+    "seats": 20,
+    "shares": {
+     "?LABOURPARTY": 25.7,
+     "?PROGRESSPARTY": 14.3,
+     "?CONSERVATIVEPARTY": 18.5,
+     "?SOCIALISTLEFTPARTY": 10.7,
+     "?CENTREPARTY": 0.8,
+     "?REDPARTY": 7.2,
+     "?GREENPARTY": 10.3,
+     "?CHRISTIANDEMOCRATICPARTY": 2.1,
+     "?LIBERALPARTY": 7.3
+    },
+    "won": {
+     "?LABOURPARTY": 5,
+     "?PROGRESSPARTY": 3,
+     "?CONSERVATIVEPARTY": 4,
+     "?SOCIALISTLEFTPARTY": 2,
+     "?REDPARTY": 2,
+     "?GREENPARTY": 2,
+     "?LIBERALPARTY": 2
+    },
+    "lev": 1
+   },
+   {
+    "name": "Hedmark",
+    "seats": 7,
+    "shares": {
+     "?LABOURPARTY": 35.0,
+     "?PROGRESSPARTY": 21.1,
+     "?CONSERVATIVEPARTY": 9.0,
+     "?SOCIALISTLEFTPARTY": 4.5,
+     "?CENTREPARTY": 13.6,
+     "?REDPARTY": 4.8,
+     "?GREENPARTY": 2.8,
+     "?CHRISTIANDEMOCRATICPARTY": 2.2,
+     "?LIBERALPARTY": 1.9
+    },
+    "won": {
+     "?LABOURPARTY": 3,
+     "?PROGRESSPARTY": 2,
+     "?CONSERVATIVEPARTY": 1,
+     "?CENTREPARTY": 1
+    },
+    "lev": 1
+   },
+   {
+    "name": "Oppland",
+    "seats": 6,
+    "shares": {
+     "?LABOURPARTY": 33.2,
+     "?PROGRESSPARTY": 21.4,
+     "?CONSERVATIVEPARTY": 9.2,
+     "?SOCIALISTLEFTPARTY": 4.5,
+     "?CENTREPARTY": 15.8,
+     "?REDPARTY": 4.5,
+     "?GREENPARTY": 2.9,
+     "?CHRISTIANDEMOCRATICPARTY": 2.2,
+     "?LIBERALPARTY": 2.2
+    },
+    "won": {
+     "?LABOURPARTY": 2,
+     "?PROGRESSPARTY": 2,
+     "?SOCIALISTLEFTPARTY": 1,
+     "?CENTREPARTY": 1
+    },
+    "lev": 1
+   },
+   {
+    "name": "Buskerud",
+    "seats": 8,
+    "shares": {
+     "?LABOURPARTY": 29.4,
+     "?PROGRESSPARTY": 27.6,
+     "?CONSERVATIVEPARTY": 15.3,
+     "?SOCIALISTLEFTPARTY": 4.4,
+     "?CENTREPARTY": 5.5,
+     "?REDPARTY": 4.0,
+     "?GREENPARTY": 3.6,
+     "?CHRISTIANDEMOCRATICPARTY": 2.8,
+     "?LIBERALPARTY": 3.1
+    },
+    "won": {
+     "?LABOURPARTY": 3,
+     "?PROGRESSPARTY": 3,
+     "?CONSERVATIVEPARTY": 1,
+     "?SOCIALISTLEFTPARTY": 1
+    },
+    "lev": 1
+   },
+   {
+    "name": "Vestfold",
+    "seats": 7,
+    "shares": {
+     "?LABOURPARTY": 27.5,
+     "?PROGRESSPARTY": 27.6,
+     "?CONSERVATIVEPARTY": 16.5,
+     "?SOCIALISTLEFTPARTY": 4.1,
+     "?CENTREPARTY": 3.3,
+     "?REDPARTY": 4.9,
+     "?GREENPARTY": 4.3,
+     "?CHRISTIANDEMOCRATICPARTY": 4.1,
+     "?LIBERALPARTY": 3.5
+    },
+    "won": {
+     "?LABOURPARTY": 2,
+     "?PROGRESSPARTY": 3,
+     "?CONSERVATIVEPARTY": 1,
+     "?GREENPARTY": 1
+    },
+    "lev": 1
+   },
+   {
+    "name": "Telemark",
+    "seats": 6,
+    "shares": {
+     "?LABOURPARTY": 31.3,
+     "?PROGRESSPARTY": 26.1,
+     "?CONSERVATIVEPARTY": 11.0,
+     "?SOCIALISTLEFTPARTY": 4.1,
+     "?CENTREPARTY": 6.2,
+     "?REDPARTY": 5.9,
+     "?GREENPARTY": 3.3,
+     "?CHRISTIANDEMOCRATICPARTY": 5.0,
+     "?LIBERALPARTY": 2.1
+    },
+    "won": {
+     "?LABOURPARTY": 2,
+     "?PROGRESSPARTY": 2,
+     "?CONSERVATIVEPARTY": 1,
+     "?CHRISTIANDEMOCRATICPARTY": 1
+    },
+    "lev": 1
+   },
+   {
+    "name": "Aust-Agder",
+    "seats": 4,
+    "shares": {
+     "?LABOURPARTY": 26.9,
+     "?PROGRESSPARTY": 27.8,
+     "?CONSERVATIVEPARTY": 13.0,
+     "?SOCIALISTLEFTPARTY": 3.9,
+     "?CENTREPARTY": 5.1,
+     "?REDPARTY": 4.6,
+     "?GREENPARTY": 3.4,
+     "?CHRISTIANDEMOCRATICPARTY": 8.1,
+     "?LIBERALPARTY": 2.6
+    },
+    "won": {
+     "?LABOURPARTY": 1,
+     "?PROGRESSPARTY": 1,
+     "?CONSERVATIVEPARTY": 1,
+     "?CHRISTIANDEMOCRATICPARTY": 1
+    },
+    "lev": 1
+   },
+   {
+    "name": "Vest-Agder",
+    "seats": 6,
+    "shares": {
+     "?LABOURPARTY": 22.8,
+     "?PROGRESSPARTY": 27.7,
+     "?CONSERVATIVEPARTY": 13.5,
+     "?SOCIALISTLEFTPARTY": 3.9,
+     "?CENTREPARTY": 4.0,
+     "?REDPARTY": 4.0,
+     "?GREENPARTY": 3.5,
+     "?CHRISTIANDEMOCRATICPARTY": 13.0,
+     "?LIBERALPARTY": 3.1
+    },
+    "won": {
+     "?LABOURPARTY": 1,
+     "?PROGRESSPARTY": 2,
+     "?CONSERVATIVEPARTY": 1,
+     "?SOCIALISTLEFTPARTY": 1,
+     "?CHRISTIANDEMOCRATICPARTY": 1
+    },
+    "lev": 1
+   },
+   {
+    "name": "Rogaland",
+    "seats": 14,
+    "shares": {
+     "?LABOURPARTY": 23.7,
+     "?PROGRESSPARTY": 28.7,
+     "?CONSERVATIVEPARTY": 15.3,
+     "?SOCIALISTLEFTPARTY": 3.7,
+     "?CENTREPARTY": 5.0,
+     "?REDPARTY": 5.5,
+     "?GREENPARTY": 2.7,
+     "?CHRISTIANDEMOCRATICPARTY": 8.4,
+     "?LIBERALPARTY": 2.6
+    },
+    "won": {
+     "?LABOURPARTY": 4,
+     "?PROGRESSPARTY": 4,
+     "?CONSERVATIVEPARTY": 2,
+     "?SOCIALISTLEFTPARTY": 1,
+     "?CENTREPARTY": 1,
+     "?REDPARTY": 1,
+     "?CHRISTIANDEMOCRATICPARTY": 1
+    },
+    "lev": 1
+   },
+   {
+    "name": "Hordaland",
+    "seats": 16,
+    "shares": {
+     "?LABOURPARTY": 26.7,
+     "?PROGRESSPARTY": 23.8,
+     "?CONSERVATIVEPARTY": 16.9,
+     "?SOCIALISTLEFTPARTY": 5.8,
+     "?CENTREPARTY": 4.2,
+     "?REDPARTY": 5.0,
+     "?GREENPARTY": 4.9,
+     "?CHRISTIANDEMOCRATICPARTY": 5.0,
+     "?LIBERALPARTY": 3.4
+    },
+    "won": {
+     "?LABOURPARTY": 4,
+     "?PROGRESSPARTY": 4,
+     "?CONSERVATIVEPARTY": 3,
+     "?SOCIALISTLEFTPARTY": 1,
+     "?CENTREPARTY": 1,
+     "?REDPARTY": 1,
+     "?GREENPARTY": 1,
+     "?CHRISTIANDEMOCRATICPARTY": 1
+    },
+    "lev": 1
+   },
+   {
+    "name": "Sogn og Fjordane",
+    "seats": 4,
+    "shares": {
+     "?LABOURPARTY": 30.9,
+     "?PROGRESSPARTY": 20.8,
+     "?CONSERVATIVEPARTY": 10.2,
+     "?SOCIALISTLEFTPARTY": 4.3,
+     "?CENTREPARTY": 16.0,
+     "?REDPARTY": 4.0,
+     "?GREENPARTY": 3.3,
+     "?CHRISTIANDEMOCRATICPARTY": 4.3,
+     "?LIBERALPARTY": 2.9
+    },
+    "won": {
+     "?LABOURPARTY": 1,
+     "?PROGRESSPARTY": 1,
+     "?CENTREPARTY": 1,
+     "?GREENPARTY": 1
+    },
+    "lev": 1
+   },
+   {
+    "name": "Møre og Romsdal",
+    "seats": 8,
+    "shares": {
+     "?LABOURPARTY": 23.6,
+     "?PROGRESSPARTY": 32.3,
+     "?CONSERVATIVEPARTY": 12.6,
+     "?SOCIALISTLEFTPARTY": 3.8,
+     "?CENTREPARTY": 7.3,
+     "?REDPARTY": 3.5,
+     "?GREENPARTY": 3.1,
+     "?CHRISTIANDEMOCRATICPARTY": 6.8,
+     "?LIBERALPARTY": 3.0
+    },
+    "won": {
+     "?LABOURPARTY": 2,
+     "?PROGRESSPARTY": 3,
+     "?CONSERVATIVEPARTY": 1,
+     "?CENTREPARTY": 1,
+     "?CHRISTIANDEMOCRATICPARTY": 1
+    },
+    "lev": 1
+   },
+   {
+    "name": "Sør-Trøndelag",
+    "seats": 10,
+    "shares": {
+     "?LABOURPARTY": 32.0,
+     "?PROGRESSPARTY": 19.8,
+     "?CONSERVATIVEPARTY": 12.5,
+     "?SOCIALISTLEFTPARTY": 6.9,
+     "?CENTREPARTY": 6.8,
+     "?REDPARTY": 6.0,
+     "?GREENPARTY": 5.8,
+     "?CHRISTIANDEMOCRATICPARTY": 2.5,
+     "?LIBERALPARTY": 3.7
+    },
+    "won": {
+     "?LABOURPARTY": 4,
+     "?PROGRESSPARTY": 2,
+     "?CONSERVATIVEPARTY": 1,
+     "?SOCIALISTLEFTPARTY": 1,
+     "?CENTREPARTY": 1,
+     "?REDPARTY": 1
+    },
+    "lev": 1
+   },
+   {
+    "name": "Nord-Trøndelag",
+    "seats": 5,
+    "shares": {
+     "?LABOURPARTY": 36.3,
+     "?PROGRESSPARTY": 19.5,
+     "?CONSERVATIVEPARTY": 9.0,
+     "?SOCIALISTLEFTPARTY": 4.2,
+     "?CENTREPARTY": 14.8,
+     "?REDPARTY": 5.2,
+     "?GREENPARTY": 2.4,
+     "?CHRISTIANDEMOCRATICPARTY": 2.6,
+     "?LIBERALPARTY": 1.8
+    },
+    "won": {
+     "?LABOURPARTY": 2,
+     "?PROGRESSPARTY": 1,
+     "?CENTREPARTY": 1,
+     "?GREENPARTY": 1
+    },
+    "lev": 1
+   },
+   {
+    "name": "Nordland",
+    "seats": 9,
+    "shares": {
+     "?LABOURPARTY": 30.6,
+     "?PROGRESSPARTY": 25.6,
+     "?CONSERVATIVEPARTY": 11.2,
+     "?SOCIALISTLEFTPARTY": 5.7,
+     "?CENTREPARTY": 8.6,
+     "?REDPARTY": 6.6,
+     "?GREENPARTY": 2.9,
+     "?CHRISTIANDEMOCRATICPARTY": 2.4,
+     "?LIBERALPARTY": 2.0
+    },
+    "won": {
+     "?LABOURPARTY": 3,
+     "?PROGRESSPARTY": 3,
+     "?CONSERVATIVEPARTY": 1,
+     "?CENTREPARTY": 1,
+     "?REDPARTY": 1
+    },
+    "lev": 1
+   },
+   {
+    "name": "Troms",
+    "seats": 6,
+    "shares": {
+     "?LABOURPARTY": 29.5,
+     "?PROGRESSPARTY": 25.8,
+     "?CONSERVATIVEPARTY": 10.9,
+     "?SOCIALISTLEFTPARTY": 7.2,
+     "?CENTREPARTY": 6.3,
+     "?REDPARTY": 7.4,
+     "?GREENPARTY": 3.6,
+     "?CHRISTIANDEMOCRATICPARTY": 2.9,
+     "?LIBERALPARTY": 2.0
+    },
+    "won": {
+     "?LABOURPARTY": 2,
+     "?PROGRESSPARTY": 2,
+     "?CONSERVATIVEPARTY": 1,
+     "?REDPARTY": 1
+    },
+    "lev": 1
+   },
+   {
+    "name": "Finnmark",
+    "seats": 4,
+    "shares": {
+     "?LABOURPARTY": 28.1,
+     "?PROGRESSPARTY": 24.5,
+     "?CONSERVATIVEPARTY": 5.9,
+     "?SOCIALISTLEFTPARTY": 5.2,
+     "?CENTREPARTY": 5.5,
+     "?REDPARTY": 9.8,
+     "?GREENPARTY": 2.2,
+     "?CHRISTIANDEMOCRATICPARTY": 2.1,
+     "?LIBERALPARTY": 1.2
+    },
+    "won": {
+     "?LABOURPARTY": 2,
+     "?PROGRESSPARTY": 1,
+     "?GREENPARTY": 1
+    },
+    "lev": 1
+   }
+  ],
+  "total": {
+   "?LABOURPARTY": 28.0,
+   "?PROGRESSPARTY": 23.8,
+   "?CONSERVATIVEPARTY": 14.6,
+   "?SOCIALISTLEFTPARTY": 5.6,
+   "?CENTREPARTY": 5.6,
+   "?REDPARTY": 5.3,
+   "?GREENPARTY": 4.7,
+   "?CHRISTIANDEMOCRATICPARTY": 4.2,
+   "?LIBERALPARTY": 3.7
+  },
+  "total_won": {
+   "?LABOURPARTY": 53,
+   "?PROGRESSPARTY": 47,
+   "?CONSERVATIVEPARTY": 24,
+   "?SOCIALISTLEFTPARTY": 9,
+   "?CENTREPARTY": 9,
+   "?REDPARTY": 9,
+   "?GREENPARTY": 8,
+   "?CHRISTIANDEMOCRATICPARTY": 7,
+   "?LIBERALPARTY": 3
+  }
+ },
+ "eu-is": {
+  "base": "2024 Icelandic parliamentary election",
+  "source": "https://en.wikipedia.org/wiki/2024_Icelandic_parliamentary_election",
+  "retrieved": "2026-12-05",
+  "districts": [
+   {
+    "name": "Reykjavík North",
+    "seats": 11,
+    "shares": {
+     "?SAMFYLKINGIN": 26.1,
+     "?SJALFSTISFLOKKURINN": 17.4,
+     "?VIREISN": 16.3,
+     "?FLOKKURFOLKSINS": 11.9,
+     "?MIFLOKKURINN": 8.9,
+     "?FRAMSOKNARFLOKKURINN": 4.0,
+     "?SOSIALISTAFLOKKURISLANDS": 5.9,
+     "?PIRATAR": 5.4,
+     "?VINSTRIHREYFINGINGRNTFRAMBO": 2.9
+    },
+    "won": {
+     "?SAMFYLKINGIN": 4,
+     "?SJALFSTISFLOKKURINN": 2,
+     "?VIREISN": 3,
+     "?FLOKKURFOLKSINS": 1,
+     "?MIFLOKKURINN": 1
+    },
+    "lev": 2
+   },
+   {
+    "name": "Reykjavík South",
+    "seats": 11,
+    "shares": {
+     "?SAMFYLKINGIN": 22.9,
+     "?SJALFSTISFLOKKURINN": 17.6,
+     "?VIREISN": 17.7,
+     "?FLOKKURFOLKSINS": 13.5,
+     "?MIFLOKKURINN": 10.5,
+     "?FRAMSOKNARFLOKKURINN": 4.4,
+     "?SOSIALISTAFLOKKURISLANDS": 5.6,
+     "?PIRATAR": 3.9,
+     "?VINSTRIHREYFINGINGRNTFRAMBO": 2.9
+    },
+    "won": {
+     "?SAMFYLKINGIN": 3,
+     "?SJALFSTISFLOKKURINN": 3,
+     "?VIREISN": 2,
+     "?FLOKKURFOLKSINS": 2,
+     "?MIFLOKKURINN": 1
+    },
+    "lev": 2
+   },
+   {
+    "name": "Southwest",
+    "seats": 14,
+    "shares": {
+     "?SAMFYLKINGIN": 19.3,
+     "?SJALFSTISFLOKKURINN": 23.4,
+     "?VIREISN": 20.1,
+     "?FLOKKURFOLKSINS": 11.0,
+     "?MIFLOKKURINN": 12.0,
+     "?FRAMSOKNARFLOKKURINN": 5.9,
+     "?SOSIALISTAFLOKKURISLANDS": 2.8,
+     "?PIRATAR": 2.8,
+     "?VINSTRIHREYFINGINGRNTFRAMBO": 1.5
+    },
+    "won": {
+     "?SAMFYLKINGIN": 3,
+     "?SJALFSTISFLOKKURINN": 4,
+     "?VIREISN": 3,
+     "?FLOKKURFOLKSINS": 2,
+     "?MIFLOKKURINN": 2
+    },
+    "lev": 2
+   },
+   {
+    "name": "Northwest",
+    "seats": 7,
+    "shares": {
+     "?SAMFYLKINGIN": 15.9,
+     "?SJALFSTISFLOKKURINN": 18.0,
+     "?VIREISN": 12.6,
+     "?FLOKKURFOLKSINS": 16.7,
+     "?MIFLOKKURINN": 14.8,
+     "?FRAMSOKNARFLOKKURINN": 13.3,
+     "?SOSIALISTAFLOKKURISLANDS": 3.4,
+     "?PIRATAR": 1.8,
+     "?VINSTRIHREYFINGINGRNTFRAMBO": 2.7
+    },
+    "won": {
+     "?SAMFYLKINGIN": 1,
+     "?SJALFSTISFLOKKURINN": 1,
+     "?VIREISN": 1,
+     "?FLOKKURFOLKSINS": 2,
+     "?MIFLOKKURINN": 1,
+     "?FRAMSOKNARFLOKKURINN": 1
+    },
+    "lev": 1
+   },
+   {
+    "name": "Northeast",
+    "seats": 10,
+    "shares": {
+     "?SAMFYLKINGIN": 21.3,
+     "?SJALFSTISFLOKKURINN": 15.0,
+     "?VIREISN": 9.4,
+     "?FLOKKURFOLKSINS": 14.3,
+     "?MIFLOKKURINN": 15.7,
+     "?FRAMSOKNARFLOKKURINN": 14.2,
+     "?SOSIALISTAFLOKKURISLANDS": 3.8,
+     "?PIRATAR": 1.8,
+     "?VINSTRIHREYFINGINGRNTFRAMBO": 3.8
+    },
+    "won": {
+     "?SAMFYLKINGIN": 2,
+     "?SJALFSTISFLOKKURINN": 2,
+     "?VIREISN": 1,
+     "?FLOKKURFOLKSINS": 1,
+     "?MIFLOKKURINN": 2,
+     "?FRAMSOKNARFLOKKURINN": 2
+    },
+    "lev": 1
+   },
+   {
+    "name": "South",
+    "seats": 10,
+    "shares": {
+     "?SAMFYLKINGIN": 17.3,
+     "?SJALFSTISFLOKKURINN": 19.6,
+     "?VIREISN": 11.2,
+     "?FLOKKURFOLKSINS": 20.0,
+     "?MIFLOKKURINN": 13.6,
+     "?FRAMSOKNARFLOKKURINN": 12.0,
+     "?SOSIALISTAFLOKKURISLANDS": 2.4,
+     "?PIRATAR": 1.3,
+     "?VINSTRIHREYFINGINGRNTFRAMBO": 1.3
+    },
+    "won": {
+     "?SAMFYLKINGIN": 2,
+     "?SJALFSTISFLOKKURINN": 2,
+     "?VIREISN": 1,
+     "?FLOKKURFOLKSINS": 2,
+     "?MIFLOKKURINN": 1,
+     "?FRAMSOKNARFLOKKURINN": 2
+    },
+    "lev": 1
+   }
+  ],
+  "total": {
+   "?SAMFYLKINGIN": 20.75,
+   "?SJALFSTISFLOKKURINN": 19.36,
+   "?VIREISN": 15.82,
+   "?FLOKKURFOLKSINS": 13.78,
+   "?MIFLOKKURINN": 12.1,
+   "?FRAMSOKNARFLOKKURINN": 7.8,
+   "?SOSIALISTAFLOKKURISLANDS": 3.96,
+   "?PIRATAR": 3.02,
+   "?VINSTRIHREYFINGINGRNTFRAMBO": 2.34
+  },
+  "total_won": {
+   "?SAMFYLKINGIN": 15,
+   "?SJALFSTISFLOKKURINN": 14,
+   "?VIREISN": 11,
+   "?FLOKKURFOLKSINS": 10,
+   "?MIFLOKKURINN": 8,
+   "?FRAMSOKNARFLOKKURINN": 5
+  }
+ },
+ "eu-lu": {
+  "base": "2023 Luxembourg general election",
+  "source": "https://en.wikipedia.org/wiki/2023_Luxembourg_general_election",
+  "retrieved": "2026-12-05",
+  "districts": [
+   {
+    "name": "Centre",
+    "seats": 21,
+    "shares": {
+     "?CHRISTIANSOCIALPEOPLESPARTY": 29.9,
+     "?LUXEMBOURGSOCIALISTWORKERSPARTY": 11.8,
+     "?DEMOCRATICPARTY": 25.3,
+     "?ALTERNATIVEDEMOCRATICREFORMPARTY": 6.5,
+     "?THEGREENS": 11.5,
+     "?PIRATEPARTYLUXEMBOURG": 6.5,
+     "?THELEFT": 3.9,
+     "?FOKUS": 2.7,
+     "?LIBERTEFRAIHEET": 1.3,
+     "?COMMUNISTPARTYOFLUXEMBOURG": 0.5
+    },
+    "won": {
+     "?CHRISTIANSOCIALPEOPLESPARTY": 7,
+     "?LUXEMBOURGSOCIALISTWORKERSPARTY": 3,
+     "?DEMOCRATICPARTY": 6,
+     "?ALTERNATIVEDEMOCRATICREFORMPARTY": 1,
+     "?THEGREENS": 2,
+     "?PIRATEPARTYLUXEMBOURG": 1,
+     "?THELEFT": 1
+    }
+   },
+   {
+    "name": "East",
+    "seats": 7,
+    "shares": {
+     "?CHRISTIANSOCIALPEOPLESPARTY": 30.6,
+     "?LUXEMBOURGSOCIALISTWORKERSPARTY": 17.3,
+     "?DEMOCRATICPARTY": 22.9,
+     "?ALTERNATIVEDEMOCRATICREFORMPARTY": 9.5,
+     "?THEGREENS": 7.6,
+     "?PIRATEPARTYLUXEMBOURG": 4.9,
+     "?THELEFT": 2.5,
+     "?FOKUS": 2.5,
+     "?LIBERTEFRAIHEET": 1.5,
+     "?COMMUNISTPARTYOFLUXEMBOURG": 0.4,
+     "?VOLTLUXEMBOURG": 0.2
+    },
+    "won": {
+     "?CHRISTIANSOCIALPEOPLESPARTY": 3,
+     "?LUXEMBOURGSOCIALISTWORKERSPARTY": 1,
+     "?DEMOCRATICPARTY": 2,
+     "?ALTERNATIVEDEMOCRATICREFORMPARTY": 1
+    }
+   },
+   {
+    "name": "North",
+    "seats": 9,
+    "shares": {
+     "?CHRISTIANSOCIALPEOPLESPARTY": 33.1,
+     "?LUXEMBOURGSOCIALISTWORKERSPARTY": 15.3,
+     "?DEMOCRATICPARTY": 17.5,
+     "?ALTERNATIVEDEMOCRATICREFORMPARTY": 12.0,
+     "?THEGREENS": 6.7,
+     "?PIRATEPARTYLUXEMBOURG": 7.7,
+     "?THELEFT": 2.6,
+     "?FOKUS": 3.1,
+     "?LIBERTEFRAIHEET": 1.6,
+     "?THECONSERVATIVES": 0.4
+    },
+    "won": {
+     "?CHRISTIANSOCIALPEOPLESPARTY": 4,
+     "?LUXEMBOURGSOCIALISTWORKERSPARTY": 1,
+     "?DEMOCRATICPARTY": 2,
+     "?ALTERNATIVEDEMOCRATICREFORMPARTY": 1,
+     "?PIRATEPARTYLUXEMBOURG": 1
+    }
+   },
+   {
+    "name": "South",
+    "seats": 23,
+    "shares": {
+     "?CHRISTIANSOCIALPEOPLESPARTY": 27.8,
+     "?LUXEMBOURGSOCIALISTWORKERSPARTY": 24.5,
+     "?DEMOCRATICPARTY": 14.1,
+     "?ALTERNATIVEDEMOCRATICREFORMPARTY": 10.5,
+     "?THEGREENS": 7.1,
+     "?PIRATEPARTYLUXEMBOURG": 6.9,
+     "?THELEFT": 4.4,
+     "?FOKUS": 2.2,
+     "?LIBERTEFRAIHEET": 0.9,
+     "?COMMUNISTPARTYOFLUXEMBOURG": 0.9,
+     "?THECONSERVATIVES": 0.4,
+     "?VOLTLUXEMBOURG": 0.3
+    },
+    "won": {
+     "?CHRISTIANSOCIALPEOPLESPARTY": 7,
+     "?LUXEMBOURGSOCIALISTWORKERSPARTY": 6,
+     "?DEMOCRATICPARTY": 4,
+     "?ALTERNATIVEDEMOCRATICREFORMPARTY": 2,
+     "?THEGREENS": 2,
+     "?PIRATEPARTYLUXEMBOURG": 1,
+     "?THELEFT": 1
+    }
+   }
+  ],
+  "total": {
+   "?CHRISTIANSOCIALPEOPLESPARTY": 29.8,
+   "?LUXEMBOURGSOCIALISTWORKERSPARTY": 18.18,
+   "?DEMOCRATICPARTY": 19.13,
+   "?ALTERNATIVEDEMOCRATICREFORMPARTY": 9.54,
+   "?THEGREENS": 8.32,
+   "?PIRATEPARTYLUXEMBOURG": 6.66,
+   "?THELEFT": 3.64,
+   "?FOKUS": 2.57,
+   "?LIBERTEFRAIHEET": 1.23,
+   "?COMMUNISTPARTYOFLUXEMBOURG": 0.54,
+   "?THECONSERVATIVES": 0.21,
+   "?VOLTLUXEMBOURG": 0.17
+  },
+  "total_won": {
+   "?CHRISTIANSOCIALPEOPLESPARTY": 21,
+   "?LUXEMBOURGSOCIALISTWORKERSPARTY": 11,
+   "?DEMOCRATICPARTY": 14,
+   "?ALTERNATIVEDEMOCRATICREFORMPARTY": 5,
+   "?THEGREENS": 4,
+   "?PIRATEPARTYLUXEMBOURG": 3,
+   "?THELEFT": 2
+  }
+ },
+ "eu-tr": {
+  "base": "2023 Turkish parliamentary election",
+  "source": "https://tr.wikipedia.org/wiki/2023_T%C3%BCrkiye_genel_se%C3%A7imleri",
+  "seats_source": "https://en.wikipedia.org/wiki/2023_Turkish_parliamentary_election",
+  "retrieved": "2026-12-05",
+  "districts": [
+   {
+    "name": "Adana",
+    "seats": 15,
+    "shares": {
+     "?CUMHURIYETHALKPARTISI": 28.63,
+     "?ADALETVEKALKINMAPARTISI": 30.86,
+     "?MILLIYETCIHAREKETPARTISI": 11.03,
+     "?HALKLARINESITLIKVEDEMOKRASIPARTISI": 9.73,
+     "?IYIPARTI": 10.75
+    },
+    "won": {}
+   },
+   {
+    "name": "Adıyaman",
+    "seats": 5,
+    "shares": {
+     "?CUMHURIYETHALKPARTISI": 18.71,
+     "?ADALETVEKALKINMAPARTISI": 52.22,
+     "?MILLIYETCIHAREKETPARTISI": 4.32,
+     "?HALKLARINESITLIKVEDEMOKRASIPARTISI": 12.01,
+     "?IYIPARTI": 0.12
+    },
+    "won": {}
+   },
+   {
+    "name": "Afyonkarahisar",
+    "seats": 6,
+    "shares": {
+     "?CUMHURIYETHALKPARTISI": 18.78,
+     "?ADALETVEKALKINMAPARTISI": 44.16,
+     "?MILLIYETCIHAREKETPARTISI": 16.06,
+     "?HALKLARINESITLIKVEDEMOKRASIPARTISI": 0.64,
+     "?IYIPARTI": 12.35
+    },
+    "won": {}
+   },
+   {
+    "name": "Aksaray",
+    "seats": 4,
+    "shares": {
+     "?CUMHURIYETHALKPARTISI": 0.79,
+     "?ADALETVEKALKINMAPARTISI": 43.78,
+     "?MILLIYETCIHAREKETPARTISI": 20.84,
+     "?HALKLARINESITLIKVEDEMOKRASIPARTISI": 0.9,
+     "?IYIPARTI": 24.5
+    },
+    "won": {}
+   },
+   {
+    "name": "Amasya",
+    "seats": 3,
+    "shares": {
+     "?CUMHURIYETHALKPARTISI": 29.61,
+     "?ADALETVEKALKINMAPARTISI": 39.58,
+     "?MILLIYETCIHAREKETPARTISI": 16.76,
+     "?HALKLARINESITLIKVEDEMOKRASIPARTISI": 0.66,
+     "?IYIPARTI": 7.12
+    },
+    "won": {}
+   },
+   {
+    "name": "Ankara",
+    "seats": 36,
+    "shares": {
+     "?CUMHURIYETHALKPARTISI": 30.55,
+     "?ADALETVEKALKINMAPARTISI": 32.52,
+     "?MILLIYETCIHAREKETPARTISI": 10.25,
+     "?HALKLARINESITLIKVEDEMOKRASIPARTISI": 3.15,
+     "?IYIPARTI": 12.8
+    },
+    "won": {}
+   },
+   {
+    "name": "Antalya",
+    "seats": 17,
+    "shares": {
+     "?CUMHURIYETHALKPARTISI": 32.31,
+     "?ADALETVEKALKINMAPARTISI": 29.07,
+     "?MILLIYETCIHAREKETPARTISI": 10.03,
+     "?HALKLARINESITLIKVEDEMOKRASIPARTISI": 4.9,
+     "?IYIPARTI": 11.31
+    },
+    "won": {}
+   },
+   {
+    "name": "Ardahan",
+    "seats": 2,
+    "shares": {
+     "?CUMHURIYETHALKPARTISI": 29.72,
+     "?ADALETVEKALKINMAPARTISI": 34.95,
+     "?MILLIYETCIHAREKETPARTISI": 3.25,
+     "?HALKLARINESITLIKVEDEMOKRASIPARTISI": 21.4,
+     "?IYIPARTI": 4.87
+    },
+    "won": {}
+   },
+   {
+    "name": "Artvin",
+    "seats": 2,
+    "shares": {
+     "?CUMHURIYETHALKPARTISI": 29.88,
+     "?ADALETVEKALKINMAPARTISI": 37.16,
+     "?MILLIYETCIHAREKETPARTISI": 9.66,
+     "?HALKLARINESITLIKVEDEMOKRASIPARTISI": 1.16,
+     "?IYIPARTI": 13.04
+    },
+    "won": {}
+   },
+   {
+    "name": "Aydın",
+    "seats": 8,
+    "shares": {
+     "?CUMHURIYETHALKPARTISI": 35.56,
+     "?ADALETVEKALKINMAPARTISI": 28.69,
+     "?MILLIYETCIHAREKETPARTISI": 8.64,
+     "?HALKLARINESITLIKVEDEMOKRASIPARTISI": 7.31,
+     "?IYIPARTI": 12.94
+    },
+    "won": {}
+   },
+   {
+    "name": "Ağrı",
+    "seats": 4,
+    "shares": {
+     "?CUMHURIYETHALKPARTISI": 11.15,
+     "?ADALETVEKALKINMAPARTISI": 25.34,
+     "?MILLIYETCIHAREKETPARTISI": 2.58,
+     "?HALKLARINESITLIKVEDEMOKRASIPARTISI": 54.38,
+     "?IYIPARTI": 1.71
+    },
+    "won": {}
+   },
+   {
+    "name": "Balıkesir",
+    "seats": 9,
+    "shares": {
+     "?CUMHURIYETHALKPARTISI": 31.47,
+     "?ADALETVEKALKINMAPARTISI": 34.67,
+     "?MILLIYETCIHAREKETPARTISI": 8.2,
+     "?HALKLARINESITLIKVEDEMOKRASIPARTISI": 2.27,
+     "?IYIPARTI": 14.6
+    },
+    "won": {}
+   },
+   {
+    "name": "Bartın",
+    "seats": 2,
+    "shares": {
+     "?CUMHURIYETHALKPARTISI": 31.38,
+     "?ADALETVEKALKINMAPARTISI": 36.88,
+     "?MILLIYETCIHAREKETPARTISI": 23.44,
+     "?HALKLARINESITLIKVEDEMOKRASIPARTISI": 0.64,
+     "?IYIPARTI": 0.12
+    },
+    "won": {}
+   },
+   {
+    "name": "Batman",
+    "seats": 5,
+    "shares": {
+     "?CUMHURIYETHALKPARTISI": 8.44,
+     "?ADALETVEKALKINMAPARTISI": 29.14,
+     "?MILLIYETCIHAREKETPARTISI": 1.47,
+     "?HALKLARINESITLIKVEDEMOKRASIPARTISI": 57.64,
+     "?IYIPARTI": 0.12
+    },
+    "won": {}
+   },
+   {
+    "name": "Bayburt",
+    "seats": 1,
+    "shares": {
+     "?CUMHURIYETHALKPARTISI": 0.79,
+     "?ADALETVEKALKINMAPARTISI": 59.49,
+     "?MILLIYETCIHAREKETPARTISI": 16.48,
+     "?HALKLARINESITLIKVEDEMOKRASIPARTISI": 0.74,
+     "?IYIPARTI": 15.85
+    },
+    "won": {}
+   },
+   {
+    "name": "Bilecik",
+    "seats": 2,
+    "shares": {
+     "?CUMHURIYETHALKPARTISI": 26.72,
+     "?ADALETVEKALKINMAPARTISI": 37.3,
+     "?MILLIYETCIHAREKETPARTISI": 10.3,
+     "?HALKLARINESITLIKVEDEMOKRASIPARTISI": 2.89,
+     "?IYIPARTI": 12.16
+    },
+    "won": {}
+   },
+   {
+    "name": "Bingöl",
+    "seats": 3,
+    "shares": {
+     "?CUMHURIYETHALKPARTISI": 5.81,
+     "?ADALETVEKALKINMAPARTISI": 39.17,
+     "?MILLIYETCIHAREKETPARTISI": 13.59,
+     "?HALKLARINESITLIKVEDEMOKRASIPARTISI": 23.92,
+     "?IYIPARTI": 2.02
+    },
+    "won": {}
+   },
+   {
+    "name": "Bitlis",
+    "seats": 3,
+    "shares": {
+     "?CUMHURIYETHALKPARTISI": 0.79,
+     "?ADALETVEKALKINMAPARTISI": 37.36,
+     "?MILLIYETCIHAREKETPARTISI": 3.83,
+     "?HALKLARINESITLIKVEDEMOKRASIPARTISI": 39.81,
+     "?IYIPARTI": 12.89
+    },
+    "won": {}
+   },
+   {
+    "name": "Bolu",
+    "seats": 3,
+    "shares": {
+     "?CUMHURIYETHALKPARTISI": 21.88,
+     "?ADALETVEKALKINMAPARTISI": 37.02,
+     "?MILLIYETCIHAREKETPARTISI": 23.26,
+     "?HALKLARINESITLIKVEDEMOKRASIPARTISI": 1.12,
+     "?IYIPARTI": 7.43
+    },
+    "won": {}
+   },
+   {
+    "name": "Burdur",
+    "seats": 3,
+    "shares": {
+     "?CUMHURIYETHALKPARTISI": 31.04,
+     "?ADALETVEKALKINMAPARTISI": 36.58,
+     "?MILLIYETCIHAREKETPARTISI": 14.01,
+     "?HALKLARINESITLIKVEDEMOKRASIPARTISI": 0.93,
+     "?IYIPARTI": 11.37
+    },
+    "won": {}
+   },
+   {
+    "name": "Bursa",
+    "seats": 20,
+    "shares": {
+     "?CUMHURIYETHALKPARTISI": 24.37,
+     "?ADALETVEKALKINMAPARTISI": 39.04,
+     "?MILLIYETCIHAREKETPARTISI": 8.62,
+     "?HALKLARINESITLIKVEDEMOKRASIPARTISI": 4.47,
+     "?IYIPARTI": 11.9
+    },
+    "won": {}
+   },
+   {
+    "name": "Denizli",
+    "seats": 7,
+    "shares": {
+     "?CUMHURIYETHALKPARTISI": 31.9,
+     "?ADALETVEKALKINMAPARTISI": 33.98,
+     "?MILLIYETCIHAREKETPARTISI": 8.46,
+     "?HALKLARINESITLIKVEDEMOKRASIPARTISI": 2.62,
+     "?IYIPARTI": 14.06
+    },
+    "won": {}
+   },
+   {
+    "name": "Diyarbakır",
+    "seats": 12,
+    "shares": {
+     "?CUMHURIYETHALKPARTISI": 8.23,
+     "?ADALETVEKALKINMAPARTISI": 23.19,
+     "?MILLIYETCIHAREKETPARTISI": 1.48,
+     "?HALKLARINESITLIKVEDEMOKRASIPARTISI": 60.84,
+     "?IYIPARTI": 2.28
+    },
+    "won": {}
+   },
+   {
+    "name": "Düzce",
+    "seats": 3,
+    "shares": {
+     "?CUMHURIYETHALKPARTISI": 22.61,
+     "?ADALETVEKALKINMAPARTISI": 49.52,
+     "?MILLIYETCIHAREKETPARTISI": 16.12,
+     "?HALKLARINESITLIKVEDEMOKRASIPARTISI": 1.26,
+     "?IYIPARTI": 0.12
+    },
+    "won": {}
+   },
+   {
+    "name": "Edirne",
+    "seats": 4,
+    "shares": {
+     "?CUMHURIYETHALKPARTISI": 39.38,
+     "?ADALETVEKALKINMAPARTISI": 23.83,
+     "?MILLIYETCIHAREKETPARTISI": 7.73,
+     "?HALKLARINESITLIKVEDEMOKRASIPARTISI": 2.05,
+     "?IYIPARTI": 20.46
+    },
+    "won": {}
+   },
+   {
+    "name": "Elazığ",
+    "seats": 5,
+    "shares": {
+     "?CUMHURIYETHALKPARTISI": 20.71,
+     "?ADALETVEKALKINMAPARTISI": 40.39,
+     "?MILLIYETCIHAREKETPARTISI": 11.47,
+     "?HALKLARINESITLIKVEDEMOKRASIPARTISI": 7.13,
+     "?IYIPARTI": 2.41
+    },
+    "won": {}
+   },
+   {
+    "name": "Erzincan",
+    "seats": 2,
+    "shares": {
+     "?CUMHURIYETHALKPARTISI": 35.89,
+     "?ADALETVEKALKINMAPARTISI": 38.62,
+     "?MILLIYETCIHAREKETPARTISI": 19.62,
+     "?HALKLARINESITLIKVEDEMOKRASIPARTISI": 1.33,
+     "?IYIPARTI": 0.12
+    },
+    "won": {}
+   },
+   {
+    "name": "Erzurum",
+    "seats": 6,
+    "shares": {
+     "?CUMHURIYETHALKPARTISI": 7.03,
+     "?ADALETVEKALKINMAPARTISI": 43.28,
+     "?MILLIYETCIHAREKETPARTISI": 16.65,
+     "?HALKLARINESITLIKVEDEMOKRASIPARTISI": 9.89,
+     "?IYIPARTI": 9.49
+    },
+    "won": {}
+   },
+   {
+    "name": "Eskişehir",
+    "seats": 6,
+    "shares": {
+     "?CUMHURIYETHALKPARTISI": 34.05,
+     "?ADALETVEKALKINMAPARTISI": 33.15,
+     "?MILLIYETCIHAREKETPARTISI": 7.31,
+     "?HALKLARINESITLIKVEDEMOKRASIPARTISI": 2.23,
+     "?IYIPARTI": 13.81
+    },
+    "won": {}
+   },
+   {
+    "name": "Gaziantep",
+    "seats": 14,
+    "shares": {
+     "?CUMHURIYETHALKPARTISI": 20.34,
+     "?ADALETVEKALKINMAPARTISI": 44.87,
+     "?MILLIYETCIHAREKETPARTISI": 9.71,
+     "?HALKLARINESITLIKVEDEMOKRASIPARTISI": 9.12,
+     "?IYIPARTI": 5.41
+    },
+    "won": {}
+   },
+   {
+    "name": "Giresun",
+    "seats": 4,
+    "shares": {
+     "?CUMHURIYETHALKPARTISI": 20.67,
+     "?ADALETVEKALKINMAPARTISI": 43.12,
+     "?MILLIYETCIHAREKETPARTISI": 15.61,
+     "?HALKLARINESITLIKVEDEMOKRASIPARTISI": 0.56,
+     "?IYIPARTI": 12.71
+    },
+    "won": {}
+   },
+   {
+    "name": "Gümüşhane",
+    "seats": 2,
+    "shares": {
+     "?CUMHURIYETHALKPARTISI": 0.79,
+     "?ADALETVEKALKINMAPARTISI": 47.41,
+     "?MILLIYETCIHAREKETPARTISI": 26.24,
+     "?HALKLARINESITLIKVEDEMOKRASIPARTISI": 0.62,
+     "?IYIPARTI": 18.17
+    },
+    "won": {}
+   },
+   {
+    "name": "Hakkâri",
+    "seats": 3,
+    "shares": {
+     "?CUMHURIYETHALKPARTISI": 7.23,
+     "?ADALETVEKALKINMAPARTISI": 20.57,
+     "?MILLIYETCIHAREKETPARTISI": 2.98,
+     "?HALKLARINESITLIKVEDEMOKRASIPARTISI": 62.29,
+     "?IYIPARTI": 0.12
+    },
+    "won": {}
+   },
+   {
+    "name": "Hatay",
+    "seats": 11,
+    "shares": {
+     "?CUMHURIYETHALKPARTISI": 28.38,
+     "?ADALETVEKALKINMAPARTISI": 33.91,
+     "?MILLIYETCIHAREKETPARTISI": 12.2,
+     "?HALKLARINESITLIKVEDEMOKRASIPARTISI": 3.25,
+     "?IYIPARTI": 8.02
+    },
+    "won": {}
+   },
+   {
+    "name": "Isparta",
+    "seats": 4,
+    "shares": {
+     "?CUMHURIYETHALKPARTISI": 22.26,
+     "?ADALETVEKALKINMAPARTISI": 32.69,
+     "?MILLIYETCIHAREKETPARTISI": 20.39,
+     "?HALKLARINESITLIKVEDEMOKRASIPARTISI": 1.0,
+     "?IYIPARTI": 16.33
+    },
+    "won": {}
+   },
+   {
+    "name": "Iğdır",
+    "seats": 2,
+    "shares": {
+     "?CUMHURIYETHALKPARTISI": 6.57,
+     "?ADALETVEKALKINMAPARTISI": 35.21,
+     "?MILLIYETCIHAREKETPARTISI": 4.75,
+     "?HALKLARINESITLIKVEDEMOKRASIPARTISI": 43.5,
+     "?IYIPARTI": 6.57
+    },
+    "won": {}
+   },
+   {
+    "name": "Kahramanmaraş",
+    "seats": 8,
+    "shares": {
+     "?CUMHURIYETHALKPARTISI": 16.29,
+     "?ADALETVEKALKINMAPARTISI": 47.68,
+     "?MILLIYETCIHAREKETPARTISI": 16.15,
+     "?HALKLARINESITLIKVEDEMOKRASIPARTISI": 1.45,
+     "?IYIPARTI": 7.04
+    },
+    "won": {}
+   },
+   {
+    "name": "Karabük",
+    "seats": 3,
+    "shares": {
+     "?CUMHURIYETHALKPARTISI": 21.96,
+     "?ADALETVEKALKINMAPARTISI": 37.67,
+     "?MILLIYETCIHAREKETPARTISI": 15.95,
+     "?HALKLARINESITLIKVEDEMOKRASIPARTISI": 0.72,
+     "?IYIPARTI": 9.65
+    },
+    "won": {}
+   },
+   {
+    "name": "Karaman",
+    "seats": 3,
+    "shares": {
+     "?CUMHURIYETHALKPARTISI": 19.3,
+     "?ADALETVEKALKINMAPARTISI": 41.08,
+     "?MILLIYETCIHAREKETPARTISI": 18.08,
+     "?HALKLARINESITLIKVEDEMOKRASIPARTISI": 0.8,
+     "?IYIPARTI": 10.85
+    },
+    "won": {}
+   },
+   {
+    "name": "Kars",
+    "seats": 3,
+    "shares": {
+     "?CUMHURIYETHALKPARTISI": 16.49,
+     "?ADALETVEKALKINMAPARTISI": 25.78,
+     "?MILLIYETCIHAREKETPARTISI": 9.73,
+     "?HALKLARINESITLIKVEDEMOKRASIPARTISI": 27.87,
+     "?IYIPARTI": 14.87
+    },
+    "won": {}
+   },
+   {
+    "name": "Kastamonu",
+    "seats": 3,
+    "shares": {
+     "?CUMHURIYETHALKPARTISI": 21.76,
+     "?ADALETVEKALKINMAPARTISI": 45.45,
+     "?MILLIYETCIHAREKETPARTISI": 15.01,
+     "?HALKLARINESITLIKVEDEMOKRASIPARTISI": 0.54,
+     "?IYIPARTI": 7.61
+    },
+    "won": {}
+   },
+   {
+    "name": "Kayseri",
+    "seats": 10,
+    "shares": {
+     "?CUMHURIYETHALKPARTISI": 17.24,
+     "?ADALETVEKALKINMAPARTISI": 40.73,
+     "?MILLIYETCIHAREKETPARTISI": 19.01,
+     "?HALKLARINESITLIKVEDEMOKRASIPARTISI": 1.14,
+     "?IYIPARTI": 9.97
+    },
+    "won": {}
+   },
+   {
+    "name": "Kilis",
+    "seats": 2,
+    "shares": {
+     "?CUMHURIYETHALKPARTISI": 20.18,
+     "?ADALETVEKALKINMAPARTISI": 39.65,
+     "?MILLIYETCIHAREKETPARTISI": 26.74,
+     "?HALKLARINESITLIKVEDEMOKRASIPARTISI": 1.16,
+     "?IYIPARTI": 5.74
+    },
+    "won": {}
+   },
+   {
+    "name": "Kocaeli",
+    "seats": 14,
+    "shares": {
+     "?CUMHURIYETHALKPARTISI": 23.95,
+     "?ADALETVEKALKINMAPARTISI": 39.66,
+     "?MILLIYETCIHAREKETPARTISI": 8.42,
+     "?HALKLARINESITLIKVEDEMOKRASIPARTISI": 5.81,
+     "?IYIPARTI": 9.49
+    },
+    "won": {}
+   },
+   {
+    "name": "Konya",
+    "seats": 15,
+    "shares": {
+     "?CUMHURIYETHALKPARTISI": 13.68,
+     "?ADALETVEKALKINMAPARTISI": 47.95,
+     "?MILLIYETCIHAREKETPARTISI": 14.31,
+     "?HALKLARINESITLIKVEDEMOKRASIPARTISI": 2.8,
+     "?IYIPARTI": 8.66
+    },
+    "won": {}
+   },
+   {
+    "name": "Kütahya",
+    "seats": 5,
+    "shares": {
+     "?CUMHURIYETHALKPARTISI": 16.81,
+     "?ADALETVEKALKINMAPARTISI": 46.64,
+     "?MILLIYETCIHAREKETPARTISI": 13.02,
+     "?HALKLARINESITLIKVEDEMOKRASIPARTISI": 0.59,
+     "?IYIPARTI": 10.48
+    },
+    "won": {}
+   },
+   {
+    "name": "Kırklareli",
+    "seats": 3,
+    "shares": {
+     "?CUMHURIYETHALKPARTISI": 45.44,
+     "?ADALETVEKALKINMAPARTISI": 25.27,
+     "?MILLIYETCIHAREKETPARTISI": 4.87,
+     "?HALKLARINESITLIKVEDEMOKRASIPARTISI": 1.98,
+     "?IYIPARTI": 15.22
+    },
+    "won": {}
+   },
+   {
+    "name": "Kırıkkale",
+    "seats": 3,
+    "shares": {
+     "?CUMHURIYETHALKPARTISI": 26.58,
+     "?ADALETVEKALKINMAPARTISI": 35.63,
+     "?MILLIYETCIHAREKETPARTISI": 21.21,
+     "?HALKLARINESITLIKVEDEMOKRASIPARTISI": 0.62,
+     "?IYIPARTI": 10.09
+    },
+    "won": {}
+   },
+   {
+    "name": "Kırşehir",
+    "seats": 2,
+    "shares": {
+     "?CUMHURIYETHALKPARTISI": 29.2,
+     "?ADALETVEKALKINMAPARTISI": 38.84,
+     "?MILLIYETCIHAREKETPARTISI": 14.85,
+     "?HALKLARINESITLIKVEDEMOKRASIPARTISI": 2.73,
+     "?IYIPARTI": 7.21
+    },
+    "won": {}
+   },
+   {
+    "name": "Malatya",
+    "seats": 6,
+    "shares": {
+     "?CUMHURIYETHALKPARTISI": 21.58,
+     "?ADALETVEKALKINMAPARTISI": 45.14,
+     "?MILLIYETCIHAREKETPARTISI": 12.9,
+     "?HALKLARINESITLIKVEDEMOKRASIPARTISI": 3.22,
+     "?IYIPARTI": 3.93
+    },
+    "won": {}
+   },
+   {
+    "name": "Manisa",
+    "seats": 10,
+    "shares": {
+     "?CUMHURIYETHALKPARTISI": 29.43,
+     "?ADALETVEKALKINMAPARTISI": 31.76,
+     "?MILLIYETCIHAREKETPARTISI": 14.1,
+     "?HALKLARINESITLIKVEDEMOKRASIPARTISI": 5.78,
+     "?IYIPARTI": 11.05
+    },
+    "won": {}
+   },
+   {
+    "name": "Mardin",
+    "seats": 6,
+    "shares": {
+     "?CUMHURIYETHALKPARTISI": 7.15,
+     "?ADALETVEKALKINMAPARTISI": 25.18,
+     "?MILLIYETCIHAREKETPARTISI": 3.48,
+     "?HALKLARINESITLIKVEDEMOKRASIPARTISI": 54.58,
+     "?IYIPARTI": 1.2
+    },
+    "won": {}
+   },
+   {
+    "name": "Mersin",
+    "seats": 13,
+    "shares": {
+     "?CUMHURIYETHALKPARTISI": 30.89,
+     "?ADALETVEKALKINMAPARTISI": 24.96,
+     "?MILLIYETCIHAREKETPARTISI": 12.0,
+     "?HALKLARINESITLIKVEDEMOKRASIPARTISI": 13.23,
+     "?IYIPARTI": 11.84
+    },
+    "won": {}
+   },
+   {
+    "name": "Muğla",
+    "seats": 7,
+    "shares": {
+     "?CUMHURIYETHALKPARTISI": 37.58,
+     "?ADALETVEKALKINMAPARTISI": 24.5,
+     "?MILLIYETCIHAREKETPARTISI": 6.26,
+     "?HALKLARINESITLIKVEDEMOKRASIPARTISI": 3.55,
+     "?IYIPARTI": 17.03
+    },
+    "won": {}
+   },
+   {
+    "name": "Muş",
+    "seats": 3,
+    "shares": {
+     "?CUMHURIYETHALKPARTISI": 0.79,
+     "?ADALETVEKALKINMAPARTISI": 21.35,
+     "?MILLIYETCIHAREKETPARTISI": 16.46,
+     "?HALKLARINESITLIKVEDEMOKRASIPARTISI": 50.14,
+     "?IYIPARTI": 5.52
+    },
+    "won": {}
+   },
+   {
+    "name": "Nevşehir",
+    "seats": 3,
+    "shares": {
+     "?CUMHURIYETHALKPARTISI": 17.5,
+     "?ADALETVEKALKINMAPARTISI": 39.46,
+     "?MILLIYETCIHAREKETPARTISI": 20.27,
+     "?HALKLARINESITLIKVEDEMOKRASIPARTISI": 0.8,
+     "?IYIPARTI": 15.74
+    },
+    "won": {}
+   },
+   {
+    "name": "Niğde",
+    "seats": 3,
+    "shares": {
+     "?CUMHURIYETHALKPARTISI": 24.14,
+     "?ADALETVEKALKINMAPARTISI": 33.88,
+     "?MILLIYETCIHAREKETPARTISI": 22.36,
+     "?HALKLARINESITLIKVEDEMOKRASIPARTISI": 0.77,
+     "?IYIPARTI": 12.16
+    },
+    "won": {}
+   },
+   {
+    "name": "Ordu",
+    "seats": 6,
+    "shares": {
+     "?CUMHURIYETHALKPARTISI": 24.25,
+     "?ADALETVEKALKINMAPARTISI": 45.25,
+     "?MILLIYETCIHAREKETPARTISI": 12.73,
+     "?HALKLARINESITLIKVEDEMOKRASIPARTISI": 0.52,
+     "?IYIPARTI": 9.78
+    },
+    "won": {}
+   },
+   {
+    "name": "Osmaniye",
+    "seats": 4,
+    "shares": {
+     "?CUMHURIYETHALKPARTISI": 17.33,
+     "?ADALETVEKALKINMAPARTISI": 33.21,
+     "?MILLIYETCIHAREKETPARTISI": 28.47,
+     "?HALKLARINESITLIKVEDEMOKRASIPARTISI": 2.27,
+     "?IYIPARTI": 12.56
+    },
+    "won": {}
+   },
+   {
+    "name": "Rize",
+    "seats": 3,
+    "shares": {
+     "?CUMHURIYETHALKPARTISI": 21.44,
+     "?ADALETVEKALKINMAPARTISI": 53.34,
+     "?MILLIYETCIHAREKETPARTISI": 12.96,
+     "?HALKLARINESITLIKVEDEMOKRASIPARTISI": 0.62,
+     "?IYIPARTI": 0.12
+    },
+    "won": {}
+   },
+   {
+    "name": "Sakarya",
+    "seats": 8,
+    "shares": {
+     "?CUMHURIYETHALKPARTISI": 16.39,
+     "?ADALETVEKALKINMAPARTISI": 47.33,
+     "?MILLIYETCIHAREKETPARTISI": 12.02,
+     "?HALKLARINESITLIKVEDEMOKRASIPARTISI": 1.74,
+     "?IYIPARTI": 10.92
+    },
+    "won": {}
+   },
+   {
+    "name": "Samsun",
+    "seats": 9,
+    "shares": {
+     "?CUMHURIYETHALKPARTISI": 19.76,
+     "?ADALETVEKALKINMAPARTISI": 42.46,
+     "?MILLIYETCIHAREKETPARTISI": 14.24,
+     "?HALKLARINESITLIKVEDEMOKRASIPARTISI": 0.6,
+     "?IYIPARTI": 12.06
+    },
+    "won": {}
+   },
+   {
+    "name": "Siirt",
+    "seats": 3,
+    "shares": {
+     "?CUMHURIYETHALKPARTISI": 7.75,
+     "?ADALETVEKALKINMAPARTISI": 35.94,
+     "?MILLIYETCIHAREKETPARTISI": 3.9,
+     "?HALKLARINESITLIKVEDEMOKRASIPARTISI": 46.62,
+     "?IYIPARTI": 1.5
+    },
+    "won": {}
+   },
+   {
+    "name": "Sinop",
+    "seats": 2,
+    "shares": {
+     "?CUMHURIYETHALKPARTISI": 25.7,
+     "?ADALETVEKALKINMAPARTISI": 42.75,
+     "?MILLIYETCIHAREKETPARTISI": 9.15,
+     "?HALKLARINESITLIKVEDEMOKRASIPARTISI": 0.66,
+     "?IYIPARTI": 9.41
+    },
+    "won": {}
+   },
+   {
+    "name": "Sivas",
+    "seats": 5,
+    "shares": {
+     "?CUMHURIYETHALKPARTISI": 16.37,
+     "?ADALETVEKALKINMAPARTISI": 40.62,
+     "?MILLIYETCIHAREKETPARTISI": 18.02,
+     "?HALKLARINESITLIKVEDEMOKRASIPARTISI": 0.75,
+     "?IYIPARTI": 7.25
+    },
+    "won": {}
+   },
+   {
+    "name": "Tekirdağ",
+    "seats": 8,
+    "shares": {
+     "?CUMHURIYETHALKPARTISI": 36.25,
+     "?ADALETVEKALKINMAPARTISI": 30.73,
+     "?MILLIYETCIHAREKETPARTISI": 6.45,
+     "?HALKLARINESITLIKVEDEMOKRASIPARTISI": 6.2,
+     "?IYIPARTI": 11.17
+    },
+    "won": {}
+   },
+   {
+    "name": "Tokat",
+    "seats": 5,
+    "shares": {
+     "?CUMHURIYETHALKPARTISI": 20.69,
+     "?ADALETVEKALKINMAPARTISI": 37.4,
+     "?MILLIYETCIHAREKETPARTISI": 22.07,
+     "?HALKLARINESITLIKVEDEMOKRASIPARTISI": 0.63,
+     "?IYIPARTI": 11.04
+    },
+    "won": {}
+   },
+   {
+    "name": "Trabzon",
+    "seats": 6,
+    "shares": {
+     "?CUMHURIYETHALKPARTISI": 18.03,
+     "?ADALETVEKALKINMAPARTISI": 47.77,
+     "?MILLIYETCIHAREKETPARTISI": 10.84,
+     "?HALKLARINESITLIKVEDEMOKRASIPARTISI": 0.62,
+     "?IYIPARTI": 12.09
+    },
+    "won": {}
+   },
+   {
+    "name": "Tunceli",
+    "seats": 1,
+    "shares": {
+     "?CUMHURIYETHALKPARTISI": 31.96,
+     "?ADALETVEKALKINMAPARTISI": 13.21,
+     "?MILLIYETCIHAREKETPARTISI": 5.59,
+     "?HALKLARINESITLIKVEDEMOKRASIPARTISI": 42.74,
+     "?IYIPARTI": 2.25
+    },
+    "won": {}
+   },
+   {
+    "name": "Uşak",
+    "seats": 3,
+    "shares": {
+     "?CUMHURIYETHALKPARTISI": 29.04,
+     "?ADALETVEKALKINMAPARTISI": 36.04,
+     "?MILLIYETCIHAREKETPARTISI": 9.36,
+     "?HALKLARINESITLIKVEDEMOKRASIPARTISI": 1.59,
+     "?IYIPARTI": 17.41
+    },
+    "won": {}
+   },
+   {
+    "name": "Van",
+    "seats": 8,
+    "shares": {
+     "?CUMHURIYETHALKPARTISI": 8.72,
+     "?ADALETVEKALKINMAPARTISI": 26.09,
+     "?MILLIYETCIHAREKETPARTISI": 5.1,
+     "?HALKLARINESITLIKVEDEMOKRASIPARTISI": 52.79,
+     "?IYIPARTI": 0.12
+    },
+    "won": {}
+   },
+   {
+    "name": "Yalova",
+    "seats": 3,
+    "shares": {
+     "?CUMHURIYETHALKPARTISI": 28.74,
+     "?ADALETVEKALKINMAPARTISI": 34.25,
+     "?MILLIYETCIHAREKETPARTISI": 11.37,
+     "?HALKLARINESITLIKVEDEMOKRASIPARTISI": 5.77,
+     "?IYIPARTI": 9.52
+    },
+    "won": {}
+   },
+   {
+    "name": "Yozgat",
+    "seats": 4,
+    "shares": {
+     "?CUMHURIYETHALKPARTISI": 0.79,
+     "?ADALETVEKALKINMAPARTISI": 43.55,
+     "?MILLIYETCIHAREKETPARTISI": 23.02,
+     "?HALKLARINESITLIKVEDEMOKRASIPARTISI": 0.67,
+     "?IYIPARTI": 22.73
+    },
+    "won": {}
+   },
+   {
+    "name": "Zonguldak",
+    "seats": 5,
+    "shares": {
+     "?CUMHURIYETHALKPARTISI": 32.07,
+     "?ADALETVEKALKINMAPARTISI": 40.05,
+     "?MILLIYETCIHAREKETPARTISI": 8.44,
+     "?HALKLARINESITLIKVEDEMOKRASIPARTISI": 0.65,
+     "?IYIPARTI": 9.96
+    },
+    "won": {}
+   },
+   {
+    "name": "Çanakkale",
+    "seats": 4,
+    "shares": {
+     "?CUMHURIYETHALKPARTISI": 35.25,
+     "?ADALETVEKALKINMAPARTISI": 32.07,
+     "?MILLIYETCIHAREKETPARTISI": 6.62,
+     "?HALKLARINESITLIKVEDEMOKRASIPARTISI": 2.19,
+     "?IYIPARTI": 16.3
+    },
+    "won": {}
+   },
+   {
+    "name": "Çankırı",
+    "seats": 2,
+    "shares": {
+     "?CUMHURIYETHALKPARTISI": 0.79,
+     "?ADALETVEKALKINMAPARTISI": 42.39,
+     "?MILLIYETCIHAREKETPARTISI": 30.9,
+     "?HALKLARINESITLIKVEDEMOKRASIPARTISI": 0.62,
+     "?IYIPARTI": 17.57
+    },
+    "won": {}
+   },
+   {
+    "name": "Çorum",
+    "seats": 4,
+    "shares": {
+     "?CUMHURIYETHALKPARTISI": 30.74,
+     "?ADALETVEKALKINMAPARTISI": 40.26,
+     "?MILLIYETCIHAREKETPARTISI": 20.13,
+     "?HALKLARINESITLIKVEDEMOKRASIPARTISI": 0.72,
+     "?IYIPARTI": 0.12
+    },
+    "won": {}
+   },
+   {
+    "name": "İstanbul",
+    "seats": 98,
+    "shares": {
+     "?CUMHURIYETHALKPARTISI": 28.33,
+     "?ADALETVEKALKINMAPARTISI": 36.07,
+     "?MILLIYETCIHAREKETPARTISI": 6.24,
+     "?HALKLARINESITLIKVEDEMOKRASIPARTISI": 8.19,
+     "?IYIPARTI": 8.07
+    },
+    "won": {}
+   },
+   {
+    "name": "İzmir",
+    "seats": 28,
+    "shares": {
+     "?CUMHURIYETHALKPARTISI": 40.89,
+     "?ADALETVEKALKINMAPARTISI": 25.26,
+     "?MILLIYETCIHAREKETPARTISI": 5.36,
+     "?HALKLARINESITLIKVEDEMOKRASIPARTISI": 7.54,
+     "?IYIPARTI": 11.39
+    },
+    "won": {}
+   },
+   {
+    "name": "Şanlıurfa",
+    "seats": 14,
+    "shares": {
+     "?CUMHURIYETHALKPARTISI": 8.04,
+     "?ADALETVEKALKINMAPARTISI": 42.97,
+     "?MILLIYETCIHAREKETPARTISI": 9.43,
+     "?HALKLARINESITLIKVEDEMOKRASIPARTISI": 24.82,
+     "?IYIPARTI": 4.56
+    },
+    "won": {}
+   },
+   {
+    "name": "Şırnak",
+    "seats": 4,
+    "shares": {
+     "?CUMHURIYETHALKPARTISI": 8.69,
+     "?ADALETVEKALKINMAPARTISI": 21.43,
+     "?MILLIYETCIHAREKETPARTISI": 2.46,
+     "?HALKLARINESITLIKVEDEMOKRASIPARTISI": 62.62,
+     "?IYIPARTI": 1.16
+    },
+    "won": {}
+   }
+  ],
+  "total": {
+   "?ADALETVEKALKINMAPARTISI": 35.62,
+   "?CUMHURIYETHALKPARTISI": 25.35,
+   "?MILLIYETCIHAREKETPARTISI": 10.07,
+   "?IYIPARTI": 9.69,
+   "?HALKLARINESITLIKVEDEMOKRASIPARTISI": 8.82
+  },
+  "total_won": {},
+  "note": "81 provincies: Istanbul, Ankara, Esmirna i Bursa, que es divideixen en 2 o 3 circumscripcions, hi van senceres"
+ }
+}
