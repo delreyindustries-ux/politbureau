@@ -536,6 +536,8 @@ METHOD_LOG = [
      "Previsió: l'error de cada partit ja no és una hipòtesi (0,59 × √%, mesurat amb l'error de les mitjanes a l'última elecció de 26 països); s'hi afegeix un error comú per comunitat autònoma (0,50) i el provincial baixa a 0,27, mesurats amb 2016-2023; els partits regionals fan servir el seu % al seu territori; i cada simulació sorteja la participació. Escenaris de participació: probabilitat de votar logística calibrada amb el vot declarat del 2023, factors per comunitat i interval per remostreig."),
     ("2026-11-21", "Perfiles de votantes: para cada colectivo, sus temas, cuánto se mueve su voto y qué partidos compiten por él; para cada partido, los votantes a su alcance (segunda opción o indecisos que lo sienten cercano) y de qué hablan. Microdatos del CIS.",
      "Perfils de votants: per a cada col·lectiu, els seus temes, quant es mou el seu vot i quins partits s'hi disputen; per a cada partit, els votants a l'abast (segona opció o indecisos que el senten proper) i de què parlen. Microdades del CIS."),
+    ("2026-12-09", "Primarias del PSOE a la secretaría general, tras la dimisión de Pedro Sánchez: media de las encuestas a votantes del PSOE (Wikipedia, página del congreso federal de 2027), con la misma fórmula que el resto. Las primarias las votan los militantes, no los votantes, y todavía no hay fecha ni candidatos oficiales: la página lo avisa. Quien ha dicho que no se presenta (lista de Wikipedia, leída en cada actualización) se quita de cada encuesta antes de hacer la media, y la página dice quién.",
+     "Primàries del PSOE a la secretaria general, després de la dimissió de Pedro Sánchez: mitjana de les enquestes a votants del PSOE (Wikipedia, pàgina del congrés federal del 2027), amb la mateixa fórmula que la resta. Les primàries les voten els militants, no els votants, i encara no hi ha data ni candidats oficials: la pàgina ho avisa. Qui ha dit que no s'hi presenta (llista de Wikipedia, llegida a cada actualització) es treu de cada enquesta abans de fer la mitjana, i la pàgina diu qui."),
     ("2026-12-09", "Segunda vuelta también en Ucrania (Zelenski contra Zaluzhni, Budánov, Poroshenko, Biletski y Fedorov) e Indonesia (Prabowo contra Dedi Mulyadi), los otros países de la web con dos vueltas y encuestas de duelo; Guatemala tiene dos vueltas pero ninguna encuesta de duelo. Como allí se pregunta muy de vez en cuando, un duelo sin encuestas de los últimos 90 días usa las de los últimos 12 meses, como las autonómicas, y la tabla lo marca. No entran las encuestas ucranianas de antes de la invasión rusa de 2022. Italia: la nueva ley no tiene segunda vuelta (el primer borrador la preveía) y la página lo dice.",
      "Segona volta també a Ucraïna (Zelenski contra Zaluzhni, Budànov, Poroixenko, Biletski i Fedorov) i Indonèsia (Prabowo contra Dedi Mulyadi), els altres països de la web amb dues voltes i enquestes de duel; Guatemala té dues voltes però cap enquesta de duel. Com que allà es pregunta molt de tant en tant, un duel sense enquestes dels últims 90 dies fa servir les dels últims 12 mesos, com les autonòmiques, i la taula ho marca. No hi entren les enquestes ucraïneses d'abans de la invasió russa del 2022. Itàlia: la nova llei no té segona volta (el primer esborrany la preveia) i la pàgina ho diu."),
     ("2026-12-06", "Francia: segunda vuelta de las presidenciales, con la media de cada duelo que preguntan las encuestas (misma fórmula que la primera vuelta, últimos 90 días) y el duelo de los dos primeros destacado. Primera vuelta: hipótesis del acuerdo de coalición entre Les Écologistes y La France insoumise (30/11/2026, pendiente del voto de la militancia ecologista del 10 al 13 de diciembre): en cada encuesta, el porcentaje de Marine Tondelier se suma al de Jean-Luc Mélenchon. Es el máximo que podría sacar de ello, no una medida, y la página lo avisa.",
@@ -1579,6 +1581,10 @@ def abroad_data(conn, eid):
             "duels": _duels(conn, eid, election, national, colors),
             # Avis d'hipotesi de l'eleccio (`notice` a sources.yaml, 06/12/2026).
             "notice": election.get("notice"),
+            # Primaries de partit (09/12/2026): una sola votacio, sense "primera volta".
+            "primary": election.get("kind") == "primary",
+            # Fora de la mitjana: qui ha dit que no es presenta (withdrawn.py).
+            "withdrawn": sorted(_withdrawn_names(conn, eid), key=parties.slug),
             # Com va encertar la mitjana a l'ultima eleccio (pla de ruta, 14/11/2026).
             "lasterror": (None if election.get("group") == "sub"
                           else _lasterror(eid, country, national, names, colors)),
@@ -1593,6 +1599,17 @@ def abroad_data(conn, eid):
                         else _history_world(country)),
             "wiki": (f"https://{election.get('lang', 'en')}.wikipedia.org/wiki/"
                      + election["page"].replace(" ", "_"))}
+
+
+def _withdrawn_names(conn, eid):
+    """Noms dels retirats que surten en alguna enquesta recollida (la llista de
+    Wikipedia en porta molts que cap enquesta no ha preguntat)."""
+    from .. import withdrawn
+    out = withdrawn.codes(conn, eid)
+    asked = {r[0] for r in conn.execute(
+        """SELECT DISTINCT r.party FROM poll_result r JOIN poll p ON p.id = r.poll_id
+           WHERE p.election_id = ?""", (eid,))} if out else set()
+    return [name for code, name in out.items() if code in asked]
 
 
 def _duels(conn, eid, election, national, colors):

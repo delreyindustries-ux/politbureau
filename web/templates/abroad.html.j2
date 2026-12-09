@@ -7,9 +7,9 @@
   <nav class="crumbs"><a href="{{ root }}{{ lang }}/">{{ t('world') }}</a>{% if d.up %} › <a href="{{ root }}{{ d.up[lang].lstrip('/') }}">{{ d.up_name[lang] }}</a>{% endif %}</nav>
 {% if d.sub %}
   <h1>{{ ('Encuestas ' if es else 'Enquestes ') ~ d.of[lang] }}</h1>
-  <p class="lede">{% if es %}Próximas {{ d.kind.es }}{% if d.presidential %}, primera vuelta{% endif %}.
+  <p class="lede">{% if es %}Próximas {{ d.kind.es }}{% if d.presidential and not d.primary %}, primera vuelta{% endif %}.
     La media de todas las encuestas publicadas, {{ 'candidato a candidato' if d.presidential else 'partido a partido' }}.{% else %}Properes
-    {{ d.kind.ca }}{% if d.presidential %}, primera volta{% endif %}. La mitjana de totes les enquestes publicades,
+    {{ d.kind.ca }}{% if d.presidential and not d.primary %}, primera volta{% endif %}. La mitjana de totes les enquestes publicades,
     {{ 'candidat a candidat' if d.presidential else 'partit a partit' }}.{% endif %}</p>
 {% elif d.presidential %}
   <h1>{{ ('Encuestas ' if es else 'Enquestes ') ~ d.of[lang] }}</h1>
@@ -25,6 +25,10 @@
 {% endif %}
 {% if d.notice %}
   <p class="warn">{{ d.notice[lang] | safe }}</p>
+{% endif %}
+{% if d.withdrawn %}
+  <p class="note">{% if es %}<b>Fuera de la media</b>, porque han dicho que no se presentan:{% else %}<b>Fora de la mitjana</b>, perquè han dit que no s'hi presenten:{% endif %}
+    {{ d.withdrawn | join(', ') }}. {% if es %}Se quitan de cada encuesta; los porcentajes de los demás no se tocan.{% else %}Es treuen de cada enquesta; els percentatges dels altres no es toquen.{% endif %}</p>
 {% endif %}
 {% if not d.national %}
   <p class="note">{% if es %}<b>No hay media nacional.</b> En {{ name }} los partidos solo se presentan
@@ -65,7 +69,7 @@
     <tbody>
     {% for r in d.avg %}
     <tr>
-      <td><span class="sw" style="background:{{ r.color }}"></span>{% if r.person %}{{ r.person }}{% if r.name != r.person %} <span class="fine">({{ r.name }})</span>{% endif %}{% else %}{{ r.name }}{% endif %}{{ ideo(r.ideo, lang) }}</td>
+      <td><span class="sw" style="background:{{ r.color }}"></span>{% if r.person %}{{ r.person }}{% if r.name != r.person %} <span class="fine">({{ r.name }})</span>{% endif %}{% elif r.code == 'OTHER' %}{{ 'Otros' if es else 'Altres' }}{% else %}{{ r.name }}{% endif %}{{ ideo(r.ideo, lang) }}</td>
       {% set vmax = d.avg | map(attribute='share') | max %}
       <td class="barcell" aria-hidden="true"><span class="vbar" style="width:{{ '%.1f'|format(100 * r.share / (vmax or 1)) }}%;background:{{ r.color | vis }}"></span></td>
       <td class="n">{{ fmt(r.share) }} %</td>

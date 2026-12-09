@@ -59,6 +59,9 @@ def load_polls(conn, election_id, scope_code=None):
     # Columnes que no son cap partit (`drop`): la suma d'un bloc, com el "vot
     # unionista" d'Irlanda del Nord, comptaria dues vegades els seus partits.
     drop = set(cfg.get("drop") or [])
+    # Primaries: els candidats que han dit que no es presenten (withdrawn.py).
+    from . import withdrawn
+    drop |= set(withdrawn.codes(conn, election_id))
     hidden = {(p["pollster"], str(p["fieldwork_end"])) for p in cfg.get("party_polls") or []}
     weights = pollster_weights(election_id)
     polls: dict[int, dict] = {}

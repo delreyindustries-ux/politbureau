@@ -212,6 +212,17 @@ def run(conn, only=None):
                 print(f"   AVIS {eid} segona volta: {type(exc).__name__}: {exc}", flush=True)
             summary.append((eid, f"{election['page']} (segona volta)", n7))
 
+        # Primaries (`candidates_page`, 09/12/2026): qui ha dit que no es presenta.
+        # build.load_polls el treu de cada enquesta. Una fallada no atura la resta.
+        if election.get("candidates_page"):
+            from .. import withdrawn
+            try:
+                n8 = withdrawn.ingest(conn, session, election)
+            except Exception as exc:                  # noqa: BLE001
+                n8 = 0
+                print(f"   AVIS {eid} retirats: {type(exc).__name__}: {exc}", flush=True)
+            summary.append((eid, f"{election['candidates_page']} (retirats)", n8))
+
         # Properes eleccions (`next_page`, 1/12/2026): la pagina de Wikipedia de
         # les enquestes de la propera eleccio. Mentre sigui una redireccio a
         # `page` (passa just despres d'unes eleccions) no es llegeix, per no

@@ -19,13 +19,13 @@ elections:
     election_date: "2026-11-29"
     # Veda de la LOREG (art. 69.7): del 24/11 fins que tanquen els col.legis el
     # 29/11 a les 20 h no entra cap enquesta nova; despres, nomes els sondeigs a
-    # peu d'urna. Decisio de l'Alfonso, 05/10/2026. Vegeu src/politbureau/veda.py.
+    # peu d'urna. Decisio editorial, 05/10/2026. Vegeu src/politbureau/veda.py.
     veda: {from: "2026-11-24T00:00:00+01:00", to: "2026-11-29T20:00:00+01:00"}
     # Despres del 29N (1/12/2026): amb el resultat oficial, nomes compten les
     # enquestes fetes despres del dia de la votacio (les de les properes
     # generals). Mentre no n'hi ha cap, el punt de partida es el resultat.
     result: "config/resultat-29n.yaml"
-    # Enquestes d'una comunitat (22/11/2026, decisio de l'Alfonso: "afegeix aquestes
+    # Enquestes d'una comunitat (22/11/2026, decisio editorial: "afegeix aquestes
     # enquestes per canviar les dades"). Despres del swing, el repartiment entre
     # els partits que pregunta l'enquesta regional s'acosta a la seva mitjana
     # (build.apply_regional_polls). Pes de l'enquesta = R^2 / (R^2 + s^2 (1/2 + 1/(2n))):
@@ -66,14 +66,14 @@ elections:
     #   som espanyols") i vol prohibir-ho als estatuts. Si que es presenta a les
     #   catalanes i a les municipals, per aixo la regla va per eleccio i no al
     #   cataleg de partits. Font: infoLibre i El Español, consultats el 03/10/2026.
-    #   CUP: no es presenta a les generals del 29/11/2026 (decisio de l'Alfonso,
+    #   CUP: no es presenta a les generals del 29/11/2026 (decisio editorial,
     #   12/10/2026). Com que no surt a les enquestes estatals, el model el
     #   mantenia congelat al seu resultat del 2023 a Catalunya; ara es treu
     #   tambe de la projeccio (build.py) i el seu vot es reparteix com abstencio.
     not_standing: [ALIANCA, CUP, UPL]   # UPL: no es presenta a Lleó (14/10/2026)
     # Pes editorial per casa: del 14/10/2026 al 2/12/2026 les enquestes del CIS
     # comptaven 10 vegades mes (`pollster_weights: {CIS: 10}`). Des del 2/12/2026
-    # (decisio de l'Alfonso) totes les cases compten igual. El mecanisme
+    # (decisio editorial) totes les cases compten igual. El mecanisme
     # (`pollster_weights`) es conserva per si mai es torna a fer servir.
     # Sondeigs interns de partits que Wikipedia posa amb el nom del mitja que
     # els publica (si l'"institut" es el mateix partit, ja els treu
@@ -85,12 +85,12 @@ elections:
     # municipals es presenten sols.
     #   MESPM: Mes per Mallorca i Mes per Menorca. El 2023 la llista balear al
     #   Congres ja es deia "MES PER MALLORCA-MES PER MENORCA-SUMAR" (fitxer 03 del
-    #   Ministeri), i l'Alfonso confirma que hi tornaria a anar (03/10/2026).
+    #   Ministeri), i per decisio editorial hi torna a anar (03/10/2026).
     #   MASMADRID, COMUNS: socis del Frente Amplio, la marca de Sumar per al 2027.
     #   CHA: Chunta Aragonesista, que el 2023 ja va anar dins de la llista de
-    #   Sumar a l'Arago; l'Alfonso confirma que hi tornaria (03/10/2026).
+    #   Sumar a l'Arago; per decisio editorial hi torna (03/10/2026).
     #   PODEMOS: del 07/10 al 13/10/2026 es va comptar dins del Frente Amplio;
-    #   des del 13/10 (decisio de l'Alfonso) torna a anar per separat.
+    #   des del 13/10 (decisio editorial) torna a anar per separat.
     # "?FA": columna "FA" (Frente Amplio) d'algunes cases des del 14/10/2026.
     # No es un alies del cataleg perque "FA" tambe es una llista municipal.
     # "?FV": Compromis-Front Valencia quan una casa el posa com a "FV"
@@ -100,7 +100,7 @@ elections:
     # Partits que a AQUESTA eleccio no es presenten en algunes comunitats (codi
     # INE). A diferencia de _scope (parties.yaml), val nomes per a aquesta eleccio.
     #   PODEMOS: no es presenta a Catalunya (09) a les generals del 29/11/2026
-    #   (decisio de l'Alfonso, 13/10/2026). El seu vot de les enquestes estatals
+    #   (decisio editorial, 13/10/2026). El seu vot de les enquestes estatals
     #   es concentra a la resta d'Espanya (build.scope_concentration).
     scope_exclude: {PODEMOS: ["09"]}
     # A les generals del 2026 el codi SUMAR es presenta com a Frente Amplio
@@ -141,7 +141,7 @@ elections:
     #   05 Canarias: Podemos, Sumar i Nueva Canarias (NC negocia una llista
     #      unica "amb marca canaria").  02 Arago: Podemos i Sumar (amb CHA, que
     #      la vol encapcalar).  10 Comunitat Valenciana: Podemos i Sumar (amb
-    #      Compromis). Decisio de l'Alfonso, 06/10/2026.
+    #      Compromis). Decisio editorial, 06/10/2026.
     # Correccions del resultat de base (23J) ABANS del swing, per a partits que
     # el 2023 no hi eren o que s'han partit (build.adjust_baseline):
     #   baseline_fill: Vox no es va presentar al Congres per Santa Cruz de
@@ -150,15 +150,15 @@ elections:
     #     que va creixer a Las Palmas entre el 2019 i el 2023 (14,71 / 13,44).
     #   baseline_split: Primero Canarias, escindit de Nueva Canarias, va amb CC.
     #     La meitat del vot de NC del 2023 passa a CC; l'altra meitat es queda a
-    #     NC, que la regla de sota suma a Unidad del Pueblo Canario. Hipotesi de
-    #     l'Alfonso (18/10/2026), fins que hi hagi enquestes canaries.
+    #     NC, que la regla de sota suma a Unidad del Pueblo Canario. Hipotesi
+    #     editorial (18/10/2026), fins que hi hagi enquestes canaries.
     # Partits que no es presenten en unes provincies i el vot dels quals passa a
     # un altre (retencio del 100 %, el criteri de les llistes uniques). Es fa
     # despres de la projeccio (build.apply_withdraw).
     #   44 Terol: CHA-Frente Amplio Arago no es presenta al Congres per Terol
     #   (Jorge Pueyo, 21/10/2026: "evitar la dispersio del vot"); alla nomes va
     #   al Senat, amb el PSOE ("Senado de Progreso"). Per al Congres no hi ha
-    #   pacte formal; el vot al PSOE es decisio de l'Alfonso (21/10/2026).
+    #   pacte formal; el vot al PSOE es decisio editorial (21/10/2026).
     withdraw:
       - {party: SUMAR, provinces: ["44"], to: PSOE}
     # Partits sense columna a la taula d'enquestes ni resultat del 23J, amb una
@@ -168,7 +168,7 @@ elections:
     fixed_estimates:
       - {party: D21, share: 0.1, provinces: ["28", "08"]}
     # Partits que el mapa ensenya sempre al desplegable encara que no arribin al
-    # 3 % enlloc ni a l'1 % de la mitjana (decisio de l'Alfonso, 26/10/2026).
+    # 3 % enlloc ni a l'1 % de la mitjana (decisio editorial, 26/10/2026).
     map_always: [FO, FE, D21]
     baseline_fill:
       - {party: VOX, provinces: ["38"], from: congreso-2019n, scale_from: "35"}
@@ -194,7 +194,7 @@ elections:
     not_standing: [ALIANCA, CUP, UPL]   # UPL: no es presenta a Lleó (14/10/2026)
     # Pes editorial per casa: del 14/10/2026 al 2/12/2026 les enquestes del CIS
     # comptaven 10 vegades mes (`pollster_weights: {CIS: 10}`). Des del 2/12/2026
-    # (decisio de l'Alfonso) totes les cases compten igual. El mecanisme
+    # (decisio editorial) totes les cases compten igual. El mecanisme
     # (`pollster_weights`) es conserva per si mai es torna a fer servir.
     # "?FA": columna "FA" (Frente Amplio) d'algunes cases des del 14/10/2026.
     # No es un alies del cataleg perque "FA" tambe es una llista municipal.
@@ -232,7 +232,7 @@ elections:
     #   44 Terol: CHA-Frente Amplio Arago no es presenta al Congres per Terol
     #   (Jorge Pueyo, 21/10/2026: "evitar la dispersio del vot"); alla nomes va
     #   al Senat, amb el PSOE ("Senado de Progreso"). Per al Congres no hi ha
-    #   pacte formal; el vot al PSOE es decisio de l'Alfonso (21/10/2026).
+    #   pacte formal; el vot al PSOE es decisio editorial (21/10/2026).
     withdraw:
       - {party: SUMAR, provinces: ["44"], to: PSOE}
     # Partits sense columna a la taula d'enquestes ni resultat del 23J, amb una
@@ -242,7 +242,7 @@ elections:
     fixed_estimates:
       - {party: D21, share: 0.1, provinces: ["28", "08"]}
     # Partits que el mapa ensenya sempre al desplegable encara que no arribin al
-    # 3 % enlloc ni a l'1 % de la mitjana (decisio de l'Alfonso, 26/10/2026).
+    # 3 % enlloc ni a l'1 % de la mitjana (decisio editorial, 26/10/2026).
     map_always: [FO, FE, D21]
     baseline_fill:
       - {party: VOX, provinces: ["38"], from: congreso-2019n, scale_from: "35"}
@@ -251,7 +251,7 @@ elections:
     election_date: "2026-11-29"
     # Veda de la LOREG (art. 69.7): del 24/11 fins que tanquen els col.legis el
     # 29/11 a les 20 h no entra cap enquesta nova; despres, nomes els sondeigs a
-    # peu d'urna. Decisio de l'Alfonso, 05/10/2026. Vegeu src/politbureau/veda.py.
+    # peu d'urna. Decisio editorial, 05/10/2026. Vegeu src/politbureau/veda.py.
     veda: {from: "2026-11-24T00:00:00+01:00", to: "2026-11-29T20:00:00+01:00"}
     # Despres del 29N (1/12/2026): amb el resultat oficial, nomes compten les
     # enquestes fetes despres del dia de la votacio (les de les properes
@@ -330,7 +330,7 @@ elections:
   # ======================================================================
   # FORA D'ESPANYA — nomes eina local (pb.ps1 serve), NO a politbureau.es.
   # La publicacio fa `--country ES` i aquestes entrades no hi entren.
-  # Restaurades el 02/10/2026 a peticio de l'Alfonso.
+  # Restaurades el 02/10/2026 per decisio editorial.
   # ======================================================================
 
   # ---------- FRANÇA ----------
@@ -461,8 +461,34 @@ elections:
       pattern: "^2026_(?!.*lieutenant)(.+)_gubernatorial_election$"
     optional: true
 
+  # ---------- EUA: primaries presidencials del 2028 (09/12/2026) ----------
+  # Nomes eina local (dels EUA no se'n publica res). Enquestes estatals de
+  # Wikipedia, seccions per any; fora les mitjanes d'agregadors i els duels.
+  # "Other" es llegeix com a IND (independent, l'alias dels EUA): aqui va a OTHER.
+  - id: us-dem-2028
+    country: US
+    label: "EUA — Primàries demòcrates 2028"
+    scope: national
+    page: "Nationwide_opinion_polling_for_the_2028_Democratic_Party_presidential_primaries"
+    candidates_page: "2028_Democratic_Party_presidential_primaries"   # retirats (withdrawn.py)
+    display: candidates
+    sections: ["2024", "2025", "2026", "2027", "2028"]
+    deny_sections: ["aggregation", "head-to-head"]
+    merge: {IND: OTHER}
+
+  - id: us-gop-2028
+    country: US
+    label: "EUA — Primàries republicanes 2028"
+    scope: national
+    page: "Nationwide_opinion_polling_for_the_2028_Republican_Party_presidential_primaries"
+    candidates_page: "2028_Republican_Party_presidential_primaries"   # retirats (withdrawn.py)
+    display: candidates
+    sections: ["2024", "2025", "2026", "2027", "2028"]
+    deny_sections: ["aggregation", "head-to-head"]
+    merge: {IND: OTHER}
+
   # ---------- RESTA D'EUROPA (des del 03/11/2026) ----------
-  # Demanat per l'Alfonso: UE + resta d'Europa occidental i Balcans, legislatives
+  # Decisio editorial: UE + resta d'Europa occidental i Balcans, legislatives
   # i presidencials. Nomes la mitjana estatal a la web (pagines.abroad_*), sense
   # mapa. Els partits NO son al cataleg: es desen amb codi provisional ("?...")
   # i la web en mostra el nom de la capcalera i el color que hi posa Wikipedia.
@@ -594,7 +620,7 @@ elections:
                    units_ca: "districtes", base_es: "las legislativas de 2025", base_ca: "les legislatives del 2025"}}
 
   # ---------- RESTA DEL MON (des del 03/11/2026) ----------
-  # Demanat per l'Alfonso: "fes afegint els paissos de tot el mon". Mateix sistema
+  # Decisio editorial: "fes afegint els paissos de tot el mon". Mateix sistema
   # que Europa (`group: mon`). `pub.map`: codi ISO numeric del mapamundi (web/world.json).
   # `date`: dia de la votacio; passat aquest dia, la pagina deixa de publicar-se.
   # Fora a 03/11/2026: EUA i Brasil (decisio seva: nomes eina local), Russia
@@ -706,7 +732,7 @@ elections:
                    units_ca: "províncies", base_es: "las generales de 2026", base_ca: "les generals del 2026"}}
 
   # ---------- REGIONALS I MUNICIPALS (des del 06/11/2026) ----------
-  # Demanat per l'Alfonso: "ves afegint enquestes municipals i regionals a tots
+  # Decisio editorial: "ves afegint enquestes municipals i regionals a tots
   # els paisos". `group: sub`: cada eleccio te pagina propia, la del pais (`parent`:
   # id de la seva eleccio estatal, o `spain`) n'enllaca la llista, i no pinten el
   # globus. `kind`: regional, state, provincial, autonomic, municipal, mayoral o
@@ -726,6 +752,18 @@ elections:
      label: "Victòria — Parlament", page: "Opinion polling for the 2026 Victorian state election",
      pub: {es: victoria, ca: victoria, name_es: Victoria, name_ca: Victòria,
            kind_es: "elecciones estatales", kind_ca: "eleccions estatals"}}
+  # Primaries del PSOE (09/12/2026): successio de Pedro Sanchez despues del 29N.
+  # Taula "PSOE voters" de la pagina del congres federal del 2027 (fora "Spanish
+  # voters"). Les primaries les voten els militants, no els votants: la pagina ho diu.
+  - {id: sub-es-psoe, group: sub, parent: spain, country: ES, scope: national, kind: primary,
+     label: "PSOE — Primàries (secretaria general)", page: "2027 PSOE federal party congress",
+     display: candidates, deny_sections: ["spanish voters"],
+     candidates_page: "2027 PSOE federal party congress",   # retirats (withdrawn.py)
+     notice: {ca: "<b>Les primàries les voten els militants del PSOE; aquestes enquestes pregunten als seus votants</b>, que no són el mateix cens. Encara no hi ha data ni candidats oficials, i cada enquesta pregunta per una llista de noms diferent.",
+              es: "<b>Las primarias las votan los militantes del PSOE; estas encuestas preguntan a sus votantes</b>, que no son el mismo censo. Todavía no hay fecha ni candidatos oficiales, y cada encuesta pregunta por una lista de nombres distinta."},
+     pub: {es: primarias-psoe, ca: primaries-psoe, name_es: "Primarias del PSOE", name_ca: "Primàries del PSOE",
+           of_es: "del PSOE", of_ca: "del PSOE",
+           kind_es: "primarias a la secretaría general", kind_ca: "primàries a la secretaria general"}}
   # Espanya: autonomiques (sense data, les que encara no estan convocades).
   - {id: sub-es-vc, group: sub, parent: spain, country: ES, scope: national, kind: autonomic, display: {PSOE: PSPV, SUMAR: "Compromís"},
      label: "Comunitat Valenciana", page: "Next Valencian regional election",
@@ -758,7 +796,7 @@ elections:
      label: "Ceuta", page: "2027 Ceuta Assembly election",
      pub: {es: ceuta, ca: ceuta, name_es: "Ceuta", name_ca: "Ceuta",
            kind_es: "elecciones a la Asamblea de Ceuta", kind_ca: "eleccions a l'Assemblea de Ceuta"}}
-  # Espanya: les autonomiques que faltaven (19/11/2026, demanat per l'Alfonso:
+  # Espanya: les autonomiques que faltaven (19/11/2026, decisio editorial:
   # "tindre totes les dades per les municipals i autonomiques"). Pagines i
   # dates: Wikipedia anglesa, consultada el 19/11/2026. Castella i Lleo i
   # Extremadura no en tenen: van votar el 2025-2026 i no toca fins al 2029-2030.
