@@ -619,6 +619,14 @@ elections:
      departments: {geo: "md/units.json", base: "md/base.json", units_es: "distritos",
                    units_ca: "districtes", base_es: "las legislativas de 2025", base_ca: "les legislatives del 2025"}}
 
+  # Mes paissos (09/12/2026). Decisio editorial: "segueix afegint paissos".
+  - {id: eu-lv, group: europa, country: LV, scope: national, label: "Letònia — Saeima",
+     page: "Next Latvian parliamentary election",
+     pub: {es: letonia, ca: letonia, name_es: Letonia, name_ca: Letònia}}
+  - {id: eu-al, group: europa, country: AL, scope: national, label: "Albània — Parlament",
+     page: "Next Albanian parliamentary election",
+     pub: {es: albania, ca: albania, name_es: Albania, name_ca: Albània}}
+
   # ---------- RESTA DEL MON (des del 03/11/2026) ----------
   # Decisio editorial: "fes afegint els paissos de tot el mon". Mateix sistema
   # que Europa (`group: mon`). `pub.map`: codi ISO numeric del mapamundi (web/world.json).
@@ -730,6 +738,11 @@ elections:
      pub: {es: tailandia, ca: tailandia, name_es: Tailandia, name_ca: Tailàndia, map: "764"},
      departments: {geo: "th/units.json", base: "th/base.json", units_es: "provincias",
                    units_ca: "províncies", base_es: "las generales de 2026", base_ca: "les generals del 2026"}}
+
+  # Mes paissos (09/12/2026). Decisio editorial: "segueix afegint paissos".
+  - {id: w-ke, group: mon, country: KE, scope: national, label: "Kenya — Presidencials 2027", display: candidates, date: 2027-08-10,
+     page: "2027 Kenyan general election",
+     pub: {es: kenia, ca: kenya, name_es: Kenia, name_ca: Kenya, map: "404"}}
 
   # ---------- REGIONALS I MUNICIPALS (des del 06/11/2026) ----------
   # Decisio editorial: "ves afegint enquestes municipals i regionals a tots
@@ -871,6 +884,21 @@ elections:
      label: "Irlanda del Nord", page: "Next Northern Ireland Assembly election",
      pub: {es: irlanda-del-norte, ca: irlanda-del-nord, name_es: "Irlanda del Norte", name_ca: "Irlanda del Nord",
            kind_es: "elecciones a la Asamblea de Irlanda del Norte", kind_ca: "eleccions a l'Assemblea d'Irlanda del Nord"}}
+  # Escocia i Gal·les (09/12/2026): les altres dues nacions del Regne Unit.
+  - {id: sub-gb-sct, group: sub, parent: eu-gb, country: GB, scope: national, kind: regional,
+     label: "Escòcia", page: "Opinion polling for the next Scottish Parliament election",
+     # Vot de llista regional: es el que reparteix els escons de manera proporcional.
+     force_sections: ["regional vote"],
+     display: {"?SCOTTISHNATIONALPARTY": SNP, "?SCOTTISHLABOUR": "Labour", "?SCOTTISHCONSERVATIVES": "Conservatives",
+               "?SCOTTISHGREENS": "Greens", "?SCOTTISHLIBERALDEMOCRATS": "Lib Dems", "?REFORMUKSCOTLAND": "Reform UK"},
+     pub: {es: escocia, ca: escocia, name_es: Escocia, name_ca: Escòcia,
+           kind_es: "elecciones al Parlamento de Escocia", kind_ca: "eleccions al Parlament d'Escòcia"}}
+  - {id: sub-gb-wls, group: sub, parent: eu-gb, country: GB, scope: national, kind: regional,
+     label: "Gal·les", page: "Next Senedd election",
+     display: {"?PLAIDCYMRU": "Plaid Cymru", "?WELSHLABOUR": "Labour", "?WELSHCONSERVATIVES": "Conservatives",
+               "?WALESGREENPARTY": "Greens", "?WELSHLIBERALDEMOCRATS": "Lib Dems", "?REFORMUK": "Reform UK"},
+     pub: {es: gales, ca: galles, name_es: Gales, name_ca: Gal·les,
+           kind_es: "elecciones al Senedd", kind_ca: "eleccions al Senedd"}}
   # Australia: estats.
   - {id: sub-au-nsw, group: sub, parent: w-au, country: AU, scope: national, kind: state, date: 2027-03-27,
      label: "Nova Gal·les del Sud", page: "Opinion polling for the 2027 New South Wales state election",
