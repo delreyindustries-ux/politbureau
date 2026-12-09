@@ -84,7 +84,7 @@ def _municipal(code):
                if proj["maj"] is not None else None,
                "first": municipals.label(r[proj["first"]][0], r[proj["first"]][1], code),
                "half": m["s27"] // 2 + 1}
-    return {**m, "rows": rows, "pop_year": d.get("pop_year"), "est": est,
+    return {**m, "rows": rows, "pop_year": m.get("py") or d.get("pop_year"), "est": est,
             "polled": municipals.polled().get(code)}
 
 

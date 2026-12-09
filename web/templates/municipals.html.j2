@@ -132,7 +132,9 @@
       los pueblos. Y el voto municipal no es el de las generales: alcaldes conocidos y listas locales pesan mucho.</li>
     <li>El 5 % se calcula sobre el voto a candidaturas, sin el voto en blanco, que el fichero de 2023 no da municipio a municipio.</li>
     <li>El resultado del 29N es el provisional del Ministerio del Interior{% if pop_year < 2026 %}, y los concejales salen del padrón
-      a 1/1/{{ pop_year }}: el definitivo es el de 1/1/2026, que el INE publica en diciembre{% endif %}.</li>
+      a 1/1/{{ pop_year }}{% if capitals_2026 %}, salvo en las capitales de provincia, que ya usan el oficial de 1/1/2026
+      (<a href="https://www.boe.es/diario_boe/txt.php?id=BOE-A-2026-25458" rel="noopener" target="_blank">Real Decreto 1089/2026</a>,
+      BOE del 3/12/2026). El resto de municipios lo usará cuando el INE publique las cifras municipio a municipio en su API{% else %}: el definitivo es el de 1/1/2026, que el INE publica en diciembre{% endif %}{% endif %}.</li>
     {% else %}
     <li><b>Les llistes locals i independents</b>, Ciutadans i la CUP no tenen un resultat a les dues generals amb què mesurar-ne
       el canvi: es queden com estaven el 2023.</li>
@@ -145,7 +147,9 @@
       pobles. I el vot municipal no és el de les generals: els alcaldes coneguts i les llistes locals hi pesen molt.</li>
     <li>El 5 % es calcula sobre el vot a candidatures, sense el vot en blanc, que el fitxer del 2023 no dona municipi a municipi.</li>
     <li>El resultat del 29N és el provisional del Ministeri de l'Interior{% if pop_year < 2026 %}, i els regidors surten del padró
-      de l'1/1/{{ pop_year }}: el definitiu és el de l'1/1/2026, que l'INE publica al desembre{% endif %}.</li>
+      de l'1/1/{{ pop_year }}{% if capitals_2026 %}, llevat de les capitals de província, que ja fan servir l'oficial de l'1/1/2026
+      (<a href="https://www.boe.es/diario_boe/txt.php?id=BOE-A-2026-25458" rel="noopener" target="_blank">Reial decret 1089/2026</a>,
+      BOE del 3/12/2026). La resta de municipis el farà servir quan l'INE en publiqui les xifres municipi a municipi a la seva API{% else %}: el definitiu és el de l'1/1/2026, que l'INE publica al desembre{% endif %}{% endif %}.</li>
     {% endif %}
   </ul>
   <p class="note">{% if es %}Fuentes: Ministerio del Interior (municipales de 2023 y generales del 23J), resultado provisional

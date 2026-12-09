@@ -111,7 +111,7 @@ def context(lang, urls):
             "n_est": len(proj["munis"]), "s27_est": sum(r["s27"] for r in rows),
             "s23_est": sum(r["s23"] for r in rows),
             "n_open": len(open_munis), "s27_open": sum(m.get("s27") or 0 for m in open_munis),
-            "n_none23": n_none23, "n_none27": n_none27, "pop_year": data.get("pop_year"),
+            "n_none23": n_none23, "n_none27": n_none27, "pop_year": data.get("pop_year"), "capitals_2026": bool(data.get("capitals_2026")),
             "provisional": proj.get("provisional"), "n_all": len(munis)}
 
 

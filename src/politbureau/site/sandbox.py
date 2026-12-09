@@ -398,7 +398,7 @@ def regional_pages(env, cfg, conn, names) -> list[dict]:
             nm = names["province"].get(c) if c else None
             label = DISTRICT_NAME.get(d["name"])
             provs.append({"c": c or d["name"], "n": nm or (label[0] if label else d["name"]),
-                          "r": None, "m": d["seats"], "v": w, "real": real,
+                          "r": None, "m": regional.magnitude(ch, d), "v": w, "real": real,
                           "now": {p: round(v, 3) for p, v in now.items() if v > 0}, "mm": {}})
         layers = ["now", "real"]
         tot_v = sum(p["v"] for p in provs) or 1

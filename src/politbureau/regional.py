@@ -191,6 +191,13 @@ def _level(district: dict, now: dict, total: int, lev: dict) -> dict:
     return {}
 
 
+def magnitude(chamber: dict, district: dict) -> int:
+    """Escons d'una circumscripcio a la propera eleccio. Per defecte, els de
+    l'eleccio de base; `district_seats` (chambers.yaml) els corregeix quan la
+    llei els reparteix segons la poblacio i el padro nou els canvia (09/12/2026)."""
+    return int((chamber.get("district_seats") or {}).get(district["name"], district["seats"]))
+
+
 def projector(eid: str, chamber: dict):
     """Funcio {partit: %} -> {partit: escons} per circumscripcions, o None si
     aquesta cambra no en te taula (llavors es reparteix com una de sola)."""
@@ -208,7 +215,8 @@ def projector(eid: str, chamber: dict):
             out[ren.get(p, p)] = out.get(ren.get(p, p), 0) + v
         return out
     before = _r(base["total"])
-    dists = [{**d, "shares": _r(d["shares"])} for d in base["districts"] if d["seats"]]
+    dists = [{**d, "shares": _r(d["shares"]), "seats": magnitude(chamber, d)}
+             for d in base["districts"] if d["seats"]]
     if sum(d["seats"] for d in dists) != chamber["seats"]:
         return None                       # la llei ha canviat: millor no inventar
     local = chamber.get("district_threshold", chamber.get("threshold", 0.03))

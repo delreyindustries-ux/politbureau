@@ -136,6 +136,72 @@ def run() -> dict:
     return data
 
 
+# Padro oficial de l'1/1/2026 (09/12/2026). El Reial decret 1089/2026 (BOE del
+# 3/12/2026) declara oficials les xifres de l'1/1/2026, que son les que fixaran
+# els regidors del 2027. L'annex porta la poblacio de les capitals de provincia;
+# la de cada municipi la publica l'INE a la seva API, que el 09/12/2026 no
+# responia (503). Mentrestant, les capitals agafen la xifra del BOE (`py`: 2026)
+# i la resta es queda amb l'ultim padro de l'INE. Quan l'API torni, `run()` ho
+# refa tot amb el 2026 i aixo ja no cal.
+BOE_2026 = "https://www.boe.es/diario_boe/txt.php?id=BOE-A-2026-25458"
+
+
+def _norm(s: str) -> str:
+    import unicodedata
+    s = unicodedata.normalize("NFD", s.lower())
+    return "".join(c for c in s if not unicodedata.combining(c)).strip()
+
+
+def boe_capitals(session=None) -> list[tuple[str, int]]:
+    """[(nom, habitants)] de les capitals a l'annex del RD 1089/2026."""
+    import html as _html
+    import requests
+    s = session or requests.Session()
+    r = s.get(BOE_2026, headers=UA, timeout=60)
+    r.raise_for_status()
+    t = _html.unescape(re.sub(r"<[^>]+>", " ", r.text))
+    t = re.sub(r"\s+", " ", t)
+    i = t.find("Capitales Población")
+    j = t.find("Islas Total", i)
+    if i < 0 or j < 0:
+        return []
+    body = t[i + len("Capitales Población "):j] + " "
+    return [(n.strip(), int(v.replace(".", ""))) for n, v in re.findall(r"(.+?)\. ([\d.]+) ", body)]
+
+
+def update_capitals() -> list[tuple]:
+    """Posa la poblacio oficial del 2026 a les capitals de municipis.json."""
+    data = json.loads(OUT.read_text(encoding="utf-8"))
+    if (data.get("pop_year") or 0) >= 2026:
+        return []
+    munis = data["munis"]
+    idx: dict = {}
+    for code, m in munis.items():
+        for part in (m.get("n") or "").split("/"):
+            idx.setdefault(_norm(part), []).append(code)
+    changed = []
+    for name, pop in boe_capitals():
+        found = set()
+        for part in name.split("/"):
+            p = part.strip()
+            mm = re.match(r"(.+), (La|Las|Los|El|A)$", p)
+            for a in [p] + ([f"{mm.group(2)} {mm.group(1)}"] if mm else []):
+                found |= set(idx.get(_norm(a), []))
+        found = [c for c in found if (munis[c].get("pop") or 0) > 30000]
+        if len(found) != 1:
+            print(f"  sense codi INE clar per a {name}: {found}")
+            continue
+        m = munis[found[0]]
+        old = m.get("s27")
+        m.update({"pop": pop, "s27": councillors(pop), "py": 2026})
+        if old != m["s27"]:
+            changed.append((m["n"], old, m["s27"]))
+    data["capitals_2026"] = {"source": "Real Decreto 1089/2026, de 2 de diciembre (BOE 3/12/2026), anexo",
+                             "url": BOE_2026, "applied": dt.date.today().isoformat()}
+    OUT.write_bytes(json.dumps(data, ensure_ascii=False, separators=(",", ":")).encode("utf-8"))
+    return changed
+
+
 _CACHE = None
 
 
