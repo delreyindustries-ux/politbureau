@@ -6,8 +6,11 @@ amb el mateix lector que la primera volta (ingest/wikipedia.py) i es desen a la
 taula `duel_poll`, un registre per enquesta i duel.
 
 La mitjana de cada duel es fa amb el mateix metode que la de primera volta
-(model/aggregate.py: pes per data i mostra, ultims 90 dies). Els duels que ja no
-es pregunten ("No longer candidates") no s'hi llegeixen.
+(model/aggregate.py: pes per data i mostra, ultims 90 dies). Si un duel no en te
+cap dels ultims 90 dies, es fa amb els ultims 12 mesos, com les autonomiques, i la
+pagina ho marca (09/12/2026: Ucraina i Indonesia pregunten duels molt de tant en
+tant). Els duels que ja no es pregunten ("No longer candidates") i les taules
+d'abans de la invasio russa d'Ucraina ("Pre-2022 invasion") no s'hi llegeixen.
 
 S'activa amb `second_round: true` a l'eleccio de sources.yaml.
 """
@@ -24,7 +27,9 @@ SCHEMA = """CREATE TABLE IF NOT EXISTS duel_poll (
     source_url TEXT, fetched_at TEXT,
     PRIMARY KEY (election_id, duel, pollster, fieldwork_end))"""
 
-DENY = ("no longer", "re-run", "scenario", "hypothetical")
+DENY = ("no longer", "re-run", "scenario", "hypothetical", "pre-20")
+# "Melenchon vs. Le Pen" (Franca), "Zelenskyy v Poroshenko" (Ucraina).
+VS = re.compile(r"\sv(s\.?)?\s")
 
 
 def ingest(conn, session, election) -> int:
@@ -40,7 +45,7 @@ def ingest(conn, session, election) -> int:
     rows = []
     for table, section, year in wk.poll_tables(soup, allowed=("second round",), denied=DENY):
         duel = section.split(" > ")[0].strip()
-        if " vs" not in duel:
+        if not VS.search(duel):
             continue
         try:
             polls, _unk = wk.parse_table(table, election["country"], year or dt.date.today().year)
@@ -65,15 +70,19 @@ def ingest(conn, session, election) -> int:
 def _surname(label: str | None) -> str:
     """'Melenchon LFI' -> 'Melenchon' (l'etiqueta de la capcalera porta el partit al final)."""
     words = (label or "").split()
-    if len(words) > 1 and re.fullmatch(r"[A-Z0-9-]{1,6}", words[-1]):
+    # Sigles en majuscules (RN, SN) o barrejades (YeS, OPZZh), i els independents.
+    if len(words) > 1 and (re.fullmatch(r"[A-Z0-9-]{1,6}|[A-Z][a-z]?[A-Z][A-Za-z]{0,4}", words[-1])
+                           or words[-1].lower() in ("independent", "ind.", "nonpartisan")):
         words = words[:-1]
     return " ".join(words)
 
 
 def averages(conn, election_id, persons=None, colors=None, today=None) -> list[dict]:
-    """[{duel, a, b, n, last, pollsters}] amb a/b = {code, name, color, share}, del
-    duel amb mes enquestes al que en te menys. Cada parella sumada a 100."""
+    """[{duel, a, b, n, last, pollsters, days}] amb a/b = {code, name, color, share},
+    del duel amb mes enquestes al que en te menys. Cada parella sumada a 100.
+    `days`: 90, o 365 si el duel no te cap enquesta dels ultims 90 dies."""
     from .model import aggregate as agg
+    today = today or dt.date.today()
     try:
         rows = conn.execute("SELECT * FROM duel_poll WHERE election_id = ?", (election_id,)).fetchall()
     except Exception:                                 # noqa: BLE001  (base sense la taula)
@@ -89,6 +98,11 @@ def averages(conn, election_id, persons=None, colors=None, today=None) -> list[d
         a_code, b_code = first["party_a"], first["party_b"]
         a_name = _surname(first["label_a"])
         b_name = _surname(first["label_b"])
+        # El mateix partit al final de tots dos noms ("Prabowo Subianto Gerindra" i
+        # "Dedi Mulyadi Gerindra"): es treu.
+        wa, wb = a_name.split(), b_name.split()
+        if len(wa) > 1 and len(wb) > 1 and wa[-1] == wb[-1]:
+            a_name, b_name = " ".join(wa[:-1]), " ".join(wb[:-1])
         plist = []
         for r in polls:
             sa, sb = (r["share_a"], r["share_b"]) if r["party_a"] == a_code else (r["share_b"], r["share_a"])
@@ -98,11 +112,16 @@ def averages(conn, election_id, persons=None, colors=None, today=None) -> list[d
             plist.append({"fieldwork_end": r["fieldwork_end"], "sample_size": r["sample_size"],
                           "pollster": r["pollster"],
                           "results": {"A": (sa * 100 / tot, None, None), "B": (sb * 100 / tot, None, None)}})
-        got = agg.aggregate(plist, today=today)
-        if not got or "A" not in got or "B" not in got:
+        for days in (90, agg.SUB_MAX_AGE_DAYS):
+            got = agg.aggregate(plist, today=today, max_age_days=days)
+            if got and "A" in got and "B" in got:
+                break
+        else:
             continue
+        # Les mateixes que compta la mitjana (finestra i mostra minima).
         recent = [p for p in plist
-                  if (dt.date.today() - dt.date.fromisoformat(p["fieldwork_end"])).days <= 90]
+                  if (today - dt.date.fromisoformat(p["fieldwork_end"])).days <= days
+                  and not (p["sample_size"] and p["sample_size"] < 300)]
         sa, sb = got["A"]["share"], got["B"]["share"]
         k = 100.0 / ((sa + sb) or 1)
         out.append({
@@ -111,7 +130,7 @@ def averages(conn, election_id, persons=None, colors=None, today=None) -> list[d
                   "lo": round(got["A"]["lo"], 1), "hi": round(got["A"]["hi"], 1)},
             "b": {"code": b_code, "name": b_name, "color": colors.get(b_code), "share": round(sb * k, 1)},
             "n": len(recent), "last": max(p["fieldwork_end"] for p in recent),
-            "pollsters": sorted({p["pollster"] for p in recent})})
+            "pollsters": sorted({p["pollster"] for p in recent}), "days": days})
     out.sort(key=lambda d: (-d["n"], d["duel"]))
     return out
 

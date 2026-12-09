@@ -536,6 +536,8 @@ METHOD_LOG = [
      "Previsió: l'error de cada partit ja no és una hipòtesi (0,59 × √%, mesurat amb l'error de les mitjanes a l'última elecció de 26 països); s'hi afegeix un error comú per comunitat autònoma (0,50) i el provincial baixa a 0,27, mesurats amb 2016-2023; els partits regionals fan servir el seu % al seu territori; i cada simulació sorteja la participació. Escenaris de participació: probabilitat de votar logística calibrada amb el vot declarat del 2023, factors per comunitat i interval per remostreig."),
     ("2026-11-21", "Perfiles de votantes: para cada colectivo, sus temas, cuánto se mueve su voto y qué partidos compiten por él; para cada partido, los votantes a su alcance (segunda opción o indecisos que lo sienten cercano) y de qué hablan. Microdatos del CIS.",
      "Perfils de votants: per a cada col·lectiu, els seus temes, quant es mou el seu vot i quins partits s'hi disputen; per a cada partit, els votants a l'abast (segona opció o indecisos que el senten proper) i de què parlen. Microdades del CIS."),
+    ("2026-12-09", "Segunda vuelta también en Ucrania (Zelenski contra Zaluzhni, Budánov, Poroshenko, Biletski y Fedorov) e Indonesia (Prabowo contra Dedi Mulyadi), los otros países de la web con dos vueltas y encuestas de duelo; Guatemala tiene dos vueltas pero ninguna encuesta de duelo. Como allí se pregunta muy de vez en cuando, un duelo sin encuestas de los últimos 90 días usa las de los últimos 12 meses, como las autonómicas, y la tabla lo marca. No entran las encuestas ucranianas de antes de la invasión rusa de 2022. Italia: la nueva ley no tiene segunda vuelta (el primer borrador la preveía) y la página lo dice.",
+     "Segona volta també a Ucraïna (Zelenski contra Zaluzhni, Budànov, Poroixenko, Biletski i Fedorov) i Indonèsia (Prabowo contra Dedi Mulyadi), els altres països de la web amb dues voltes i enquestes de duel; Guatemala té dues voltes però cap enquesta de duel. Com que allà es pregunta molt de tant en tant, un duel sense enquestes dels últims 90 dies fa servir les dels últims 12 mesos, com les autonòmiques, i la taula ho marca. No hi entren les enquestes ucraïneses d'abans de la invasió russa del 2022. Itàlia: la nova llei no té segona volta (el primer esborrany la preveia) i la pàgina ho diu."),
     ("2026-12-06", "Francia: segunda vuelta de las presidenciales, con la media de cada duelo que preguntan las encuestas (misma fórmula que la primera vuelta, últimos 90 días) y el duelo de los dos primeros destacado. Primera vuelta: hipótesis del acuerdo de coalición entre Les Écologistes y La France insoumise (30/11/2026, pendiente del voto de la militancia ecologista del 10 al 13 de diciembre): en cada encuesta, el porcentaje de Marine Tondelier se suma al de Jean-Luc Mélenchon. Es el máximo que podría sacar de ello, no una medida, y la página lo avisa.",
      "França: segona volta de les presidencials, amb la mitjana de cada duel que pregunten les enquestes (la mateixa fórmula que la primera volta, últims 90 dies) i el duel dels dos primers destacat. Primera volta: hipòtesi de l'acord de coalició entre Les Écologistes i La France insoumise (30/11/2026, pendent del vot de la militància ecologista del 10 al 13 de desembre): a cada enquesta, el percentatge de Marine Tondelier se suma al de Jean-Luc Mélenchon. És el màxim que en podria treure, no una mesura, i la pàgina ho avisa."),
     ("2026-12-06", "Primera encuesta posterior al 29N (EM-Analytics, del 30 de noviembre al 4 de diciembre): desde ahora la estimación de cada territorio parte del resultado real del 29N en ese lugar y le aplica el cambio entre la media de encuestas y el resultado estatal del 29N, no el cambio respecto al 23J. Corrección: la proyección territorial y los escaños usaban todas las encuestas, también las de antes del 29N, aunque la media publicada ya solo contaba las posteriores; ahora usan las mismas. La tabla de mesas sigue siendo la del 29N.",
@@ -1597,13 +1599,31 @@ def _duels(conn, eid, election, national, colors):
     """{"all": [...], "likely": {...} o None} de la segona volta, o None."""
     if not election.get("second_round"):
         return None
+    import unicodedata
     from .. import duels
     # Els colors de la taula de primera volta, perque cada candidat es vegi igual a
     # les dues; "OTHER" (Lisnard, sense partit) en gris.
-    avg_colors = {a["code"]: a["color"] for a in (national or {}).get("avg") or [] if a.get("code") != "OTHER"}
+    avg = [a for a in (national or {}).get("avg") or [] if a.get("code") != "OTHER"]
+    avg_colors = {a["code"]: a["color"] for a in avg}
     got = duels.averages(conn, eid, colors=avg_colors)
     if not got:
         return None
+    # Si el codi del duel no es el de la primera volta ("Zaluzhnyi Independent" i
+    # "Zaluzhnyi Ind.", Ucraina), s'aparella pel cognom, el primer mot del nom.
+    def key(text):
+        w = unicodedata.normalize("NFKD", (text or "").split(" ")[0]).encode("ascii", "ignore")
+        return w.decode().lower()
+    by_name = {}
+    for a in avg:
+        by_name.setdefault(key(a.get("name")), a)
+    for x in got:
+        for side in (x["a"], x["b"]):
+            if side["code"] not in avg_colors and key(side["name"]) in by_name:
+                hit = by_name[key(side["name"])]
+                side["code"], side["color"] = hit["code"], hit["color"]
+        # Tots dos del mateix partit (Prabowo i Dedi, Gerindra): el segon en gris.
+        if x["a"]["color"] and x["a"]["color"] == x["b"]["color"]:
+            x["b"]["color"] = "#9aa0a6"
     return {"all": got, "likely": duels.likely(got, (national or {}).get("avg") or [])}
 
 

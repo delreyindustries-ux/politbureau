@@ -124,14 +124,17 @@
     cuenta también la primera lista que se queda por debajo del 3 %). Si la lista o coalición ganadora llega
     al <b>{{ st.need|int }} %</b>, recibe un premio de {{ st.bonus }} escaños, con un máximo de {{ st.cap }}; si nadie
     llega, todo es proporcional y la mayoría se pacta después de votar. El premio solo se da si se gana
-    con el {{ st.need|int }} % en las dos cámaras.{% else %}Des de l'octubre del 2026 Itàlia té una llei
+    con el {{ st.need|int }} % en las dos cámaras. <b>No hay segunda vuelta</b>: el primer borrador de la ley
+    preveía una entre las dos coaliciones más votadas, pero se quitó antes de aprobarla.{% else %}Des de l'octubre del 2026 Itàlia té una llei
     electoral nova (l'«Stabilicum», que l'oposició anomena «Melonellum»), en lloc del Rosatellum: ja no hi ha
     districtes uninominals. Dels {{ c.seats }} diputats, {{ st.abroad }} els trien els italians a l'estranger i
     {{ st.domestic + st.aosta }} es reparteixen en proporció als vots, amb un llindar del 3 % per llista i del 10 % per
     coalició (de cada coalició també compta la primera llista que queda per sota del 3 %). Si la llista o
     coalició guanyadora arriba al <b>{{ st.need|int }} %</b>, rep un premi de {{ st.bonus }} escons, amb un màxim de
     {{ st.cap }}; si no hi arriba ningú, tot és proporcional i la majoria es pacta després de votar. El premi
-    només es dona si es guanya amb el {{ st.need|int }} % a totes dues cambres.{% endif %}</p>
+    només es dona si es guanya amb el {{ st.need|int }} % a totes dues cambres. <b>No hi ha segona volta</b>: el
+    primer esborrany de la llei en preveia una entre les dues coalicions més votades, però es va treure abans
+    d'aprovar-la.{% endif %}</p>
   <div class="tablewrap"><table class="results">
     <thead><tr><th>{{ 'Coalición' if es else 'Coalició' }}</th><th class="n">{{ 'Voto' if es else 'Vot' }}</th>
       <th class="n">{{ 'Cuenta para el premio' if es else 'Compta per al premi' }}</th></tr></thead>
