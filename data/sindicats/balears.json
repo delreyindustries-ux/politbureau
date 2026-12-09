@@ -1,0 +1,755 @@
+{
+ "source": "Govern de les Illes Balears, catàleg de dades obertes: «Eleccions Sindicals Centres de Treball Illes Balears»",
+ "url": "https://intranet.caib.es/opendatacataleg/dataset/a55afbf9-08fa-411a-bece-e564c7ef80fb",
+ "license": "Creative Commons Attribution",
+ "file_updated": "2025-02-26",
+ "retrieved": "2026-12-09",
+ "acts": 1755,
+ "unions": {
+  "CGT": "CONFEDERACIÓN GENERAL DEL TRABAJO",
+  "CSIF": "CENTRAL SINDICAL INDEPENDIENTE Y  DE FUNCIONARIOS",
+  "INTERSINDICAL": "CONFEDERACION INTERSINDICAL",
+  "STEI INTERSINDICAL": "SINDICAT DE TREBALLADORES I TREBALLADORS INTERSINDICAL DE LES ILLES BALEARS",
+  "CCOO": "CONFEDERACION SINDICAL DE COMISIONES OBRERAS",
+  "UGT": "UNIÓN GENERAL DE TRABAJADORAS Y TRABAJADORES DE ESPAÑA",
+  "USO": "UNIÓN SINDICAL OBRERA",
+  "ATMA": "ASOCIACION DE TÉCNICOS DE MANTENIMIENTO DE AERONAVES",
+  "SATSE": "SINDICATO DE ENFERMERIA",
+  "ANPE": "ANPE-SINDICATO INDEPENDIENTE",
+  "CGBS": "HH CUADROS GRUPO BANCO SABADELL",
+  "VALORIAN": "VALORIAN (ANTES: FEDERACIÓN DE ASOCIACIONES SINDICALES FASGA)",
+  "SPS": "SINDICATO PROFESIONAL DE SEGUROS",
+  "SEIF": "SINDICATO DE ESTIBADORES PORTUARIOS DE IBIZA Y FORMENTERA",
+  "SIB": "SINDICATO INDEPENDIENTE DE BALEARES",
+  "SIMEBAL": "HH SINDICATO MÉDICO DE BALEARES (ANTES: SINDICATO MEDICO LIBRE DE BALEARES (SMLB))",
+  "SATI": "SINDICAT AUTONOM DE TRANSPORTS DE LES ILLES",
+  "SINDICATO DE PERIODISTAS DE LAS ISLAS BALEARES": "SINDICATO DE PERIODISTAS DE LAS ISLAS BALEARES",
+  "SITD": "SINDICATO INDEPENDIENTE DEL TRANSPORTE DISCRECIONAL Y TURÍSTICO DE BALEARES",
+  "SITEIB": "SINDICATO INDEPENDIENTE DE TRABAJADORES DE LAS ISLAS BALEARES (ANTES: SINDICATO INDEPENDIENTE DE TRABAJDORES DE EMAYA (SITEMAYA))",
+  "USTE": "UNION SINDICAL DE TRABAJADORES DE EMAYA",
+  "ARL": "ASAMBLEA DE REPRESENTACION  LABORAL",
+  "ALTERNATIVA": "ALTERNATIVA",
+  "ATAP": "ASOCIACIÓN TRABAJADORES DE LAS ADMINISTRACIONES PÚBLICAS",
+  "ACTUA.IB": "ASOCIACIÓN DE CONDUCTORES DE AUTOCARES DE MALLORCA",
+  "SIAU": "SINDICAT INDEPENDENT,  AUTÒNOM I UNITARI",
+  "AII": "HH AGRUPACION DE INDEPENDIENTES IBÉRICA (ANTES: AGRUPACIÓN INDEPENDIENTE DE CITROEN (AIC))",
+  "ASETMA": "ASOCIACIÓN SINDICAL ESPAÑOLA DE TÉCNICOS DE MANTENIMIENTO AERONÁUTICOS",
+  "FSIE": "FEDERACION DE SINDICATOS INDEPENDIENTES DE ENSEÑANZA DEL ESTADO ESPAÑOL",
+  "FETICO": "CONFEDERACIÓN SINDICAL INDEPENDIENTE FETICO (ANTES: FEDERACIÓN DE TRABAJADORES INDEPENDIENTES DEL COMERCIO)",
+  "FITC": "HH FEDERACION INDEPENDIENTE DE TRABAJADORES DEL CREDITO",
+  "SATBE": "SINDICATO AUTONOMO DE TRABAJADORES DEL BANCO DE ESPAÑA",
+  "SEPLA": "SINDICATO ESPAÑOL DE PILOTOS DE LINEAS AEREAS",
+  "SLCT": "SINDICATO LIBRE DE CORREOS Y TELECOMUNICACIONES",
+  "LA COORDINADORA": "COORDINADORA ESTATAL DE TRABAJADORES DEL MAR - CETM",
+  "SECB-FINE": "HH SINDICATO DE EMPLEADOS DE CAIXABANK (ANTES: SINDICATO DE EMPLEADOS DE LA CAJA DE AHORROS Y PENSIONES DE BARCELONA (SECPB))",
+  "SPV": "HH SINDICATO PROFESIONAL DE VIAJES",
+  "SPPME": "HH SINDICATO PROFESIONAL DE POLICIAS MUNICIPALES DE ESPAÑA",
+  "SI": "SINDICATO INDEPENDIENTE DE COMUNICACIÓN Y DIFUSIÓN (ANTES: ASOCIACIÓN PROFESIONAL LIBRE E INDEPEND. (APLI))",
+  "SIE": "SINDICATO INDEPENDIENTE DE LA ENERGIA",
+  "GESTHA": "SINDICATO DE TECNICOS DEL MINISTERIO DE HACIENDA (ANTES \"UNIÓN NACIONAL DE FUNCIONARIOS DE GESTIÓN DE HACIENDA\"",
+  "ASTSP": "ALTERNATIVA SINDICAL DE TRABAJADORES DE SEGURIDAD PRIVADA",
+  "SLT": "SINDICATO LIBRE DE TRANSPORTE",
+  "STC": "SINDICATO DE TRABAJADORES DE COMUNICACIONES",
+  "STR": "SINDICATO DE TRABAJADORES (ANTES: SINDICATO DE TRABAJADORES DE REPSOL)",
+  "ALTA": "PP SINDICATO ALTA (ANTES: ASOCIACIÓN LABORAL DE TRABAJADORES DE AHORRO.)",
+  "USAE": "HH UNIÓN SINDICAL Y TÉCNICOS SANITARIOS (ANTES: UNIÓN SINDICAL Y AUXILIARES DE ENFERMERÍA)",
+  "FEDECA": "FEDERACIÓN DE ASOCIACIONES DE CUERPOS SUPERIORES DE LA ADMINISTRACIÓN CIVIL DEL ESTADO",
+  "CSPA": "CONFEDERACIÓN DE SINDICATOS PROFESIONALES AEREOS",
+  "CESHA": "COORDINADORA ESTATAL DEL SECTOR DE HANDLING AEREO",
+  "S.E": "SINDICATO DE LA ELEVACIÓN",
+  "UCESHA": "UNIÓN DE GRUPOS C DE HACIENDA",
+  "FS-TES": "HH FORMACION SINDICAL DE TECNICOS EN EMERGENCIAS SANITARIAS (FS-TES)",
+  "SPPLB": "HH SINDICATO PROFESIONAL DE POLICIAS LOCALES Y BOMBEROS (ANTES SIND.PROF.POLICÍAS LOCALES DE LA C.VALENC.)",
+  "SIAT": "SINDICATO INDEPENDIENTE DE LA AGENCIA TRIBUTARIA",
+  "SOMOS SINDICALISTA": "SOMOS SINDICALISTAS",
+  "CITPS": "COLECTIVO INDEPENDIENTE DE TRABAJADORES DE PREVENCION Y SALUD",
+  "FESEP": "CONFEDERACIÓN DE SINDICATOS DE EMPLEADOS PÚBLICOS (ANTES: FEDERACIÓN DE SINDICATOS DE EMPLEADOS PÚBLICOS)",
+  "UOB": "UNIÓN OBRERA BALEAR, SINDICATO INDEPENDIENTE DE ÁMBITO ESTATAL",
+  "SUMA2": "NN SUMADOS (ANTES: TODOS)",
+  "F-SIBS-SICAM-APROB": "HH FEDERACIÓN SINDICATO INDEPENDIENTE GRUPO BANCO SABADELL-SICAM- Y ASOCIACIÓN SINDICAL DE PROFESIONALES DEL GRUPO BANCO SABADELL SINDICATO INDEPENDIENTE",
+  "SINTTA": "SINDICATO NACIONAL DE TRABAJADORES TEMPORALES DE LA ADMINISTRACIÓN",
+  "SC SUMADOS": "HH FEDERACIÓN DE SINDICATOS DE COMUNICACIÓN SUMADOS",
+  "FOL": "SINDICATO FRENTE DE OBREROS EN LUCHA",
+  "SPDSTE": "SINDICATO PARA LA DEFENSA DE LA SOLIDARIDAD CON LOS TRABAJADORES DE ESPAÑA",
+  "SISPMR": "SINDICATO INDEPENDIENTE DEL SERVICIO A PASAJEROS CON MOVILIDAD REDUCIDA",
+  "ACB": "PP ASOCIACIÓN CUADROS BANCA  (ANTES: ASOCIAC. CUADROS BANCA BBVA (ACB-BBVA))",
+  "FIB": "FEDERACIÓN INDEPENDIENTE BANCARIA",
+  "TAMPM": "ASOCIACIÓN PROFESIONAL DE TRABAJADORES PENITENCIARIOS TU ABANDONO ME PUEDE MATAR",
+  "COA.SIND.": "COALICION DE SINDICATOS",
+  "N.S.": "NO SINDICADOS"
+ },
+ "by_union": {
+  "CGT": 102,
+  "CSIF": 146,
+  "INTERSINDICAL": 225,
+  "STEI INTERSINDICAL": 89,
+  "CCOO": 2432,
+  "UGT": 3393,
+  "USO": 686,
+  "ATMA": 1,
+  "SATSE": 27,
+  "ANPE": 19,
+  "CGBS": 2,
+  "VALORIAN": 28,
+  "SPS": 4,
+  "SEIF": 1,
+  "SIB": 10,
+  "SIMEBAL": 2,
+  "SATI": 28,
+  "SINDICATO DE PERIODISTAS DE LAS ISLAS BALEARES": 1,
+  "SITD": 1,
+  "SITEIB": 147,
+  "USTE": 5,
+  "ARL": 3,
+  "ALTERNATIVA": 5,
+  "ATAP": 7,
+  "ACTUA.IB": 14,
+  "SIAU": 8,
+  "AII": 1,
+  "ASETMA": 4,
+  "FSIE": 97,
+  "FETICO": 108,
+  "FITC": 2,
+  "SATBE": 1,
+  "SEPLA": 14,
+  "SLCT": 1,
+  "LA COORDINADORA": 10,
+  "SECB-FINE": 5,
+  "SPV": 12,
+  "SPPME": 13,
+  "SI": 2,
+  "SIE": 5,
+  "GESTHA": 4,
+  "ASTSP": 7,
+  "SLT": 9,
+  "STC": 1,
+  "STR": 7,
+  "ALTA": 3,
+  "USAE": 39,
+  "FEDECA": 1,
+  "CSPA": 8,
+  "CESHA": 8,
+  "S.E": 4,
+  "UCESHA": 2,
+  "FS-TES": 10,
+  "SPPLB": 2,
+  "SIAT": 4,
+  "SOMOS SINDICALISTA": 15,
+  "CITPS": 1,
+  "FESEP": 9,
+  "UOB": 19,
+  "SUMA2": 2,
+  "F-SIBS-SICAM-APROB": 2,
+  "SINTTA": 4,
+  "SC SUMADOS": 1,
+  "FOL": 1,
+  "SPDSTE": 3,
+  "SISPMR": 5,
+  "ACB": 5,
+  "FIB": 8,
+  "TAMPM": 3,
+  "COA.SIND.": 35,
+  "N.S.": 100
+ },
+ "by_process": {
+  "2018": {
+   "CGT": 56,
+   "CSIF": 84,
+   "INTERSINDICAL": 93,
+   "CCOO": 1157,
+   "UGT": 1518,
+   "USO": 324,
+   "SATSE": 10,
+   "VALORIAN": 9,
+   "SPS": 4,
+   "SEIF": 1,
+   "SIMEBAL": 2,
+   "SATI": 16,
+   "SINDICATO DE PERIODISTAS DE LAS ISLAS BALEARES": 1,
+   "SITEIB": 82,
+   "ARL": 3,
+   "ATAP": 3,
+   "ASETMA": 4,
+   "FSIE": 7,
+   "FETICO": 30,
+   "SEPLA": 8,
+   "SPV": 12,
+   "SPPME": 3,
+   "SI": 2,
+   "SIE": 5,
+   "ASTSP": 2,
+   "SLT": 9,
+   "STR": 7,
+   "USAE": 29,
+   "CESHA": 5,
+   "FS-TES": 10,
+   "SOMOS SINDICALISTA": 9,
+   "CITPS": 1,
+   "FESEP": 6,
+   "SC SUMADOS": 1,
+   "SPDSTE": 3,
+   "SISPMR": 5,
+   "COA.SIND.": 33,
+   "N.S.": 65
+  },
+  "2022": {
+   "CGT": 46,
+   "CSIF": 62,
+   "INTERSINDICAL": 132,
+   "STEI INTERSINDICAL": 89,
+   "CCOO": 1275,
+   "UGT": 1875,
+   "USO": 362,
+   "ATMA": 1,
+   "SATSE": 17,
+   "ANPE": 19,
+   "CGBS": 2,
+   "VALORIAN": 19,
+   "SIB": 10,
+   "SATI": 12,
+   "SITD": 1,
+   "SITEIB": 65,
+   "USTE": 5,
+   "ALTERNATIVA": 5,
+   "ATAP": 4,
+   "ACTUA.IB": 14,
+   "SIAU": 8,
+   "AII": 1,
+   "FSIE": 90,
+   "FETICO": 78,
+   "FITC": 2,
+   "SATBE": 1,
+   "SEPLA": 6,
+   "SLCT": 1,
+   "LA COORDINADORA": 10,
+   "SECB-FINE": 5,
+   "SPPME": 10,
+   "GESTHA": 4,
+   "ASTSP": 5,
+   "STC": 1,
+   "ALTA": 3,
+   "USAE": 10,
+   "FEDECA": 1,
+   "CSPA": 8,
+   "CESHA": 3,
+   "S.E": 4,
+   "UCESHA": 2,
+   "SPPLB": 2,
+   "SIAT": 4,
+   "SOMOS SINDICALISTA": 6,
+   "FESEP": 3,
+   "UOB": 19,
+   "SUMA2": 2,
+   "F-SIBS-SICAM-APROB": 2,
+   "SINTTA": 4,
+   "FOL": 1,
+   "ACB": 5,
+   "FIB": 8,
+   "TAMPM": 3,
+   "COA.SIND.": 2,
+   "N.S.": 35
+  }
+ },
+ "by_section": {
+  "E": {
+   "CGT": 16,
+   "CSIF": 6,
+   "INTERSINDICAL": 1,
+   "CCOO": 83,
+   "UGT": 53,
+   "USO": 21,
+   "SITEIB": 21,
+   "USTE": 5,
+   "ARL": 3
+  },
+  "R": {
+   "CGT": 4,
+   "CSIF": 5,
+   "INTERSINDICAL": 1,
+   "CCOO": 26,
+   "UGT": 99,
+   "USO": 21,
+   "N.S.": 6
+  },
+  "Q": {
+   "CGT": 7,
+   "CSIF": 16,
+   "INTERSINDICAL": 29,
+   "STEI INTERSINDICAL": 2,
+   "CCOO": 162,
+   "UGT": 159,
+   "USO": 31,
+   "SATSE": 23,
+   "SIMEBAL": 2,
+   "SITEIB": 8,
+   "FSIE": 1,
+   "USAE": 39,
+   "FS-TES": 10,
+   "FOL": 1,
+   "COA.SIND.": 1,
+   "N.S.": 2
+  },
+  "J": {
+   "CGT": 14,
+   "CSIF": 5,
+   "STEI INTERSINDICAL": 2,
+   "CCOO": 45,
+   "UGT": 27,
+   "USO": 4,
+   "SINDICATO DE PERIODISTAS DE LAS ISLAS BALEARES": 1,
+   "SI": 2,
+   "STC": 1,
+   "SUMA2": 2,
+   "SC SUMADOS": 1,
+   "COA.SIND.": 9,
+   "N.S.": 6
+  },
+  "C": {
+   "CGT": 2,
+   "CCOO": 102,
+   "UGT": 86,
+   "USO": 15,
+   "ATMA": 1,
+   "ASETMA": 1,
+   "S.E": 4,
+   "N.S.": 3
+  },
+  "A": {
+   "CGT": 2,
+   "INTERSINDICAL": 3,
+   "CCOO": 6,
+   "UGT": 4,
+   "USO": 10
+  },
+  "H": {
+   "CGT": 18,
+   "CSIF": 8,
+   "INTERSINDICAL": 1,
+   "CCOO": 175,
+   "UGT": 169,
+   "USO": 77,
+   "VALORIAN": 1,
+   "SEIF": 1,
+   "SATI": 28,
+   "SITD": 1,
+   "SITEIB": 2,
+   "ACTUA.IB": 14,
+   "ASETMA": 3,
+   "SEPLA": 14,
+   "SLCT": 1,
+   "LA COORDINADORA": 10,
+   "SLT": 9,
+   "CSPA": 8,
+   "CESHA": 8,
+   "SPPLB": 2,
+   "SOMOS SINDICALISTA": 6,
+   "SISPMR": 5,
+   "COA.SIND.": 8,
+   "N.S.": 9
+  },
+  "I": {
+   "CGT": 10,
+   "CCOO": 975,
+   "UGT": 1734,
+   "USO": 93,
+   "FETICO": 1,
+   "N.S.": 55
+  },
+  "N": {
+   "CGT": 6,
+   "CSIF": 9,
+   "INTERSINDICAL": 4,
+   "CCOO": 165,
+   "UGT": 195,
+   "USO": 67,
+   "VALORIAN": 3,
+   "SITEIB": 112,
+   "SPV": 12,
+   "ASTSP": 7,
+   "SOMOS SINDICALISTA": 3,
+   "SPDSTE": 3,
+   "COA.SIND.": 3,
+   "N.S.": 2
+  },
+  "K": {
+   "CGT": 22,
+   "CSIF": 1,
+   "CCOO": 52,
+   "UGT": 42,
+   "CGBS": 2,
+   "VALORIAN": 2,
+   "SIB": 10,
+   "FITC": 2,
+   "SATBE": 1,
+   "SECB-FINE": 5,
+   "ALTA": 3,
+   "UOB": 8,
+   "F-SIBS-SICAM-APROB": 2,
+   "ACB": 5,
+   "FIB": 8,
+   "N.S.": 4
+  },
+  "O": {
+   "CGT": 1,
+   "CSIF": 89,
+   "INTERSINDICAL": 76,
+   "STEI INTERSINDICAL": 35,
+   "CCOO": 215,
+   "UGT": 220,
+   "USO": 37,
+   "SATSE": 4,
+   "ANPE": 19,
+   "SPS": 4,
+   "ALTERNATIVA": 5,
+   "ATAP": 7,
+   "SIAU": 8,
+   "SPPME": 13,
+   "GESTHA": 4,
+   "FEDECA": 1,
+   "UCESHA": 2,
+   "SIAT": 4,
+   "FESEP": 9,
+   "UOB": 11,
+   "SINTTA": 4,
+   "TAMPM": 3,
+   "N.S.": 2
+  },
+  "P": {
+   "CSIF": 1,
+   "INTERSINDICAL": 109,
+   "STEI INTERSINDICAL": 47,
+   "CCOO": 55,
+   "UGT": 110,
+   "USO": 169,
+   "SITEIB": 4,
+   "FSIE": 96
+  },
+  "F": {
+   "CSIF": 1,
+   "CCOO": 80,
+   "UGT": 54,
+   "USO": 14,
+   "SOMOS SINDICALISTA": 5,
+   "COA.SIND.": 14,
+   "N.S.": 5
+  },
+  "M": {
+   "CSIF": 5,
+   "CCOO": 32,
+   "UGT": 31,
+   "USO": 7,
+   "SOMOS SINDICALISTA": 1,
+   "CITPS": 1,
+   "N.S.": 1
+  },
+  "S": {
+   "INTERSINDICAL": 1,
+   "CCOO": 44,
+   "UGT": 26,
+   "USO": 16
+  },
+  "G": {
+   "STEI INTERSINDICAL": 3,
+   "CCOO": 195,
+   "UGT": 356,
+   "USO": 104,
+   "VALORIAN": 22,
+   "AII": 1,
+   "FETICO": 107,
+   "STR": 7,
+   "N.S.": 5
+  },
+  "D": {
+   "CCOO": 17,
+   "UGT": 27,
+   "SIE": 5
+  },
+  "B": {
+   "CCOO": 3,
+   "UGT": 1
+  }
+ },
+ "no_cnae": 0,
+ "by_agreement": [
+  {
+   "name": "HOSTELERIA",
+   "by_union": {
+    "CGT": 10,
+    "CCOO": 955,
+    "UGT": 1702,
+    "USO": 84,
+    "SITEIB": 3,
+    "N.S.": 52
+   }
+  },
+  {
+   "name": "COMERCIO",
+   "by_union": {
+    "CCOO": 124,
+    "UGT": 252,
+    "USO": 71,
+    "FETICO": 5,
+    "N.S.": 5
+   }
+  },
+  {
+   "name": "EMPRESAS DE ENSEÑANZA PRIVADA SOSTENIDAS TOTAL O PARCIALMENTE CON FONDOS PUBLICOS.",
+   "by_union": {
+    "INTERSINDICAL": 53,
+    "STEI INTERSINDICAL": 42,
+    "CCOO": 4,
+    "UGT": 24,
+    "USO": 139,
+    "FSIE": 90
+   }
+  },
+  {
+   "name": "SENSE CONVENI AL CENTRE DE TREBALL",
+   "by_union": {
+    "CGT": 3,
+    "CSIF": 10,
+    "INTERSINDICAL": 17,
+    "STEI INTERSINDICAL": 3,
+    "CCOO": 59,
+    "UGT": 74,
+    "USO": 24,
+    "SEPLA": 12,
+    "COA.SIND.": 10,
+    "N.S.": 3
+   }
+  },
+  {
+   "name": "AYUNTAMIENTOS",
+   "by_union": {
+    "CSIF": 31,
+    "INTERSINDICAL": 13,
+    "STEI INTERSINDICAL": 16,
+    "CCOO": 52,
+    "UGT": 58,
+    "USO": 3,
+    "ATAP": 4,
+    "SPPME": 13,
+    "FESEP": 9
+   }
+  },
+  {
+   "name": "LIMPIEZA EDIFICIOS Y LOCALES",
+   "by_union": {
+    "INTERSINDICAL": 1,
+    "CCOO": 58,
+    "UGT": 32,
+    "USO": 4,
+    "SITEIB": 88,
+    "SOMOS SINDICALISTA": 3
+   }
+  },
+  {
+   "name": "METALL DE LES ILLES BALEARS",
+   "by_union": {
+    "CGT": 2,
+    "CCOO": 74,
+    "UGT": 56,
+    "USO": 38,
+    "ATMA": 1,
+    "SOMOS SINDICALISTA": 5,
+    "COA.SIND.": 7
+   }
+  },
+  {
+   "name": "CENTROS Y SERVICIOS DE ATENCIÓN A PERSONAS CON DISCAPACIDAD ( ANTES CENTROS ASISTENCIA, DIAGNOSTICO, REHABILITACION Y PROMOCION DE MINUSVALIDOS",
+   "by_union": {
+    "CSIF": 3,
+    "CCOO": 13,
+    "UGT": 70,
+    "USO": 43,
+    "SITEIB": 4,
+    "FSIE": 4
+   }
+  },
+  {
+   "name": "ESTABLECIMIENTOS SANITARIOS HOSPITALIZACION CONSULTA Y ASISTENCIA DE BALEARES",
+   "by_union": {
+    "CCOO": 47,
+    "UGT": 42,
+    "USO": 4,
+    "SATSE": 22,
+    "SIMEBAL": 2,
+    "USAE": 18
+   }
+  },
+  {
+   "name": "GRANDES ALMACENES",
+   "by_union": {
+    "CCOO": 9,
+    "UGT": 21,
+    "VALORIAN": 15,
+    "FETICO": 89
+   }
+  },
+  {
+   "name": "AGENCIAS DE VIAJES",
+   "by_union": {
+    "CCOO": 10,
+    "UGT": 96,
+    "USO": 2,
+    "VALORIAN": 3,
+    "SPV": 12
+   }
+  },
+  {
+   "name": "EMPRESAS DE SEGURIDAD",
+   "by_union": {
+    "CSIF": 8,
+    "CCOO": 39,
+    "UGT": 33,
+    "USO": 27,
+    "SITEIB": 3,
+    "ASTSP": 7,
+    "SPDSTE": 3
+   }
+  },
+  {
+   "name": "COMUNIDAD AUTONOMA ISLAS BALEARES (PERSONAL LABORAL)",
+   "by_union": {
+    "CGT": 6,
+    "CSIF": 16,
+    "INTERSINDICAL": 10,
+    "STEI INTERSINDICAL": 2,
+    "CCOO": 28,
+    "UGT": 22,
+    "USO": 26
+   }
+  },
+  {
+   "name": "CONSTRUCCION DE LA COMUNIDAD AUTONOMA DE BALEARES",
+   "by_union": {
+    "CCOO": 67,
+    "UGT": 30,
+    "N.S.": 5
+   }
+  },
+  {
+   "name": "PERSONAL DOCENTE NO UNIVERSITARIO",
+   "by_union": {
+    "CSIF": 2,
+    "INTERSINDICAL": 29,
+    "CCOO": 6,
+    "UGT": 9,
+    "ANPE": 19,
+    "ALTERNATIVA": 5,
+    "SIAU": 8,
+    "UOB": 11
+   }
+  },
+  {
+   "name": "SERVICIOS DE ASISTENCIA EN TIERRA EN AEROPUERTOS",
+   "by_union": {
+    "CGT": 9,
+    "CCOO": 37,
+    "UGT": 21,
+    "USO": 3,
+    "CESHA": 2,
+    "SOMOS SINDICALISTA": 4,
+    "SISPMR": 5
+   }
+  },
+  {
+   "name": "SERVICIOS DE ATENCION A LAS PERSONAS DEPENDIENTES Y  DESARROLLO DE LA PROMOC. DE LA AUTONOMIA PERSONAL ( RESIDENCIAS PRIVADAS DE PERSONAS MAYORES Y DEL SERV.DE AYUDA A DOMIC.",
+   "by_union": {
+    "CCOO": 30,
+    "UGT": 37,
+    "USAE": 3,
+    "FOL": 1,
+    "N.S.": 1
+   }
+  },
+  {
+   "name": "BANCA PRIVADA",
+   "by_union": {
+    "CGT": 22,
+    "CCOO": 20,
+    "UGT": 6,
+    "CGBS": 2,
+    "FITC": 2,
+    "ALTA": 3,
+    "F-SIBS-SICAM-APROB": 2,
+    "ACB": 5,
+    "FIB": 8
+   }
+  },
+  {
+   "name": "ACCIÓN E INTERVENCIÓN SOCIAL",
+   "by_union": {
+    "CGT": 6,
+    "INTERSINDICAL": 18,
+    "STEI INTERSINDICAL": 1,
+    "CCOO": 17,
+    "UGT": 9,
+    "USO": 8,
+    "N.S.": 1
+   }
+  },
+  {
+   "name": "TINTORERIAS Y LAVANDERIAS DE BALEARES",
+   "by_union": {
+    "CCOO": 34,
+    "UGT": 19,
+    "USO": 4
+   }
+  },
+  {
+   "name": "TRANSPORTES REGULARES DE VIAJEROS DE BALEARES",
+   "by_union": {
+    "CCOO": 11,
+    "UGT": 16,
+    "USO": 1,
+    "SATI": 22,
+    "ACTUA.IB": 4,
+    "N.S.": 2
+   }
+  },
+  {
+   "name": "TRANSPORTES DISCRECIONAL DE VIAJEROS POR CARRETERA",
+   "by_union": {
+    "CGT": 9,
+    "CCOO": 18,
+    "UGT": 14,
+    "USO": 4,
+    "SITD": 1,
+    "ACTUA.IB": 8
+   }
+  },
+  {
+   "name": "SUPERMERCADOS GRUPO EROSKI",
+   "by_union": {
+    "CCOO": 22,
+    "UGT": 23,
+    "USO": 5,
+    "FETICO": 4
+   }
+  },
+  {
+   "name": "CAJAS DE AHORROS",
+   "by_union": {
+    "CCOO": 16,
+    "UGT": 11,
+    "SIB": 10,
+    "SECB-FINE": 5,
+    "UOB": 8
+   }
+  },
+  {
+   "name": "FUNCIONARIOS DE LAS COMUNIDADES AUTONOMAS",
+   "by_union": {
+    "CSIF": 5,
+    "INTERSINDICAL": 6,
+    "CCOO": 6,
+    "UGT": 11,
+    "USO": 13,
+    "SINTTA": 4,
+    "N.S.": 2
+   }
+  }
+ ],
+ "agreements": 273
+}

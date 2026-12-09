@@ -192,6 +192,12 @@ def run(clean=True):
     from . import governs_page
     if governs_page.governs_page(env, cfg):
         print("     qui governa el mon: pagina generada")
+    from . import sindicats_page
+    try:
+        if sindicats_page.sindicats_page(env, cfg):
+            print("     eleccions sindicals: pagina generada")
+    except Exception as exc:                              # noqa: BLE001
+        print(f"     avis: eleccions sindicals no generada ({type(exc).__name__}: {exc})")
     if pagemod.conversation_page(env, cfg, conn):
         print("     termometre de conversa: pagina generada")
     if pagemod.groups_page(env, cfg):

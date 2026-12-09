@@ -1,0 +1,1499 @@
+{
+ "source": "Gobierno de Navarra, datos abiertos: «Elecciones Sindicales» (Administración de la Comunidad Foral de Navarra)",
+ "url": "https://datosabiertos.navarra.es/dataset/elecciones-sindicales",
+ "license": "Creative Commons Attribution 4.0",
+ "retrieved": "2026-12-09",
+ "years": {
+  "2023": {
+   "areas": [
+    "NUCL",
+    "EUSK",
+    "ANADAP",
+    "SNSO",
+    "SNE",
+    "IND",
+    "ISPLN",
+    "HFN",
+    "JUST",
+    "DOC",
+    "BBPC",
+    "PF"
+   ],
+   "reps": {
+    "funcionarios": {
+     "AFAPNA": {
+      "total": 40,
+      "areas": {
+       "NUCL": 7,
+       "ANADAP": 3,
+       "SNSO": 5,
+       "SNE": 2,
+       "IND": 1,
+       "ISPLN": 2,
+       "HFN": 2,
+       "JUST": 4,
+       "DOC": 12,
+       "PF": 2
+      }
+     },
+     "ANPE": {
+      "total": 13,
+      "areas": {
+       "DOC": 13
+      }
+     },
+     "APF": {
+      "total": 8,
+      "areas": {
+       "PF": 8
+      }
+     },
+     "CCOO": {
+      "total": 35,
+      "areas": {
+       "NUCL": 5,
+       "ANADAP": 2,
+       "SNSO": 4,
+       "SNE": 2,
+       "ISPLN": 2,
+       "HFN": 3,
+       "JUST": 5,
+       "DOC": 5,
+       "BBPC": 4,
+       "PF": 3
+      }
+     },
+     "CSIF": {
+      "total": 10,
+      "areas": {
+       "JUST": 1,
+       "PF": 9
+      }
+     },
+     "ELA": {
+      "total": 30,
+      "areas": {
+       "NUCL": 5,
+       "EUSK": 2,
+       "ANADAP": 4,
+       "SNSO": 4,
+       "SNE": 2,
+       "IND": 2,
+       "ISPLN": 2,
+       "HFN": 2,
+       "DOC": 4,
+       "BBPC": 2,
+       "PF": 1
+      }
+     },
+     "LAB": {
+      "total": 72,
+      "areas": {
+       "NUCL": 16,
+       "EUSK": 5,
+       "ANADAP": 5,
+       "SNSO": 13,
+       "SNE": 2,
+       "IND": 3,
+       "ISPLN": 3,
+       "HFN": 2,
+       "JUST": 1,
+       "DOC": 12,
+       "BBPC": 10
+      }
+     },
+     "SATSE": {
+      "total": 14,
+      "areas": {
+       "SNSO": 14
+      }
+     },
+     "SMN-CESM": {
+      "total": 16,
+      "areas": {
+       "SNSO": 13,
+       "ISPLN": 3
+      }
+     },
+     "STAJ": {
+      "total": 6,
+      "areas": {
+       "JUST": 6
+      }
+     },
+     "STEILAS": {
+      "total": 15,
+      "areas": {
+       "DOC": 15
+      }
+     },
+     "TECNOS": {
+      "total": 0,
+      "areas": {}
+     },
+     "UGT": {
+      "total": 17,
+      "areas": {
+       "NUCL": 2,
+       "ANADAP": 1,
+       "SNSO": 6,
+       "SNE": 1,
+       "IND": 1,
+       "ISPLN": 1,
+       "HFN": 4,
+       "BBPC": 1
+      }
+     },
+     "USAE": {
+      "total": 10,
+      "areas": {
+       "ANADAP": 2,
+       "SNSO": 8
+      }
+     },
+     "USO": {
+      "total": 0,
+      "areas": {}
+     }
+    },
+    "laborales": {
+     "AFAPNA": {
+      "total": 3,
+      "areas": {
+       "NUCL": 2,
+       "SNSO": 1
+      }
+     },
+     "ANPE": {
+      "total": 7,
+      "areas": {
+       "NUCL": 7
+      }
+     },
+     "APF": {
+      "total": 0,
+      "areas": {}
+     },
+     "CCOO": {
+      "total": 2,
+      "areas": {
+       "SNE": 1,
+       "HFN": 1
+      }
+     },
+     "CSIF": {
+      "total": 0,
+      "areas": {}
+     },
+     "ELA": {
+      "total": 0,
+      "areas": {}
+     },
+     "LAB": {
+      "total": 5,
+      "areas": {
+       "NUCL": 1,
+       "ANADAP": 1,
+       "SNSO": 3
+      }
+     },
+     "SATSE": {
+      "total": 0,
+      "areas": {}
+     },
+     "SMN-CESM": {
+      "total": 13,
+      "areas": {
+       "SNSO": 13
+      }
+     },
+     "STAJ": {
+      "total": 0,
+      "areas": {}
+     },
+     "STEILAS": {
+      "total": 0,
+      "areas": {}
+     },
+     "TECNOS": {
+      "total": 0,
+      "areas": {}
+     },
+     "UGT": {
+      "total": 1,
+      "areas": {
+       "NUCL": 1
+      }
+     },
+     "USAE": {
+      "total": 0,
+      "areas": {}
+     },
+     "USO": {
+      "total": 2,
+      "areas": {
+       "NUCL": 2
+      }
+     }
+    }
+   },
+   "votes": {
+    "funcionarios": {
+     "AFAPNA": {
+      "total": 2042,
+      "areas": {
+       "NUCL": 346,
+       "ANADAP": 71,
+       "SNSO": 398,
+       "SNE": 25,
+       "IND": 7,
+       "ISPLN": 30,
+       "HFN": 30,
+       "JUST": 83,
+       "DOC": 976,
+       "PF": 76
+      }
+     },
+     "ANPE": {
+      "total": 1048,
+      "areas": {
+       "DOC": 1048
+      }
+     },
+     "APF": {
+      "total": 316,
+      "areas": {
+       "PF": 316
+      }
+     },
+     "CCOO": {
+      "total": 1482,
+      "areas": {
+       "NUCL": 239,
+       "ANADAP": 38,
+       "SNSO": 338,
+       "SNE": 22,
+       "IND": 5,
+       "ISPLN": 35,
+       "HFN": 52,
+       "JUST": 106,
+       "DOC": 446,
+       "BBPC": 74,
+       "PF": 127
+      }
+     },
+     "CSIF": {
+      "total": 656,
+      "areas": {
+       "NUCL": 74,
+       "JUST": 30,
+       "DOC": 196,
+       "PF": 356
+      }
+     },
+     "ELA": {
+      "total": 1245,
+      "areas": {
+       "NUCL": 276,
+       "EUSK": 15,
+       "ANADAP": 90,
+       "SNSO": 319,
+       "SNE": 31,
+       "IND": 13,
+       "ISPLN": 28,
+       "HFN": 27,
+       "JUST": 16,
+       "DOC": 333,
+       "BBPC": 33,
+       "PF": 64
+      }
+     },
+     "LAB": {
+      "total": 3423,
+      "areas": {
+       "NUCL": 866,
+       "EUSK": 36,
+       "ANADAP": 119,
+       "SNSO": 1077,
+       "SNE": 25,
+       "IND": 23,
+       "ISPLN": 46,
+       "HFN": 33,
+       "JUST": 36,
+       "DOC": 963,
+       "BBPC": 199
+      }
+     },
+     "SATSE": {
+      "total": 1149,
+      "areas": {
+       "SNSO": 1149
+      }
+     },
+     "SMN-CESM": {
+      "total": 1105,
+      "areas": {
+       "SNSO": 1056,
+       "ISPLN": 49
+      }
+     },
+     "STAJ": {
+      "total": 128,
+      "areas": {
+       "JUST": 128
+      }
+     },
+     "STEILAS": {
+      "total": 1194,
+      "areas": {
+       "DOC": 1194
+      }
+     },
+     "TECNOS": {
+      "total": 243,
+      "areas": {
+       "SNSO": 243
+      }
+     },
+     "UGT": {
+      "total": 1036,
+      "areas": {
+       "NUCL": 127,
+       "ANADAP": 28,
+       "SNSO": 467,
+       "SNE": 17,
+       "IND": 6,
+       "ISPLN": 21,
+       "HFN": 55,
+       "JUST": 9,
+       "DOC": 225,
+       "BBPC": 33,
+       "PF": 48
+      }
+     },
+     "USAE": {
+      "total": 732,
+      "areas": {
+       "ANADAP": 42,
+       "SNSO": 690
+      }
+     },
+     "USO": {
+      "total": 0,
+      "areas": {}
+     }
+    },
+    "laborales": {
+     "AFAPNA": {
+      "total": 60,
+      "areas": {
+       "NUCL": 32,
+       "ANADAP": 5,
+       "SNSO": 23,
+       "SNE": 3
+      }
+     },
+     "ANPE": {
+      "total": 118,
+      "areas": {
+       "NUCL": 118
+      }
+     },
+     "APF": {
+      "total": 0,
+      "areas": {}
+     },
+     "CCOO": {
+      "total": 10,
+      "areas": {
+       "NUCL": 3,
+       "SNSO": 7,
+       "SNE": 4,
+       "HFN": 4
+      }
+     },
+     "CSIF": {
+      "total": 0,
+      "areas": {}
+     },
+     "ELA": {
+      "total": 8,
+      "areas": {
+       "ANADAP": 6,
+       "SNSO": 2
+      }
+     },
+     "LAB": {
+      "total": 69,
+      "areas": {
+       "NUCL": 19,
+       "ANADAP": 7,
+       "SNSO": 43
+      }
+     },
+     "SATSE": {
+      "total": 0,
+      "areas": {}
+     },
+     "SMN-CESM": {
+      "total": 203,
+      "areas": {
+       "SNSO": 203
+      }
+     },
+     "STAJ": {
+      "total": 0,
+      "areas": {}
+     },
+     "STEILAS": {
+      "total": 0,
+      "areas": {}
+     },
+     "TECNOS": {
+      "total": 0,
+      "areas": {}
+     },
+     "UGT": {
+      "total": 21,
+      "areas": {
+       "NUCL": 13,
+       "SNSO": 8,
+       "HFN": 2
+      }
+     },
+     "USAE": {
+      "total": 0,
+      "areas": {}
+     },
+     "USO": {
+      "total": 40,
+      "areas": {
+       "NUCL": 40
+      }
+     }
+    }
+   },
+   "census": {
+    "funcionarios": {
+     "electors": 31223,
+     "voters": 16055
+    },
+    "laborales": {
+     "electors": 966,
+     "voters": 551
+    }
+   }
+  },
+  "2019": {
+   "areas": [
+    "NUCL",
+    "EUSK",
+    "ANADAP",
+    "SNSO",
+    "SNE",
+    "IND",
+    "ISPLN",
+    "HFN",
+    "JUST",
+    "DOC",
+    "BBPC",
+    "PF"
+   ],
+   "reps": {
+    "funcionarios": {
+     "AFAPNA": {
+      "total": 36,
+      "areas": {
+       "NUCL": 7,
+       "ANADAP": 3,
+       "SNSO": 5,
+       "SNE": 3,
+       "IND": 2,
+       "ISPLN": 3,
+       "JUST": 2,
+       "DOC": 11
+      }
+     },
+     "ANPE": {
+      "total": 10,
+      "areas": {
+       "DOC": 10
+      }
+     },
+     "APS": {
+      "total": 0,
+      "areas": {}
+     },
+     "APF": {
+      "total": 7,
+      "areas": {
+       "PF": 7
+      }
+     },
+     "CCOO": {
+      "total": 38,
+      "areas": {
+       "NUCL": 3,
+       "ANADAP": 1,
+       "SNSO": 4,
+       "SNE": 1,
+       "IND": 1,
+       "ISPLN": 2,
+       "HFN": 5,
+       "JUST": 5,
+       "DOC": 7,
+       "BBPC": 5,
+       "PF": 4
+      }
+     },
+     "CSIF": {
+      "total": 8,
+      "areas": {
+       "JUST": 1,
+       "PF": 7
+      }
+     },
+     "ELA": {
+      "total": 30,
+      "areas": {
+       "NUCL": 5,
+       "EUSK": 2,
+       "ANADAP": 3,
+       "SNSO": 5,
+       "SNE": 2,
+       "ISPLN": 1,
+       "HFN": 1,
+       "JUST": 1,
+       "DOC": 4,
+       "BBPC": 3,
+       "PF": 3
+      }
+     },
+     "LAB": {
+      "total": 67,
+      "areas": {
+       "NUCL": 12,
+       "EUSK": 5,
+       "ANADAP": 7,
+       "SNSO": 13,
+       "SNE": 1,
+       "IND": 2,
+       "ISPLN": 3,
+       "HFN": 2,
+       "JUST": 2,
+       "DOC": 12,
+       "BBPC": 8
+      }
+     },
+     "SATSE": {
+      "total": 12,
+      "areas": {
+       "SNSO": 12
+      }
+     },
+     "SMN-CESM": {
+      "total": 15,
+      "areas": {
+       "SNSO": 12,
+       "ISPLN": 3
+      }
+     },
+     "STAJ": {
+      "total": 4,
+      "areas": {
+       "JUST": 4
+      }
+     },
+     "STEILAS": {
+      "total": 11,
+      "areas": {
+       "DOC": 11
+      }
+     },
+     "UGT": {
+      "total": 27,
+      "areas": {
+       "NUCL": 4,
+       "ANADAP": 2,
+       "SNSO": 6,
+       "SNE": 2,
+       "IND": 2,
+       "ISPLN": 1,
+       "HFN": 5,
+       "JUST": 2,
+       "BBPC": 1,
+       "PF": 2
+      }
+     },
+     "USAE": {
+      "total": 7,
+      "areas": {
+       "ANADAP": 1,
+       "SNSO": 6
+      }
+     },
+     "USO": {
+      "total": 0,
+      "areas": {}
+     }
+    },
+    "laborales": {
+     "AFAPNA": {
+      "total": 1,
+      "areas": {
+       "NUCL": 1
+      }
+     },
+     "ANPE": {
+      "total": 7,
+      "areas": {
+       "NUCL": 7
+      }
+     },
+     "APS": {
+      "total": 0,
+      "areas": {}
+     },
+     "APF": {
+      "total": 0,
+      "areas": {}
+     },
+     "CCOO": {
+      "total": 3,
+      "areas": {
+       "SNSO": 3
+      }
+     },
+     "CSIF": {
+      "total": 0,
+      "areas": {}
+     },
+     "ELA": {
+      "total": 2,
+      "areas": {
+       "SNSO": 2
+      }
+     },
+     "LAB": {
+      "total": 2,
+      "areas": {
+       "NUCL": 1,
+       "ANADAP": 1
+      }
+     },
+     "SATSE": {
+      "total": 0,
+      "areas": {}
+     },
+     "SMN-CESM": {
+      "total": 8,
+      "areas": {
+       "SNSO": 8
+      }
+     },
+     "STAJ": {
+      "total": 0,
+      "areas": {}
+     },
+     "STEILAS": {
+      "total": 0,
+      "areas": {}
+     },
+     "UGT": {
+      "total": 2,
+      "areas": {
+       "NUCL": 1,
+       "HFN": 1
+      }
+     },
+     "USAE": {
+      "total": 0,
+      "areas": {}
+     },
+     "USO": {
+      "total": 3,
+      "areas": {
+       "NUCL": 3
+      }
+     }
+    }
+   },
+   "votes": {
+    "funcionarios": {
+     "AFAPNA": {
+      "total": 1944,
+      "areas": {
+       "NUCL": 383,
+       "ANADAP": 89,
+       "SNSO": 480,
+       "SNE": 32,
+       "IND": 17,
+       "ISPLN": 51,
+       "JUST": 44,
+       "DOC": 813,
+       "PF": 35
+      }
+     },
+     "ANPE": {
+      "total": 785,
+      "areas": {
+       "DOC": 785
+      }
+     },
+     "APS": {
+      "total": 210,
+      "areas": {
+       "DOC": 210
+      }
+     },
+     "APF": {
+      "total": 263,
+      "areas": {
+       "PF": 263
+      }
+     },
+     "CCOO": {
+      "total": 1677,
+      "areas": {
+       "NUCL": 194,
+       "ANADAP": 36,
+       "SNSO": 394,
+       "SNE": 13,
+       "IND": 9,
+       "ISPLN": 39,
+       "HFN": 80,
+       "JUST": 129,
+       "DOC": 545,
+       "BBPC": 97,
+       "PF": 141
+      }
+     },
+     "CSIF": {
+      "total": 518,
+      "areas": {
+       "JUST": 37,
+       "DOC": 211,
+       "PF": 270
+      }
+     },
+     "ELA": {
+      "total": 1380,
+      "areas": {
+       "NUCL": 275,
+       "EUSK": 12,
+       "ANADAP": 78,
+       "SNSO": 422,
+       "SNE": 27,
+       "IND": 5,
+       "ISPLN": 18,
+       "HFN": 20,
+       "JUST": 32,
+       "DOC": 318,
+       "BBPC": 53,
+       "PF": 120
+      }
+     },
+     "LAB": {
+      "total": 3247,
+      "areas": {
+       "NUCL": 644,
+       "EUSK": 31,
+       "ANADAP": 185,
+       "SNSO": 1141,
+       "SNE": 18,
+       "IND": 26,
+       "ISPLN": 57,
+       "HFN": 33,
+       "JUST": 39,
+       "DOC": 921,
+       "BBPC": 152
+      }
+     },
+     "SATSE": {
+      "total": 1102,
+      "areas": {
+       "SNSO": 1102
+      }
+     },
+     "SMN-CESM": {
+      "total": 1145,
+      "areas": {
+       "SNSO": 1100,
+       "ISPLN": 45
+      }
+     },
+     "STAJ": {
+      "total": 100,
+      "areas": {
+       "JUST": 100
+      }
+     },
+     "STEILAS": {
+      "total": 871,
+      "areas": {
+       "DOC": 871
+      }
+     },
+     "UGT": {
+      "total": 1159,
+      "areas": {
+       "NUCL": 210,
+       "ANADAP": 44,
+       "SNSO": 485,
+       "SNE": 28,
+       "IND": 18,
+       "ISPLN": 17,
+       "HFN": 68,
+       "JUST": 41,
+       "DOC": 162,
+       "BBPC": 32,
+       "PF": 54
+      }
+     },
+     "USAE": {
+      "total": 556,
+      "areas": {
+       "ANADAP": 29,
+       "SNSO": 527
+      }
+     },
+     "USO": {
+      "total": 0,
+      "areas": {}
+     }
+    },
+    "laborales": {
+     "AFAPNA": {
+      "total": 24,
+      "areas": {
+       "NUCL": 22,
+       "SNSO": 2
+      }
+     },
+     "ANPE": {
+      "total": 103,
+      "areas": {
+       "NUCL": 103
+      }
+     },
+     "APS": {
+      "total": 0,
+      "areas": {}
+     },
+     "APF": {
+      "total": 0,
+      "areas": {}
+     },
+     "CCOO": {
+      "total": 29,
+      "areas": {
+       "NUCL": 4,
+       "ANADAP": 5,
+       "SNSO": 16,
+       "HFN": 4
+      }
+     },
+     "CSIF": {
+      "total": 0,
+      "areas": {}
+     },
+     "ELA": {
+      "total": 21,
+      "areas": {
+       "ANADAP": 9,
+       "SNSO": 12
+      }
+     },
+     "LAB": {
+      "total": 24,
+      "areas": {
+       "NUCL": 10,
+       "ANADAP": 10,
+       "HFN": 4
+      }
+     },
+     "SATSE": {
+      "total": 0,
+      "areas": {}
+     },
+     "SMN-CESM": {
+      "total": 48,
+      "areas": {
+       "SNSO": 48
+      }
+     },
+     "STAJ": {
+      "total": 0,
+      "areas": {}
+     },
+     "STEILAS": {
+      "total": 0,
+      "areas": {}
+     },
+     "UGT": {
+      "total": 23,
+      "areas": {
+       "NUCL": 14,
+       "HFN": 9
+      }
+     },
+     "USAE": {
+      "total": 0,
+      "areas": {}
+     },
+     "USO": {
+      "total": 52,
+      "areas": {
+       "NUCL": 52
+      }
+     }
+    }
+   },
+   "census": {
+    "funcionarios": {
+     "electors": 27850,
+     "voters": 15134
+    },
+    "laborales": {
+     "electors": 703,
+     "voters": 331
+    }
+   }
+  },
+  "2015": {
+   "areas": [
+    "SNSO",
+    "DOC",
+    "NUCL",
+    "PF",
+    "ANADAP",
+    "ANE",
+    "JUST",
+    "HFN",
+    "SNE",
+    "IND",
+    "INAFI",
+    "ISPLN"
+   ],
+   "reps": {
+    "funcionarios": {
+     "AFAPNA": {
+      "total": 25,
+      "areas": {
+       "SNSO": 4,
+       "DOC": 8,
+       "NUCL": 5,
+       "ANADAP": 3,
+       "SNE": 1,
+       "INAFI": 1,
+       "ISPLN": 3
+      }
+     },
+     "ANPE": {
+      "total": 6,
+      "areas": {
+       "DOC": 6
+      }
+     },
+     "APF": {
+      "total": 8,
+      "areas": {
+       "PF": 8
+      }
+     },
+     "APS": {
+      "total": 3,
+      "areas": {
+       "DOC": 3
+      }
+     },
+     "CCOO": {
+      "total": 38,
+      "areas": {
+       "SNSO": 4,
+       "DOC": 6,
+       "NUCL": 4,
+       "PF": 3,
+       "ANADAP": 1,
+       "ANE": 3,
+       "JUST": 6,
+       "HFN": 5,
+       "SNE": 2,
+       "IND": 1,
+       "INAFI": 1,
+       "ISPLN": 2
+      }
+     },
+     "CSI-CSIF": {
+      "total": 10,
+      "areas": {
+       "DOC": 3,
+       "PF": 5,
+       "JUST": 2
+      }
+     },
+     "ELA": {
+      "total": 40,
+      "areas": {
+       "SNSO": 6,
+       "DOC": 4,
+       "NUCL": 6,
+       "PF": 6,
+       "ANADAP": 3,
+       "ANE": 3,
+       "JUST": 2,
+       "HFN": 4,
+       "SNE": 2,
+       "IND": 1,
+       "INAFI": 2,
+       "ISPLN": 1
+      }
+     },
+     "ESK": {
+      "total": 0,
+      "areas": {}
+     },
+     "LAB": {
+      "total": 66,
+      "areas": {
+       "SNSO": 13,
+       "DOC": 11,
+       "NUCL": 11,
+       "ANADAP": 7,
+       "ANE": 9,
+       "JUST": 2,
+       "HFN": 2,
+       "SNE": 2,
+       "IND": 2,
+       "INAFI": 4,
+       "ISPLN": 3
+      }
+     },
+     "SATSE": {
+      "total": 11,
+      "areas": {
+       "SNSO": 11
+      }
+     },
+     "SMN": {
+      "total": 11,
+      "areas": {
+       "SNSO": 8,
+       "ISPLN": 3
+      }
+     },
+     "SPA": {
+      "total": 9,
+      "areas": {
+       "SNSO": 3,
+       "NUCL": 3,
+       "SNE": 1,
+       "IND": 1,
+       "ISPLN": 1
+      }
+     },
+     "STAJ": {
+      "total": 4,
+      "areas": {
+       "JUST": 4
+      }
+     },
+     "STEE-EILAS": {
+      "total": 10,
+      "areas": {
+       "DOC": 10
+      }
+     },
+     "UGT": {
+      "total": 17,
+      "areas": {
+       "SNSO": 4,
+       "NUCL": 2,
+       "PF": 1,
+       "ANADAP": 1,
+       "ANE": 2,
+       "JUST": 1,
+       "HFN": 2,
+       "SNE": 1,
+       "IND": 2,
+       "INAFI": 1
+      }
+     },
+     "USAE": {
+      "total": 6,
+      "areas": {
+       "SNSO": 4,
+       "ANADAP": 2
+      }
+     },
+     "USO": {
+      "total": 0,
+      "areas": {}
+     }
+    },
+    "laborales": {
+     "AFAPNA": {
+      "total": 1,
+      "areas": {
+       "NUCL": 1
+      }
+     },
+     "ANPE": {
+      "total": 4,
+      "areas": {
+       "NUCL": 4
+      }
+     },
+     "APF": {
+      "total": 0,
+      "areas": {}
+     },
+     "APS": {
+      "total": 0,
+      "areas": {}
+     },
+     "CCOO": {
+      "total": 3,
+      "areas": {
+       "SNSO": 3
+      }
+     },
+     "CSI-CSIF": {
+      "total": 0,
+      "areas": {}
+     },
+     "ELA": {
+      "total": 4,
+      "areas": {
+       "SNSO": 2,
+       "NUCL": 1,
+       "ANADAP": 1
+      }
+     },
+     "ESK": {
+      "total": 2,
+      "areas": {
+       "ANE": 2
+      }
+     },
+     "LAB": {
+      "total": 8,
+      "areas": {
+       "ANADAP": 2,
+       "ANE": 6
+      }
+     },
+     "SATSE": {
+      "total": 0,
+      "areas": {}
+     },
+     "SMN": {
+      "total": 8,
+      "areas": {
+       "SNSO": 8
+      }
+     },
+     "SPA": {
+      "total": 0,
+      "areas": {}
+     },
+     "STAJ": {
+      "total": 0,
+      "areas": {}
+     },
+     "STEE-EILAS": {
+      "total": 0,
+      "areas": {}
+     },
+     "UGT": {
+      "total": 2,
+      "areas": {
+       "ANE": 1,
+       "HFN": 1
+      }
+     },
+     "USAE": {
+      "total": 0,
+      "areas": {}
+     },
+     "USO": {
+      "total": 3,
+      "areas": {
+       "NUCL": 3
+      }
+     }
+    }
+   },
+   "votes": {
+    "funcionarios": {
+     "AFAPNA": {
+      "total": 1247,
+      "areas": {
+       "SNSO": 258,
+       "DOC": 590,
+       "NUCL": 258,
+       "PF": 26,
+       "ANADAP": 51,
+       "SNE": 12,
+       "INAFI": 18,
+       "ISPLN": 34
+      }
+     },
+     "ANPE": {
+      "total": 455,
+      "areas": {
+       "DOC": 455
+      }
+     },
+     "APF": {
+      "total": 280,
+      "areas": {
+       "PF": 280
+      }
+     },
+     "APS": {
+      "total": 273,
+      "areas": {
+       "DOC": 273
+      }
+     },
+     "CCOO": {
+      "total": 1492,
+      "areas": {
+       "SNSO": 301,
+       "DOC": 505,
+       "NUCL": 207,
+       "PF": 131,
+       "ANADAP": 21,
+       "ANE": 56,
+       "JUST": 126,
+       "HFN": 63,
+       "SNE": 24,
+       "IND": 8,
+       "INAFI": 18,
+       "ISPLN": 32
+      }
+     },
+     "CSI-CSIF": {
+      "total": 451,
+      "areas": {
+       "DOC": 231,
+       "PF": 181,
+       "JUST": 39
+      }
+     },
+     "ELA": {
+      "total": 1566,
+      "areas": {
+       "SNSO": 477,
+       "DOC": 304,
+       "NUCL": 285,
+       "PF": 213,
+       "ANADAP": 60,
+       "ANE": 62,
+       "JUST": 55,
+       "HFN": 46,
+       "SNE": 25,
+       "IND": 9,
+       "INAFI": 18,
+       "ISPLN": 12
+      }
+     },
+     "ESK": {
+      "total": 0,
+      "areas": {}
+     },
+     "LAB": {
+      "total": 2882,
+      "areas": {
+       "SNSO": 978,
+       "DOC": 863,
+       "NUCL": 543,
+       "ANADAP": 121,
+       "ANE": 186,
+       "JUST": 35,
+       "HFN": 25,
+       "SNE": 25,
+       "IND": 19,
+       "INAFI": 45,
+       "ISPLN": 42
+      }
+     },
+     "SATSE": {
+      "total": 813,
+      "areas": {
+       "SNSO": 813
+      }
+     },
+     "SMN": {
+      "total": 631,
+      "areas": {
+       "SNSO": 596,
+       "ISPLN": 35
+      }
+     },
+     "SPA": {
+      "total": 445,
+      "areas": {
+       "SNSO": 218,
+       "NUCL": 180,
+       "SNE": 15,
+       "IND": 14,
+       "ISPLN": 18
+      }
+     },
+     "STAJ": {
+      "total": 79,
+      "areas": {
+       "JUST": 79
+      }
+     },
+     "STEE-EILAS": {
+      "total": 788,
+      "areas": {
+       "DOC": 788
+      }
+     },
+     "UGT": {
+      "total": 708,
+      "areas": {
+       "SNSO": 281,
+       "DOC": 117,
+       "NUCL": 110,
+       "PF": 45,
+       "ANADAP": 24,
+       "ANE": 34,
+       "JUST": 35,
+       "HFN": 22,
+       "SNE": 12,
+       "IND": 20,
+       "INAFI": 8
+      }
+     },
+     "USAE": {
+      "total": 342,
+      "areas": {
+       "SNSO": 311,
+       "ANADAP": 31
+      }
+     },
+     "USO": {
+      "total": 0,
+      "areas": {}
+     }
+    },
+    "laborales": {
+     "AFAPNA": {
+      "total": 34,
+      "areas": {
+       "SNSO": 2,
+       "NUCL": 27,
+       "HFN": 5
+      }
+     },
+     "ANPE": {
+      "total": 75,
+      "areas": {
+       "NUCL": 75
+      }
+     },
+     "APF": {
+      "total": 0,
+      "areas": {}
+     },
+     "APS": {
+      "total": 0,
+      "areas": {}
+     },
+     "CCOO": {
+      "total": 25,
+      "areas": {
+       "SNSO": 16,
+       "NUCL": 4,
+       "ANADAP": 2,
+       "HFN": 3
+      }
+     },
+     "CSI-CSIF": {
+      "total": 9,
+      "areas": {
+       "NUCL": 9
+      }
+     },
+     "ELA": {
+      "total": 34,
+      "areas": {
+       "SNSO": 12,
+       "NUCL": 10,
+       "ANADAP": 11,
+       "HFN": 1
+      }
+     },
+     "ESK": {
+      "total": 17,
+      "areas": {
+       "ANE": 17
+      }
+     },
+     "LAB": {
+      "total": 73,
+      "areas": {
+       "ANADAP": 9,
+       "ANE": 61,
+       "HFN": 3
+      }
+     },
+     "SATSE": {
+      "total": 0,
+      "areas": {}
+     },
+     "SMN": {
+      "total": 48,
+      "areas": {
+       "SNSO": 48
+      }
+     },
+     "SPA": {
+      "total": 0,
+      "areas": {}
+     },
+     "STAJ": {
+      "total": 0,
+      "areas": {}
+     },
+     "STEE-EILAS": {
+      "total": 0,
+      "areas": {}
+     },
+     "UGT": {
+      "total": 18,
+      "areas": {
+       "ANE": 12,
+       "HFN": 6
+      }
+     },
+     "USAE": {
+      "total": 0,
+      "areas": {}
+     },
+     "USO": {
+      "total": 63,
+      "areas": {
+       "NUCL": 63
+      }
+     }
+    }
+   },
+   "census": {
+    "funcionarios": {
+     "electors": 25041,
+     "voters": 12584
+    },
+    "laborales": {
+     "electors": 795,
+     "voters": 399
+    }
+   }
+  }
+ }
+}
