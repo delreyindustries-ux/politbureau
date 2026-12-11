@@ -1,0 +1,913 @@
+{
+ "round": {
+  "window": [
+   "2027-04-15",
+   "2027-06-15"
+  ],
+  "communes": 2154,
+  "ordinary": 1783,
+  "special": 371,
+  "above15k": 244,
+  "dissolve_by": "2027-02-24",
+  "checked": "2026-12-10"
+ },
+ "capitals": [
+  {
+   "it": "L'Aquila",
+   "ca": "L'Aquila",
+   "es": "L'Aquila",
+   "region": {
+    "it": "Abruzzo",
+    "ca": "Abruços",
+    "es": "Abruzos"
+   },
+   "special": false,
+   "regcap": true,
+   "sub": null,
+   "y": 2022,
+   "pop": 69349,
+   "mayor": "Pierluigi Biondi",
+   "party": "FdI",
+   "before": "Pierluigi Biondi",
+   "before_party": "FdI",
+   "r1": 54.39,
+   "r2": null
+  },
+  {
+   "it": "Catanzaro",
+   "ca": "Catanzaro",
+   "es": "Catanzaro",
+   "region": {
+    "it": "Calabria",
+    "ca": "Calàbria",
+    "es": "Calabria"
+   },
+   "special": false,
+   "regcap": true,
+   "sub": null,
+   "y": 2022,
+   "pop": 86183,
+   "mayor": "Nicola Fiorita",
+   "party": "Ind.",
+   "before": "Sergio Abramo",
+   "before_party": "CI",
+   "r1": 31.71,
+   "r2": 58.24
+  },
+  {
+   "it": "Cosenza",
+   "ca": "Cosenza",
+   "es": "Cosenza",
+   "region": {
+    "it": "Calabria",
+    "ca": "Calàbria",
+    "es": "Calabria"
+   },
+   "special": false,
+   "regcap": false,
+   "sub": null,
+   "y": 2021,
+   "pop": 65209,
+   "mayor": "Franz Caruso",
+   "party": "PSI",
+   "before": "Mario Occhiuto",
+   "before_party": "FI",
+   "r1": 23.78,
+   "r2": 57.59
+  },
+  {
+   "it": "Benevento",
+   "ca": "Benevento",
+   "es": "Benevento",
+   "region": {
+    "it": "Campania",
+    "ca": "Campània",
+    "es": "Campania"
+   },
+   "special": false,
+   "regcap": false,
+   "sub": null,
+   "y": 2021,
+   "pop": 57456,
+   "mayor": "Clemente Mastella",
+   "party": "NC",
+   "before": "Clemente Mastella",
+   "before_party": "NC",
+   "r1": 49.37,
+   "r2": 52.68
+  },
+  {
+   "it": "Caserta",
+   "ca": "Caserta",
+   "es": "Caserta",
+   "region": {
+    "it": "Campania",
+    "ca": "Campània",
+    "es": "Campania"
+   },
+   "special": false,
+   "regcap": false,
+   "sub": null,
+   "y": 2021,
+   "pop": 73614,
+   "mayor": "Carlo Marino",
+   "party": "PD",
+   "before": "Carlo Marino",
+   "before_party": "PD",
+   "r1": 35.34,
+   "r2": 53.65
+  },
+  {
+   "it": "Napoli",
+   "ca": "Nàpols",
+   "es": "Nápoles",
+   "region": {
+    "it": "Campania",
+    "ca": "Campània",
+    "es": "Campania"
+   },
+   "special": false,
+   "regcap": true,
+   "sub": "sub-it-nap",
+   "y": 2021,
+   "pop": 940940,
+   "mayor": "Gaetano Manfredi",
+   "party": "Ind.",
+   "before": "Luigi de Magistris",
+   "before_party": "DemA",
+   "r1": 62.88,
+   "r2": null
+  },
+  {
+   "it": "Bologna",
+   "ca": "Bolonya",
+   "es": "Bolonia",
+   "region": {
+    "it": "Emilia-Romagna",
+    "ca": "Emília-Romanya",
+    "es": "Emilia-Romaña"
+   },
+   "special": false,
+   "regcap": true,
+   "sub": "sub-it-bol",
+   "y": 2021,
+   "pop": 394463,
+   "mayor": "Matteo Lepore",
+   "party": "PD",
+   "before": "Virginio Merola",
+   "before_party": "PD",
+   "r1": 61.9,
+   "r2": null
+  },
+  {
+   "it": "Parma",
+   "ca": "Parma",
+   "es": "Parma",
+   "region": {
+    "it": "Emilia-Romagna",
+    "ca": "Emília-Romanya",
+    "es": "Emilia-Romaña"
+   },
+   "special": false,
+   "regcap": false,
+   "sub": null,
+   "y": 2022,
+   "pop": 195998,
+   "mayor": "Michele Guerra",
+   "party": "Ind.",
+   "before": "Federico Pizzarotti",
+   "before_party": "IiC",
+   "r1": 44.18,
+   "r2": 66.19
+  },
+  {
+   "it": "Piacenza",
+   "ca": "Piacenza",
+   "es": "Piacenza",
+   "region": {
+    "it": "Emilia-Romagna",
+    "ca": "Emília-Romanya",
+    "es": "Emilia-Romaña"
+   },
+   "special": false,
+   "regcap": false,
+   "sub": null,
+   "y": 2022,
+   "pop": 102731,
+   "mayor": "Katia Tarasconi",
+   "party": "PD",
+   "before": "Patrizia Barbieri",
+   "before_party": "Ind.",
+   "r1": 39.93,
+   "r2": 53.46
+  },
+  {
+   "it": "Rimini",
+   "ca": "Rimini",
+   "es": "Rimini",
+   "region": {
+    "it": "Emilia-Romagna",
+    "ca": "Emília-Romanya",
+    "es": "Emilia-Romaña"
+   },
+   "special": false,
+   "regcap": false,
+   "sub": null,
+   "y": 2021,
+   "pop": 148688,
+   "mayor": "Jamil Sadegholvaad",
+   "party": "PD",
+   "before": "Andrea Gnassi",
+   "before_party": "PD",
+   "r1": 51.32,
+   "r2": null
+  },
+  {
+   "it": "Gorizia",
+   "ca": "Gorízia",
+   "es": "Gorizia",
+   "region": {
+    "it": "Friuli-Venezia Giulia",
+    "ca": "Friül-Venècia Júlia",
+    "es": "Friuli-Venecia Julia"
+   },
+   "special": true,
+   "regcap": false,
+   "sub": null,
+   "y": 2022,
+   "pop": 34087,
+   "mayor": "Rodolfo Ziberna",
+   "party": "FI",
+   "before": "Rodolfo Ziberna",
+   "before_party": "FI",
+   "r1": 42.56,
+   "r2": 52.23
+  },
+  {
+   "it": "Trieste",
+   "ca": "Trieste",
+   "es": "Trieste",
+   "region": {
+    "it": "Friuli-Venezia Giulia",
+    "ca": "Friül-Venècia Júlia",
+    "es": "Friuli-Venecia Julia"
+   },
+   "special": true,
+   "regcap": true,
+   "sub": null,
+   "y": 2021,
+   "pop": 199773,
+   "mayor": "Roberto Dipiazza",
+   "party": "FI",
+   "before": "Roberto Dipiazza",
+   "before_party": "FI",
+   "r1": 46.89,
+   "r2": 51.29
+  },
+  {
+   "it": "Frosinone",
+   "ca": "Frosinone",
+   "es": "Frosinone",
+   "region": {
+    "it": "Lazio",
+    "ca": "Laci",
+    "es": "Lacio"
+   },
+   "special": false,
+   "regcap": false,
+   "sub": null,
+   "y": 2022,
+   "pop": 44491,
+   "mayor": "Riccardo Mastrangeli",
+   "party": "FI",
+   "before": "Nicola Ottaviani",
+   "before_party": "Lega",
+   "r1": 49.26,
+   "r2": 55.32
+  },
+  {
+   "it": "Rieti",
+   "ca": "Rieti",
+   "es": "Rieti",
+   "region": {
+    "it": "Lazio",
+    "ca": "Laci",
+    "es": "Lacio"
+   },
+   "special": false,
+   "regcap": false,
+   "sub": null,
+   "y": 2022,
+   "pop": 45907,
+   "mayor": "Daniele Sinibaldi",
+   "party": "FdI",
+   "before": "Antonio Cicchetti",
+   "before_party": "FI",
+   "r1": 52.17,
+   "r2": null
+  },
+  {
+   "it": "Roma",
+   "ca": "Roma",
+   "es": "Roma",
+   "region": {
+    "it": "Lazio",
+    "ca": "Laci",
+    "es": "Lacio"
+   },
+   "special": false,
+   "regcap": true,
+   "sub": "sub-it-rom",
+   "y": 2021,
+   "pop": 2783809,
+   "mayor": "Roberto Gualtieri",
+   "party": "PD",
+   "before": "Virginia Raggi",
+   "before_party": "M5S",
+   "r1": 27.03,
+   "r2": 60.15
+  },
+  {
+   "it": "Viterbo",
+   "ca": "Viterbo",
+   "es": "Viterbo",
+   "region": {
+    "it": "Lazio",
+    "ca": "Laci",
+    "es": "Lacio"
+   },
+   "special": false,
+   "regcap": false,
+   "sub": null,
+   "y": 2022,
+   "pop": 66113,
+   "mayor": "Chiara Frontini",
+   "party": "Ind.",
+   "before": "Antonella Scolamiero",
+   "before_party": null,
+   "r1": 32.82,
+   "r2": 64.92
+  },
+  {
+   "it": "La Spezia",
+   "ca": "La Spezia",
+   "es": "La Spezia",
+   "region": {
+    "it": "Liguria",
+    "ca": "Ligúria",
+    "es": "Liguria"
+   },
+   "special": false,
+   "regcap": false,
+   "sub": null,
+   "y": 2022,
+   "pop": 92441,
+   "mayor": "Pierluigi Peracchini",
+   "party": "C!",
+   "before": "Pierluigi Peracchini",
+   "before_party": "C!",
+   "r1": 53.58,
+   "r2": null
+  },
+  {
+   "it": "Savona",
+   "ca": "Savona",
+   "es": "Savona",
+   "region": {
+    "it": "Liguria",
+    "ca": "Ligúria",
+    "es": "Liguria"
+   },
+   "special": false,
+   "regcap": false,
+   "sub": null,
+   "y": 2021,
+   "pop": 58566,
+   "mayor": "Marco Russo",
+   "party": "Ind.",
+   "before": "Ilaria Caprioglio",
+   "before_party": "Ind.",
+   "r1": 47.79,
+   "r2": 62.25
+  },
+  {
+   "it": "Como",
+   "ca": "Como",
+   "es": "Como",
+   "region": {
+    "it": "Lombardia",
+    "ca": "Llombardia",
+    "es": "Lombardía"
+   },
+   "special": false,
+   "regcap": false,
+   "sub": null,
+   "y": 2022,
+   "pop": 84250,
+   "mayor": "Alessandro Rapinese",
+   "party": "Ind.",
+   "before": "Mario Landriscina",
+   "before_party": "Ind.",
+   "r1": 27.32,
+   "r2": 55.36
+  },
+  {
+   "it": "Lodi",
+   "ca": "Lodi",
+   "es": "Lodi",
+   "region": {
+    "it": "Lombardia",
+    "ca": "Llombardia",
+    "es": "Lombardía"
+   },
+   "special": false,
+   "regcap": false,
+   "sub": null,
+   "y": 2022,
+   "pop": 44815,
+   "mayor": "Andrea Furegato",
+   "party": "PD",
+   "before": "Sara Casanova",
+   "before_party": "Lega",
+   "r1": 59.03,
+   "r2": null
+  },
+  {
+   "it": "Milano",
+   "ca": "Milà",
+   "es": "Milán",
+   "region": {
+    "it": "Lombardia",
+    "ca": "Llombardia",
+    "es": "Lombardía"
+   },
+   "special": false,
+   "regcap": true,
+   "sub": "sub-it-mil",
+   "y": 2021,
+   "pop": 1397715,
+   "mayor": "Giuseppe Sala",
+   "party": "Ind.",
+   "before": "Giuseppe Sala",
+   "before_party": "Ind.",
+   "r1": 57.73,
+   "r2": null
+  },
+  {
+   "it": "Monza",
+   "ca": "Monza",
+   "es": "Monza",
+   "region": {
+    "it": "Lombardia",
+    "ca": "Llombardia",
+    "es": "Lombardía"
+   },
+   "special": false,
+   "regcap": false,
+   "sub": null,
+   "y": 2022,
+   "pop": 122522,
+   "mayor": "Paolo Pilotto",
+   "party": "PD",
+   "before": "Dario Allevi",
+   "before_party": "FI",
+   "r1": 40.08,
+   "r2": 51.21
+  },
+  {
+   "it": "Varese",
+   "ca": "Varese",
+   "es": "Varese",
+   "region": {
+    "it": "Lombardia",
+    "ca": "Llombardia",
+    "es": "Lombardía"
+   },
+   "special": false,
+   "regcap": false,
+   "sub": null,
+   "y": 2021,
+   "pop": 79712,
+   "mayor": "Davide Galimberti",
+   "party": "PD",
+   "before": "Davide Galimberti",
+   "before_party": "PD",
+   "r1": 48.0,
+   "r2": 53.2
+  },
+  {
+   "it": "Isernia",
+   "ca": "Isernia",
+   "es": "Isernia",
+   "region": {
+    "it": "Molise",
+    "ca": "Molise",
+    "es": "Molise"
+   },
+   "special": false,
+   "regcap": false,
+   "sub": null,
+   "y": 2021,
+   "pop": 20945,
+   "mayor": "Piero Castrataro",
+   "party": "Ind.",
+   "before": "Giacomo D'Apollonio",
+   "before_party": "FdI",
+   "r1": 41.66,
+   "r2": 58.72
+  },
+  {
+   "it": "Alessandria",
+   "ca": "Alessandria",
+   "es": "Alejandría",
+   "region": {
+    "it": "Piemonte",
+    "ca": "Piemont",
+    "es": "Piamonte"
+   },
+   "special": false,
+   "regcap": false,
+   "sub": null,
+   "y": 2022,
+   "pop": 91089,
+   "mayor": "Giorgio Abonante",
+   "party": "PD",
+   "before": "Gianfranco Cuttica di Revigliasco",
+   "before_party": "Lega",
+   "r1": 42.04,
+   "r2": 54.41
+  },
+  {
+   "it": "Asti",
+   "ca": "Asti",
+   "es": "Asti",
+   "region": {
+    "it": "Piemonte",
+    "ca": "Piemont",
+    "es": "Piamonte"
+   },
+   "special": false,
+   "regcap": false,
+   "sub": null,
+   "y": 2022,
+   "pop": 74065,
+   "mayor": "Maurizio Rasero",
+   "party": "FI",
+   "before": "Maurizio Rasero",
+   "before_party": "FI",
+   "r1": 55.65,
+   "r2": null
+  },
+  {
+   "it": "Cuneo",
+   "ca": "Cuneo",
+   "es": "Cuneo",
+   "region": {
+    "it": "Piemonte",
+    "ca": "Piemont",
+    "es": "Piamonte"
+   },
+   "special": false,
+   "regcap": false,
+   "sub": null,
+   "y": 2022,
+   "pop": 55822,
+   "mayor": "Patrizia Manassero",
+   "party": "PD",
+   "before": "Federico Borgna",
+   "before_party": "Ind.",
+   "r1": 46.95,
+   "r2": 63.31
+  },
+  {
+   "it": "Novara",
+   "ca": "Novara",
+   "es": "Novara",
+   "region": {
+    "it": "Piemonte",
+    "ca": "Piemont",
+    "es": "Piamonte"
+   },
+   "special": false,
+   "regcap": false,
+   "sub": null,
+   "y": 2021,
+   "pop": 101916,
+   "mayor": "Alessandro Canelli",
+   "party": "Lega",
+   "before": "Alessandro Canelli",
+   "before_party": "Lega",
+   "r1": 69.59,
+   "r2": null
+  },
+  {
+   "it": "Torino",
+   "ca": "Torí",
+   "es": "Turín",
+   "region": {
+    "it": "Piemonte",
+    "ca": "Piemont",
+    "es": "Piamonte"
+   },
+   "special": false,
+   "regcap": true,
+   "sub": "sub-it-tor",
+   "y": 2021,
+   "pop": 848196,
+   "mayor": "Stefano Lo Russo",
+   "party": "PD",
+   "before": "Chiara Appendino",
+   "before_party": "M5S",
+   "r1": 43.86,
+   "r2": 59.23
+  },
+  {
+   "it": "Barletta",
+   "ca": "Barletta",
+   "es": "Barletta",
+   "region": {
+    "it": "Puglia",
+    "ca": "Pulla",
+    "es": "Apulia"
+   },
+   "special": false,
+   "regcap": false,
+   "sub": null,
+   "y": 2022,
+   "pop": 92787,
+   "mayor": "Cosimo Cannito",
+   "party": "Ind.",
+   "before": "Francesco Alecci",
+   "before_party": null,
+   "r1": 42.27,
+   "r2": 65.03
+  },
+  {
+   "it": "Carbonia",
+   "ca": "Carbonia",
+   "es": "Carbonia",
+   "region": {
+    "it": "Sardegna",
+    "ca": "Sardenya",
+    "es": "Cerdeña"
+   },
+   "special": true,
+   "regcap": false,
+   "sub": null,
+   "y": 2021,
+   "pop": 29301,
+   "mayor": "Pietro Morittu",
+   "party": "PD",
+   "before": "Paola Massidda",
+   "before_party": "M5S",
+   "r1": 65.75,
+   "r2": null
+  },
+  {
+   "it": "Lanusei",
+   "ca": "Lanusei",
+   "es": "Lanusei",
+   "region": {
+    "it": "Sardegna",
+    "ca": "Sardenya",
+    "es": "Cerdeña"
+   },
+   "special": true,
+   "regcap": false,
+   "sub": null,
+   "y": null,
+   "pop": null,
+   "mayor": null,
+   "party": null,
+   "before": null,
+   "before_party": null,
+   "r1": null,
+   "r2": null
+  },
+  {
+   "it": "Olbia",
+   "ca": "Olbia",
+   "es": "Olbia",
+   "region": {
+    "it": "Sardegna",
+    "ca": "Sardenya",
+    "es": "Cerdeña"
+   },
+   "special": true,
+   "regcap": false,
+   "sub": null,
+   "y": null,
+   "pop": null,
+   "mayor": null,
+   "party": null,
+   "before": null,
+   "before_party": null,
+   "r1": null,
+   "r2": null
+  },
+  {
+   "it": "Oristano",
+   "ca": "Oristano",
+   "es": "Oristano",
+   "region": {
+    "it": "Sardegna",
+    "ca": "Sardenya",
+    "es": "Cerdeña"
+   },
+   "special": true,
+   "regcap": false,
+   "sub": null,
+   "y": 2022,
+   "pop": 30723,
+   "mayor": "Massimiliano Sanna",
+   "party": "RS",
+   "before": "Andrea Lutzu",
+   "before_party": "FdI",
+   "r1": 54.22,
+   "r2": null
+  },
+  {
+   "it": "Villacidro",
+   "ca": "Villacidro",
+   "es": "Villacidro",
+   "region": {
+    "it": "Sardegna",
+    "ca": "Sardenya",
+    "es": "Cerdeña"
+   },
+   "special": true,
+   "regcap": false,
+   "sub": null,
+   "y": null,
+   "pop": null,
+   "mayor": null,
+   "party": null,
+   "before": null,
+   "before_party": null,
+   "r1": null,
+   "r2": null
+  },
+  {
+   "it": "Palermo",
+   "ca": "Palerm",
+   "es": "Palermo",
+   "region": {
+    "it": "Sicilia",
+    "ca": "Sicília",
+    "es": "Sicilia"
+   },
+   "special": true,
+   "regcap": true,
+   "sub": "sub-it-pal",
+   "y": 2022,
+   "pop": 637885,
+   "mayor": "Roberto Lagalla",
+   "party": "UDC",
+   "before": "Leoluca Orlando",
+   "before_party": "PD",
+   "r1": 47.63,
+   "r2": null
+  },
+  {
+   "it": "Carrara",
+   "ca": "Carrara",
+   "es": "Carrara",
+   "region": {
+    "it": "Toscana",
+    "ca": "Toscana",
+    "es": "Toscana"
+   },
+   "special": false,
+   "regcap": false,
+   "sub": null,
+   "y": null,
+   "pop": null,
+   "mayor": null,
+   "party": null,
+   "before": null,
+   "before_party": null,
+   "r1": null,
+   "r2": null
+  },
+  {
+   "it": "Grosseto",
+   "ca": "Grosseto",
+   "es": "Grosseto",
+   "region": {
+    "it": "Toscana",
+    "ca": "Toscana",
+    "es": "Toscana"
+   },
+   "special": false,
+   "regcap": false,
+   "sub": null,
+   "y": 2021,
+   "pop": 81488,
+   "mayor": "Antonfrancesco Vivarelli Colonna",
+   "party": "Ind.",
+   "before": "Antonfrancesco Vivarelli Colonna",
+   "before_party": "Ind.",
+   "r1": 56.2,
+   "r2": null
+  },
+  {
+   "it": "Lucca",
+   "ca": "Lucca",
+   "es": "Lucca",
+   "region": {
+    "it": "Toscana",
+    "ca": "Toscana",
+    "es": "Toscana"
+   },
+   "special": false,
+   "regcap": false,
+   "sub": null,
+   "y": 2022,
+   "pop": 89378,
+   "mayor": "Mario Pardini",
+   "party": "Ind.",
+   "before": "Alessandro Tambellini",
+   "before_party": "PD",
+   "r1": 34.45,
+   "r2": 51.03
+  },
+  {
+   "it": "Belluno",
+   "ca": "Belluno",
+   "es": "Belluno",
+   "region": {
+    "it": "Veneto",
+    "ca": "Vèneto",
+    "es": "Véneto"
+   },
+   "special": false,
+   "regcap": false,
+   "sub": null,
+   "y": 2022,
+   "pop": 35522,
+   "mayor": "Oscar De Pellegrin",
+   "party": "Ind.",
+   "before": "Jacopo Massaro",
+   "before_party": "Ind.",
+   "r1": 50.73,
+   "r2": null
+  },
+  {
+   "it": "Padova",
+   "ca": "Pàdua",
+   "es": "Padua",
+   "region": {
+    "it": "Veneto",
+    "ca": "Vèneto",
+    "es": "Véneto"
+   },
+   "special": false,
+   "regcap": false,
+   "sub": null,
+   "y": 2022,
+   "pop": 209730,
+   "mayor": "Sergio Giordani",
+   "party": "Ind.",
+   "before": "Sergio Giordani",
+   "before_party": "Ind.",
+   "r1": 58.44,
+   "r2": null
+  },
+  {
+   "it": "Verona",
+   "ca": "Verona",
+   "es": "Verona",
+   "region": {
+    "it": "Veneto",
+    "ca": "Vèneto",
+    "es": "Véneto"
+   },
+   "special": false,
+   "regcap": false,
+   "sub": null,
+   "y": 2022,
+   "pop": 258031,
+   "mayor": "Damiano Tommasi",
+   "party": "Ind.",
+   "before": "Federico Sboarina",
+   "before_party": "FdI",
+   "r1": 39.8,
+   "r2": 53.4
+  }
+ ],
+ "sources": [
+  {
+   "year": 2021,
+   "title": "2021 Italian local elections",
+   "url": "https://en.wikipedia.org/wiki/2021_Italian_local_elections",
+   "revid": 1367427748
+  },
+  {
+   "year": 2022,
+   "title": "2022 Italian local elections",
+   "url": "https://en.wikipedia.org/wiki/2022_Italian_local_elections",
+   "revid": 1273222491
+  }
+ ],
+ "computed": "2026-12-10"
+}

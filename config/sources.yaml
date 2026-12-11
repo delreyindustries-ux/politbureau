@@ -945,6 +945,28 @@ elections:
      display: candidates, label: "Gagaúsia", page: "2026 Gagauz general election",
      pub: {es: gagauzia, ca: gagausia, name_es: "Gagauzia", name_ca: "Gagaúsia",
            kind_es: "elecciones a gobernador de Gagauzia", kind_ca: "eleccions a governador de Gagaúsia"}}
+  # Italia: alcaldies de la primavera del 2027 (10/12/2026), candidat a candidat.
+  # Encara no hi ha cap pagina a la Viquipedia: la ingesta les salta fins que
+  # n'hi hagi, i la fitxa surt sola amb la primera enquesta. La tanda sencera:
+  # config/comunali_it.yaml i la pagina "Municipals italianes 2027".
+  - {id: sub-it-rom, group: sub, parent: it-general, country: IT, scope: national, kind: mayoral, display: candidates,
+     label: "Roma", page: "2027 Rome municipal election",
+     pub: {es: roma, ca: roma, name_es: "Roma", name_ca: "Roma"}}
+  - {id: sub-it-mil, group: sub, parent: it-general, country: IT, scope: national, kind: mayoral, display: candidates,
+     label: "Milà", page: "2027 Milan municipal election",
+     pub: {es: milan, ca: mila, name_es: "Milán", name_ca: "Milà"}}
+  - {id: sub-it-nap, group: sub, parent: it-general, country: IT, scope: national, kind: mayoral, display: candidates,
+     label: "Nàpols", page: "2027 Naples municipal election",
+     pub: {es: napoles, ca: napols, name_es: "Nápoles", name_ca: "Nàpols"}}
+  - {id: sub-it-tor, group: sub, parent: it-general, country: IT, scope: national, kind: mayoral, display: candidates,
+     label: "Torí", page: "2027 Turin municipal election",
+     pub: {es: turin, ca: tori, name_es: "Turín", name_ca: "Torí"}}
+  - {id: sub-it-bol, group: sub, parent: it-general, country: IT, scope: national, kind: mayoral, display: candidates,
+     label: "Bolonya", page: "2027 Bologna municipal election",
+     pub: {es: bolonia, ca: bolonya, name_es: "Bolonia", name_ca: "Bolonya"}}
+  - {id: sub-it-pal, group: sub, parent: it-general, country: IT, scope: national, kind: mayoral, display: candidates,
+     label: "Palerm", page: "2027 Palermo municipal election",
+     pub: {es: palermo, ca: palerm, name_es: "Palermo", name_ca: "Palerm"}}
   # Taiwan: alcaldia de Taipei (28/11/2026), candidat a candidat.
   - {id: sub-tw-tpe, group: sub, parent: w-tw, country: TW, scope: national, kind: mayoral, date: 2026-11-28, display: candidates,
      label: "Taipei", page: "2026 Taipei City local election",

@@ -1,0 +1,81 @@
+# Municipals italianes de la primavera del 2027 (pagina afegida el 10/12/2026).
+#
+# Decisio editorial: "afegeix les municipals italianes a la web". Encara no hi ha
+# cap pagina d'enquestes a la Viquipedia: la pagina explica la tanda (calendari,
+# capitals que voten, qui hi va guanyar l'ultima vegada) i les grans ciutats
+# tenen fitxa a sources.yaml (sub-it-*) que s'omplira sola quan hi hagi enquestes.
+#
+# `capitals`: les 42 capitals de provincia de la llista provisional de Tuttitalia
+# (consultada el 10/12/2026). Les comunes votades a la tardor del 2021 van a la
+# primavera seguent al venciment (2027); les del juny del 2022 hi van pel
+# venciment natural. `en`: com es diu a la taula de la Viquipedia anglesa.
+# `y`: any de l'ultima eleccio; sense `en`, la Viquipedia no en porta el resultat.
+round:
+  window: ["2027-04-15", "2027-06-15"]
+  communes: 2154
+  ordinary: 1783
+  special: 371
+  above15k: 244
+  dissolve_by: "2027-02-24"
+  checked: "2026-12-10"
+
+regions:
+  Abruzzo: {ca: Abruços, es: Abruzos}
+  Calabria: {ca: Calàbria, es: Calabria}
+  Campania: {ca: Campània, es: Campania}
+  Emilia-Romagna: {ca: Emília-Romanya, es: Emilia-Romaña}
+  Friuli-Venezia Giulia: {ca: Friül-Venècia Júlia, es: Friuli-Venecia Julia, special: true}
+  Lazio: {ca: Laci, es: Lacio}
+  Liguria: {ca: Ligúria, es: Liguria}
+  Lombardia: {ca: Llombardia, es: Lombardía}
+  Molise: {ca: Molise, es: Molise}
+  Piemonte: {ca: Piemont, es: Piamonte}
+  Puglia: {ca: Pulla, es: Apulia}
+  Sardegna: {ca: Sardenya, es: Cerdeña, special: true}
+  Sicilia: {ca: Sicília, es: Sicilia, special: true}
+  Toscana: {ca: Toscana, es: Toscana}
+  Veneto: {ca: Vèneto, es: Véneto}
+
+capitals:
+  - {it: "L'Aquila", en: "L'Aquila", region: Abruzzo, y: 2022, regcap: true}
+  - {it: Catanzaro, en: Catanzaro, region: Calabria, y: 2022, regcap: true}
+  - {it: Cosenza, en: Cosenza, region: Calabria, y: 2021}
+  - {it: Benevento, en: Benevento, region: Campania, y: 2021}
+  - {it: Caserta, en: Caserta, region: Campania, y: 2021}
+  - {it: Napoli, ca: Nàpols, es: Nápoles, en: Naples, region: Campania, y: 2021, regcap: true, sub: sub-it-nap}
+  - {it: Bologna, ca: Bolonya, es: Bolonia, en: Bologna, region: Emilia-Romagna, y: 2021, regcap: true, sub: sub-it-bol}
+  - {it: Parma, en: Parma, region: Emilia-Romagna, y: 2022}
+  - {it: Piacenza, en: Piacenza, region: Emilia-Romagna, y: 2022}
+  - {it: Rimini, en: Rimini, region: Emilia-Romagna, y: 2021}
+  - {it: Gorizia, ca: Gorízia, en: Gorizia, region: Friuli-Venezia Giulia, y: 2022}
+  - {it: Trieste, en: Trieste, region: Friuli-Venezia Giulia, y: 2021, regcap: true}
+  - {it: Frosinone, en: Frosinone, region: Lazio, y: 2022}
+  - {it: Rieti, en: Rieti, region: Lazio, y: 2022}
+  - {it: Roma, en: Rome, region: Lazio, y: 2021, regcap: true, sub: sub-it-rom}
+  - {it: Viterbo, en: Viterbo, region: Lazio, y: 2022}
+  - {it: La Spezia, en: La Spezia, region: Liguria, y: 2022}
+  - {it: Savona, en: Savona, region: Liguria, y: 2021}
+  - {it: Como, en: Como, region: Lombardia, y: 2022}
+  - {it: Lodi, en: Lodi, region: Lombardia, y: 2022}
+  - {it: Milano, ca: Milà, es: Milán, en: Milan, region: Lombardia, y: 2021, regcap: true, sub: sub-it-mil}
+  - {it: Monza, en: Monza, region: Lombardia, y: 2022}
+  - {it: Varese, en: Varese, region: Lombardia, y: 2021}
+  - {it: Isernia, en: Isernia, region: Molise, y: 2021}
+  - {it: Alessandria, ca: Alessandria, es: Alejandría, en: Alessandria, region: Piemonte, y: 2022}
+  - {it: Asti, en: Asti, region: Piemonte, y: 2022}
+  - {it: Cuneo, en: Cuneo, region: Piemonte, y: 2022}
+  - {it: Novara, en: Novara, region: Piemonte, y: 2021}
+  - {it: Torino, ca: Torí, es: Turín, en: Turin, region: Piemonte, y: 2021, regcap: true, sub: sub-it-tor}
+  - {it: Barletta, en: Barletta, region: Puglia, y: 2022}
+  - {it: Carbonia, en: Carbonia, region: Sardegna, y: 2021}
+  - {it: Lanusei, region: Sardegna}
+  - {it: Olbia, region: Sardegna}
+  - {it: Oristano, en: Oristano, region: Sardegna, y: 2022}
+  - {it: Villacidro, region: Sardegna}
+  - {it: Palermo, ca: Palerm, es: Palermo, en: Palermo, region: Sicilia, y: 2022, regcap: true, sub: sub-it-pal}
+  - {it: Carrara, region: Toscana}
+  - {it: Grosseto, en: Grosseto, region: Toscana, y: 2021}
+  - {it: Lucca, en: Lucca, region: Toscana, y: 2022}
+  - {it: Belluno, en: Belluno, region: Veneto, y: 2022}
+  - {it: Padova, ca: Pàdua, es: Padua, en: Padua, region: Veneto, y: 2022}
+  - {it: Verona, en: Verona, region: Veneto, y: 2022}

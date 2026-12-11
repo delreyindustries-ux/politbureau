@@ -1,0 +1,119 @@
+{% extends "base.html.j2" %}
+{% block content %}
+{% set es = lang == 'es' %}
+{% set ncap = rows | length %}
+{% set nreg = rows | selectattr('regcap') | list | length %}
+<article class="doc wide comunali">
+  <nav class="crumbs"><a href="{{ root }}{{ lang }}/">{{ t('world') }}</a>{% if italy_url %} › <a href="{{ root }}{{ italy_url.lstrip('/') }}">{{ 'Italia' if es else 'Itàlia' }}</a>{% endif %}</nav>
+{% if es %}
+  <h1>Elecciones municipales en Italia 2027</h1>
+  <p class="lede">En la primavera de 2027 votan unos {{ rnd.communes | thousands }} municipios italianos, entre ellos
+    {{ ncap }} capitales de provincia: Roma, Milán, Nápoles, Turín, Bolonia, Palermo… Aquí está el calendario,
+    cómo se vota y quién ganó cada capital la última vez.</p>
+{% else %}
+  <h1>Eleccions municipals a Itàlia 2027</h1>
+  <p class="lede">A la primavera del 2027 voten uns {{ rnd.communes | thousands }} municipis italians, entre els quals
+    {{ ncap }} capitals de província: Roma, Milà, Nàpols, Torí, Bolonya, Palerm… Aquí hi ha el calendari,
+    com es vota i qui va guanyar cada capital l'última vegada.</p>
+{% endif %}
+
+  <h2>{{ 'Cuándo' if es else 'Quan' }}</h2>
+  <ul>
+{% if es %}
+    <li><b>Entre el {{ fdate(rnd.window[0]) }} y el {{ fdate(rnd.window[1]) }}</b> en los {{ rnd.ordinary | thousands }}
+      municipios de las regiones de estatuto ordinario. El Gobierno aún no ha fijado el día.</li>
+    <li>Los {{ rnd.special | thousands }} municipios de las regiones de estatuto especial (Friuli-Venecia Julia, Cerdeña,
+      Sicilia y Valle de Aosta) votan el día que decida cada región, que aún no lo ha hecho.</li>
+    <li>Se habla de juntarlas con las generales en un solo día, si estas se adelantan a la primavera.</li>
+    <li>La lista es provisional: se añadirán los ayuntamientos que se disuelvan antes del {{ fdate(rnd.dissolve_by) }}.</li>
+{% else %}
+    <li><b>Entre el {{ fdate(rnd.window[0]) }} i el {{ fdate(rnd.window[1]) }}</b> als {{ rnd.ordinary | thousands }}
+      municipis de les regions d'estatut ordinari. El Govern encara no n'ha fixat el dia.</li>
+    <li>Els {{ rnd.special | thousands }} municipis de les regions d'estatut especial (Friül-Venècia Júlia, Sardenya,
+      Sicília i la Vall d'Aosta) voten el dia que decideixi cada regió, que encara no ho ha fet.</li>
+    <li>Es parla d'ajuntar-les amb les generals en un sol dia, si aquestes s'avancen a la primavera.</li>
+    <li>La llista és provisional: s'hi afegiran els ajuntaments que es dissolguin abans del {{ fdate(rnd.dissolve_by) }}.</li>
+{% endif %}
+  </ul>
+  <p class="note">{% if es %}Las ciudades que votaron en otoño de 2021 (Roma, Milán, Nápoles, Turín, Bolonia, Trieste…)
+    votan en 2027 y no en 2026: cuando el mandato vence en la segunda mitad del año, la elección pasa a la
+    primavera siguiente.{% else %}Les ciutats que van votar a la tardor del 2021 (Roma, Milà, Nàpols, Torí, Bolonya,
+    Trieste…) voten el 2027 i no el 2026: quan el mandat venç a la segona meitat de l'any, l'elecció passa a la
+    primavera següent.{% endif %}</p>
+
+  <h2>{{ 'Cómo se vota' if es else 'Com es vota' }}</h2>
+  <ul>
+{% if es %}
+    <li>Se elige directamente al alcalde (<i>sindaco</i>) y, a la vez, el pleno municipal.</li>
+    <li><b>Municipios de más de 15.000 habitantes</b> ({{ rnd.above15k }} esta vez): si ningún candidato pasa del 50 %,
+      hay segunda vuelta dos semanas después entre los dos primeros. Las listas que apoyan al ganador se llevan
+      al menos el 60 % de los concejales.</li>
+    <li><b>Municipios más pequeños</b>: una sola vuelta; gana el más votado y su lista se lleva dos tercios del pleno.</li>
+{% else %}
+    <li>S'elegeix directament l'alcalde (<i>sindaco</i>) i, alhora, el ple municipal.</li>
+    <li><b>Municipis de més de 15.000 habitants</b> ({{ rnd.above15k }} aquesta vegada): si cap candidat passa del 50 %,
+      hi ha segona volta dues setmanes després entre els dos primers. Les llistes que donen suport al guanyador
+      s'enduen com a mínim el 60 % dels regidors.</li>
+    <li><b>Municipis més petits</b>: una sola volta; guanya el més votat i la seva llista s'endu dos terços del ple.</li>
+{% endif %}
+  </ul>
+
+  <h2>{{ 'Las %d capitales de provincia que votan'|format(ncap) if es else 'Les %d capitals de província que voten'|format(ncap) }}</h2>
+  <p class="note">{% if es %}Ordenadas por población. {{ nreg }} son capitales de región (en negrita). Con asterisco, las
+    de regiones de estatuto especial, que aún no tienen fecha. «Ganador» es quien ganó la última elección, no
+    necesariamente quien gobierna hoy.{% else %}Ordenades per població. {{ nreg }} són capitals de regió (en negreta).
+    Amb asterisc, les de regions d'estatut especial, que encara no tenen data. «Guanyador» és qui va guanyar
+    l'última elecció, no necessàriament qui governa avui.{% endif %}</p>
+  <div class="tablewrap">
+  <table class="results">
+    <thead><tr>
+      <th>{{ 'Ciudad' if es else 'Ciutat' }}</th>
+      <th>{{ 'Región' if es else 'Regió' }}</th>
+      <th class="n">{{ 'Habitantes' if es else 'Habitants' }}</th>
+      <th class="n">{{ 'Última' }}</th>
+      <th>{{ 'Ganador (partido)' if es else 'Guanyador (partit)' }}</th>
+      <th class="n">{{ '1.ª vuelta' if es else '1a volta' }}</th>
+      <th class="n">{{ '2.ª vuelta' if es else '2a volta' }}</th>
+    </tr></thead>
+    <tbody>
+    {% for c in rows %}
+    <tr>
+      <td>{% if c.regcap %}<b>{% endif %}{% if c.url %}<a href="{{ root }}{{ c.url.lstrip('/') }}">{{ c.name }}</a>{% else %}{{ c.name }}{% endif %}{% if c.regcap %}</b>{% endif %}{% if c.special %}*{% endif %}</td>
+      <td>{{ c.region_name }}</td>
+      <td class="n">{{ c.inh | thousands if c.inh else '—' }}</td>
+      <td class="n">{{ c.y or '—' }}</td>
+      <td>{% if c.mayor %}{{ c.mayor }}{% if c.party %} <span class="fine">({{ c.party }})</span>{% endif %}{% else %}<span class="fine">{{ 'sin datos en Wikipedia' if es else 'sense dades a la Viquipèdia' }}</span>{% endif %}</td>
+      <td class="n">{{ (fmt(c.r1) ~ ' %') if c.r1 is not none else '—' }}</td>
+      <td class="n">{{ (fmt(c.r2) ~ ' %') if c.r2 is not none else ('—' if not c.mayor else ('no hubo' if es else 'no n\'hi va haver')) }}</td>
+    </tr>
+    {% endfor %}
+    </tbody>
+  </table>
+  </div>
+  <p class="note">{% if es %}Habitantes: los que da Wikipedia para la elección anterior. Siglas: PD (Partido
+    Democrático), FdI (Hermanos de Italia), FI (Forza Italia), Lega, M5S (Movimiento 5 Estrellas), Ind.
+    (independiente, casi siempre al frente de una coalición).{% else %}Habitants: els que dona la Viquipèdia per
+    a l'elecció anterior. Sigles: PD (Partit Democràtic), FdI (Germans d'Itàlia), FI (Forza Italia), Lega, M5S
+    (Moviment 5 Estrelles), Ind. (independent, gairebé sempre al capdavant d'una coalició).{% endif %}</p>
+
+  <h2>{{ 'Encuestas' if es else 'Enquestes' }}</h2>
+  <p>{% if es %}Todavía no hay encuestas recogidas de ninguna de estas ciudades. Roma, Milán, Nápoles, Turín, Bolonia y
+    Palermo tendrán su página, candidato a candidato, en cuanto se publiquen: el nombre de la ciudad en la tabla
+    se convertirá en un enlace.{% else %}Encara no hi ha enquestes recollides de cap d'aquestes ciutats. Roma, Milà,
+    Nàpols, Torí, Bolonya i Palerm tindran la seva pàgina, candidat a candidat, tan bon punt se'n publiquin: el
+    nom de la ciutat a la taula es convertirà en un enllaç.{% endif %}
+    {% if italy_url %}<a href="{{ root }}{{ italy_url.lstrip('/') }}">{{ 'Encuestas de las generales italianas' if es else 'Enquestes de les generals italianes' }}</a>.{% endif %}</p>
+
+  <h2>{{ 'Fuentes' if es else 'Fonts' }}</h2>
+  <ul class="note">
+    <li>{{ 'Lista de municipios y capitales que votan (provisional)' if es else 'Llista de municipis i capitals que voten (provisional)' }}:
+      <a href="https://www.tuttitalia.it/elezioni-italiane/elezioni-comunali-2027/" rel="noopener">Tuttitalia, Elezioni Comunali 2027</a>,
+      {{ 'consultada el' if es else 'consultada el' }} {{ fdate(rnd.checked) }}.</li>
+    {% for s in d.sources %}
+    <li>{{ 'Resultados de' if es else 'Resultats del' }} {{ s.year }}: <a href="{{ s.url }}?oldid={{ s.revid }}" rel="noopener">Wikipedia, «{{ s.title }}»</a>
+      (CC BY-SA 4.0).</li>
+    {% endfor %}
+  </ul>
+  <p class="note">{{ 'Datos del' if es else 'Dades del' }} {{ fdate(d.computed) }}.</p>
+</article>
+{% endblock %}

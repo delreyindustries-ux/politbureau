@@ -252,6 +252,14 @@ def run(clean=True):
     abroad = pagemod.abroad_pages(env, cfg, conn)
     if abroad:
         print(f"     enquestes d'Europa: {len(abroad)} ({', '.join(abroad)})")
+    # Municipals italianes del 2027 (10/12/2026): despres de les fitxes de pais,
+    # perque les grans ciutats enllacen la seva si ja te enquestes.
+    from . import comunali_it_page
+    try:
+        if comunali_it_page.comunali_it_page(env, cfg):
+            print("     municipals italianes 2027: pagina generada")
+    except Exception as exc:                              # noqa: BLE001
+        print(f"     avis: municipals italianes no generades ({type(exc).__name__}: {exc})")
     if n_part:
         print(f"     participacio: {n_part} municipis")
     pagemod.legal_pages(env, cfg)

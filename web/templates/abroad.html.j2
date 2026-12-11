@@ -671,6 +671,12 @@
   </div>
 {% endif %}
 
+{% if d.iso == 'IT' and not d.sub %}
+  <p class="note">{% if es %}<b>Municipales de la primavera de 2027:</b> votan Roma, Milán, Nápoles, Turín, Bolonia,
+    Palermo y otras 36 capitales de provincia.{% else %}<b>Municipals de la primavera del 2027:</b> voten Roma, Milà,
+    Nàpols, Torí, Bolonya, Palerm i 36 capitals de província més.{% endif %}
+    <a href="{{ root }}{{ lang }}/{{ page('comunali_it') }}/">{{ 'Calendario y ciudades' if es else 'Calendari i ciutats' }}</a></p>
+{% endif %}
 {% if d.subs %}
   <h2 id="subnacionals">{{ 'Elecciones regionales y municipales' if es else 'Eleccions regionals i municipals' }}</h2>
   <p class="note">{% if es %}Las que tienen encuestas de los últimos 90 días, cada una con su página.{% else %}Les que

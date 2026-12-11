@@ -45,6 +45,7 @@ PAGES = {
     "guide": {"es": "como-se-vota", "ca": "com-es-vota"},
     "accuracy": {"es": "acierto-29n", "ca": "encert-29n"},
     "municipals": {"es": "municipales-2027", "ca": "municipals-2027"},
+    "comunali_it": {"es": "municipales-italia-2027", "ca": "municipals-italia-2027"},
     "legal":   {"es": "aviso-legal", "ca": "avis-legal"},
     "privacy": {"es": "privacidad", "ca": "privadesa"},
     "cookies": {"es": "cookies", "ca": "galetes"},
