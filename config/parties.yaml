@@ -338,6 +338,14 @@ FR:
   # no es de LFI i surt contra Melenchon en 8 files.
   HOR:    {name: "Horizons",        color: "#0FA3B1", aliases: [hor, horizons]}
   DEBOUT: {name: "Debout!",         color: "#E8505B", aliases: ["debout!", debout]}
+  # 11/12/2026: Lisnard (16 % de mitjana al desembre), Villepin, Dupont-Aignan i
+  # Arthaud anaven a OTHER i sumaven una sola linia "Altres" del 18 %, que amagava
+  # el tercer candidat. Ara cadascun te el seu codi. Colors: capcalera de la taula
+  # d'enquestes de la Viquipedia.
+  NE:     {name: "Nouvelle Énergie",   color: "#ADC1FD", aliases: ["nouvelle energie", "new energy"]}
+  LFH:    {name: "La France humaniste", color: "#687CD5", aliases: ["la france humaniste"]}
+  DLF:    {name: "Debout la France",   color: "#0087CD", aliases: [dlf, "debout la france"]}
+  LO:     {name: "Lutte ouvrière",     color: "#AA0000", aliases: [lo, "lutte ouvriere"]}
   OTHER:  {name: "Autres",          color: "#9E9E9E", aliases: [others, autres, "other"]}
 
 IT:
@@ -403,12 +411,12 @@ _candidates:
     "Marine Tondelier": EELV
     "Yannick Jadot": EELV
     "Sandrine Rousseau": EELV
-    "Dominique de Villepin": OTHER
+    "Dominique de Villepin": LFH    # La France humaniste (2025-)
     "Cyril Hanouna": OTHER
     "Philippe Poutou": OTHER
-    "Nathalie Arthaud": OTHER
+    "Nathalie Arthaud": LO
     "Jean Lassalle": OTHER
-    "Nicolas Dupont-Aignan": OTHER
+    "Nicolas Dupont-Aignan": DLF
     "Francois Hollande": PS
     "Francois Bayrou": ENS
     "Sarah Knafo": REC
@@ -423,7 +431,7 @@ _candidates:
     "Bruno Le Maire": ENS
     "Yael Braun-Pivet": ENS
     "Michel Barnier": LR
-    "David Lisnard": OTHER          # Nouvelle Energie (2021-), no LR
+    "David Lisnard": NE             # Nouvelle Energie (2021-), no LR
     "Jean Castex": OTHER            # independent des del 2020
     "Emmanuel Maurel": OTHER        # Gauche republicaine et socialiste
 
@@ -485,7 +493,7 @@ _order:
   - PACMA
   - OTHER
   IT: [UP, AVS, M5S, PD, IV, AZ, PIU, PLD, SVP, NM, FI, LEGA, SCN, FDI, FN, ITX, ISP, OTHER]
-  FR: [PCF, LFI, DEBOUT, EELV, PS, ENS, HOR, LR, REC, RN, OTHER]
+  FR: [LO, PCF, LFI, DEBOUT, EELV, PS, LFH, ENS, HOR, NE, LR, DLF, REC, RN, OTHER]
   US: [DEM, IND, REP]
 # Partits que no es van presentar a l'eleccio de base pero que surten d'un
 # espai que si: es projecten sobre la base d'aquell espai en lloc de rebre la
@@ -606,6 +614,12 @@ _family:
   FR:
     HOR: ENS          # Philippe es projecta sobre el vot de Macron del 2022
     DEBOUT: LFI       # Ruffin, sobre el de Melenchon
+    # 11/12/2026 (decisio editorial): Lisnard, exLR, sobre el vot de Pecresse del
+    # 2022; Arthaud i Dupont-Aignan, que el 2022 eren dins d'OTHER, sobre OTHER.
+    # Villepin no te espai al 2022: quota uniforme.
+    NE: LR
+    LO: OTHER
+    DLF: OTHER
 _scope:
   ES:
     AA:
