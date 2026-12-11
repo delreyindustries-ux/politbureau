@@ -1,0 +1,86 @@
+# Camera dei Deputati, llei electoral del 2026: escons de cada circumscripcio i
+# de cada col.legi plurinominal (11/12/2026).
+#
+# Font: Camera dei deputati, Servizio Studi, dossier A.C. 2822-B (16/09/2026),
+# taula 4, «determinazione dei seggi da assegnare nei collegi plurinominali»
+# (art. 3 del DPR 361/1957 tal com queda amb la llei). Calcul del dossier amb la
+# poblacio del cens permanent del 2021 (DPR 20/01/2023): el decret de
+# convocatoria el pot moure si abans surt el cens del 2026.
+# https://documenti.camera.it/leg19/dossier/testi/AC0469f.htm
+#
+#   seats   escons de la circumscripcio (art. 3.1.a)
+#   premium escons del premi de 70 que li toquen (art. 3.1.b)
+#   s314    escons del col.legi si hi ha premi (els 314 proporcionals)
+#   s384    escons del col.legi si no n'hi ha
+#
+# `mid`: numero de circumscripcio del Ministero dell'Interno (el que fan servir
+# Eligendo i ondata: "01-011" = circumscripcio 01, col.legi 1). `istat`: codi
+# del col.legi a les bases geografiques de l'ISTAT (CP20_COD). Els col.legis
+# son els del D.Lgs. 177/2020, els mateixos on es va votar el 2022.
+#
+# Fora d'aqui: la Vall d'Aosta (1 esco, uninominal) i el Trentino-Alto Adige
+# (7 escons: uninominals i un col.legi proporcional propi, art. 2 i titol VI).
+total: 384
+premium: 70
+proportional: 314
+taa: {mid: 28, istat: "40001", seats: 7, region: "04"}
+aosta: {istat: "0", seats: 1}
+circoscrizioni:
+  - {mid: 1,  name: "Piemonte 1", region: "01", seats: 15, premium: 3, collegi: [
+      {istat: "10101", s314: 7, s384: 8}, {istat: "10102", s314: 5, s384: 7}]}
+  - {mid: 2,  name: "Piemonte 2", region: "01", seats: 14, premium: 2, collegi: [
+      {istat: "10201", s314: 5, s384: 6}, {istat: "10202", s314: 7, s384: 8}]}
+  - {mid: 3,  name: "Lombardia 1", region: "03", seats: 27, premium: 5, collegi: [
+      {istat: "30101", s314: 12, s384: 14}, {istat: "30102", s314: 10, s384: 13}]}
+  - {mid: 4,  name: "Lombardia 2", region: "03", seats: 14, premium: 2, collegi: [
+      {istat: "30201", s314: 5, s384: 6}, {istat: "30202", s314: 7, s384: 8}]}
+  - {mid: 5,  name: "Lombardia 3", region: "03", seats: 15, premium: 3, collegi: [
+      {istat: "30301", s314: 5, s384: 7}, {istat: "30302", s314: 7, s384: 8}]}
+  - {mid: 6,  name: "Lombardia 4", region: "03", seats: 11, premium: 2, collegi: [
+      {istat: "30401", s314: 9, s384: 11}]}
+  - {mid: 7,  name: "Veneto 1", region: "05", seats: 13, premium: 2, collegi: [
+      {istat: "50101", s314: 11, s384: 13}]}
+  - {mid: 8,  name: "Veneto 2", region: "05", seats: 19, premium: 4, collegi: [
+      {istat: "50201", s314: 6, s384: 7}, {istat: "50202", s314: 4, s384: 6},
+      {istat: "50203", s314: 5, s384: 6}]}
+  - {mid: 9,  name: "Friuli-Venezia Giulia", region: "06", seats: 8, premium: 1, collegi: [
+      {istat: "60001", s314: 7, s384: 8}]}
+  - {mid: 10, name: "Liguria", region: "07", seats: 10, premium: 2, collegi: [
+      {istat: "70001", s314: 8, s384: 10}]}
+  - {mid: 11, name: "Emilia-Romagna", region: "08", seats: 29, premium: 5, collegi: [
+      {istat: "80001", s314: 7, s384: 8}, {istat: "80002", s314: 9, s384: 11},
+      {istat: "80003", s314: 8, s384: 10}]}
+  - {mid: 12, name: "Toscana", region: "09", seats: 24, premium: 4, collegi: [
+      {istat: "90001", s314: 7, s384: 8}, {istat: "90002", s314: 6, s384: 8},
+      {istat: "90003", s314: 7, s384: 8}]}
+  - {mid: 13, name: "Umbria", region: "10", seats: 6, premium: 1, collegi: [
+      {istat: "100001", s314: 5, s384: 6}]}
+  - {mid: 14, name: "Marche", region: "11", seats: 10, premium: 2, collegi: [
+      {istat: "110001", s314: 8, s384: 10}]}
+  - {mid: 15, name: "Lazio 1", region: "12", seats: 25, premium: 5, collegi: [
+      {istat: "120101", s314: 6, s384: 8}, {istat: "120102", s314: 7, s384: 8},
+      {istat: "120103", s314: 7, s384: 9}]}
+  - {mid: 16, name: "Lazio 2", region: "12", seats: 13, premium: 2, collegi: [
+      {istat: "120201", s314: 5, s384: 6}, {istat: "120202", s314: 6, s384: 7}]}
+  - {mid: 17, name: "Abruzzo", region: "13", seats: 8, premium: 2, collegi: [
+      {istat: "130001", s314: 6, s384: 8}]}
+  - {mid: 18, name: "Molise", region: "14", seats: 2, premium: 0, collegi: [
+      {istat: "140001", s314: 2, s384: 2}]}
+  - {mid: 19, name: "Campania 1", region: "15", seats: 20, premium: 4, collegi: [
+      {istat: "150101", s314: 7, s384: 9}, {istat: "150102", s314: 9, s384: 11}]}
+  - {mid: 20, name: "Campania 2", region: "15", seats: 17, premium: 3, collegi: [
+      {istat: "150201", s314: 6, s384: 8}, {istat: "150202", s314: 8, s384: 9}]}
+  - {mid: 21, name: "Puglia", region: "16", seats: 26, premium: 5, collegi: [
+      {istat: "160001", s314: 5, s384: 6}, {istat: "160002", s314: 5, s384: 6},
+      {istat: "160003", s314: 5, s384: 6}, {istat: "160004", s314: 6, s384: 8}]}
+  - {mid: 22, name: "Basilicata", region: "17", seats: 4, premium: 1, collegi: [
+      {istat: "170001", s314: 3, s384: 4}]}
+  - {mid: 23, name: "Calabria", region: "18", seats: 12, premium: 2, collegi: [
+      {istat: "180001", s314: 10, s384: 12}]}
+  - {mid: 24, name: "Sicilia 1", region: "19", seats: 15, premium: 3, collegi: [
+      {istat: "190101", s314: 6, s384: 8}, {istat: "190102", s314: 6, s384: 7}]}
+  - {mid: 25, name: "Sicilia 2", region: "19", seats: 17, premium: 3, collegi: [
+      {istat: "190201", s314: 4, s384: 5}, {istat: "190202", s314: 5, s384: 6},
+      {istat: "190203", s314: 5, s384: 6}]}
+  - {mid: 26, name: "Sardegna", region: "20", seats: 10, premium: 2, collegi: [
+      {istat: "200001", s314: 8, s384: 10}]}

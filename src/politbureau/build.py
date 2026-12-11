@@ -843,7 +843,14 @@ def project_seats_proportional(conn, election_id, chamber_seats, threshold=0.03,
     if chamber and chamber.get("system") == "stabilicum":
         # Italia, llei del 2026: premi de majoria i coalicions (systems.py).
         from . import systems
-        got = {p: n for p, n in systems.stabilicum(shares, chamber).items()
+        from .site import pages as _pages
+        # El Trentino-Alto Adige amb el vot estimat de la regio, com a la fitxa.
+        itd = _pages._it_districts_data(chamber)
+        taa = None
+        if itd:
+            taa = _pages._it_district_votes(itd, shares, "IT", tuple(chamber.get("minority") or ())
+                                            ).get(itd["cfg"]["taa"]["istat"])
+        got = {p: n for p, n in systems.stabilicum(shares, chamber, None, taa).items()
                if p not in ("ESTERO", "AOSTA")}
     else:
         got = seatlib.dhondt(shares, chamber_seats, threshold)

@@ -402,6 +402,14 @@ elections:
       abroad: 8
       # La Vall d'Aosta tria el seu diputat a part (col.legi uninominal propi).
       aosta: 1
+      # El Trentino-Alto Adige tambe vota a part (art. 2 del DPR 361/1957): 7
+      # escons, amb uninominals i un col.legi proporcional propi. Hi entren les
+      # llistes de minoria linguistica amb el 20 % a la regio (art. 83.1.e).
+      # Els altres 384 escons es reparteixen per circumscripcions i col.legis
+      # (config/collegi_it.yaml, web/it/collegi.json; 11/12/2026).
+      taa: 7
+      minority: [SVP]
+      districts: {geo: "it/collegi.json", base: "it/collegi-2022.json", config: "collegi_it.yaml"}
       premium: {seats: 70, threshold: 42, cap: 220}
       coalitions:
         - {id: cdx, name_es: "Centroderecha", name_ca: "Centredreta", parties: [FDI, LEGA, FI, NM]}

@@ -123,7 +123,7 @@
   <h3 id="llei">{{ 'Cómo se vota: la ley electoral de 2026' if es else 'Com es vota: la llei electoral del 2026' }}</h3>
   <p class="note">{% if es %}Desde octubre de 2026 Italia tiene una ley electoral nueva (el «Stabilicum», que
     la oposición llama «Melonellum»), en lugar del Rosatellum: ya no hay distritos uninominales. De los
-    {{ c.seats }} diputados, {{ st.abroad }} los eligen los italianos en el extranjero y {{ st.domestic + st.aosta }} se reparten
+    {{ c.seats }} diputados, {{ st.abroad }} los eligen los italianos en el extranjero y {{ st.domestic + st.taa + st.aosta }} se reparten
     en proporción a los votos, con un umbral del 3 % por lista y del 10 % por coalición (de cada coalición
     cuenta también la primera lista que se queda por debajo del 3 %). Si la lista o coalición ganadora llega
     al <b>{{ st.need|int }} %</b>, recibe un premio de {{ st.bonus }} escaños, con un máximo de {{ st.cap }}; si nadie
@@ -132,7 +132,7 @@
     preveía una entre las dos coaliciones más votadas, pero se quitó antes de aprobarla.{% else %}Des de l'octubre del 2026 Itàlia té una llei
     electoral nova (l'«Stabilicum», que l'oposició anomena «Melonellum»), en lloc del Rosatellum: ja no hi ha
     districtes uninominals. Dels {{ c.seats }} diputats, {{ st.abroad }} els trien els italians a l'estranger i
-    {{ st.domestic + st.aosta }} es reparteixen en proporció als vots, amb un llindar del 3 % per llista i del 10 % per
+    {{ st.domestic + st.taa + st.aosta }} es reparteixen en proporció als vots, amb un llindar del 3 % per llista i del 10 % per
     coalició (de cada coalició també compta la primera llista que queda per sota del 3 %). Si la llista o
     coalició guanyadora arriba al <b>{{ st.need|int }} %</b>, rep un premi de {{ st.bonus }} escons, amb un màxim de
     {{ st.cap }}; si no hi arriba ningú, tot és proporcional i la majoria es pacta després de votar. El premi
@@ -156,8 +156,9 @@
     del <a href="https://cise.luiss.it/2026/07/23/la-nuova-legge-elettorale-garantisce-davvero-stabilita-analisi-e-simulazioni-della-riforma-approvata-alla-camera/">CISE (Luiss)</a>:
     el centroderecha, los partidos del Gobierno Meloni; el centroizquierda, PD, M5S y AVS. Las candidaturas
     se cerrarán antes de las elecciones, y cualquier alianza nueva (Futuro Nazionale, Italia Viva, +Europa...)
-    lo puede cambiar todo. Los escaños son solo un orden de magnitud: no se modela el Senado ni el reparto en
-    colegios, ni los {{ st.abroad }} escaños del extranjero, ni el del Valle de Aosta, que se elige aparte. La mayoría absoluta es de {{ d.majority }}.{% else %}{% if st.premium %}<b>Amb
+    lo puede cambiar todo. Los escaños son solo un orden de magnitud: no se modelan los {{ st.abroad }} escaños del
+    extranjero, el del Valle de Aosta se elige aparte y los {{ st.taa }} del Trentino-Alto Adige, que también vota aparte, son
+    una aproximación. La mayoría absoluta es de {{ d.majority }}.{% else %}{% if st.premium %}<b>Amb
     aquesta mitjana hi hauria premi</b>:
     {{ (st.coalitions | selectattr('id', 'equalto', st.winner) | first).name_ca if st.winner_is_coalition else st.winner }}
     arriba al {{ fmt(st.winner_cifra) }} % i sumaria {{ st.cap if st.capped else 'els escons de dalt' }}.{% else %}<b>Amb aquesta
@@ -166,9 +167,55 @@
     simulació del <a href="https://cise.luiss.it/2026/07/23/la-nuova-legge-elettorale-garantisce-davvero-stabilita-analisi-e-simulazioni-della-riforma-approvata-alla-camera/">CISE (Luiss)</a>:
     el centredreta, els partits del Govern Meloni; el centreesquerra, PD, M5S i AVS. Les candidatures es
     tancaran abans de les eleccions, i qualsevol aliança nova (Futuro Nazionale, Italia Viva, +Europa...) ho
-    pot canviar tot. Els escons només són un ordre de magnitud: no es modelen el Senat ni el repartiment en
-    col·legis, ni els {{ st.abroad }} escons de l'estranger, ni el de la Vall d'Aosta, que s'escull a part. La majoria absoluta és de {{ d.majority }}.{% endif %}</p>
-  {% if st.regions %}{% set sr = st.regions %}
+    pot canviar tot. Els escons només són un ordre de magnitud: no es modelen els {{ st.abroad }} escons de
+    l'estranger, el de la Vall d'Aosta s'escull a part i els {{ st.taa }} del Trentino-Alto Adige, que també vota a part, són
+    una aproximació. La majoria absoluta és de {{ d.majority }}.{% endif %}</p>
+  {% if st.collegi %}{% set sc = st.collegi %}
+  <h3 id="collegis">{{ 'Escaños por circunscripción y colegio' if es else 'Escons per circumscripció i col·legi' }}</h3>
+  <p class="note">{% if es %}<b>Esto es una estimación, no una encuesta.</b> Los escaños se reparten como manda la ley
+    (arts. 83 y 83-bis del DPR 361/1957): primero los {{ sc.prop }} escaños en toda Italia, después entre las 26
+    circunscripciones y, dentro de cada una, entre sus colegios plurinominales, según dónde saca los votos cada lista.
+    Si una lista se queda con escaños de más en un sitio y otra con escaños de menos, se los pasan como dice la ley. El
+    voto de cada colegio es la media de hoy proyectada sobre su resultado de 2022: los 49 colegios son los mismos.{% if sc.premium %}
+    Los {{ sc.bonus }} escaños del premio se eligen en cada circunscripción con una lista propia de la coalición ganadora;
+    aquí se reparten entre sus partidos en proporción y se dibujan con anillo en el colegio más grande de cada
+    circunscripción.{% endif %} El Trentino-Alto Adige ({{ sc.taa }} escaños) vota aparte, con colegios uninominales: aquí es
+    solo un orden de magnitud, con el voto estimado de la región. El Valle de Aosta elige su diputado aparte (punto
+    gris).{% else %}<b>Això és una estimació, no una enquesta.</b> Els escons es reparteixen com mana la llei (arts. 83 i
+    83-bis del DPR 361/1957): primer els {{ sc.prop }} escons a tota Itàlia, després entre les 26 circumscripcions i, dins de
+    cadascuna, entre els seus col·legis plurinominals, segons on treu els vots cada llista. Si una llista es queda amb
+    escons de més en un lloc i una altra amb escons de menys, se'ls passen com diu la llei. El vot de cada col·legi és
+    la mitjana d'avui projectada sobre el seu resultat del 2022: els 49 col·legis són els mateixos.{% if sc.premium %} Els
+    {{ sc.bonus }} escons del premi es trien a cada circumscripció amb una llista pròpia de la coalició guanyadora; aquí es
+    reparteixen entre els seus partits en proporció i es dibuixen amb anella al col·legi més gran de cada
+    circumscripció.{% endif %} El Trentino-Alto Adige ({{ sc.taa }} escons) vota a part, amb col·legis uninominals: aquí és
+    només un ordre de magnitud, amb el vot estimat de la regió. La Vall d'Aosta tria el seu diputat a part (punt
+    gris).{% endif %}</p>
+  <figure class="depmap collegi">
+    <svg viewBox="0 0 {{ sc.w }} {{ sc.h }}" role="img"
+         aria-label="{{ 'Mapa: escaños por colegio plurinominal' if es else 'Mapa: escons per col·legi plurinominal' }}">
+    {% for u in sc.units %}<path d="{{ u.d }}" {% if u.color %}fill="{{ u.color }}" fill-opacity="{{ u.alpha }}"{% else %}class="nodata"{% endif %}><title>{{ u.name }}{% for t in u.title %}&#10;{{ t }}{% endfor %}</title></path>
+    {% endfor %}
+    {% for u in sc.units %}{% if u.lead %}<line class="lead" x1="{{ u.lead.x1 }}" y1="{{ u.lead.y1 }}" x2="{{ u.lead.x2 }}" y2="{{ u.lead.y2 }}"/>{% endif %}<g><title>{{ u.name }}{% for t in u.title %}&#10;{{ t }}{% endfor %}</title>{% for o in u.pts %}<circle cx="{{ o.x }}" cy="{{ o.y }}" r="4.3"{% if o.ring %} class="ring" stroke="{{ o.c }}"{% else %} fill="{{ o.c }}"{% endif %}/>{% endfor %}</g>
+    {% endfor %}
+    </svg>
+    <figcaption><span>{{ 'Cada punto es un escaño, del color del partido.' if es else 'Cada punt és un escó, del color del partit.' }}</span>{% if sc.premium %}<span><i class="sw ring"></i>{{ 'Con anillo: escaño del premio.' if es else 'Amb anella: escó del premi.' }}</span>{% endif %}<span>{{ 'Color del colegio: quién va primero.' if es else 'Color del col·legi: qui hi va primer.' }}</span></figcaption>
+  </figure>
+  <details class="bydist"><summary>{{ 'Escaños por circunscripción y colegio' if es else 'Escons per circumscripció i col·legi' }}</summary>
+  <div class="tablewrap"><table class="results">
+    <thead><tr><th>{{ 'Circunscripción · colegio' if es else 'Circumscripció · col·legi' }}</th><th class="n">{{ 'Escaños' if es else 'Escons' }}</th>{% for a in sc.cols %}<th class="n"><span class="sw" style="background:{{ a.color }}"></span>{{ a.name }}</th>{% endfor %}</tr></thead>
+    <tbody>{% for row in sc.rows %}<tr{% if not row.circ %} class="fine"{% endif %}><td>{% if row.circ %}<b>{{ row.name }}</b>{% if row.approx %} <span class="fine">({{ 'aproximado' if es else 'aproximat' }})</span>{% endif %}{% else %}&nbsp;&nbsp;{{ row.name }}{% endif %}</td><td class="n">{% if row.circ %}<b>{{ row.seats }}</b>{% if row.bonus %} <span class="fine">({{ row.bonus }} {{ 'de premio' if es else 'de premi' }})</span>{% endif %}{% else %}{{ row.seats }}{% endif %}</td>{% for a in sc.cols %}<td class="n">{{ row.got.get(a.code, 0) or '–' }}</td>{% endfor %}</tr>{% endfor %}</tbody>
+  </table></div>
+  <p class="fine">{% if es %}Escaños de cada circunscripción y colegio: dossier A.C. 2822-B del Servizio Studi de la Camera
+    (tabla 4, con la población del censo de 2021; el decreto de convocatoria los puede mover).{% else %}Escons de cada
+    circumscripció i col·legi: dossier A.C. 2822-B del Servizio Studi de la Camera (taula 4, amb la població del cens del
+    2021; el decret de convocatòria els pot moure).{% endif %}
+    <a href="https://documenti.camera.it/leg19/dossier/testi/AC0469f.htm">Camera dei deputati</a>.
+    {{ 'Votos de 2022 por colegio:' if es else 'Vots del 2022 per col·legi:' }} Ministero dell'Interno (Eligendo), {{ 'vía' if es else 'via' }}
+    <a href="https://github.com/ondata/elezioni-politiche-2022">ondata</a>. {{ 'Contornos:' if es else 'Contorns:' }}
+    <a href="https://www.istat.it/notizia/le-basi-geografiche-dei-nuovi-collegi-elettorali-2/">ISTAT</a> (CC BY 4.0).</p>
+  </details>
+  {% elif st.regions %}{% set sr = st.regions %}
   <details class="bydist"><summary>{{ 'Escaños por región' if es else 'Escons per regió' }}</summary>
   <p class="fine">{% if es %}La ley reparte los escaños de cada partido entre las circunscripciones según
     dónde ha sacado los votos. Aquí se hace región por región: el voto de cada región es la estimación del

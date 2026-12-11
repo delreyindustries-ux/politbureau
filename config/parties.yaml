@@ -344,7 +344,7 @@ IT:
   FDI:    {name: "FdI",             color: "#0F4C81", aliases: [fdi, "fratelli d'italia", "fratelli ditalia", "brothers of italy"]}
   PD:     {name: "PD",              color: "#EF3E3E", aliases: [pd, "partito democratico", "democratic party (italy)", "democratic party"]}
   M5S:    {name: "M5S",             color: "#FFEB3B", aliases: [m5s, "movimento 5 stelle", "five star movement"]}
-  LEGA:   {name: "Lega",            color: "#009EE0", aliases: [lega, "lega nord", ln]}
+  LEGA:   {name: "Lega",            color: "#1E7B34", aliases: [lega, "lega nord", ln]}
   FI:     {name: "Forza Italia",    color: "#0088CE", aliases: [fi, "forza italia"]}
   AVS:    {name: "AVS",             color: "#DE7C00", aliases: [avs, "alleanza verdi e sinistra", "verdi-si", "greens and left alliance"]}
   AZ:     {name: "Azione",          color: "#A0CFEB", aliases: [az, azione, action, "action (italian political party)", "action - italia viva", "action – italia viva"]}

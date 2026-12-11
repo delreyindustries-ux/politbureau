@@ -363,6 +363,12 @@ figure.depmap figcaption{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:13px
 figure.depmap figcaption .sw{display:inline-block}
 details.deptable summary{cursor:pointer;color:var(--accent);margin:4px 0 10px}
 figure.depmap path.nodata{fill:var(--line)}
+figure.collegi{max-width:760px}
+figure.collegi svg{max-height:900px}
+figure.collegi circle{stroke:var(--bg);stroke-width:.9}
+figure.collegi circle.ring{fill:var(--panel);stroke-width:2.4}
+figure.collegi line.lead{stroke:var(--dim);stroke-width:1}
+figure.collegi .sw.ring{background:transparent;border:2px solid var(--dim);border-radius:50%}
 figure.depmap rect.inset{fill:none;stroke:var(--line);stroke-width:1.2}
 figure.depmap text.inset-l{fill:var(--dim);font-size:16px;text-anchor:middle;pointer-events:none}
 

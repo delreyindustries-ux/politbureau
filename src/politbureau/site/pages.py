@@ -4,6 +4,7 @@ from __future__ import annotations
 import datetime as dt
 import gzip
 import json
+import math
 import re
 import shutil
 from pathlib import Path
@@ -1129,15 +1130,30 @@ def _average(conn, eid, scope_code, country, names, persons, colors, chamber=Non
         # Italia, llei electoral del 2026: coalicions, premi del 42 % i sostre (systems.py).
         from .. import systems
         stab = {}
+        itd = _it_districts_data(chamber)
+        now = {r["party"]: r["share"] for r in rows}
+        # Vot estimat de cada col.legi (la mitjana sobre el 2022): el del Trentino
+        # decideix els seus 7 escons i la resta, el repartiment en col.legis.
+        keep = tuple(chamber.get("minority") or ())
+        dvotes = _it_district_votes(itd, now, country, keep) if itd else None
+        taa_code = itd["cfg"]["taa"]["istat"] if itd else None
         seats = {p: n for p, n in systems.stabilicum(
-            {r["party"]: r["share"] for r in rows}, chamber, stab).items() if n}
+            now, chamber, stab, (dvotes or {}).get(taa_code)).items() if n}
+        if dvotes:
+            stab["_dvotes"] = dvotes
+        for p in seats:
+            # El SVP no surt a les enquestes estatals pero treu escons al Trentino.
+            if p not in now and p not in ("ESTERO", "AOSTA"):
+                m = parties.meta(p, country, eid)
+                extra[p] = (m["name"], m["color"])
         if seats.get("ESTERO"):
             extra["ESTERO"] = ("Circoscrizione Estero", "#BDBDBD")
         if seats.get("AOSTA"):
             extra["AOSTA"] = ("Valle d'Aosta", "#D9D9D9")
 
         def sim_project(sim, detail=None):
-            return systems.stabilicum(sim, chamber)
+            v = _it_district_votes(itd, sim, country, keep) if itd else None
+            return systems.stabilicum(sim, chamber, None, (v or {}).get(taa_code))
         for c in stab.get("coalitions", []):
             c["members"] = [parties.meta(p, country, eid) for p in c["parties"]]
     elif chamber and chamber.get("system") == "bundestag" and not scope_code:
@@ -1328,6 +1344,174 @@ def _stab_regions(election, national):
     rows = [{"name": geo["dep"].get(r, {}).get("n", r), "seats": want[r], "got": got[r]}
             for r in sorted(got, key=lambda r: -want[r])]
     return {"cols": cols, "rows": rows, "votes": votes, "geo": geo}
+
+
+_IT_DISTRICTS: dict = {}
+
+
+def _it_districts_data(chamber):
+    """Contorns, vot del 2022 i escons dels col.legis plurinominals italians
+    (`districts` de la cambra a sources.yaml; geo/collegi_it.py). None si no n'hi ha."""
+    d = (chamber or {}).get("districts")
+    if not d:
+        return None
+    key = (d["geo"], d["base"], d["config"])
+    if key not in _IT_DISTRICTS:
+        try:
+            _IT_DISTRICTS[key] = {
+                "geo": json.loads((WEB / d["geo"]).read_text(encoding="utf-8")),
+                "base": json.loads((WEB / d["base"]).read_text(encoding="utf-8")),
+                "cfg": yaml.safe_load((ROOT / "config" / d["config"]).read_text(encoding="utf-8"))}
+        except (OSError, ValueError):
+            _IT_DISTRICTS[key] = None
+    return _IT_DISTRICTS[key]
+
+
+def _it_district_votes(data, now, country, keep=()):
+    """{col.legi: {partit: vots}}: la mitjana d'avui projectada sobre el 2022 de
+    cada col.legi (el mateix swing que el mapa), per els vots valids del 2022.
+    `keep`: partits que es queden encara que les enquestes no els portin (el
+    SVP, que nomes es presenta al Tirol del Sud), amb el seu % del 2022."""
+    from ..model import seats as seatlib
+    family = parties.families().get(country) or {}
+    base = data["base"]
+    out = {}
+    for code, b in base["dep"].items():
+        proj = seatlib.proportional_swing(b, now, base["national"], family=family)
+        proj = {p: s for p, s in proj.items()
+                if (p in now or p in keep) and p != "OTHER" and not p.startswith("?")}
+        tot = sum(proj.values()) or 1
+        valid = base["valid"].get(code) or 0
+        out[code] = {p: s / tot * valid for p, s in proj.items()}
+    return out
+
+
+def _dot_grid(n, x, y, step=10.5):
+    """Posicions d'una graella de `n` punts centrada a (x, y)."""
+    if n <= 0:
+        return [], 0, 0
+    cols = max(1, min(6, math.ceil(math.sqrt(n * 1.2))))
+    rows = math.ceil(n / cols)
+    w, h = (cols - 1) * step, (rows - 1) * step
+    pts = []
+    for i in range(n):
+        r, c = divmod(i, cols)
+        last = n - r * cols if r == rows - 1 else cols   # l'ultima fila, centrada
+        off = (cols - last) * step / 2
+        pts.append((round(x - w / 2 + off + c * step, 1), round(y - h / 2 + r * step, 1)))
+    return pts, w + step, h + step
+
+
+def _separate(boxes, rounds=300):
+    """Aparta les graelles que se solapen (Milà, Roma, Nàpols): cada caixa
+    [x, y, w, h] es mou poc a poc fins que no en toca cap altra."""
+    for _ in range(rounds):
+        moved = False
+        for i in range(len(boxes)):
+            for j in range(i + 1, len(boxes)):
+                a, b = boxes[i], boxes[j]
+                ox = (a[2] + b[2]) / 2 + 3 - abs(a[0] - b[0])
+                oy = (a[3] + b[3]) / 2 + 3 - abs(a[1] - b[1])
+                if ox > 0 and oy > 0:
+                    moved = True
+                    if ox < oy:
+                        s = 1 if a[0] >= b[0] else -1
+                        a[0] += s * ox / 2
+                        b[0] -= s * ox / 2
+                    else:
+                        s = 1 if a[1] >= b[1] else -1
+                        a[1] += s * oy / 2
+                        b[1] -= s * oy / 2
+        if not moved:
+            break
+    return boxes
+
+
+def _stab_collegi(election, national):
+    """Italia (llei del 2026): els escons de la mitjana per circumscripcio i per
+    col.legi plurinominal (systems.stab_districts), amb un punt per esco al mapa."""
+    from .. import systems
+    st = national["stab"]
+    dv = st.pop("_dvotes", None)
+    data = _it_districts_data(election.get("chamber"))
+    if not data or not dv or not st.get("blocks"):
+        return None
+    cfg, geo = data["cfg"], data["geo"]
+    taa_code, aosta_code = cfg["taa"]["istat"], cfg["aosta"]["istat"]
+    try:
+        res = systems.stab_districts(st, {c: v for c, v in dv.items() if c != taa_code}, cfg)
+    except (KeyError, ValueError, ZeroDivisionError):
+        return None
+    # Amb les files de fora de la mitjana (el SVP), pero sense l'Estero ni la Vall d'Aosta.
+    meta = {a["code"]: a for a in (national.get("seatrows") or national["avg"])
+            if a["code"] not in ("ESTERO", "AOSTA")}
+    order = [a["code"] for a in national.get("order") or national["avg"]]
+    order += [p for p in meta if p not in order]
+    key = res["key"]
+
+    def dots(got, ring=False):
+        return [(meta[p]["color"], ring, meta[p]["name"]) for p in order if p in meta
+                for _ in range(got.get(p, 0))]
+
+    # Escons de cada col.legi; els del premi, al col.legi mes gran de la circumscripcio.
+    seats_in, extra = {}, {}
+    for c in cfg["circoscrizioni"]:
+        for col in c["collegi"]:
+            seats_in[col["istat"]] = dots(res["collegi"].get(col["istat"], {}))
+        if res["bonus"].get(c["mid"]):
+            big = max(c["collegi"], key=lambda col: col[key])["istat"]
+            extra[big] = dots(res["bonus"][c["mid"]], ring=True)
+    seats_in[taa_code] = dots(st.get("taa_seats") or {})
+    seats_in[aosta_code] = [("#9E9E9E", False, "Valle d'Aosta")]
+    units, boxes = [], []
+    for code, shape in geo["dep"].items():
+        v = dv.get(code) or {}
+        lead = max(v, key=v.get) if v else None
+        tot = sum(v.values()) or 1
+        share = 100 * v[lead] / tot if lead else 0
+        ds = seats_in.get(code, []) + extra.get(code, [])
+        pts, w, h = _dot_grid(len(ds), shape["x"], shape["y"])
+        got = {}
+        for color, ring, name in ds:
+            got[name] = got.get(name, 0) + 1
+        units.append({"code": code, "name": shape["n"], "d": shape["d"],
+                      "color": meta[lead]["color"] if lead in meta else None,
+                      "alpha": round(min(0.38, max(0.12, (share - 15) / 60)), 2),
+                      "dots": ds, "x": shape["x"], "y": shape["y"],
+                      "title": [f"{n}: {k}" for n, k in got.items()]})
+        boxes.append([shape["x"], shape["y"], w, h])
+    _separate(boxes)
+    for u, b in zip(units, boxes):
+        pts, _, _ = _dot_grid(len(u["dots"]), b[0], b[1])
+        u["pts"] = [{"x": x, "y": y, "c": c, "ring": ring} for (x, y), (c, ring, _) in zip(pts, u["dots"])]
+        # Si la graella s'ha hagut d'apartar, una ratlla la lliga al seu col.legi.
+        u["lead"] = ({"x1": u["x"], "y1": u["y"], "x2": round(b[0], 1), "y2": round(b[1], 1)}
+                     if math.dist((u["x"], u["y"]), (b[0], b[1])) > 14 else None)
+        del u["dots"]
+    # Taula: cada circumscripcio i, a sota, els seus col.legis.
+    rows, used = [], set()
+    for c in cfg["circoscrizioni"]:
+        got = {}
+        for col in c["collegi"]:
+            for p, n in res["collegi"].get(col["istat"], {}).items():
+                got[p] = got.get(p, 0) + n
+        bonus = res["bonus"].get(c["mid"]) or {}
+        total = {p: got.get(p, 0) + bonus.get(p, 0) for p in set(got) | set(bonus)}
+        used |= {p for p, n in total.items() if n}
+        rows.append({"name": c["name"], "seats": c["seats"],
+                     "got": total, "bonus": sum(bonus.values()), "circ": True})
+        if len(c["collegi"]) > 1:
+            for col in c["collegi"]:
+                rows.append({"name": geo["dep"][col["istat"]]["n"], "seats": col[key],
+                             "got": res["collegi"].get(col["istat"], {}), "circ": False})
+    taa = st.get("taa_seats") or {}
+    used |= set(taa)
+    rows.append({"name": geo["dep"][taa_code]["n"], "seats": cfg["taa"]["seats"], "got": taa,
+                 "circ": True, "approx": True})
+    cols = [meta[p] for p in order if p in used and p in meta]
+    return {"w": geo["w"], "h": geo["h"], "units": units, "rows": rows, "cols": cols,
+            "premium": res["premium"], "prop": cfg["proportional"] if res["premium"] else cfg["total"],
+            "bonus": cfg["premium"], "taa": cfg["taa"]["seats"]}
 
 
 def _stab_senate(election, national):
@@ -1538,6 +1722,7 @@ def abroad_data(conn, eid):
     if national and national.get("stab"):
         national["stab"]["regions"] = _stab_regions(election, national)
         national["stab"]["senate"] = _stab_senate(election, national)
+        national["stab"]["collegi"] = _stab_collegi(election, national)
     for g in (depmap or {}).get("deps", []):
         if g.get("slug"):
             g["url"] = {lg: abroad_url(election, lg) + g["slug"] + "/" for lg in i18n.LANGS}
