@@ -57,7 +57,9 @@ def build_gb() -> dict:
     for r in csv.DictReader(GB_CSV.open(encoding="utf-8-sig")):
         name = r["Constituency name"]
         region = REGIONS.get(r["Country name"]) or ("LDN" if r["English region name"] == "London" else "ENG")
-        c = seats.setdefault(name, {"n": name, "r": region, "v": {}, "w": None})
+        # `g`: nacio o regio d'Anglaterra, per al mapa d'escons (16/12/2026).
+        c = seats.setdefault(name, {"n": name, "r": region, "v": {}, "w": None,
+                                    "g": r["English region name"] or r["Country name"]})
         if r["Candidate is standing as Commons Speaker"] == "true":
             party = "SPK"
         elif r["Candidate is standing as independent"] == "true" or not r["Main party abbreviation"]:
@@ -118,6 +120,7 @@ def fptp_gb(national: dict, regional: dict | None = None):
     pct = {k: {code: 100 * v / total[k] for code, v in d.items()} for k, d in base.items()}
 
     seats: dict[str, int] = defaultdict(int)
+    by_region: dict[str, dict] = defaultdict(lambda: defaultdict(int))
     changed = 0
     for c in data["seats"]:
         if c["r"] == "NI" or c["w"] == "SPK":
@@ -146,10 +149,13 @@ def fptp_gb(national: dict, regional: dict | None = None):
             now = {k: 100 * v / tot for k, v in now.items()}
             winner = max(now, key=now.get)
         seats[winner] += 1
+        if c.get("g"):
+            by_region[c["g"]][winner] += 1
         changed += winner != c["w"]
     extra = {code: GB_EXTRA.get(code, (code, "#9E9E9E")) for code in seats
              if not code.startswith("?") and code != "OTHER"}
-    return dict(seats), extra, {"changed": changed, "source": data["source"], "date": data["date"]}
+    return dict(seats), extra, {"changed": changed, "source": data["source"], "date": data["date"],
+                                "regions": {k: dict(v) for k, v in by_region.items()}}
 
 
 # ------------------------------------------------------------ presidencials

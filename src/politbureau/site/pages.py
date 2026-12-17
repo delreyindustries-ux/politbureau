@@ -537,6 +537,8 @@ METHOD_LOG = [
      "Previsió: l'error de cada partit ja no és una hipòtesi (0,59 × √%, mesurat amb l'error de les mitjanes a l'última elecció de 26 països); s'hi afegeix un error comú per comunitat autònoma (0,50) i el provincial baixa a 0,27, mesurats amb 2016-2023; els partits regionals fan servir el seu % al seu territori; i cada simulació sorteja la participació. Escenaris de participació: probabilitat de votar logística calibrada amb el vot declarat del 2023, factors per comunitat i interval per remostreig."),
     ("2026-11-21", "Perfiles de votantes: para cada colectivo, sus temas, cuánto se mueve su voto y qué partidos compiten por él; para cada partido, los votantes a su alcance (segunda opción o indecisos que lo sienten cercano) y de qué hablan. Microdatos del CIS.",
      "Perfils de votants: per a cada col·lectiu, els seus temes, quant es mou el seu vot i quins partits s'hi disputen; per a cada partit, els votants a l'abast (segona opció o indecisos que el senten proper) i de què parlen. Microdades del CIS."),
+    ("2026-12-16", "Escaños: fuera los hemiciclos, por decisión editorial. En su lugar, una barra con los escaños de cada partido y la raya de la mayoría. En las páginas de los países donde la ley reparte los escaños por circunscripciones y el cálculo ya se hace una por una (España, Reino Unido, Portugal, Finlandia, Islandia, Luxemburgo, Suiza, Polonia, Noruega y Turquía), un mapa con un punto por escaño en cada circunscripción, del color del partido que lo gana con la estimación de hoy. La idea viene de los mapas de encuestas de Global Election Simulator; ni el código ni los datos. Donde los escaños se reparten con el voto de todo el país no hay mapa, porque ningún escaño pertenece a un territorio. Croacia tampoco: sus circunscripciones no coinciden con los condados del mapa. Se pierde la ficha que salía al hacer clic en un diputado del hemiciclo; las listas completas siguen.",
+     "Escons: fora els hemicicles, per decisió editorial. En lloc seu, una barra amb els escons de cada partit i la ratlla de la majoria. A les pàgines dels països on la llei reparteix els escons per circumscripcions i el càlcul ja es fa una per una (Espanya, Regne Unit, Portugal, Finlàndia, Islàndia, Luxemburg, Suïssa, Polònia, Noruega i Turquia), un mapa amb un punt per escó a cada circumscripció, del color del partit que el guanya amb l'estimació d'avui. La idea ve dels mapes d'enquestes de Global Election Simulator; ni el codi ni les dades. On els escons es reparteixen amb el vot de tot el país no hi ha mapa, perquè cap escó pertany a un territori. Croàcia tampoc: les seves circumscripcions no coincideixen amb els comtats del mapa. Es perd la fitxa que sortia en clicar un diputat de l'hemicicle; les llistes completes continuen."),
     ("2026-12-13", "Francia: la militancia de Les Écologistes ratifica el acuerdo de coalición con La France insoumise (67 % de los votos emitidos, participación del 75 %) y Marine Tondelier se retira a favor de Jean-Luc Mélenchon. Se mantiene la hipótesis del 6 de diciembre: en cada encuesta que todavía pregunta por los dos, el porcentaje de Tondelier se suma al de Mélenchon. Es el máximo que podría sacar de ello, no una medida.",
      "França: la militància de Les Écologistes ratifica l'acord de coalició amb La France insoumise (67 % dels vots emesos, participació del 75 %) i Marine Tondelier es retira a favor de Jean-Luc Mélenchon. Es manté la hipòtesi del 6 de desembre: a cada enquesta que encara pregunta per tots dos, el percentatge de Tondelier se suma al de Mélenchon. És el màxim que en podria treure, no una mesura."),
     ("2026-12-09", "Nueva página de elecciones sindicales: solo resultados, por regiones y sectores, con todas las fuentes oficiales abiertas que hay. Cataluña, empresas y funcionarios por separado, desde 1999, con provincias y comarcas (Idescat, sin modificar). Illes Balears por sector de actividad (CNAE) y por convenio, sumando las actas que publica el Govern balear (CC BY). Navarra, la Administración foral por ámbitos en 2015, 2019 y 2023 (Gobierno de Navarra, CC BY 4.0). Para toda España no hay una serie oficial abierta; la Generalitat Valenciana no permite reproducir la suya y otras comunidades solo publican PDF.",
@@ -835,6 +837,33 @@ def home_page(env, cfg, data, urls, highlights):
         if not official:
             print(f"     avis: repartiment d'un cop d'ull no generat ({type(exc).__name__}: {exc})")
         sg = None
+    # Mapa d'escons per provincia (16/12/2026, site/seatmap.py): els mateixos
+    # escons de les caselles, com a punts sobre el mapa de provincies.
+    es_map = None
+    if sg:
+        try:
+            from . import seatmap as seatmaplib
+            from .sandbox import _province_paths
+            paths = _province_paths(ROOT)
+            pts = [p for d in paths.values() for ring in seatmaplib._rings(d) for p in ring]
+            w, h = max(x for x, _ in pts) + 12, max(y for _, y in pts) + 12
+            units = [{"code": t["code"], "name": t["name"], "d": paths.get(t["code"], "")} for t in sg["tiles"]]
+            by_unit = {}
+            for tile in sg["tiles"]:
+                for s in tile["seq"]:
+                    by_unit.setdefault(tile["code"], {})
+                    by_unit[tile["code"]][s["p"]] = by_unit[tile["code"]].get(s["p"], 0) + 1
+            totals = {}
+            for got in by_unit.values():
+                for p, n in got.items():
+                    totals[p] = totals.get(p, 0) + n
+            meta = {p: parties.meta(p, "ES", ELECTION) for p in totals}
+            order = sorted(totals, key=lambda p: -totals[p])
+            built = seatmaplib.build(units, by_unit, meta, order, round(w), round(h))
+            if built:
+                es_map = {"map": built, "x": {"insets": [], "units": {"ca": "províncies", "es": "provincias"}}}
+        except Exception as exc:                          # noqa: BLE001
+            print(f"     avis: mapa d'escons per provincia no generat ({type(exc).__name__}: {exc})")
     try:
         from . import trend as trendlib
         trend = trendlib.build(db.connect(), ELECTION, highlights or [], shift=not official)
@@ -894,7 +923,7 @@ def home_page(env, cfg, data, urls, highlights):
             {lg: i18n.page_url("spain", lg) for lg in i18n.LANGS},
             f"{cfg['site']['name']} · {i18n.t('site_tagline', lang)}",
             i18n.t("site_description", lang),
-            highlights=highlights, majorities=majorities, simulator=None if official else sim_json, baseline_year=BASELINE_YEAR, trend=trend, seatgrid=sg,
+            highlights=highlights, majorities=majorities, simulator=None if official else sim_json, baseline_year=BASELINE_YEAR, trend=trend, seatgrid=sg, es_map=es_map,
             notice=notice, subs=subs, leaders=leaders, congress=congress, forecast=fc, nit=nit_view(lang),
             people_url=people_url.get(lang, ""),
             people=[{**c, "members": (people.get(lang) or {}).get("parties", {}).get(c["code"], [])}
@@ -990,7 +1019,7 @@ def assets(data, urls):
     """Copia el CSS i el JS i escriu les dades que necessita el mapa interactiu."""
     out = DIST / "assets"
     out.mkdir(parents=True, exist_ok=True)
-    for name in ("site.css", "site.js", "cambra.js", "map.js", "map.css", "coalition.js", "seccions.js", "sandbox.js", "perfils.js", "charts.js", "lastseat.js",
+    for name in ("site.css", "site.js", "map.js", "map.css", "coalition.js", "seccions.js", "sandbox.js", "perfils.js", "charts.js", "lastseat.js",
                  "world.js", "world.json", "relief.jpg", "flags.webp", "favicon.svg"):
         src = WEB / name
         if src.exists():
@@ -1642,6 +1671,81 @@ def _departments(election, national, polled=None):
             "leaders": sorted(([n, c, k] for n, (c, k) in leaders.items()), key=lambda x: -x[2])}
 
 
+def _seatmap(election, national):
+    """Mapa d'escons per circumscripcio (16/12/2026, site/seatmap.py): un punt per
+    esco al centre de cada circumscripcio, com als mapes d'enquestes de Global
+    Election Simulator. Nomes on la llei reparteix per circumscripcions i el
+    calcul ja es fa una per una; si no, None."""
+    if not national or not national.get("seats"):
+        return None
+    cfg = election.get("departments") or {}
+    if not cfg.get("geo"):
+        return None
+    try:
+        geo = json.loads((WEB / cfg["geo"]).read_text(encoding="utf-8"))
+        conf = (yaml.safe_load((ROOT / "config" / "seatmap.yaml").read_text(encoding="utf-8"))
+                or {}).get(election["id"]) or {}
+    except (OSError, ValueError):
+        return None
+    from . import seatmap
+    units = [{"code": c, "name": s["n"], "d": s.get("d") or ""} for c, s in geo["dep"].items()]
+    by_name = {u["name"]: u["code"] for u in units}
+    by_unit, off, missing = {}, {}, 0
+
+    def add(target, code, got):
+        slot = target.setdefault(code, {})
+        for p, n in got.items():
+            if n:
+                slot[p] = slot.get(p, 0) + n
+
+    bd, fptp = national.get("bydist") or {}, national.get("fptp") or {}
+    if bd.get("detail"):
+        alias, offcfg = conf.get("map") or {}, conf.get("outside") or {}
+        for name, got in bd["detail"].items():
+            code = alias.get(name) or by_name.get(name) or (name if name in geo["dep"] else None)
+            if code:
+                add(by_unit, code, got)
+            elif name in offcfg:
+                add(off, name, got)
+            else:
+                missing += sum(got.values())
+        if bd.get("lev"):
+            add(off, "__lev", bd["lev"])
+    elif fptp.get("regions") and conf.get("regions"):
+        for name, got in fptp["regions"].items():
+            code = conf["regions"].get(name)
+            if code:
+                add(by_unit, code, got)
+            else:
+                missing += sum(got.values())
+    else:
+        return None
+    placed = sum(sum(v.values()) for v in by_unit.values())
+    # Si una part dels escons no te lloc al mapa (Croacia), millor no dibuixar-lo.
+    if not placed or missing > 0.02 * (placed + missing):
+        return None
+    meta = {r["code"]: {"name": r.get("person") or r.get("name") or r["code"], "color": r.get("color", "#9e9e9e")}
+            for r in national.get("seatrows") or national["avg"]}
+    order = [r["code"] for r in sorted(national["avg"], key=lambda a: -(a.get("share") or 0))]
+    labels = {}
+    for name in off:
+        if name == "__lev":
+            labels[name] = {"ca": "Escons d'anivellament", "es": "Escaños de nivelación"}
+        else:
+            labels[name] = (conf.get("outside") or {}).get(name) or {"ca": name, "es": name}
+    out = {}
+    for lg in i18n.LANGS:
+        sm = seatmap.build(units, by_unit, meta, order, geo["w"], geo["h"],
+                           {labels[k][lg]: v for k, v in off.items()})
+        if not sm:
+            return None
+        out[lg] = sm
+    out["insets"] = geo.get("insets") or []
+    out["units"] = {"es": cfg.get("units_es", "circunscripciones"), "ca": cfg.get("units_ca", "circumscripcions")}
+    out["levelling"] = "__lev" in off
+    return out
+
+
 # Valoracio dels lideres (08/11/2026): config/leaders.yaml + ingest/leaders.py.
 _LEADER_TITLES = {
     "approval": {"ca": "Aprovació", "es": "Aprobación"},
@@ -1725,6 +1829,7 @@ def abroad_data(conn, eid):
         national["stab"]["regions"] = _stab_regions(election, national)
         national["stab"]["senate"] = _stab_senate(election, national)
         national["stab"]["collegi"] = _stab_collegi(election, national)
+    seatmap = _seatmap({**election, "id": eid}, national)
     for g in (depmap or {}).get("deps", []):
         if g.get("slug"):
             g["url"] = {lg: abroad_url(election, lg) + g["slug"] + "/" for lg in i18n.LANGS}
@@ -1742,7 +1847,7 @@ def abroad_data(conn, eid):
             {"name": n, "color": best[n]["color"],
              "top": sorted(best[n]["top"], key=lambda x: -x["share"])[:3]}
             for n in order[:6] if n in best and len(best[n]["top"]) >= 3]
-    return {**base, "national": bool(national), "regions": regions, "depmap": depmap,
+    return {**base, "national": bool(national), "regions": regions, "depmap": depmap, "seatmap": seatmap,
             "iso": country,
             "total_polls": conn.execute("SELECT COUNT(*) FROM poll WHERE election_id = ?",
                                         (eid,)).fetchone()[0],

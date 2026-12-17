@@ -5,7 +5,7 @@ Idea presa dels simuladors electorals que tenen seccions "per a periodistes" i
 l'enllac. Tres grafics, en castella i catala:
 
   * mitjana  - la mitjana d'enquestes de les generals (barres)
-  * escons   - l'estimacio d'escons del Congres (hemicicle)
+  * escons   - l'estimacio d'escons del Congres (barra d'escons)
   * previsio - la probabilitat de majoria de cada bloc
 
 Les pagines porten noindex i no van al sitemap. Llicencia: CC BY-SA 4.0,
@@ -53,23 +53,14 @@ def _seats(conn):
     return out
 
 
-def _hemicycle(seats) -> str:
-    """SVG de l'hemicicle (350 punts en 12 files), d'esquerra a dreta."""
-    n = sum(s["seats"] for s in seats)
-    rows, r0, r1 = 12, 60, 190
-    radii = [r0 + (r1 - r0) * i / (rows - 1) for i in range(rows)]
-    counts = [round(n * r / sum(radii)) for r in radii]
-    counts[-1] += n - sum(counts)
-    pts = []
-    for r, c in zip(radii, counts):
-        for j in range(c):
-            a = math.pi * (1 - j / max(1, c - 1))
-            pts.append((a, 200 + r * math.cos(a), 200 - r * math.sin(a)))
-    pts.sort(key=lambda p: -p[0])
-    seq = [s["color"] for s in sorted(seats, key=lambda s: s["pos"]) for _ in range(s["seats"])]
-    dots = "".join(f'<circle cx="{x:.1f}" cy="{y:.1f}" r="5.2" fill="{c}"/>' for (a, x, y), c in zip(pts, seq))
-    return (f'<svg viewBox="0 0 400 205" role="img" aria-label="Congreso">{dots}'
-            '<line x1="200" y1="8" x2="200" y2="200" stroke="currentColor" stroke-dasharray="3 3" opacity=".5"/></svg>')
+def _seatbar(seats) -> str:
+    """Barra d'escons (16/12/2026; abans, un hemicicle), d'esquerra a dreta, amb la
+    ratlla de la majoria absoluta (176 de 350)."""
+    n = sum(s["seats"] for s in seats) or 350
+    segs = "".join(f'<i style="flex:{s["seats"]};background:{s["color"]}" title="{s["name"]}: {s["seats"]}"></i>'
+                   for s in sorted(seats, key=lambda s: s["pos"]) if s["seats"])
+    return (f'<div class="sbar" role="img" aria-label="Congreso">{segs}'
+            f'<span class="maj" style="left:{100 * 176 / n:.2f}%"></span></div>')
 
 
 def embed_pages(env, cfg, conn, fc) -> int:
@@ -92,7 +83,7 @@ def embed_pages(env, cfg, conn, fc) -> int:
             }[kind]
             html = env.get_template("embed.html.j2").render(
                 lang=lang, kind=kind, title=title, canonical=cfg["site"]["base_url"].rstrip("/") + canonical,
-                rows=rows, seats=seats, hemi=_hemicycle(seats) if kind == "escons" and seats else "",
+                rows=rows, seats=seats, hemi=_seatbar(seats) if kind == "escons" and seats else "",
                 blocs=blocs, day=day, site=cfg["site"]["base_url"].rstrip("/"),
                 desc=title + (" — Polit Bureau, datos abiertos CC BY-SA 4.0" if es
                               else " — Polit Bureau, dades obertes CC BY-SA 4.0"))

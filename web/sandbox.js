@@ -387,33 +387,22 @@
     });
   }
 
-  function hemicycle(total, n) {
-    var svg = $("#sb-hemi"); if (!svg) return;
-    var sz = n > 200 ? 5.2 : n > 100 ? 6.5 : 8;
-    var rows = n > 200 ? 12 : n > 100 ? 9 : n > 50 ? 7 : 5, pts = [], r0 = 60, r1 = 190, i, j;
-    var per = [], sum = 0;
-    for (i = 0; i < rows; i++) { var rr = r0 + (r1 - r0) * i / (rows - 1); per.push(rr); sum += rr; }
-    var counts = per.map(function (rr) { return Math.round(n * rr / sum); });
-    var diff = n - counts.reduce(function (a, b) { return a + b; }, 0);
-    counts[rows - 1] += diff;
-    per.forEach(function (rr, ii) {
-      for (j = 0; j < counts[ii]; j++) {
-        var a = Math.PI * (1 - j / Math.max(1, counts[ii] - 1));
-        pts.push({ x: 200 + rr * Math.cos(a), y: 200 - rr * Math.sin(a), a: a });
-      }
+  // Barra d'escons (16/12/2026): substitueix l'hemicicle. Cada partit, un tram
+  // tan ample com els seus escons, en l'ordre esquerra-dreta; la ratlla, la majoria.
+  function seatBar(total, n) {
+    var bar = $("#sb-hemi"); if (!bar) return;
+    var out = "", used = 0;
+    order(Object.keys(total)).forEach(function (k) {
+      var s = total[k]; if (!s) return;
+      used += s;
+      var dim = state.coal.length && state.coal.indexOf(k) < 0;
+      out += '<i style="flex:' + s + ';background:' + color(k) + (dim ? ';opacity:.18' : '') +
+             '" title="' + name(k).replace(/"/g, "&quot;") + ': ' + s + '"></i>';
     });
-    pts.sort(function (p, q) { return q.a - p.a; });
-    var seq = [];
-    order(Object.keys(total)).forEach(function (k) { for (var s = 0; s < total[k]; s++) seq.push(k); });
-    var out = "";
-    pts.forEach(function (p, ii) {
-      var c = seq[ii];
-      var dim = state.coal.length && c && state.coal.indexOf(c) < 0;
-      out += '<circle cx="' + p.x.toFixed(1) + '" cy="' + p.y.toFixed(1) + '" r="' + sz + '" fill="' +
-             (c ? color(c) : "var(--line, #ddd)") + '"' + (dim ? ' fill-opacity=".18"' : "") + "/>";
-    });
-    out += '<line x1="200" y1="8" x2="200" y2="200" stroke="currentColor" stroke-dasharray="3 3" opacity=".5"/>';
-    svg.innerHTML = out;
+    if (n > used) out += '<i style="flex:' + (n - used) + ';background:var(--line, #ddd)"></i>';
+    var maj = D.majority || Math.floor(n / 2) + 1;
+    out += '<span class="maj" style="left:' + (100 * maj / n).toFixed(2) + '%"></span>';
+    bar.innerHTML = out;
   }
 
   function mapDraw(by, shares) {
@@ -960,7 +949,7 @@
     var res = allocate(shares);
     LAST = { shares: shares, by: res.by, total: res.total };
     var nat = weighted(P, function (p) { return shares[p.c]; });
-    hemicycle(res.total, D.seats);
+    seatBar(res.total, D.seats);
     mapDraw(res.by, shares);
     table(res.total, baseSeats(), nat);
     sliders(shares);
@@ -1049,7 +1038,7 @@
       closeTable();
       seatGrid();
       if (picked) provPanel();
-      hemicycle(res.total, D.seats);
+      seatBar(res.total, D.seats);
       mapDraw(res.by, shares);
       table(res.total, baseSeats(), weighted(P.filter(function (p) { return done[p.c]; }),
                                               function (p) { return shares[p.c]; }));
@@ -1154,7 +1143,7 @@
         } else if (link) state.coal = link.dataset.ks.split(",");
         else if (e.target.id === "sb-coalclear") state.coal = [];
         else return;
-        if (!night) render(); else { coalBox(LAST.total); hemicycle(LAST.total, D.seats); }
+        if (!night) render(); else { coalBox(LAST.total); seatBar(LAST.total, D.seats); }
       });
     }
     var pick = function (e) {

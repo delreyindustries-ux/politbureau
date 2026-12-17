@@ -1,0 +1,22 @@
+{# Mapa d'escons per circumscripció (16/12/2026, site/seatmap.py): un punt per escó
+   al centre de cada circumscripció. `sm`: pages._seatmap()[lang]; `smx`: el comú. #}
+{% macro seatmap(sm, smx, lang, title='') %}
+{% set es = lang == 'es' %}
+<figure class="seatmap">
+  {% if title %}<figcaption class="smt">{{ title }}</figcaption>{% endif %}
+  <svg viewBox="0 0 {{ sm.w }} {{ sm.h }}" role="img"
+       aria-label="{{ 'Escaños por' if es else 'Escons per' }} {{ smx.units[lang] }}">
+    <g class="smu">{% for u in sm.units if u.d %}<path d="{{ u.d }}"/>{% endfor %}</g>
+    {% for i in smx.insets %}<rect class="smi" x="{{ i.x }}" y="{{ i.y }}" width="{{ i.w }}" height="{{ i.h }}"/>{% endfor %}
+    {% for u in sm.units if u.n %}<g class="smg"><title>{{ u.title }}</title>
+      {%- for p in u.dots %}<circle cx="{{ p.x }}" cy="{{ p.y }}" r="{{ sm.r }}" fill="{{ p.c }}"/>{% endfor %}</g>
+    {% endfor %}
+  </svg>
+  {% if sm.extra %}
+  <div class="smx">
+    {% for x in sm.extra %}<span title="{{ x.title }}"><b>{{ x.name }}</b> {% for c in x.dots %}<i style="background:{{ c }}"></i>{% endfor %}</span>{% endfor %}
+  </div>
+  {% endif %}
+  <div class="seatleg">{% for l in sm.legend %}<span><span class="sw" style="background:{{ l.color }}"></span>{{ l.name }} <b>{{ l.n }}</b></span>{% endfor %}</div>
+</figure>
+{% endmacro %}

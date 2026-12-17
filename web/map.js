@@ -804,66 +804,15 @@ async function loadTrend(id) {
       'Media semanal sin ponderar, dos años. Cada línea es un partido.')}</p>`;
 }
 
-/* ------------------------------------------------------------ hemicicle */
-
-function seatPositions(total) {
-  // Files concentriques, amb mes escons a les de fora perque l'arc es mes llarg.
-  const rows = Math.max(1, Math.min(14, Math.min(total, Math.round(Math.sqrt(total / 3.2)))));
-  const r0 = 0.46, r1 = 1;
-  const radii = [];
-  for (let i = 0; i < rows; i++) radii.push(rows === 1 ? r1 : r0 + (r1 - r0) * i / (rows - 1));
-  const sum = radii.reduce((a, b) => a + b, 0);
-  const counts = radii.map((r) => Math.max(1, Math.floor(total * r / sum)));
-
-  let left = total - counts.reduce((a, b) => a + b, 0);
-  for (let i = rows - 1; left > 0; i = (i - 1 + rows) % rows) { counts[i]++; left--; }
-  for (let i = 0, over = -left; over > 0; i = (i + 1) % rows) {
-    if (counts[i] > 1) { counts[i]--; over--; }
-  }
-
-  const pts = [];
-  counts.forEach((n, i) => {
-    for (let k = 0; k < n; k++) {
-      const t = n === 1 ? 0.5 : k / (n - 1);
-      pts.push({ ang: Math.PI * (1 - t), r: radii[i] });
-    }
-  });
-  return pts.sort((a, b) => b.ang - a.ang);      // d'esquerra a dreta
-}
-
-function hemicycle(groups, total, majority) {
+// Barra d'escons (16/12/2026): substitueix l'hemicicle per decisio editorial.
+function seatBar(groups, total, majority) {
   const seats = groups.reduce((a, g) => a + g.seats, 0);
   if (!seats) return '<p class="fine">sense escons</p>';
-  const pts = seatPositions(seats);
-  const W = 360, H = 200, cx = W / 2, cy = H - 14, R = 158;
-  const dot = Math.max(1.6, Math.min(5, 46 / Math.sqrt(seats)));
-
-  let i = 0;
-  const circles = groups.flatMap((g) => Array.from({ length: g.seats }, () => {
-    const p = pts[i++];
-    if (!p) return '';
-    return `<circle cx="${(cx + Math.cos(p.ang) * p.r * R).toFixed(1)}"
-      cy="${(cy - Math.sin(p.ang) * p.r * R).toFixed(1)}" r="${dot.toFixed(1)}"
-      fill="${g.color}"><title>${g.name}</title></circle>`;
-  })).join('');
-
-  // Ratlla de majoria absoluta: es el numero que de veritat decideix si un
-  // resultat serveix per governar.
-  const line = majority
-    ? `<line x1="${cx}" y1="${cy - R * 1.06}" x2="${cx}" y2="${cy - R * 0.40}"
-             stroke="#e7eaf3" stroke-width="1" stroke-dasharray="3 3" opacity=".55"/>
-       <text x="${cx + 5}" y="${cy - R * 1.06 + 10}" fill="#98a0b5" font-size="10">${tr('majoria', 'mayoría')} ${majority}</text>`
-    : '';
-  const svg = `<svg class="hemi" viewBox="0 0 ${W} ${H}">${circles}${line}
-    <text x="${cx}" y="${cy - 4}" text-anchor="middle" fill="#e7eaf3"
-          font-size="19" font-weight="600">${total}</text>
-    <text x="${cx}" y="${cy + 10}" text-anchor="middle" fill="#666f88" font-size="9">escons</text>
-  </svg>`;
-  // Amb cambra.js, el Palau de les Corts animat; el SVG de sempre queda de reserva.
-  const g = JSON.stringify(groups.filter((x) => x.seats).map((x) => ({ n: x.name, c: x.color, s: x.seats, p: null })))
-    .replace(/&/g, '&amp;').replace(/"/g, '&quot;');
-  return `<figure class="chamber" data-b="es-congreso" data-l="${LANG}" data-m="${majority || 0}"
-    data-t="${total}" data-g="${g}">${svg}</figure>`;
+  const segs = groups.filter((g) => g.seats).map((g) => `<i style="flex:${g.seats};background:${g.color}"
+    title="${g.name}: ${g.seats}"></i>`).join('');
+  const maj = majority ? `<span class="maj" style="left:${(100 * majority / total).toFixed(2)}%"></span>` : '';
+  return `<div class="seatbar" role="img" aria-label="${tr('Escons per partit', 'Escaños por partido')}">${segs}${maj}</div>
+    <p class="fine">${total} ${tr('escons', 'escaños')}${majority ? ` · ${tr('majoria', 'mayoría')} ${majority}` : ''}</p>`;
 }
 
 /* Blocs (06/12/2026): esquerra estatal, nacionalistes i regionalistes, dreta
@@ -927,11 +876,11 @@ async function loadSeats(id) {
       ? tr(`Resultat oficial del ${offDay()}${off.provisional ? ' (provisional)' : ''}`,
            `Resultado oficial del ${offDay()}${off.provisional ? ' (provisional)' : ''}`)
       : tr("Estimació d'avui", 'Estimación de hoy')}</h3>
-    ${hemicycle(d.projection, d.allocated, d.partial ? 0 : d.majority)}
+    ${seatBar(d.projection, d.allocated, d.partial ? 0 : d.majority)}
     ${d.blocs ? blocBar(d.blocs.projection, d.allocated, d.majority) : ''}
     ${seatTable(d.projection, d.majority)}
     ${d.real.length ? `<h3>${tr('Resultat real', 'Resultado real')} · ${(String(d.baseline).match(/\d{4}/) || [d.baseline])[0]}</h3>
-      ${hemicycle(d.real, d.real.reduce((a, g) => a + g.seats, 0), d.majority)}
+      ${seatBar(d.real, d.real.reduce((a, g) => a + g.seats, 0), d.majority)}
       ${seatTable(d.real, d.majority)}` : ''}
     <p class="fine" style="margin-top:14px">${off
       ? tr(`Escons del recompte oficial del Ministeri de l'Interior. El model d'escons torna

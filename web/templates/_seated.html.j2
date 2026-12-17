@@ -1,11 +1,9 @@
-{# Qui seu avui a cada escó (26/11/2026). `st`: pages._seated(); fitxes: cambra.js amb data-people. #}
+{# Qui seu avui a cada escó (26/11/2026). `st`: pages._seated(); llista completa (l'hemicicle amb fitxes es va treure el 16/12/2026). #}
 {% if st and st.url %}
 {% set es = lang == 'es' %}
   <h3 id="diputats">{{ 'Quién se sienta hoy en cada escaño' if es else 'Qui seu avui a cada escó' }}</h3>
-  <p class="note">{% if es %}Las {{ st.count }} personas que hoy tienen el escaño según Wikidata, agrupadas por su partido.
-    Haz clic en un diputado para ver su ficha: circunscripción, nacimiento, estudios y profesión.{% else %}Les
-    {{ st.count }} persones que avui tenen l'escó segons Wikidata, agrupades pel seu partit. Clica un diputat per
-    veure'n la fitxa: circumscripció, naixement, estudis i professió.{% endif %}</p>
+  <p class="note">{% if es %}Las {{ st.count }} personas que hoy tienen el escaño según Wikidata, agrupadas por su partido.{% else %}Les
+    {{ st.count }} persones que avui tenen l'escó segons Wikidata, agrupades pel seu partit.{% endif %}</p>
   {% from "_chamber.html.j2" import chamber %}
   {{ chamber(st.iso ~ '-avui', st.rows[lang], st.iso, st.majority, st.count, lang, 'seats',
              'Diputados de hoy por partido (Wikidata)' if es else "Diputats d'avui per partit (Wikidata)",

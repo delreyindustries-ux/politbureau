@@ -1,0 +1,79 @@
+# Mapa d'escons per circumscripcio (site/seatmap.py, 16/12/2026).
+#
+# Circumscripcio de la llei (config/europe_districts.json) -> codi de la unitat
+# del mapa (web/<pais>/units.json). Per defecte casen pel nom; aqui hi van les
+# que no. Diverses circumscripcions poden anar a la mateixa unitat (Polonia:
+# 41 circumscripcions en 16 voivodats). `outside`: escons sense lloc al mapa, amb
+# l'etiqueta que es mostra a sota.
+#
+# Croacia no hi es: les 10 circumscripcions travessen els comtats del mapa.
+
+eu-pt:
+  map: {Azores: AZORES, Lisbon: LISBOA}
+  outside:
+    Europe: {ca: "Emigració: Europa", es: "Emigración: Europa"}
+    Outside Europe: {ca: "Emigració: fora d'Europa", es: "Emigración: fuera de Europa"}
+
+eu-fi:
+  map: {Helsinki: UUS, Southeast Finland: KS, Savo-Karelia: SK, Central Finland: KSU, Lapland: LAP}
+
+eu-is:
+  map: {Reykjavík North: RVK, Reykjavík South: RVK, Southwest: SV, Northwest: NV, Northeast: NA, South: SU}
+
+eu-lu:
+  map: {Centre: LUX, South: LUX, East: GRE, North: DIE}
+
+eu-ch:
+  map: {Geneva: C07, Grisons: C09, Lucerne: C11}
+
+eu-pl:
+  map:
+    Legnica: DS
+    Wałbrzych: DS
+    Wrocław: DS
+    Bydgoszcz: KP
+    Toruń: KP
+    Lublin: LU
+    Chełm: LU
+    Zielona Góra: LB
+    Łódź: LD
+    Piotrków Trybunalski: LD
+    Sieradz: LD
+    Kraków I: MA
+    Kraków II: MA
+    Nowy Sącz: MA
+    Tarnów: MA
+    Płock: MZ
+    Radom: MZ
+    Siedlce: MZ
+    Warsaw I: MZ
+    Warsaw II: MZ
+    Opole: OP
+    Krosno: PK
+    Rzeszów: PK
+    Białystok: PD
+    Gdańsk: PM
+    Słupsk: PM
+    Bielsko-Biała I: SL
+    Częstochowa: SL
+    Katowice I: SL
+    Bielsko-Biała II: SL
+    Katowice II: SL
+    Katowice III: SL
+    Kielce: SK
+    Elbląg: WN
+    Olsztyn: WN
+    Kalisz: WP
+    Konin: WP
+    Piła: WP
+    Poznań: WP
+    Koszalin: ZP
+    Szczecin: ZP
+
+# Regne Unit: la Cambra dels Comuns es projecta circumscripcio a circumscripcio
+# (systems.fptp_gb); aqui es compten per nacio i regio d'Anglaterra.
+eu-gb:
+  regions: {"North East": NE, "North West": NW, "Yorkshire and The Humber": YH,
+            "East Midlands": EM, "West Midlands": WM, "East of England": EE,
+            "London": LDN, "South East": SE, "South West": SW,
+            "Scotland": SCT, "Wales": WLS, "Northern Ireland": NIR}

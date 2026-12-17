@@ -102,6 +102,18 @@
   {% set cname = c.name_es if es and c.name_es else c.name %}
   {{ chamber(d.iso, d.seatrows or d.avg, d.iso, d.majority, c.seats, lang, 'seats',
              ('Escaños orientativos: ' if es else 'Escons orientatius: ') ~ cname) }}
+{% if d.seatmap %}
+  {% from "_seatmap.html.j2" import seatmap %}
+  {{ seatmap(d.seatmap[lang], d.seatmap, lang,
+             'Dónde salen los escaños: un punto por escaño en cada circunscripción' if es
+             else "On surten els escons: un punt per escó a cada circumscripció") }}
+  <p class="fine">{% if es %}Cada punto es un escaño, del color del partido que lo gana con la estimación de hoy, en la
+    circunscripción donde se reparte. Pasa el cursor por un grupo para ver los números.{% if d.seatmap.levelling %} Los
+    escaños de nivelación se reparten con el voto de todo el país y van aparte.{% endif %}{% else %}Cada punt és un escó, del
+    color del partit que el guanya amb l'estimació d'avui, a la circumscripció on es reparteix. Passa el cursor per un grup
+    per veure'n els números.{% if d.seatmap.levelling %} Els escons d'anivellament es reparteixen amb el vot de tot el país i
+    van a part.{% endif %}{% endif %}</p>
+{% endif %}
 {% if c.method == 'fptp' %}
   <p class="note">{% if es %}<b>Los escaños son solo un orden de magnitud.</b> Cada
     circunscripción elige un diputado: el que tiene más votos gana el escaño, aunque no llegue a la
