@@ -245,7 +245,14 @@ def parse_fieldwork(text, anchor_year):
         if month:
             import calendar
             last = calendar.monthrange(year, month)[1]
-            return dt.date(year, month, 1).isoformat(), dt.date(year, month, last).isoformat()
+            end = dt.date(year, month, last)
+            # Mes en curs (YouGov per a ITV Wales, "December 2026", publicada el
+            # 15): la data de final seria futura. No entra fins que acaba el mes;
+            # retallar-la a avui la canviaria cada dia i duplicaria l'enquesta
+            # (la clau UNIQUE porta fieldwork_end). 18/12/2026.
+            if end > dt.date.today():
+                return None, None
+            return dt.date(year, month, 1).isoformat(), end.isoformat()
     end_day, end_month = _day_month(parts[-1])
     start_day, start_month = _day_month(parts[0]) if len(parts) >= 2 else (end_day, end_month)
 
