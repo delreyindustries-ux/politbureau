@@ -242,11 +242,31 @@ def _ideologies() -> dict:
     return json.loads(p.read_text(encoding="utf-8"))
 
 
-def ideology(code: str, country: str) -> dict | None:
-    """{"es": {"position", "ideology"}, "ca": {...}, "qid"} de Wikidata, o None.
+@lru_cache(maxsize=1)
+def _ideologies_extra() -> dict:
+    p = ROOT / "config" / "ideologies_extra.yaml"
+    if not p.exists():
+        return {}
+    return yaml.safe_load(p.read_text(encoding="utf-8")) or {}
 
-    Ve de config/ideologies.json (`politbureau ideologia`)."""
-    return _ideologies().get(country, {}).get(code)
+
+def ideology(code: str, country: str) -> dict | None:
+    """{"es": {"position", "ideology", "full"}, "ca": {...}, "qid"} o None.
+
+    Ve de config/ideologies.json (Wikidata, `politbureau ideologia`), completat
+    amb config/ideologies_extra.yaml: el nom complet (`full`) i, on Wikidata no
+    en te, la posicio i les ideologies (19/12/2026)."""
+    wd = _ideologies().get(country, {}).get(code)
+    extra = _ideologies_extra().get(country, {}).get(code)
+    if not extra:
+        return wd
+    out = {k: v for k, v in (wd or {}).items() if k not in ("es", "ca")}
+    for lang in ("es", "ca"):
+        w, x = (wd or {}).get(lang) or {}, extra.get(lang) or {}
+        out[lang] = {"position": w.get("position") or x.get("position"),
+                     "ideology": w.get("ideology") or x.get("ideology") or [],
+                     "full": extra.get("full")}
+    return out
 
 
 @lru_cache(maxsize=1)

@@ -366,6 +366,12 @@ figure.seatmap .smg:hover circle{stroke:var(--ink);stroke-width:1.2}
 figure.seatmap .smx{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:13px;color:var(--dim);margin:8px 0 4px}
 figure.seatmap .smx i{display:inline-block;width:9px;height:9px;border-radius:50%;margin-left:2px;vertical-align:-1px}
 figure.seatmap .seatleg{margin-top:8px}
+figure.seatmap .smg circle.ring{fill:var(--panel);stroke-width:2.2}
+figure.seatmap .smn{flex-basis:100%;font-size:12px}
+figure.seatmap .sml{stroke:var(--dim);stroke-width:1;stroke-dasharray:3 3}
+figure.seatmap.filled .smu path{stroke:color-mix(in srgb,#fff 55%,transparent);stroke-width:.7}
+figure.seatmap.filled .smg circle{stroke:color-mix(in srgb,#fff 85%,transparent);stroke-width:1.2}
+figure.seatmap .smn .sw.ring{background:transparent;border:2px solid var(--dim);border-radius:50%}
 figure.depmap{margin:8px 0 14px;max-width:620px}
 figure.depmap svg{display:block;width:100%;height:auto;max-height:680px;background:var(--panel);border-radius:10px}
 figure.depmap path{stroke:var(--bg);stroke-width:.8;stroke-linejoin:round}
@@ -374,12 +380,6 @@ figure.depmap figcaption{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:13px
 figure.depmap figcaption .sw{display:inline-block}
 details.deptable summary{cursor:pointer;color:var(--accent);margin:4px 0 10px}
 figure.depmap path.nodata{fill:var(--line)}
-figure.collegi{max-width:760px}
-figure.collegi svg{max-height:900px}
-figure.collegi circle{stroke:var(--bg);stroke-width:.9}
-figure.collegi circle.ring{fill:var(--panel);stroke-width:2.4}
-figure.collegi line.lead{stroke:var(--dim);stroke-width:1}
-figure.collegi .sw.ring{background:transparent;border:2px solid var(--dim);border-radius:50%}
 figure.depmap rect.inset{fill:none;stroke:var(--line);stroke-width:1.2}
 figure.depmap text.inset-l{fill:var(--dim);font-size:16px;text-anchor:middle;pointer-events:none}
 

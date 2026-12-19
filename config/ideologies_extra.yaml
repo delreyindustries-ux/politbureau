@@ -1,0 +1,33 @@
+# Complement manual de config/ideologies.json (Wikidata, `politbureau ideologia`).
+# `full`: el nom complet, que surt a la linia de sota de les sigles (les sigles
+# es queden com a nom perque les grafiques siguin llegibles). `ca`/`es`: posicio
+# i ideologies, nomes on Wikidata no en te; si Wikidata en te, mana Wikidata.
+# Grecia (19/12/2026): noms transliterats de la fitxa de cada partit a la
+# Viquipedia anglesa; Symmachia Ellinon, de la Viquipedia grega (no te article
+# en angles). Elliniki Aristeri Symparataxi (Tsipras, maig del 2026) i Elpida
+# (Karystianou, maig del 2026) encara no tenen ideologia a Wikidata.
+GR:
+  "?NEWDEMOCRACY": {full: "Nea Dimokratia"}
+  "?PASOKMOVEMENTFORCHANGE": {full: "PASOK – Kinima Allagis"}
+  "?COMMUNISTPARTYOFGREECE": {full: "Kommounistiko Komma Elladas"}
+  "?SYRIZA": {full: "Synaspismos tis Rizospastikis Aristeras"}
+  "?GREEKSOLUTION": {full: "Elliniki Lysi"}
+  "?VICTORY": {full: "Dimokratiko Patriotiko Kinima Niki"}
+  "?COURSEOFFREEDOM": {full: "Plefsi Eleftherias"}
+  "?VOICEOFREASON": {full: "Foni Logikis"}
+  "?MERA25": {full: "Metopo Evropaikis Realistikis Anypakois"}
+  "?NEWLEFT": {full: "Nea Aristera"}
+  "?SPARTANS": {full: "Spartiates"}
+  "?MOVEMENTFORDEMOCRACY": {full: "Dimokrates – Proodeftiko Kentro (Stefanos Kasselakis)"}
+  "?GREEKLEFTALLIANCE":
+    full: "Elliniki Aristeri Symparataxi (Alexis Tsipras)"
+    ca: {position: "centreesquerra", ideology: ["socialdemocràcia", "progressisme"]}
+    es: {position: "centroizquierda", ideology: ["socialdemocracia", "progresismo"]}
+  "?HOPEFORDEMOCRACY":
+    full: "Elpida gia ti Dimokratia (Maria Karystianou)"
+    ca: {position: "transversal", ideology: ["reforma de la justícia", "anticorrupció", "justícia social"]}
+    es: {position: "transversal", ideology: ["reforma de la justicia", "anticorrupción", "justicia social"]}
+  "?ALLIANCEOFGREEKS":
+    full: "Symmachia Ellinon"
+    ca: {position: "extrema dreta", ideology: ["nacionalisme", "conservadorisme nacionalista", "antiimmigració"]}
+    es: {position: "extrema derecha", ideology: ["nacionalismo", "conservadurismo nacionalista", "antiinmigración"]}

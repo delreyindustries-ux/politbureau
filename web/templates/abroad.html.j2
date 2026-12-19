@@ -203,16 +203,11 @@
     circumscripció.{% endif %} El Trentino-Alto Adige ({{ sc.taa }} escons) vota a part, amb col·legis uninominals: aquí és
     només un ordre de magnitud, amb el vot estimat de la regió. La Vall d'Aosta tria el seu diputat a part (punt
     gris).{% endif %}</p>
-  <figure class="depmap collegi">
-    <svg viewBox="0 0 {{ sc.w }} {{ sc.h }}" role="img"
-         aria-label="{{ 'Mapa: escaños por colegio plurinominal' if es else 'Mapa: escons per col·legi plurinominal' }}">
-    {% for u in sc.units %}<path d="{{ u.d }}" {% if u.color %}fill="{{ u.color }}" fill-opacity="{{ u.alpha }}"{% else %}class="nodata"{% endif %}><title>{{ u.name }}{% for t in u.title %}&#10;{{ t }}{% endfor %}</title></path>
-    {% endfor %}
-    {% for u in sc.units %}{% if u.lead %}<line class="lead" x1="{{ u.lead.x1 }}" y1="{{ u.lead.y1 }}" x2="{{ u.lead.x2 }}" y2="{{ u.lead.y2 }}"/>{% endif %}<g><title>{{ u.name }}{% for t in u.title %}&#10;{{ t }}{% endfor %}</title>{% for o in u.pts %}<circle cx="{{ o.x }}" cy="{{ o.y }}" r="4.3"{% if o.ring %} class="ring" stroke="{{ o.c }}"{% else %} fill="{{ o.c }}"{% endif %}/>{% endfor %}</g>
-    {% endfor %}
-    </svg>
-    <figcaption><span>{{ 'Cada punto es un escaño, del color del partido.' if es else 'Cada punt és un escó, del color del partit.' }}</span>{% if sc.premium %}<span><i class="sw ring"></i>{{ 'Con anillo: escaño del premio.' if es else 'Amb anella: escó del premi.' }}</span>{% endif %}<span>{{ 'Color del colegio: quién va primero.' if es else 'Color del col·legi: qui hi va primer.' }}</span></figcaption>
-  </figure>
+  {% if sc.map %}{% from "_seatmap.html.j2" import seatmap %}
+  {{ seatmap(sc.map, {"insets": [], "units": {"ca": "col·legis", "es": "colegios"}, "filled": true}, lang,
+     'Un punto por escaño en cada colegio plurinominal, del color del partido' if es else "Un punt per escó a cada col·legi plurinominal, del color del partit",
+     (('Color del colegio: quién va primero; más intenso, con más votos.' if es else "Color del col·legi: qui hi va primer; més intens, amb més vots.")
+      ~ ((' <i class="sw ring"></i> ' ~ ('Con anillo: escaño del premio.' if es else 'Amb anella: escó del premi.'))|safe if sc.premium else ''))) }}{% endif %}
   <details class="bydist"><summary>{{ 'Escaños por circunscripción y colegio' if es else 'Escons per circumscripció i col·legi' }}</summary>
   <div class="tablewrap"><table class="results">
     <thead><tr><th>{{ 'Circunscripción · colegio' if es else 'Circumscripció · col·legi' }}</th><th class="n">{{ 'Escaños' if es else 'Escons' }}</th>{% for a in sc.cols %}<th class="n"><span class="sw" style="background:{{ a.color }}"></span>{{ a.name }}</th>{% endfor %}</tr></thead>
@@ -409,13 +404,13 @@
   <p class="note">{% if es %}<b>Los escaños son solo un orden de magnitud.</b> Se reparten los
     {{ c.seats }} escaños {{ ('de ' ~ c.total ~ ' ') if c.total }}({{ cname }}) {% if d.sub and not c.districts %}en una sola
     circunscripción, como manda la ley,{% elif d.sub %}como si todo el territorio fuera una sola circunscripción,{% else %}a escala nacional{% endif %}
-    con {{ {'dhondt': 'el método D\'Hondt', 'sainte_lague': 'el método Sainte-Laguë' ~ (' modificado (primer divisor ' ~ fmt(c.first_divisor) ~ ')' if c.first_divisor and c.first_divisor != 1 else ''), 'hare': 'el resto mayor (cuota Hare)', 'droop': 'el resto mayor (cuota Hagenbach-Bischoff)'}[m] }}{% if c.threshold %} y un umbral del {{ thr }} %{% endif %}{% if c.bonus == 'gr' %}, más la prima de 20 a 50 escaños para el primer partido{% endif %}.
+    con {{ {'dhondt': 'el método D\'Hondt', 'sainte_lague': 'el método Sainte-Laguë' ~ (' modificado (primer divisor ' ~ fmt(c.first_divisor) ~ ')' if c.first_divisor and c.first_divisor != 1 else ''), 'hare': 'el resto mayor (cuota Hare)', 'droop': 'el resto mayor (cuota Hagenbach-Bischoff)'}[m] }}{% if c.threshold %} y un umbral del {{ thr }} %{% endif %}{% if c.bonus == 'gr' %}. Antes, la prima de la ley de 2020: si el primer partido llega al 25 %, 20 escaños, y uno más por cada medio punto hasta el 40 % (50 escaños como máximo); los demás escaños se reparten entre los partidos que pasan el umbral. A las coaliciones la ley les pide más para darles la prima, y eso aquí no se modela. Que en las circunscripciones gane uno u otro no cambia el total de cada partido, que se decide en todo el país{% endif %}.
     {% if c.districts %}La ley los reparte circunscripción a circunscripción, y eso favorece a los
     partidos grandes: aquí los pequeños salen favorecidos.{% endif %} La mayoría absoluta es de
     {{ d.majority }}.{% if c.note_es %} {{ c.note_es }}{% endif %}{% else %}<b>Els escons només són un
     ordre de magnitud.</b> Es reparteixen els {{ c.seats }} escons {{ ('dels ' ~ c.total ~ ' ') if c.total }}({{ cname }})
     {% if d.sub and not c.districts %}en una sola circumscripció, com mana la llei,{% elif d.sub %}com si tot el territori fos una sola
-    circumscripció,{% else %}a escala estatal{% endif %} amb {{ {'dhondt': 'el mètode D\'Hondt', 'sainte_lague': 'el mètode Sainte-Laguë' ~ (' modificat (primer divisor ' ~ fmt(c.first_divisor) ~ ')' if c.first_divisor and c.first_divisor != 1 else ''), 'hare': 'la resta més gran (quota Hare)', 'droop': 'la resta més gran (quota Hagenbach-Bischoff)'}[m] }}{% if c.threshold %} i un llindar del {{ thr }} %{% endif %}{% if c.bonus == 'gr' %}, més la prima de 20 a 50 escons per al primer partit{% endif %}.
+    circumscripció,{% else %}a escala estatal{% endif %} amb {{ {'dhondt': 'el mètode D\'Hondt', 'sainte_lague': 'el mètode Sainte-Laguë' ~ (' modificat (primer divisor ' ~ fmt(c.first_divisor) ~ ')' if c.first_divisor and c.first_divisor != 1 else ''), 'hare': 'la resta més gran (quota Hare)', 'droop': 'la resta més gran (quota Hagenbach-Bischoff)'}[m] }}{% if c.threshold %} i un llindar del {{ thr }} %{% endif %}{% if c.bonus == 'gr' %}. Abans, la prima de la llei del 2020: si el primer partit arriba al 25 %, 20 escons, i un més per cada mig punt fins al 40 % (50 escons com a màxim); la resta d'escons es reparteix entre els partits que passen el llindar. A les coalicions la llei els demana més per donar-los la prima, i això aquí no es modela. Que a les circumscripcions guanyi un o altre no canvia el total de cada partit, que es decideix a tot el país{% endif %}.
     {% if c.districts %}La llei els reparteix circumscripció per circumscripció, i això afavoreix els
     partits grans: aquí els petits hi surten afavorits.{% endif %} La majoria absoluta és de
     {{ d.majority }}.{% if c.note_ca %} {{ c.note_ca }}{% endif %}{% endif %}</p>

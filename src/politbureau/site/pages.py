@@ -537,6 +537,10 @@ METHOD_LOG = [
      "Previsió: l'error de cada partit ja no és una hipòtesi (0,59 × √%, mesurat amb l'error de les mitjanes a l'última elecció de 26 països); s'hi afegeix un error comú per comunitat autònoma (0,50) i el provincial baixa a 0,27, mesurats amb 2016-2023; els partits regionals fan servir el seu % al seu territori; i cada simulació sorteja la participació. Escenaris de participació: probabilitat de votar logística calibrada amb el vot declarat del 2023, factors per comunitat i interval per remostreig."),
     ("2026-11-21", "Perfiles de votantes: para cada colectivo, sus temas, cuánto se mueve su voto y qué partidos compiten por él; para cada partido, los votantes a su alcance (segunda opción o indecisos que lo sienten cercano) y de qué hablan. Microdatos del CIS.",
      "Perfils de votants: per a cada col·lectiu, els seus temes, quant es mou el seu vot i quins partits s'hi disputen; per a cada partit, els votants a l'abast (segona opció o indecisos que el senten proper) i de què parlen. Microdades del CIS."),
+    ("2026-12-19", "Grecia: revisado el sistema electoral, que no ha cambiado (ley de 2020, la de junio de 2023): umbral del 3 %, prima al primer partido de 20 a 50 escaños desde el 25 % y el resto con cuota Hare. La página lo explica mejor, y cada partido lleva debajo de las siglas su nombre completo; en los tres nuevos (Tsipras, Karystianou y Symmachia Ellinon), también la posición y las ideologías de su ficha en la Wikipedia, porque Wikidata aún no las tiene.",
+     "Grècia: revisat el sistema electoral, que no ha canviat (llei del 2020, la del juny del 2023): llindar del 3 %, prima al primer partit de 20 a 50 escons des del 25 % i la resta amb quota Hare. La pàgina ho explica millor, i cada partit porta sota les sigles el seu nom complet; als tres nous (Tsipras, Karystianou i Symmachia Ellinon), també la posició i les ideologies de la seva fitxa a la Viquipèdia, perquè Wikidata encara no les té."),
+    ("2026-12-18", "Italia: el mapa de escaños por colegio plurinominal pasa a ser como los de los demás países, a la manera de Global Election Simulator (la idea, no el código ni los datos): cada colegio del color del partido que va primero, más claro cuanto más ajustado, y encima un grupo de puntos por colegio, ordenados de izquierda a derecha y con borde blanco, con leyenda de los escaños de cada partido. Antes los puntos de Fratelli d'Italia, azul oscuro sobre azul oscuro, casi no se veían.",
+     "Itàlia: el mapa d'escons per col·legi plurinominal passa a ser com els dels altres països, a la manera de Global Election Simulator (la idea, no el codi ni les dades): cada col·legi del color del partit que hi va primer, més clar com més ajustat, i a sobre un grup de punts per col·legi, ordenats d'esquerra a dreta i amb vora blanca, amb llegenda dels escons de cada partit. Abans els punts de Fratelli d'Italia, blau fosc sobre blau fosc, gairebé no es veien."),
     ("2026-12-18", "Encuestas fechadas solo con el mes (\"December 2026\"): si el mes aún no ha terminado, la encuesta no entra en la media hasta que termine. Antes se fechaba el último día del mes, que podía ser una fecha futura (YouGov para ITV Wales, publicada el 15 de diciembre, salía con fecha del 31).",
      "Enquestes datades només amb el mes (\"December 2026\"): si el mes encara no s'ha acabat, l'enquesta no entra a la mitjana fins que s'acabi. Abans es datava l'últim dia del mes, que podia ser una data futura (YouGov per a ITV Wales, publicada el 15 de desembre, sortia amb data del 31)."),
     ("2026-12-16", "Escaños: fuera los hemiciclos, por decisión editorial. En su lugar, una barra con los escaños de cada partido y la raya de la mayoría. En las páginas de los países donde la ley reparte los escaños por circunscripciones y el cálculo ya se hace una por una (España, Reino Unido, Portugal, Finlandia, Islandia, Luxemburgo, Suiza, Polonia, Noruega y Turquía), un mapa con un punto por escaño en cada circunscripción, del color del partido que lo gana con la estimación de hoy. La idea viene de los mapas de encuestas de Global Election Simulator; ni el código ni los datos. Donde los escaños se reparten con el voto de todo el país no hay mapa, porque ningún escaño pertenece a un territorio. Croacia tampoco: sus circunscripciones no coinciden con los condados del mapa. Se pierde la ficha que salía al hacer clic en un diputado del hemiciclo; las listas completas siguen.",
@@ -1419,47 +1423,6 @@ def _it_district_votes(data, now, country, keep=()):
     return out
 
 
-def _dot_grid(n, x, y, step=10.5):
-    """Posicions d'una graella de `n` punts centrada a (x, y)."""
-    if n <= 0:
-        return [], 0, 0
-    cols = max(1, min(6, math.ceil(math.sqrt(n * 1.2))))
-    rows = math.ceil(n / cols)
-    w, h = (cols - 1) * step, (rows - 1) * step
-    pts = []
-    for i in range(n):
-        r, c = divmod(i, cols)
-        last = n - r * cols if r == rows - 1 else cols   # l'ultima fila, centrada
-        off = (cols - last) * step / 2
-        pts.append((round(x - w / 2 + off + c * step, 1), round(y - h / 2 + r * step, 1)))
-    return pts, w + step, h + step
-
-
-def _separate(boxes, rounds=300):
-    """Aparta les graelles que se solapen (Milà, Roma, Nàpols): cada caixa
-    [x, y, w, h] es mou poc a poc fins que no en toca cap altra."""
-    for _ in range(rounds):
-        moved = False
-        for i in range(len(boxes)):
-            for j in range(i + 1, len(boxes)):
-                a, b = boxes[i], boxes[j]
-                ox = (a[2] + b[2]) / 2 + 3 - abs(a[0] - b[0])
-                oy = (a[3] + b[3]) / 2 + 3 - abs(a[1] - b[1])
-                if ox > 0 and oy > 0:
-                    moved = True
-                    if ox < oy:
-                        s = 1 if a[0] >= b[0] else -1
-                        a[0] += s * ox / 2
-                        b[0] -= s * ox / 2
-                    else:
-                        s = 1 if a[1] >= b[1] else -1
-                        a[1] += s * oy / 2
-                        b[1] -= s * oy / 2
-        if not moved:
-            break
-    return boxes
-
-
 def _stab_collegi(election, national):
     """Italia (llei del 2026): els escons de la mitjana per circumscripcio i per
     col.legi plurinominal (systems.stab_districts), amb un punt per esco al mapa."""
@@ -1482,45 +1445,6 @@ def _stab_collegi(election, national):
     order += [p for p in meta if p not in order]
     key = res["key"]
 
-    def dots(got, ring=False):
-        return [(meta[p]["color"], ring, meta[p]["name"]) for p in order if p in meta
-                for _ in range(got.get(p, 0))]
-
-    # Escons de cada col.legi; els del premi, al col.legi mes gran de la circumscripcio.
-    seats_in, extra = {}, {}
-    for c in cfg["circoscrizioni"]:
-        for col in c["collegi"]:
-            seats_in[col["istat"]] = dots(res["collegi"].get(col["istat"], {}))
-        if res["bonus"].get(c["mid"]):
-            big = max(c["collegi"], key=lambda col: col[key])["istat"]
-            extra[big] = dots(res["bonus"][c["mid"]], ring=True)
-    seats_in[taa_code] = dots(st.get("taa_seats") or {})
-    seats_in[aosta_code] = [("#9E9E9E", False, "Valle d'Aosta")]
-    units, boxes = [], []
-    for code, shape in geo["dep"].items():
-        v = dv.get(code) or {}
-        lead = max(v, key=v.get) if v else None
-        tot = sum(v.values()) or 1
-        share = 100 * v[lead] / tot if lead else 0
-        ds = seats_in.get(code, []) + extra.get(code, [])
-        pts, w, h = _dot_grid(len(ds), shape["x"], shape["y"])
-        got = {}
-        for color, ring, name in ds:
-            got[name] = got.get(name, 0) + 1
-        units.append({"code": code, "name": shape["n"], "d": shape["d"],
-                      "color": meta[lead]["color"] if lead in meta else None,
-                      "alpha": round(min(0.38, max(0.12, (share - 15) / 60)), 2),
-                      "dots": ds, "x": shape["x"], "y": shape["y"],
-                      "title": [f"{n}: {k}" for n, k in got.items()]})
-        boxes.append([shape["x"], shape["y"], w, h])
-    _separate(boxes)
-    for u, b in zip(units, boxes):
-        pts, _, _ = _dot_grid(len(u["dots"]), b[0], b[1])
-        u["pts"] = [{"x": x, "y": y, "c": c, "ring": ring} for (x, y), (c, ring, _) in zip(pts, u["dots"])]
-        # Si la graella s'ha hagut d'apartar, una ratlla la lliga al seu col.legi.
-        u["lead"] = ({"x1": u["x"], "y1": u["y"], "x2": round(b[0], 1), "y2": round(b[1], 1)}
-                     if math.dist((u["x"], u["y"]), (b[0], b[1])) > 14 else None)
-        del u["dots"]
     # Taula: cada circumscripcio i, a sota, els seus col.legis.
     rows, used = [], set()
     for c in cfg["circoscrizioni"]:
@@ -1542,7 +1466,40 @@ def _stab_collegi(election, national):
     rows.append({"name": geo["dep"][taa_code]["n"], "seats": cfg["taa"]["seats"], "got": taa,
                  "circ": True, "approx": True})
     cols = [meta[p] for p in order if p in used and p in meta]
-    return {"w": geo["w"], "h": geo["h"], "units": units, "rows": rows, "cols": cols,
+    # Mapa d'escons a l'estil dels mapes de Global Election Simulator (18/12/2026,
+    # site/seatmap.py): un grup de punts per col.legi damunt del color de qui hi va
+    # primer, i llegenda. Els escons del premi, amb anella al col.legi mes gran.
+    from . import seatmap as seatmaplib
+    by_unit = {col["istat"]: dict(res["collegi"].get(col["istat"], {}))
+               for c in cfg["circoscrizioni"] for col in c["collegi"]}
+    by_unit[taa_code] = dict(st.get("taa_seats") or {})
+    by_unit[aosta_code] = {"_VDA": 1}
+    rings = {}
+    for c in cfg["circoscrizioni"]:
+        if res["bonus"].get(c["mid"]):
+            big = max(c["collegi"], key=lambda col: col[key])["istat"]
+            rings[big] = dict(res["bonus"][c["mid"]])
+    smeta = {p: {"name": a["name"], "color": a["color"]} for p, a in meta.items()}
+    smeta["_VDA"] = {"name": "Valle d'Aosta", "color": "#9E9E9E"}
+    # Com a GES: cada col.legi del color de qui hi va primer, mes intens com
+    # mes vots treu; els punts de cada grup, d'esquerra a dreta.
+    fills = {}
+    for code, v in dv.items():
+        lead = max(v, key=v.get) if v else None
+        if lead in meta:
+            share = 100 * v[lead] / (sum(v.values()) or 1)
+            # Intensitat 0-1 segons el vot del primer (20 % -> 0, 45 % -> 1): el
+            # color es barreja amb blanc, de molt (guanya per poc) a gens.
+            k = min(1.0, max(0.0, (share - 20) / 25))
+            mix = 0.1 + 0.5 * (1 - k)
+            c = meta[lead]["color"].lstrip("#")
+            rgb = [int(c[i:i + 2], 16) for i in (0, 2, 4)]
+            fills[code] = ("#" + "".join(f"{round(v + (255 - v) * mix):02x}" for v in rgb), 1)
+    lr = sorted(order, key=lambda p: (parties.position(p, "IT"), order.index(p)))
+    smap = seatmaplib.build([{"code": k, "name": s["n"], "d": s.get("d") or ""} for k, s in geo["dep"].items()],
+                            by_unit, smeta, lr + ["_VDA"], geo["w"], geo["h"], rings=rings, scale=1.4,
+                            fills=fills, square=True, leaders=True)
+    return {"rows": rows, "cols": cols, "map": smap,
             "premium": res["premium"], "prop": cfg["proportional"] if res["premium"] else cfg["total"],
             "bonus": cfg["premium"], "taa": cfg["taa"]["seats"]}
 

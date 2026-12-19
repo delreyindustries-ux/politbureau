@@ -103,19 +103,20 @@ def centre(d: str):
     return (best[1], best[2]) if best else None
 
 
-def _cluster(n: int, r: float):
-    """Posicions de n punts en un rusc compacte al voltant de (0, 0)."""
+def _cluster(n: int, r: float, square: bool = False):
+    """Posicions de n punts en un rusc compacte al voltant de (0, 0); amb
+    `square`, en files rectes, com una graella (Italia, a l'estil de GES)."""
     if n <= 0:
         return []
     cols = max(1, math.ceil(math.sqrt(n * 1.15)))
     rows = math.ceil(n / cols)
-    step, dy = 2.25 * r, 2.25 * r * 0.88
+    step, dy = 2.25 * r, 2.25 * r * (1.0 if square else 0.88)
     pts = []
     for k in range(n):
         row, col = divmod(k, cols)
         in_row = cols if row < rows - 1 else n - cols * (rows - 1)
         # Cada fila centrada; les senars, mig pas de costat (rusc).
-        shift = step / 4 if row % 2 else -step / 4
+        shift = 0 if square else (step / 4 if row % 2 else -step / 4)
         pts.append(((col - (in_row - 1) / 2) * step + (shift if rows > 1 else 0),
                     (row - (rows - 1) / 2) * dy))
     return pts
@@ -153,13 +154,28 @@ def _relax(centres: dict, counts: dict, r: float, w: float, h: float, rounds: in
 
 
 def build(units: list[dict], by_unit: dict, meta: dict, order: list, w: float, h: float,
-          offmap: dict | None = None, names: dict | None = None) -> dict | None:
+          offmap: dict | None = None, names: dict | None = None,
+          rings: dict | None = None, scale: float = 1.0, fills: dict | None = None,
+          square: bool = False, leaders: bool = False) -> dict | None:
     """Dades del mapa per a la plantilla.
 
     `units`: [{code, name, d}] (la geometria); `by_unit`: {code: {partit: escons}};
     `meta`: {partit: {name, color}}; `order`: ordre dels partits dins de cada grup
     (el de la mitjana estatal); `offmap`: {etiqueta: {partit: escons}} per als
-    escons sense lloc al mapa (l'emigracio de Portugal, illes sense dibuix)."""
+    escons sense lloc al mapa (l'emigracio de Portugal, illes sense dibuix);
+    `rings`: {code: {partit: escons}} que es dibuixen amb anella al mateix grup
+    (el premi de majoria italia, 18/12/2026); `fills`: {code: (color, opacitat)}
+    per pintar cada unitat del color de qui hi va primer; `leaders`: una ratlla
+    discontinua del grup al seu lloc quan s'ha hagut d'apartar (Roma, Mila)."""
+    rings = {c: {p: n for p, n in v.items() if n} for c, v in (rings or {}).items()}
+    if rings:
+        merged = {c: dict(v) for c, v in by_unit.items()}
+        for c, v in rings.items():
+            for p, n in v.items():
+                merged.setdefault(c, {})[p] = merged.get(c, {}).get(p, 0) + n
+        plain, by_unit = by_unit, merged
+    else:
+        plain = by_unit
     total = sum(sum(v.values()) for v in by_unit.values()) + \
         sum(sum(v.values()) for v in (offmap or {}).values())
     if not total:
@@ -176,29 +192,44 @@ def build(units: list[dict], by_unit: dict, meta: dict, order: list, w: float, h
             fits.append(math.sqrt(0.3 * area / (n * 4.45)))
     fits.sort()
     r = fits[len(fits) // 4] if fits else 0.18 * math.sqrt(w * h / total)
-    r = max(2.2, min(9.0, r))
-    centres = _relax({u["code"]: centre(u.get("d") or "") for u in units},
+    # `scale`: mes gran on els col.legis petits (Mila, Roma) no haurien de
+    # fixar la mida de tot el mapa; _relax aparta els grups que es toquen.
+    r = max(2.2, min(9.0, r * scale))
+    home = {u["code"]: centre(u.get("d") or "") for u in units}
+    centres = _relax(dict(home),
                      {u["code"]: sum((by_unit.get(u["code"]) or {}).values()) for u in units}, r, w, h)
     out, placed = [], 0
     for u in units:
         got = {p: n for p, n in (by_unit.get(u["code"]) or {}).items() if n}
         c = centres.get(u["code"])
+        fill = (fills or {}).get(u["code"])
         if not got:
-            out.append({"code": u["code"], "name": u["name"], "d": u.get("d") or "", "dots": [], "n": 0})
+            out.append({"code": u["code"], "name": u["name"], "d": u.get("d") or "", "dots": [], "n": 0,
+                        "fill": fill})
             continue
         if c is None:
             offmap = dict(offmap or {})
             offmap[u["name"]] = got
             continue
-        seq = [p for p in sorted(got, key=lambda p: (rank.get(p, 999), -got[p])) for _ in range(got[p])]
+        base = {p: n for p, n in (plain.get(u["code"]) or {}).items() if n}
+        ring = rings.get(u["code"]) or {}
+        seq = [(p, False) for p in sorted(base, key=lambda p: (rank.get(p, 999), -base[p])) for _ in range(base[p])]
+        seq += [(p, True) for p in sorted(ring, key=lambda p: (rank.get(p, 999), -ring[p])) for _ in range(ring[p])]
         dots = [{"x": round(c[0] + dx, 1), "y": round(c[1] + dy, 1),
-                 "c": visible((meta.get(p) or {}).get("color", "#9e9e9e"))}
-                for (dx, dy), p in zip(_cluster(len(seq), r), seq)]
+                 "c": visible((meta.get(p) or {}).get("color", "#9e9e9e")), "ring": rg}
+                for (dx, dy), (p, rg) in zip(_cluster(len(seq), r, square), seq)]
         rows = sorted(got.items(), key=lambda kv: (-kv[1], rank.get(kv[0], 999)))
         title = (names or {}).get(u["code"], u["name"]) + " · " + str(len(seq)) + "\n" + "\n".join(
             f"{(meta.get(p) or {}).get('name', p)}: {n}" for p, n in rows)
+        h0, lead = home.get(u["code"]), None
+        if leaders and h0 and math.dist(h0, c) > 2.25 * r * (math.sqrt(len(seq)) + 1):
+            # La ratlla surt del lloc real i s'atura a la vora del grup.
+            gap = 2.25 * r * math.sqrt(len(seq)) * 0.6
+            f = max(0.0, 1 - gap / math.dist(h0, c))
+            lead = {"x1": round(h0[0], 1), "y1": round(h0[1], 1),
+                    "x2": round(h0[0] + (c[0] - h0[0]) * f, 1), "y2": round(h0[1] + (c[1] - h0[1]) * f, 1)}
         out.append({"code": u["code"], "name": u["name"], "d": u.get("d") or "", "dots": dots,
-                    "n": len(seq), "title": title})
+                    "n": len(seq), "title": title, "fill": fill, "lead": lead})
         placed += len(seq)
     extra = []
     for label, got in (offmap or {}).items():

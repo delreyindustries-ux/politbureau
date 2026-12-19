@@ -1,15 +1,16 @@
 {# Mapa d'escons per circumscripció (16/12/2026, site/seatmap.py): un punt per escó
    al centre de cada circumscripció. `sm`: pages._seatmap()[lang]; `smx`: el comú. #}
-{% macro seatmap(sm, smx, lang, title='') %}
+{% macro seatmap(sm, smx, lang, title='', note='') %}
 {% set es = lang == 'es' %}
-<figure class="seatmap">
+<figure class="seatmap{% if smx.filled %} filled{% endif %}">
   {% if title %}<figcaption class="smt">{{ title }}</figcaption>{% endif %}
   <svg viewBox="0 0 {{ sm.w }} {{ sm.h }}" role="img"
        aria-label="{{ 'Escaños por' if es else 'Escons per' }} {{ smx.units[lang] }}">
-    <g class="smu">{% for u in sm.units if u.d %}<path d="{{ u.d }}"/>{% endfor %}</g>
+    <g class="smu">{% for u in sm.units if u.d %}<path d="{{ u.d }}"{% if u.fill %} style="fill:{{ u.fill[0] }};fill-opacity:{{ u.fill[1] }}"{% endif %}/>{% endfor %}</g>
+    {% for u in sm.units if u.lead %}<line class="sml" x1="{{ u.lead.x1 }}" y1="{{ u.lead.y1 }}" x2="{{ u.lead.x2 }}" y2="{{ u.lead.y2 }}"/>{% endfor %}
     {% for i in smx.insets %}<rect class="smi" x="{{ i.x }}" y="{{ i.y }}" width="{{ i.w }}" height="{{ i.h }}"/>{% endfor %}
     {% for u in sm.units if u.n %}<g class="smg"><title>{{ u.title }}</title>
-      {%- for p in u.dots %}<circle cx="{{ p.x }}" cy="{{ p.y }}" r="{{ sm.r }}" fill="{{ p.c }}"/>{% endfor %}</g>
+      {%- for p in u.dots %}<circle cx="{{ p.x }}" cy="{{ p.y }}" r="{{ sm.r }}"{% if p.ring %} class="ring" stroke="{{ p.c }}"{% else %} fill="{{ p.c }}"{% endif %}/>{% endfor %}</g>
     {% endfor %}
   </svg>
   {% if sm.extra %}
@@ -17,6 +18,6 @@
     {% for x in sm.extra %}<span title="{{ x.title }}"><b>{{ x.name }}</b> {% for c in x.dots %}<i style="background:{{ c }}"></i>{% endfor %}</span>{% endfor %}
   </div>
   {% endif %}
-  <div class="seatleg">{% for l in sm.legend %}<span><span class="sw" style="background:{{ l.color }}"></span>{{ l.name }} <b>{{ l.n }}</b></span>{% endfor %}</div>
+  <div class="seatleg">{% for l in sm.legend %}<span><span class="sw" style="background:{{ l.color }}"></span>{{ l.name }} <b>{{ l.n }}</b></span>{% endfor %}{% if note %}<span class="smn">{{ note }}</span>{% endif %}</div>
 </figure>
 {% endmacro %}
