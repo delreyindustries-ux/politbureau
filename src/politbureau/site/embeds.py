@@ -20,7 +20,7 @@ import math
 from .. import parties
 from . import i18n
 from .build import DIST, ELECTION
-from .render import render_page, write
+from .render import hemi_svg, hemicycle, render_page, write
 
 KINDS = ("mitjana", "escons", "previsio")
 SLUG = {"ca": "incrusta", "es": "inserta"}
@@ -53,14 +53,10 @@ def _seats(conn):
     return out
 
 
-def _seatbar(seats) -> str:
-    """Barra d'escons (16/12/2026; abans, un hemicicle), d'esquerra a dreta, amb la
-    ratlla de la majoria absoluta (176 de 350)."""
-    n = sum(s["seats"] for s in seats) or 350
-    segs = "".join(f'<i style="flex:{s["seats"]};background:{s["color"]}" title="{s["name"]}: {s["seats"]}"></i>'
-                   for s in sorted(seats, key=lambda s: s["pos"]) if s["seats"])
-    return (f'<div class="sbar" role="img" aria-label="Congreso">{segs}'
-            f'<span class="maj" style="left:{100 * 176 / n:.2f}%"></span></div>')
+def _seatbar(seats, lang="ca") -> str:
+    """Hemicicle senzill del Congres (20/12/2026; render.hemi_svg), d'esquerra a
+    dreta, amb la majoria absoluta (176 de 350) al centre. Sense JS."""
+    return hemi_svg(hemicycle(seats, "ES", "seats", 176, 350, lang), "Congreso" if lang == "es" else "Congrés")
 
 
 def embed_pages(env, cfg, conn, fc) -> int:
@@ -83,7 +79,7 @@ def embed_pages(env, cfg, conn, fc) -> int:
             }[kind]
             html = env.get_template("embed.html.j2").render(
                 lang=lang, kind=kind, title=title, canonical=cfg["site"]["base_url"].rstrip("/") + canonical,
-                rows=rows, seats=seats, hemi=_seatbar(seats) if kind == "escons" and seats else "",
+                rows=rows, seats=seats, hemi=_seatbar(seats, lang) if kind == "escons" and seats else "",
                 blocs=blocs, day=day, site=cfg["site"]["base_url"].rstrip("/"),
                 desc=title + (" — Polit Bureau, datos abiertos CC BY-SA 4.0" if es
                               else " — Polit Bureau, dades obertes CC BY-SA 4.0"))

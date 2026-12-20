@@ -3,18 +3,22 @@ from __future__ import annotations
 
 import datetime as dt
 import json
+import math
 import re
 from pathlib import Path
 
 from jinja2 import Environment, FileSystemLoader, select_autoescape
-from markupsafe import Markup
+from functools import lru_cache
+
+import yaml
+from markupsafe import Markup, escape
 
 from .. import census as censuslib
 from .. import parties
 from .. import renda as rendalib
 from ..geo import seccions
 from . import i18n
-from .build import (BASELINE_YEAR, DIST, LEVEL_NAME, SECCIONS, WEB, area_rows, deputies_for, senate_for,
+from .build import (ROOT, BASELINE_YEAR, DIST, LEVEL_NAME, SECCIONS, WEB, area_rows, deputies_for, senate_for,
                     district_table, mesa_table, section_map, simulator_for, unrepresented,
                     dhondt_for, lede_for, pct, thousands)
 
@@ -106,6 +110,8 @@ def make_env():
     env.filters["pct"] = pct
     env.filters["title_name"] = title_name
     env.filters["chamber_json"] = chamber_json
+    env.globals["hemicycle"] = hemicycle
+    env.globals["hemi_svg"] = hemi_svg
 
     def _anchor():
         from .pages import result_anchor
@@ -152,6 +158,144 @@ def chamber_json(rows, country="", key="seats"):
         out.append({"n": r.get("person") or r.get("name") or "", "c": r.get("color") or "#9E9E9E",
                     "s": int(n), "p": pos, "k": r.get("code") or ""})
     return json.dumps(out, ensure_ascii=False)
+
+
+# Hemicicle senzill (20/12/2026): un punt per esco, els partits d'esquerra a
+# dreta i, a sota, els blocs i la calculadora de majories (web/hemi.js). Torna
+# en lloc de la barra d'escons del 16/12. Idea presa de globalelectionsimulator.com
+# (nomes la idea: el codi i el dibuix son propis). La disposicio ha de ser la
+# mateixa que la de PBHemi.layout a web/hemi.js: si canvia aqui, canvia alla.
+_BLOCS = {"left": ("#d8443a", "Esquerra", "Izquierda"), "centre": ("#d9a227", "Centre", "Centro"),
+          "right": ("#2f6fd0", "Dreta", "Derecha"), "none": ("#8a8f9c", "Sense posició", "Sin posición"),
+          "other": ("#8a8f9c", "Altres", "Otros")}
+
+
+@lru_cache(maxsize=1)
+def _coalitions() -> dict:
+    """{pais: [{id, name_ca, name_es, parties}]}: les coalicions declarades a
+    config/sources.yaml (Italia: centredreta i centreesquerra)."""
+    raw = yaml.safe_load((ROOT / "config" / "sources.yaml").read_text(encoding="utf-8")) or {}
+    out = {}
+    for e in raw.get("elections") or []:
+        co = ((e.get("chamber") or {}).get("coalitions") or e.get("coalitions"))
+        if co and e.get("country"):
+            out.setdefault(e["country"], co)
+    return out
+
+
+def hemi_layout(n):
+    """Posicions (x, y) de `n` escons en un semicercle de radi 100, d'esquerra a
+    dreta, i el radi de cada punt. Files proporcionals al radi, com sempre."""
+    if n <= 0:
+        return [], 0
+    rows = max(1, round(math.sqrt(0.273 * n) + 0.5))
+    inner = 0.4 if rows > 1 else 1.0
+    radii = [inner + (1 - inner) * i / (rows - 1) for i in range(rows)] if rows > 1 else [1.0]
+    tot = sum(radii)
+    raw = [n * r / tot for r in radii]
+    counts = [int(x) for x in raw]
+    for i in sorted(range(rows), key=lambda i: raw[i] - counts[i], reverse=True)[:n - sum(counts)]:
+        counts[i] += 1
+    seats = []
+    for r, c in zip(radii, counts):
+        for j in range(c):
+            th = math.pi * (1 - j / (c - 1)) if c > 1 else math.pi / 2
+            seats.append((th, r))
+    seats.sort(key=lambda s: (-round(s[0], 9), s[1]))
+    arc = min(math.pi * r / max(c - 1, 1) for r, c in zip(radii, counts) if c)
+    gap = (1 - inner) / (rows - 1) if rows > 1 else arc
+    dot = 100 * 0.44 * min(arc, gap)
+    return [(round(100 * r * math.cos(th), 2), round(-100 * r * math.sin(th), 2)) for th, r in seats], round(dot, 2)
+
+
+_POSITION_CA = {"extrema esquerra": -3, "esquerra radical": -2.5, "esquerra": -2, "centreesquerra": -1,
+                "centrisme": 0, "centredreta": 1, "dreta": 2, "ultradreta": 3, "extrema dreta": 3}
+
+
+def _wpos(code, country):
+    ideo = (parties.ideology(code, country) if code and country else None) or {}
+    p = _POSITION.get((ideo.get("es") or {}).get("position"))
+    return p if p is not None else _POSITION_CA.get((ideo.get("ca") or {}).get("position"))
+
+
+def hemicycle(rows, country="", key="seats", majority=None, total=None, lang="ca"):
+    """Les dades de l'hemicicle: grups en ordre esquerra-dreta, blocs (les
+    coalicions declarades o, si no n'hi ha, la posicio de Wikidata), punts i
+    majoria."""
+    es = lang == "es"
+    co = _coalitions().get(country) or []
+    in_co = {p: c for c in co for p in c["parties"]}
+    order = parties._order().get(country) or {}
+    groups = []
+    for r in rows or []:
+        s = int(r.get(key) or 0)
+        if not s:
+            continue
+        code = r.get("code") or ""
+        pos = _wpos(code, country)
+        if code == "OTHER":
+            bloc = "other"
+        elif co:
+            bloc = in_co[code]["id"] if code in in_co else "other"
+        else:
+            bloc = "none" if pos is None else "left" if pos < 0 else "right" if pos > 0 else "centre"
+        groups.append({"k": code, "n": r.get("person") or r.get("name") or ("Otros" if es else "Altres"),
+                       "c": r.get("color") or "#9E9E9E", "s": s, "pos": pos, "b": bloc})
+    if not groups:
+        return None
+    # Eix: l'ordre curat de parties.yaml (_order) si el pais en te; si no, la
+    # posicio de Wikidata. Les coalicions van juntes, al lloc mitja dels seus.
+    known = [order[g["k"]] for g in groups if g["k"] in order]
+    mid = sum(known) / len(known) if known else 0
+
+    def val(g):
+        if order:
+            return order.get(g["k"], mid)
+        return g["pos"] if g["pos"] is not None else 0
+    cmean = {}
+    for c in co:
+        vs = [val(g) for g in groups if g["b"] == c["id"]]
+        cmean[c["id"]] = sum(vs) / len(vs) if vs else mid
+    groups.sort(key=lambda g: (g["k"] == "OTHER", cmean.get(g["b"], val(g)), val(g)))
+    seated = sum(g["s"] for g in groups)
+    n = max(seated, int(total or 0))
+    if n > seated:
+        groups.append({"k": "", "n": "Sin asignar" if es else "Sense assignar", "c": "#c9c6bf",
+                       "s": n - seated, "pos": None, "b": "free"})
+    pts, dot = hemi_layout(n)
+    dots, i = [], 0
+    for gi, g in enumerate(groups):
+        for _ in range(g["s"]):
+            x, y = pts[i]; i += 1
+            dots.append((x, y, gi, g["c"]))
+    blocs = []
+    if co:
+        defs = [(c["id"], "#d8443a" if c["id"] == "csx" else "#2f6fd0" if c["id"] == "cdx" else "#d9a227",
+                 c["name_es"] if es else c["name_ca"]) for c in co]
+        defs.sort(key=lambda d: cmean.get(d[0], 0))
+        defs.append(("other", _BLOCS["other"][0], _BLOCS["other"][2 if es else 1]))
+    else:
+        defs = [(b, _BLOCS[b][0], _BLOCS[b][2 if es else 1]) for b in ("left", "centre", "right", "none", "other")]
+    for bid, color, name in defs:
+        s = sum(g["s"] for g in groups if g["b"] == bid)
+        if s:
+            blocs.append({"id": bid, "c": color, "n": name, "s": s, "maj": bool(majority and s >= majority)})
+    return {"groups": groups, "dots": dots, "dot": dot, "n": n, "majority": majority,
+            "blocs": blocs, "coalitions": bool(co)}
+
+
+def hemi_svg(h, label="", interactive=True) -> str:
+    """El semicercle en SVG (tambe per als grafics per inserir, sense JS)."""
+    if not h:
+        return ""
+    pad = h["dot"] + 2
+    circ = "".join(f'<circle cx="{x}" cy="{y}" r="{h["dot"]}" fill="{c}" data-g="{g}"/>' for x, y, g, c in h["dots"])
+    maj = h["majority"]
+    mid = (f'<line class="hm" x1="0" y1="-{100 + pad}" x2="0" y2="-34" />' if maj else "")
+    txt = (f'<text class="hn" x="0" y="-8" text-anchor="middle">{maj}</text>' if maj else "")
+    lab = escape(label)
+    return (f'<svg class="hemisvg" viewBox="{-100 - pad} {-100 - pad} {200 + 2 * pad} {100 + 2 * pad}" '
+            f'role="img" aria-label="{lab}">{mid}<g>{circ}</g>{txt}</svg>')
 
 
 _PARTICLES = {"de", "del", "la", "las", "los", "i", "y", "e", "da", "das", "dos"}

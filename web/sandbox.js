@@ -387,10 +387,19 @@
     });
   }
 
-  // Barra d'escons (16/12/2026): substitueix l'hemicicle. Cada partit, un tram
-  // tan ample com els seus escons, en l'ordre esquerra-dreta; la ratlla, la majoria.
+  // Hemicicle senzill (20/12/2026; web/hemi.js): un punt per esco, en l'ordre
+  // esquerra-dreta; els partits fora de la coalicio, apagats. Si hemi.js no hi
+  // es, la barra del 16/12.
   function seatBar(total, n) {
     var bar = $("#sb-hemi"); if (!bar) return;
+    if (window.PBHemi) {
+      var gs = order(Object.keys(total)).filter(function (k) { return total[k]; }).map(function (k) {
+        return { c: color(k), s: total[k], n: name(k), dim: state.coal.length && state.coal.indexOf(k) < 0 };
+      });
+      bar.className = "sbhemi";
+      bar.innerHTML = PBHemi.svg(gs, n, D.majority || Math.floor(n / 2) + 1, ES ? "Escaños por partido" : "Escons per partit");
+      return;
+    }
     var out = "", used = 0;
     order(Object.keys(total)).forEach(function (k) {
       var s = total[k]; if (!s) return;

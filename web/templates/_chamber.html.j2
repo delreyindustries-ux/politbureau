@@ -1,15 +1,23 @@
-{# Escons per partit (16/12/2026): una barra, amb la ratlla de la majoria. Abans
-   cambra.js hi dibuixava l'hemicicle animat; s'ha tret per decisió editorial.
-   `b` i `people` es mantenen perquè les crides no canviïn. #}
+{# Hemicicle senzill (20/12/2026): un punt per escó, els partits d'esquerra a dreta,
+   els blocs i una calculadora de majories (clicant partits o blocs; web/hemi.js).
+   Torna en lloc de la barra d'escons del 16/12. Les dades i el dibuix surten de
+   render.hemicycle i render.hemi_svg. `b` i `people` es mantenen perquè les
+   crides no canviïn. #}
 {% macro chamber(b, rows, country, majority, total, lang, key='seats', label='', people='') %}
-<figure class="chamber">
-  <div class="seatbar" role="img" aria-label="{{ label }}">
-    {%- for r in rows if r[key] %}<i style="flex:{{ r[key] }};background:{{ r.color }}" title="{{ r.person or r.name or ('Otros' if lang == 'es' else 'Altres') }}: {{ r[key] }}"></i>{% endfor %}
-    {%- if majority and total %}<span class="maj" style="left:{{ '%.2f'|format(100 * majority / total) }}%"></span>{% endif %}
+{% set es = lang == 'es' %}
+{% set h = hemicycle(rows, country, key, majority, total, lang) %}
+{% if h %}
+<figure class="chamber hemi" data-maj="{{ majority or '' }}" data-n="{{ h.n }}">
+  {{ hemi_svg(h, label) | safe }}
+  {% if h.blocs | length > 1 %}
+  <div class="hblocs" role="group" aria-label="{{ 'Bloques' if es else 'Blocs' }}">
+    {%- for bl in h.blocs %}<button type="button" data-b="{{ bl.id }}" aria-pressed="false"><span class="sw" style="background:{{ bl.c }}"></span>{{ bl.n }} <b>{{ bl.s }}</b>{% if bl.maj %} <span class="fine">· {{ 'mayoría' if es else 'majoria' }}</span>{% endif %}</button>{% endfor -%}
   </div>
-  <figcaption class="seatleg">
-    {%- for r in rows if r[key] %}<span><span class="sw" style="background:{{ r.color }}"></span>{{ r.person or r.name or ('Otros' if lang == 'es' else 'Altres') }} <b>{{ r[key] }}</b></span>{% endfor %}
-    {%- if majority and total %}<span class="fine">{{ 'Mayoría' if lang == 'es' else 'Majoria' }}: {{ majority }} / {{ total }}</span>{% endif %}
+  {% endif %}
+  <figcaption class="seatleg hleg">
+    {%- for g in h.groups %}<button type="button" data-g="{{ loop.index0 }}" data-b="{{ g.b }}" data-s="{{ g.s }}" aria-pressed="false"{% if g.b == 'free' %} disabled{% endif %}><span class="sw" style="background:{{ g.c }}"></span>{{ g.n }} <b>{{ g.s }}</b></button>{% endfor -%}
   </figcaption>
+  <p class="fine hsum" aria-live="polite" data-es="{{ 1 if es else '' }}">{% if majority %}{{ 'Mayoría' if es else 'Majoria' }}: {{ majority }} / {{ h.n }}. {% endif %}{% if h.coalitions %}{{ 'Bloques: las coaliciones que se presentan juntas.' if es else 'Blocs: les coalicions que es presenten juntes.' }}{% else %}{{ 'Bloques según la posición de cada partido en Wikidata.' if es else 'Blocs segons la posició de cada partit a Wikidata.' }}{% endif %}</p>
 </figure>
+{% endif %}
 {% endmacro %}

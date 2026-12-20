@@ -804,10 +804,15 @@ async function loadTrend(id) {
       'Media semanal sin ponderar, dos años. Cada línea es un partido.')}</p>`;
 }
 
-// Barra d'escons (16/12/2026): substitueix l'hemicicle per decisio editorial.
+// Hemicicle senzill (20/12/2026; web/hemi.js), amb la barra del 16/12 de reserva.
 function seatBar(groups, total, majority) {
   const seats = groups.reduce((a, g) => a + g.seats, 0);
   if (!seats) return '<p class="fine">sense escons</p>';
+  if (window.PBHemi) {
+    return `<figure class="hemi">${PBHemi.svg(groups.filter((g) => g.seats).map((g) => ({ c: g.color, s: g.seats, n: g.name })),
+      total, majority, tr('Escons per partit', 'Escaños por partido'))}</figure>
+      <p class="fine">${total} ${tr('escons', 'escaños')}${majority ? ` · ${tr('majoria', 'mayoría')} ${majority}` : ''}</p>`;
+  }
   const segs = groups.filter((g) => g.seats).map((g) => `<i style="flex:${g.seats};background:${g.color}"
     title="${g.name}: ${g.seats}"></i>`).join('');
   const maj = majority ? `<span class="maj" style="left:${(100 * majority / total).toFixed(2)}%"></span>` : '';

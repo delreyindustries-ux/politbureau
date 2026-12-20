@@ -427,6 +427,22 @@ figure.chamber{margin:10px 0 16px;max-width:620px}
 figure.chamber .seatbar{margin-bottom:8px}
 .seatleg{display:flex;flex-wrap:wrap;gap:4px 14px;font-size:13px;color:var(--dim)}
 .seatleg b{color:var(--ink);font-variant-numeric:tabular-nums}
+/* Hemicicle senzill i calculadora de majories (20/12/2026; web/hemi.js) */
+figure.hemi{margin:10px 0 18px}
+.hemisvg{display:block;width:100%;max-width:560px;height:auto;margin:0 auto 6px}
+.hemisvg circle{transition:opacity .15s}
+.hemisvg circle.off{opacity:.14}
+.hemisvg .hm{stroke:var(--dim);stroke-width:.6;stroke-dasharray:2 2}
+.hemisvg .hn{font-size:17px;font-weight:700;fill:var(--ink);font-variant-numeric:tabular-nums}
+.hemisvg .hn.ok{fill:#2e7d32}
+.hblocs,.hleg{display:flex;flex-wrap:wrap;gap:4px 6px;justify-content:center;margin:4px 0}
+.hblocs button,.hleg button{font:inherit;font-size:13px;color:var(--dim);background:none;border:1px solid transparent;border-radius:999px;padding:2px 9px;cursor:default}
+.hblocs button b,.hleg button b{color:var(--ink);font-variant-numeric:tabular-nums}
+figure.hemi.live .hblocs button,figure.hemi.live .hleg button:not([disabled]){cursor:pointer;border-color:var(--line)}
+figure.hemi.live .hblocs button:hover,figure.hemi.live .hleg button:not([disabled]):hover{border-color:var(--dim)}
+figure.hemi .hblocs button[aria-pressed="true"],figure.hemi .hleg button[aria-pressed="true"]{background:color-mix(in srgb,var(--ink) 9%,transparent);border-color:var(--ink);color:var(--ink);font-weight:600}
+.hblocs{font-weight:500}
+.hsum{text-align:center;margin:6px 0 0}
 
 /* ------------------------------------------- previsio amb probabilitats */
 figure.fchart{margin:10px 0 14px;max-width:640px}

@@ -63,7 +63,7 @@
   <div class="sb-grid">
     <div id="sb-sliders" class="sb-sliders"></div>
     <div class="sb-out">
-      <div id="sb-hemi" class="seatbar" role="img" aria-label="{{ 'Escaños por partido' if es else 'Escons per partit' }}"></div>
+      <div id="sb-hemi" class="sbhemi" role="img" aria-label="{{ 'Escaños por partido' if es else 'Escons per partit' }}"></div>
       <p id="sb-blocs" class="facts"></p>
       <div class="tablewrap">
       <table id="sb-table" class="results">
@@ -96,9 +96,9 @@
     <h2>{{ 'Escenarios de participación' if es else 'Escenaris de participació' }}</h2>
     <p id="sb-tnote">{% if es %}En 2023 votó (voto válido) el {{ n1(turnout.ref) }} % del censo de residentes. Si vota más o menos gente,
       no todos los electorados se mueven igual. Así quedaría el escenario que tienes ahora con cada participación.
-      Toca una fila, o mueve el control «Participación», para verla en la barra de escaños y el mapa.{% else %}El 2023 va votar (vot vàlid) el
+      Toca una fila, o mueve el control «Participación», para verla en el hemiciclo y el mapa.{% else %}El 2023 va votar (vot vàlid) el
       {{ n1(turnout.ref) }} % del cens de residents. Si vota més o menys gent, no tots els electorats es mouen igual. Així quedaria
-      l'escenari que tens ara amb cada participació. Toca una fila, o mou el control «Participació», per veure-la a la barra d'escons i al mapa.{% endif %}</p>
+      l'escenari que tens ara amb cada participació. Toca una fila, o mou el control «Participació», per veure-la a l'hemicicle i al mapa.{% endif %}</p>
     <fieldset class="sb-mapmode"><legend>{{ 'Cómo se mueve el voto cuando cambia la participación' if es else 'Com es mou el vot quan canvia la participació' }}</legend>
       <label><input type="radio" name="sb-tm" value="cis" checked> {{ 'Según quién dice que irá a votar (CIS)' if es else 'Segons qui diu que anirà a votar (CIS)' }}</label>
       <label><input type="radio" name="sb-tm" value="classic"> {{ 'Hipótesis clásica: más participación, más izquierda' if es else "Hipòtesi clàssica: més participació, més esquerra" }}</label>
