@@ -68,7 +68,9 @@ def _municipal(code):
         color = (parties.meta(pcode, "ES").get("color") if pcode and not pcode.startswith("?")
                  else parties.meta(fam, "ES").get("color") if fam and fam != "CS" else None) or "#9e9e9e"
         rows.append({"name": name, "pct": pct, "seats": seats, "color": color,
-                     "pct27": p27, "seats27": s27, "brand": _brand(name, pcode, code, fam)})
+                     "pct27": p27, "seats27": s27, "brand": _brand(name, pcode, code, fam),
+                     # per a l'hemicicle: el partit (o la familia) per seure'l a l'eix
+                     "code": pcode if pcode and not pcode.startswith("?") else (fam or "")})
     est = None
     poll = ((municipals.projected() or {}).get("polls") or {}).get(code)
     if poll:
@@ -140,7 +142,7 @@ def make_env():
 # l'hemicicle (cambra.js). Les que no son a l'eix queden sense posicio.
 _POSITION = {"extrema izquierda": -3, "izquierda radical": -2.5, "izquierda": -2,
              "centroizquierda": -1, "centrismo": 0, "centroderecha": 1, "derecha": 2,
-             "extrema derecha": 3}
+             "extrema derecha": 3, "izquierda a extrema izquierda": -2.5}
 
 
 def chamber_json(rows, country="", key="seats"):
@@ -209,7 +211,8 @@ def hemi_layout(n):
 
 
 _POSITION_CA = {"extrema esquerra": -3, "esquerra radical": -2.5, "esquerra": -2, "centreesquerra": -1,
-                "centrisme": 0, "centredreta": 1, "dreta": 2, "ultradreta": 3, "extrema dreta": 3}
+                "centrisme": 0, "centredreta": 1, "dreta": 2, "ultradreta": 3, "extrema dreta": 3,
+                "esquerra a extrema esquerra": -2.5}
 
 
 def _wpos(code, country):
@@ -218,7 +221,7 @@ def _wpos(code, country):
     return p if p is not None else _POSITION_CA.get((ideo.get("ca") or {}).get("position"))
 
 
-def hemicycle(rows, country="", key="seats", majority=None, total=None, lang="ca"):
+def hemicycle(rows, country="", key="seats", majority=None, total=None, lang="ca", blocs=True):
     """Les dades de l'hemicicle: grups en ordre esquerra-dreta, blocs (les
     coalicions declarades o, si no n'hi ha, la posicio de Wikidata), punts i
     majoria."""
@@ -232,7 +235,9 @@ def hemicycle(rows, country="", key="seats", majority=None, total=None, lang="ca
         if not s:
             continue
         code = r.get("code") or ""
-        pos = _wpos(code, country)
+        if r.get("fam") and code not in order:          # enquestes municipals: "?BCOMU" -> la familia
+            code = r["fam"]
+        pos = r["lr"] if r.get("lr") is not None else _wpos(code, country)
         if code == "OTHER":
             bloc = "other"
         elif co:
@@ -247,10 +252,19 @@ def hemicycle(rows, country="", key="seats", majority=None, total=None, lang="ca
     # posicio de Wikidata. Les coalicions van juntes, al lloc mitja dels seus.
     known = [order[g["k"]] for g in groups if g["k"] in order]
     mid = sum(known) / len(known) if known else 0
+    # Un partit que no es a _order pero te posicio: al costat dels de _order
+    # que tenen la mateixa posicio (o la mes propera) a Wikidata.
+    anchors = [(p, i) for c, i in order.items() if (p := _wpos(c, country)) is not None] if order else []
 
     def val(g):
         if order:
-            return order.get(g["k"], mid)
+            if g["k"] in order:
+                return order[g["k"]]
+            if g["pos"] is not None and anchors:
+                d = min(abs(p - g["pos"]) for p, _ in anchors)
+                near = [i for p, i in anchors if abs(p - g["pos"]) == d]
+                return sum(near) / len(near) + 0.5
+            return mid
         return g["pos"] if g["pos"] is not None else 0
     cmean = {}
     for c in co:
@@ -268,8 +282,10 @@ def hemicycle(rows, country="", key="seats", majority=None, total=None, lang="ca
         for _ in range(g["s"]):
             x, y = pts[i]; i += 1
             dots.append((x, y, gi, g["c"]))
-    blocs = []
-    if co:
+    out_blocs = []
+    if not blocs:
+        defs = []
+    elif co:
         defs = [(c["id"], "#d8443a" if c["id"] == "csx" else "#2f6fd0" if c["id"] == "cdx" else "#d9a227",
                  c["name_es"] if es else c["name_ca"]) for c in co]
         defs.sort(key=lambda d: cmean.get(d[0], 0))
@@ -279,12 +295,12 @@ def hemicycle(rows, country="", key="seats", majority=None, total=None, lang="ca
     for bid, color, name in defs:
         s = sum(g["s"] for g in groups if g["b"] == bid)
         if s:
-            blocs.append({"id": bid, "c": color, "n": name, "s": s, "maj": bool(majority and s >= majority)})
+            out_blocs.append({"id": bid, "c": color, "n": name, "s": s, "maj": bool(majority and s >= majority)})
     return {"groups": groups, "dots": dots, "dot": dot, "n": n, "majority": majority,
-            "blocs": blocs, "coalitions": bool(co)}
+            "blocs": out_blocs, "coalitions": bool(co), "has_blocs": bool(blocs)}
 
 
-def hemi_svg(h, label="", interactive=True) -> str:
+def hemi_svg(h, label="", mini=False) -> str:
     """El semicercle en SVG (tambe per als grafics per inserir, sense JS)."""
     if not h:
         return ""
@@ -294,7 +310,7 @@ def hemi_svg(h, label="", interactive=True) -> str:
     mid = (f'<line class="hm" x1="0" y1="-{100 + pad}" x2="0" y2="-34" />' if maj else "")
     txt = (f'<text class="hn" x="0" y="-8" text-anchor="middle">{maj}</text>' if maj else "")
     lab = escape(label)
-    return (f'<svg class="hemisvg" viewBox="{-100 - pad} {-100 - pad} {200 + 2 * pad} {100 + 2 * pad}" '
+    return (f'<svg class="hemisvg{" mini" if mini else ""}" viewBox="{-100 - pad} {-100 - pad} {200 + 2 * pad} {100 + 2 * pad}" '
             f'role="img" aria-label="{lab}">{mid}<g>{circ}</g>{txt}</svg>')
 
 

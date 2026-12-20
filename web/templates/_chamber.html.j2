@@ -3,9 +3,9 @@
    Torna en lloc de la barra d'escons del 16/12. Les dades i el dibuix surten de
    render.hemicycle i render.hemi_svg. `b` i `people` es mantenen perquè les
    crides no canviïn. #}
-{% macro chamber(b, rows, country, majority, total, lang, key='seats', label='', people='') %}
+{% macro chamber(b, rows, country, majority, total, lang, key='seats', label='', people='', blocs=True, note='') %}
 {% set es = lang == 'es' %}
-{% set h = hemicycle(rows, country, key, majority, total, lang) %}
+{% set h = hemicycle(rows, country, key, majority, total, lang, blocs) %}
 {% if h %}
 <figure class="chamber hemi" data-maj="{{ majority or '' }}" data-n="{{ h.n }}">
   {{ hemi_svg(h, label) | safe }}
@@ -17,7 +17,7 @@
   <figcaption class="seatleg hleg">
     {%- for g in h.groups %}<button type="button" data-g="{{ loop.index0 }}" data-b="{{ g.b }}" data-s="{{ g.s }}" aria-pressed="false"{% if g.b == 'free' %} disabled{% endif %}><span class="sw" style="background:{{ g.c }}"></span>{{ g.n }} <b>{{ g.s }}</b></button>{% endfor -%}
   </figcaption>
-  <p class="fine hsum" aria-live="polite" data-es="{{ 1 if es else '' }}">{% if majority %}{{ 'Mayoría' if es else 'Majoria' }}: {{ majority }} / {{ h.n }}. {% endif %}{% if h.coalitions %}{{ 'Bloques: las coaliciones que se presentan juntas.' if es else 'Blocs: les coalicions que es presenten juntes.' }}{% else %}{{ 'Bloques según la posición de cada partido en Wikidata.' if es else 'Blocs segons la posició de cada partit a Wikidata.' }}{% endif %}</p>
+  <p class="fine hsum" aria-live="polite" data-es="{{ 1 if es else '' }}">{% if majority %}{{ 'Mayoría' if es else 'Majoria' }}: {{ majority }} / {{ h.n }}. {% endif %}{% if note %}{{ note }}{% elif not h.has_blocs %}{{ 'Clica partidos para sumar una mayoría.' if es else 'Clica partits per sumar una majoria.' }}{% elif h.coalitions %}{{ 'Bloques: las coaliciones que se presentan juntas.' if es else 'Blocs: les coalicions que es presenten juntes.' }}{% else %}{{ 'Bloques según la posición de cada partido en Wikidata.' if es else 'Blocs segons la posició de cada partit a Wikidata.' }}{% endif %}</p>
 </figure>
 {% endif %}
 {% endmacro %}

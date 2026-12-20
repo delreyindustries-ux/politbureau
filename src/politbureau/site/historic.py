@@ -13,6 +13,31 @@ from .render import render_page, write
 W, H, L, R, T, B = 720, 300, 34, 12, 12, 26      # grafic d'evolucio (viewBox)
 
 
+# Hemicicle (20/12/2026): on seu cada candidatura historica. Nomes per ordenar els
+# punts d'esquerra a dreta, no per classificar-les (a la pagina no hi ha blocs):
+# el partit d'avui del qual venen (posicio de parties.yaml i Wikidata) o, si no
+# en tenen, un lloc aproximat a l'eix (-3 extrema esquerra ... 3 extrema dreta).
+_LINEAGE = [
+    (r"^PSOE", "PSOE"), (r"^(PP|AP|CD)\b|^AP ", "PP"), (r"^Vox", "VOX"),
+    (r"Podemos", "PODEMOS"), (r"^(Sumar|Más País|Compromís|IC|IU|PCE)", "SUMAR"), (r"^PSP", "PSOE"),
+    (r"^(ERC|esquerra|EC)", "ERC"), (r"^(CiU|CDC|DiL|PDC|JxCat|Junts|PRD)", "JUNTS"),
+    (r"^EAJ|PNV", "PNV"), (r"^(HB|EH Bildu|Amaiur|EE|EA|NaBai|GBai)", "EHB"), (r"^BNG", "BNG"),
+    (r"^(CC|CCa|AIC)", "CC"), (r"^(PAR|CAIC)", "PAR"), (r"^CHA", "CHA"), (r"^(UPN|NA\+)", "UPN"),
+    (r"^¡TE!", "EXISTE"), (r"^CUP", "CUP"),
+]
+_LR = {"UPC": -2.5, "PA": -1, "PSA": -1, "UCD": 0.5, "CDS": 0,
+       "UPyD": 0, "CIC": 0, "PRC": 0, "Cs": 1, "C's": 1, "EDCEE": 1, "UV": 1.5, "FAC": 1.5, "UN": 3}
+
+
+def _seat(name):
+    import re
+    for pat, code in _LINEAGE:
+        if re.search(pat, name or ""):
+            return code, None
+    key = re.split(r"[ –-]", name or "")[0]
+    return "", _LR.get(name, _LR.get(key))
+
+
 def context():
     data = history.load()
     if not data or not data.get("elections"):
@@ -45,11 +70,14 @@ def context():
                          "lx": round(x(last[0]) + 4, 1), "ly": round(y(last[1]) + 3, 1)})
     rows = []
     for e in reversed(els):
+        for p in e["parties"]:
+            p["code"], p["lr"] = _seat(p["name"])
         first = e["parties"][0]
         maj = e["seats"] // 2 + 1
         rows.append({**e, "year": e["date"][:4], "first": first, "majority": maj,
                      "absolute": first["seats"] >= maj,
-                     "bar": [{"name": p["name"], "color": p["color"], "seats": p["seats"]}
+                     "bar": [{"name": p["name"], "color": p["color"], "seats": p["seats"],
+                              "code": p["code"], "lr": p["lr"]}
                              for p in e["parties"] if p["seats"]]})
     from .pages import _fdate, _fmt
     return {"fmt": _fmt, "fdate": _fdate, "elections": rows, "families": fams,

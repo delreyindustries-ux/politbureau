@@ -215,6 +215,18 @@
       </tbody>
     </table>
     </div>
+    {%- if municipal.s23 and municipal.rows | selectattr('seats') | list %}
+    {%- from "_chamber.html.j2" import chamber %}
+    {#- Hemicicles del ple (20/12/2026): el del 2023 i, amb l'estimacio, el del 2027. #}
+    <div class="hpair">
+      <div><h3>{{ 'Ayuntamiento elegido en 2023' if es else 'Ajuntament elegit el 2023' }}</h3>
+      {{ chamber('m23', municipal.rows, 'ES', municipal.s23 // 2 + 1, municipal.s23, lang, 'seats', ('Concejales de 2023' if es else 'Regidors del 2023')) }}</div>
+      {%- if swing and municipal.s27 and municipal.rows | selectattr('seats27') | list %}
+      <div><h3>{{ 'Estimación para 2027' if es else 'Estimació per al 2027' }}</h3>
+      {{ chamber('m27', municipal.rows, 'ES', est.half, municipal.s27, lang, 'seats27', ('Concejales estimados para 2027' if es else 'Regidors estimats per al 2027')) }}</div>
+      {%- endif %}
+    </div>
+    {%- endif %}
     {%- endif %}
     {%- if est and est.poll %}
     <div class="tablewrap">
@@ -228,6 +240,8 @@
       </tbody>
     </table>
     </div>
+    {%- from "_chamber.html.j2" import chamber %}
+    {{ chamber('mpoll', est.rows, 'ES', est.half, municipal.s27, lang, 'seats', ('Concejales según la media de encuestas' if es else "Regidors segons la mitjana d'enquestes")) }}
     <p>{% if es %}Con la media de {{ est.polls }} encuestas{% if est.last %} (la última, del {{ est.last }}){% endif %}, {% if est.maj %}<b>{{ est.maj }}</b> tendría mayoría absoluta ({{ est.half }} concejales).{% else %}nadie llega a la mayoría absoluta ({{ est.half }} concejales); la lista más votada sería <b>{{ est.first }}</b>.{% endif %}{% else %}Amb la mitjana de {{ est.polls }} enquestes{% if est.last %} (l'última, del {{ est.last }}){% endif %}, {% if est.maj %}<b>{{ est.maj }}</b> tindria majoria absoluta ({{ est.half }} regidors).{% else %}ningú no arriba a la majoria absoluta ({{ est.half }} regidors); la llista més votada seria <b>{{ est.first }}</b>.{% endif %}{% endif %}
       {% if municipal.polled %} <a href="{{ root }}{{ municipal.polled[lang].lstrip('/') }}">{{ 'Todas las encuestas' if es else 'Totes les enquestes' }}</a>.{% endif %}</p>
     {%- elif est %}

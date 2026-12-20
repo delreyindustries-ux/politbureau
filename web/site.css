@@ -443,6 +443,10 @@ figure.hemi.live .hblocs button:hover,figure.hemi.live .hleg button:not([disable
 figure.hemi .hblocs button[aria-pressed="true"],figure.hemi .hleg button[aria-pressed="true"]{background:color-mix(in srgb,var(--ink) 9%,transparent);border-color:var(--ink);color:var(--ink);font-weight:600}
 .hblocs{font-weight:500}
 .hsum{text-align:center;margin:6px 0 0}
+.hpair{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:4px 24px;margin:14px 0}
+.hpair h3{font-size:15px;margin:0 0 2px;text-align:center}
+.hpair figure.hemi{margin:0}
+.hemisvg.mini{width:120px;max-width:120px;margin:0}
 
 /* ------------------------------------------- previsio amb probabilitats */
 figure.fchart{margin:10px 0 14px;max-width:640px}

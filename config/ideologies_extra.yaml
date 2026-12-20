@@ -31,3 +31,9 @@ GR:
     full: "Symmachia Ellinon"
     ca: {position: "extrema dreta", ideology: ["nacionalisme", "conservadorisme nacionalista", "antiimmigració"]}
     es: {position: "extrema derecha", ideology: ["nacionalismo", "conservadurismo nacionalista", "antiinmigración"]}
+# Espanya (20/12/2026): la CUP no te posicio a Wikidata. La de la fitxa de la
+# Viquipedia anglesa («Left-wing to far-left»), per seure-la a l'hemicicle.
+ES:
+  "CUP":
+    ca: {position: "esquerra a extrema esquerra"}
+    es: {position: "izquierda a extrema izquierda"}

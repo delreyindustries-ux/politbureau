@@ -46,7 +46,7 @@
       <td class="n">{{ fmt(e.first.share) }}</td>
       <td class="n"><b>{{ e.first.seats }}</b>{% if e.absolute %} <span class="fine" title="{{ 'mayoría absoluta' if es else 'majoria absoluta' }}">★</span>{% endif %}</td>
       <td class="n">{{ fmt(e.turnout) }} %</td>
-      <td><div class="seatbar mini">{% for b in e.bar %}<i style="flex:{{ b.seats }};background:{{ b.color }}" title="{{ b.name }}: {{ b.seats }}"></i>{% endfor %}</div></td>
+      <td>{{ hemi_svg(hemicycle(e.bar, 'ES', 'seats', e.majority, e.seats, lang, false), ('Escaños de ' if es else 'Escons del ') ~ e.year, true) | safe }}</td>
     </tr>
     {% endfor %}
     </tbody>
@@ -60,6 +60,10 @@
     <p class="fine">{% if es %}Censo: {{ e.census | thousands }} · votantes: {{ e.voters | thousands }} ({{ fmt(e.turnout) }} %) ·
       en blanco: {{ e.blank | thousands }} · nulos: {{ e.null | thousands }}{% else %}Cens: {{ e.census | thousands }} · votants:
       {{ e.voters | thousands }} ({{ fmt(e.turnout) }} %) · en blanc: {{ e.blank | thousands }} · nuls: {{ e.null | thousands }}{% endif %}</p>
+    {% from "_chamber.html.j2" import chamber %}
+    {{ chamber('h' ~ e.date, e.bar, 'ES', e.majority, e.seats, lang, 'seats', ('Escaños de ' if es else 'Escons del ') ~ e.year, '', false,
+       ('Los partidos, de izquierda a derecha según el partido de hoy del que vienen (a los que ya no existen, un lugar aproximado). Clica partidos para sumar una mayoría.' if es
+        else "Els partits, d'esquerra a dreta segons el partit d'avui del qual vénen (als que ja no existeixen, un lloc aproximat). Clica partits per sumar una majoria.")) }}
     <div class="tablewrap">
     <table class="results part">
       <thead><tr>
