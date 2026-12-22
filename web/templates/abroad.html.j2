@@ -92,6 +92,7 @@
   {{ trendchart(d.trend, lang, fdate, root) }}{% endif %}
 {% include "_pres.html.j2" %}
 {% include "_duels.html.j2" %}
+{% include "_coalpolls.html.j2" %}
 {% if d.sysnote %}
   <p class="note"><b>{{ 'Cómo se vota.' if es else 'Com es vota.' }}</b> {{ d.sysnote.note_es if es else d.sysnote.note_ca }}</p>
 {% endif %}

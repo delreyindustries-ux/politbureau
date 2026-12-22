@@ -1,0 +1,65 @@
+{# Enquestes de coalicio: les que nomes donen el total de cada coalicio (coalpolls.py, 22/12/2026). #}
+{% set cp = d.coalpolls %}
+{% if cp %}
+{% set es = lang == 'es' %}
+{% set names = {'CSX': ('Centroizquierda' if es else 'Centreesquerra'), 'CDX': ('Centroderecha' if es else 'Centredreta'),
+                'SX': ('Izquierda' if es else 'Esquerra'), 'DX': ('Derecha' if es else 'Dreta'),
+                'CX': ('Centristas' if es else 'Centristes'), 'FN': 'Futuro Nazionale'} %}
+{% macro scen(text) -%}
+{{ text | replace(' vs. ', ' · ') | replace('(with ', ('(con ' if es else '(amb ')) | replace('(without ', ('(sin ' if es else '(sense ')) | replace(' leader)', (' líder)' if es else ' líder)')) | replace(' as separate lists', (' en listas separadas' if es else ' en llistes separades')) | replace('with two joint centrist lists', ('con dos listas centristas' if es else 'amb dues llistes centristes')) | replace(' and ', ' i ' if not es else ' y ') }}
+{%- endmacro %}
+{% macro table(s) %}
+    <div class="tablewrap">
+    <table class="results coalpoll">
+      <thead><tr>
+        <th>{{ 'Encuestadora' if es else 'Enquestadora' }}</th>
+        <th>{{ 'Trabajo de campo' if es else 'Treball de camp' }}</th>
+        <th class="n">{{ 'Muestra' if es else 'Mostra' }}</th>
+        {% for c in s.cols %}<th class="n"><span class="sw" style="background:{{ c.color }}"></span><abbr title="{{ (c.desc or '').split(': ')[-1] }}">{{ c.abbr }}</abbr></th>{% endfor %}
+        <th class="n">{{ 'Ventaja' if es else 'Avantatge' }}</th>
+      </tr></thead>
+      <tbody>
+      {% for r in s.rows %}
+      <tr>
+        <td>{{ r.pollster }}</td>
+        <td>{% if r.start and r.start != r.end %}{{ fdate(r.start) }} – {% endif %}{{ fdate(r.end) }}</td>
+        <td class="n">{{ r.n | thousands if r.n else '—' }}</td>
+        {% for v in r.vals %}<td class="n">{% if v is none %}—{% elif v == r.max %}<b>{{ fmt(v) }}</b>{% else %}{{ fmt(v) }}{% endif %}</td>{% endfor %}
+        <td class="n">{{ fmt(r.lead) if r.lead is not none else '—' }}</td>
+      </tr>
+      {% endfor %}
+      </tbody>
+    </table>
+    </div>
+    {% if s.total > s.rows | length %}<p class="fine">{{ ('Las %d más recientes de %d.' if es else 'Les %d més recents de %d.') | format(s.rows | length, s.total) }}</p>{% endif %}
+{% endmacro %}
+  <section class="coalpolls">
+    <h2 id="coalicions">{{ 'Encuestas de coalición' if es else 'Enquestes de coalició' }}</h2>
+    <p>{% if es %}Algunas encuestadoras solo publican el total de cada coalición, sin el voto de cada partido.
+      No entran en la media de arriba, que se hace partido a partido, y se muestran aquí, escenario por escenario
+      (cada escenario es una pregunta distinta: quién va con quién, o quién es el candidato).{% else %}Algunes
+      enquestadores només publiquen el total de cada coalició, sense el vot de cada partit. No entren a la
+      mitjana de dalt, que es fa partit a partit, i surten aquí, escenari per escenari (cada escenari és una
+      pregunta diferent: qui va amb qui, o qui n'és el candidat).{% endif %}</p>
+    <p class="fine">{% for a in ['CSX', 'CDX', 'FN', 'CX'] %}<b>{{ a }}</b>: {{ names[a] }} · {% endfor %}<b>ScN</b>: Sud chiama Nord · <b>PLD</b>: {{ 'Partido Liberal Demócrata' if es else 'Partit Liberal Demòcrata' }} · <b>IV</b>: Italia Viva · <b>A</b>: Azione.
+      {{ 'Pasa el ratón por cada sigla para ver qué partidos incluye.' if es else 'Passa el ratolí per sobre de cada sigla per veure quins partits inclou.' }}</p>
+{% for s in cp %}
+{% if loop.index == 4 %}
+    <details class="morecoal"><summary>{{ ('Otros %d escenarios' if es else 'Altres %d escenaris') | format(cp | length - 3) }}</summary>
+{% endif %}
+    <h3>{{ scen(s.scenario) }}</h3>
+    {{ table(s) }}
+{% if loop.last and loop.index >= 4 %}
+    </details>
+{% endif %}
+{% endfor %}
+    <p class="fine">{% if es %}Encuestas de los últimos 90 días. Fuente: Wikipedia, «Hypothetical opinion polling for the
+      2027 Italian general election» (CC BY-SA 4.0). La de Only Numbers para Mediaset (campo del 16 al 17 de diciembre,
+      800 entrevistas) se ha fechado con el registro oficial de la Presidencia del Consejo de Ministros
+      (<a href="https://www.sondaggipoliticoelettorali.it/ListaSondaggi.aspx?st=SONDAGGI" rel="noopener">sondaggipoliticoelettorali.it</a>).{% else %}Enquestes
+      dels últims 90 dies. Font: Wikipedia, «Hypothetical opinion polling for the 2027 Italian general election»
+      (CC BY-SA 4.0). La d'Only Numbers per a Mediaset (camp del 16 al 17 de desembre, 800 entrevistes) s'ha datat
+      amb el registre oficial de la Presidència del Consell de Ministres
+      (<a href="https://www.sondaggipoliticoelettorali.it/ListaSondaggi.aspx?st=SONDAGGI" rel="noopener">sondaggipoliticoelettorali.it</a>).{% endif %}</p>
+  </section>
+{% endif %}

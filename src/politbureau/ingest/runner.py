@@ -212,6 +212,17 @@ def run(conn, only=None):
                 print(f"   AVIS {eid} segona volta: {type(exc).__name__}: {exc}", flush=True)
             summary.append((eid, f"{election['page']} (segona volta)", n7))
 
+        # Enquestes de coalicio (`coalition_polls`, 22/12/2026): les que nomes donen
+        # el total de cada coalicio (coalpolls.py). Una fallada no atura la resta.
+        if election.get("coalition_polls"):
+            from .. import coalpolls
+            try:
+                n9 = coalpolls.ingest(conn, session, election)
+            except Exception as exc:                  # noqa: BLE001
+                n9 = 0
+                print(f"   AVIS {eid} coalicions: {type(exc).__name__}: {exc}", flush=True)
+            summary.append((eid, f"{election['coalition_polls']['page']} (coalicions)", n9))
+
         # Primaries (`candidates_page`, 09/12/2026): qui ha dit que no es presenta.
         # build.load_polls el treu de cada enquesta. Una fallada no atura la resta.
         if election.get("candidates_page"):

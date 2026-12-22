@@ -382,6 +382,17 @@ elections:
     page: "Opinion_polling_for_the_next_Italian_general_election"
     baseline: {election: "politiche-2022", date: "2022-09-25"}
     pub: {es: italia, ca: italia, name_es: Italia, name_ca: Itàlia}
+    # Enquestes de coalicio (22/12/2026, coalpolls.py): les que nomes donen el total
+    # de cada coalicio. Van a part, fora de la mitjana. `fixes`: Only Numbers per
+    # a Mediaset, que Wikipedia data el 16-17/11 amb 1.000 entrevistats; el
+    # registre oficial de la Presidenza del Consiglio diu 16-17/12 i 800.
+    coalition_polls:
+      page: "Hypothetical opinion polling for the 2027 Italian general election"
+      section: "coalitions composition"
+      fixes:
+        - {pollster: "Only Numbers", was_end: "2026-11-17", start: "2026-12-16", end: "2026-12-17", n: 800,
+           url: "https://www.sondaggipoliticoelettorali.it/ListaSondaggi.aspx?st=SONDAGGI",
+           title: "Sondaggi Politico Elettorali (Presidenza del Consiglio dei Ministri)"}
     # Intencio de vot per regio (03/11/2026): swing sobre les generals del 2022
     # (geo/subnational.py, web/it/). La Vall d'Aosta te un sistema propi: en gris.
     departments: {geo: "it/regioni.json", base: "it/politiche-2022.json", units_es: regiones,

@@ -537,6 +537,8 @@ METHOD_LOG = [
      "Previsió: l'error de cada partit ja no és una hipòtesi (0,59 × √%, mesurat amb l'error de les mitjanes a l'última elecció de 26 països); s'hi afegeix un error comú per comunitat autònoma (0,50) i el provincial baixa a 0,27, mesurats amb 2016-2023; els partits regionals fan servir el seu % al seu territori; i cada simulació sorteja la participació. Escenaris de participació: probabilitat de votar logística calibrada amb el vot declarat del 2023, factors per comunitat i interval per remostreig."),
     ("2026-11-21", "Perfiles de votantes: para cada colectivo, sus temas, cuánto se mueve su voto y qué partidos compiten por él; para cada partido, los votantes a su alcance (segunda opción o indecisos que lo sienten cercano) y de qué hablan. Microdatos del CIS.",
      "Perfils de votants: per a cada col·lectiu, els seus temes, quant es mou el seu vot i quins partits s'hi disputen; per a cada partit, els votants a l'abast (segona opció o indecisos que el senten proper) i de què parlen. Microdades del CIS."),
+    ("2026-12-22", "Italia: nuevo apartado de encuestas de coalición, las que solo dan el total del centroizquierda, el centroderecha y los demás bloques, sin el voto de cada partido. No entran en la media, que se hace partido a partido; se muestran aparte, escenario por escenario (fuente: Wikipedia). La de Only Numbers para Mediaset se ha fechado con el registro oficial del Gobierno italiano (16-17 de diciembre, 800 entrevistas), que no coincide con Wikipedia.",
+     "Itàlia: apartat nou d'enquestes de coalició, les que només donen el total del centreesquerra, el centredreta i els altres blocs, sense el vot de cada partit. No entren a la mitjana, que es fa partit a partit; surten a part, escenari per escenari (font: Wikipedia). La d'Only Numbers per a Mediaset s'ha datat amb el registre oficial del Govern italià (16-17 de desembre, 800 entrevistes), que no coincideix amb Wikipedia."),
     ("2026-12-20", "El hemiciclo, en todas las elecciones: en la página de cada municipio, el pleno elegido en 2023 y el de la estimación (o la media de encuestas) para 2027; en la de las generales de 1977 a 2023, uno por elección, con la calculadora de mayorías. Allí no hay bloques: los partidos van de izquierda a derecha según el partido de hoy del que vienen, y a los que ya no existen (UCD, CDS, Ciudadanos, UPyD...) se les da un lugar aproximado.",
      "L'hemicicle, a totes les eleccions: a la pàgina de cada municipi, el ple elegit el 2023 i el de l'estimació (o la mitjana d'enquestes) per al 2027; a la de les generals del 1977 al 2023, un per elecció, amb la calculadora de majories. Allà no hi ha blocs: els partits van d'esquerra a dreta segons el partit d'avui del qual vénen, i als que ja no existeixen (UCD, CDS, Ciutadans, UPyD...) se'ls dona un lloc aproximat."),
     ("2026-12-20", "Escaños: vuelve el hemiciclo, más sencillo, por decisión editorial (la idea, de globalelectionsimulator.com; el código es propio). Un punto por escaño, los partidos de izquierda a derecha y la mitad marcada con una raya. Debajo, los bloques (en Italia, las coaliciones que se presentan juntas; en el resto, izquierda, centro y derecha según la posición de cada partido en Wikidata) y una calculadora: clicando partidos o bloques se suman los escaños y se ve si llegan a la mayoría.",
@@ -1836,6 +1838,8 @@ def abroad_data(conn, eid):
             # Segona volta (duels.py, 06/12/2026): la mitjana de cada duel i el dels
             # dos primers de la primera volta.
             "duels": _duels(conn, eid, election, national, colors),
+            # Enquestes que nomes donen el total de cada coalicio (coalpolls.py, 22/12/2026).
+            "coalpolls": _coalpolls(conn, eid, election),
             # Avis d'hipotesi de l'eleccio (`notice` a sources.yaml, 06/12/2026).
             "notice": election.get("notice"),
             # Primaries de partit (09/12/2026): una sola votacio, sense "primera volta".
@@ -1867,6 +1871,13 @@ def _withdrawn_names(conn, eid):
         """SELECT DISTINCT r.party FROM poll_result r JOIN poll p ON p.id = r.poll_id
            WHERE p.election_id = ?""", (eid,))} if out else set()
     return [name for code, name in out.items() if code in asked]
+
+
+def _coalpolls(conn, eid, election):
+    if not election.get("coalition_polls"):
+        return None
+    from .. import coalpolls
+    return coalpolls.view(conn, eid) or None
 
 
 def _duels(conn, eid, election, national, colors):
