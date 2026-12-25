@@ -537,6 +537,8 @@ METHOD_LOG = [
      "Previsió: l'error de cada partit ja no és una hipòtesi (0,59 × √%, mesurat amb l'error de les mitjanes a l'última elecció de 26 països); s'hi afegeix un error comú per comunitat autònoma (0,50) i el provincial baixa a 0,27, mesurats amb 2016-2023; els partits regionals fan servir el seu % al seu territori; i cada simulació sorteja la participació. Escenaris de participació: probabilitat de votar logística calibrada amb el vot declarat del 2023, factors per comunitat i interval per remostreig."),
     ("2026-11-21", "Perfiles de votantes: para cada colectivo, sus temas, cuánto se mueve su voto y qué partidos compiten por él; para cada partido, los votantes a su alcance (segunda opción o indecisos que lo sienten cercano) y de qué hablan. Microdatos del CIS.",
      "Perfils de votants: per a cada col·lectiu, els seus temes, quant es mou el seu vot i quins partits s'hi disputen; per a cada partit, els votants a l'abast (segona opció o indecisos que el senten proper) i de què parlen. Microdades del CIS."),
+    ("2026-12-24", "Mapas por territorio (Francia y los demás países con mapa): revisado el cálculo. El swing proporcional solo, sumado territorio a territorio con los votos válidos de la elección de base, no devolvía la media nacional: en Francia, Le Pen salía 1,9 puntos por debajo, Glucksmann 2,3 por debajo y Ensemble 2,2 por encima. Las causas: los topes del factor (×0,2 a ×5) cuando un partido se hunde o se multiplica, y el bloque «otros» de 2022, que se quedaba congelado mientras sus candidatos de hoy ya tenían su parte. Ahora, después del swing, cada partido se multiplica por el mismo factor en todo el país hasta que la suma de los territorios da la media de las encuestas, y cada territorio vuelve a sumar 100. Dónde es más fuerte cada uno sigue saliendo del swing. Dinamarca: fuera de la media una encuesta de Megafon sobre el apoyo al Gobierno (20-24 de noviembre), que Wikipedia pone en la misma tabla que las de voto y que salía como dos partidos, «Support» y «Oppose».",
+     "Mapes per territori (França i els altres països amb mapa): revisat el càlcul. El swing proporcional sol, sumat territori a territori amb els vots vàlids de l'elecció de base, no tornava la mitjana estatal: a França, Le Pen sortia 1,9 punts per sota, Glucksmann 2,3 per sota i Ensemble 2,2 per sobre. Les causes: els topalls del factor (×0,2 a ×5) quan un partit s'enfonsa o es multiplica, i el bloc «altres» del 2022, que es quedava congelat mentre els seus candidats d'avui ja tenien la seva part. Ara, després del swing, cada partit es multiplica pel mateix factor a tot el país fins que la suma dels territoris dona la mitjana de les enquestes, i cada territori torna a sumar 100. On és més fort cadascú continua sortint del swing. Dinamarca: fora de la mitjana una enquesta de Megafon sobre el suport al Govern (20-24 de novembre), que la Wikipedia posa a la mateixa taula que les de vot i que sortia com dos partits, «Support» i «Oppose»."),
     ("2026-12-22", "Italia: nuevo apartado de encuestas de coalición, las que solo dan el total del centroizquierda, el centroderecha y los demás bloques, sin el voto de cada partido. No entran en la media, que se hace partido a partido; se muestran aparte, escenario por escenario (fuente: Wikipedia). La de Only Numbers para Mediaset se ha fechado con el registro oficial del Gobierno italiano (16-17 de diciembre, 800 entrevistas), que no coincide con Wikipedia.",
      "Itàlia: apartat nou d'enquestes de coalició, les que només donen el total del centreesquerra, el centredreta i els altres blocs, sense el vot de cada partit. No entren a la mitjana, que es fa partit a partit; surten a part, escenari per escenari (font: Wikipedia). La d'Only Numbers per a Mediaset s'ha datat amb el registre oficial del Govern italià (16-17 de desembre, 800 entrevistes), que no coincideix amb Wikipedia."),
     ("2026-12-20", "El hemiciclo, en todas las elecciones: en la página de cada municipio, el pleno elegido en 2023 y el de la estimación (o la media de encuestas) para 2027; en la de las generales de 1977 a 2023, uno por elección, con la calculadora de mayorías. Allí no hay bloques: los partidos van de izquierda a derecha según el partido de hoy del que vienen, y a los que ya no existen (UCD, CDS, Ciudadanos, UPyD...) se les da un lugar aproximado.",
@@ -1542,6 +1544,85 @@ def _stab_senate(election, national):
             "life": senate.get("life")}
 
 
+def _swing_unit(b, now, before, family):
+    """El swing proporcional d'un territori, nomes amb els partits d'avui."""
+    from ..model import seats as seatlib
+    proj = seatlib.proportional_swing(b, now, before, family=family)
+    # Els partits de la base que avui ja no surten a les enquestes (fusionats,
+    # rebatejats o desapareguts) es treuen: si no, es quedarien congelats al seu
+    # resultat i el seu vot es comptaria dues vegades amb el del seu successor.
+    proj = {p: s for p, s in proj.items() if p in now or p == "OTHER"}
+    tot = sum(proj.values()) or 1
+    return {p: s * 100 / tot for p, s in proj.items()}
+
+
+def _calibrate(geo, base, now, polled, family, rounds=60):
+    """Revisio del 24/12/2026: el swing sol, sumat territori a territori amb els vots
+    valids de l'eleccio de base, no tornava la mitjana estatal (a Franca, el RN
+    quedava 1,9 punts per sota i Ensemble 2,2 per sobre). Tres causes: els topalls
+    del factor (x0,2 a x5) quan un partit s'enfonsa o es multiplica; el bloc
+    "altres" del 2022, que es quedava congelat mentre els seus candidats d'avui
+    (Dupont-Aignan, Arthaud) ja tenien la seva part; i la normalitzacio de cada
+    territori. Ara, despres del swing, es fa un ajust iteratiu (raking): cada
+    partit es multiplica pel mateix factor a tot el pais fins que la mitjana
+    ponderada dels territoris es la de les enquestes, i cada territori torna a
+    sumar 100. La geografia (on es mes fort cadascu) es la del swing.
+
+    Els territoris amb enquestes propies es queden com estan i el seu pes es treu
+    de l'objectiu. {} si falten vots valids per ponderar (llavors, swing sol)."""
+    valid = base.get("valid") or {}
+    if not now or not valid:
+        return {}
+    projs, fixed, W = {}, {}, 0.0
+    for code in geo["dep"]:
+        w = valid.get(code)
+        if code in polled:
+            if not w:
+                return {}
+            fixed[code] = ({a["code"]: a["share"] for a in polled[code]["avg"]}, w)
+            continue
+        b = base["dep"].get(code)
+        if not b:
+            continue
+        if not w:
+            return {}
+        projs[code] = _swing_unit(b, now, base["national"], family)
+    if not projs:
+        return {}
+    total_w = sum(valid.get(c, 0) for c in projs) + sum(w for _, w in fixed.values())
+    target = {p: s for p, s in now.items()}
+    target.setdefault("OTHER", max(0.0, 100 - sum(target.values())))
+    # Una mitjana d'enquestes arrodonides pot sumar una mica mes de 100 (Italia,
+    # 101,2): els territoris sempre sumen 100, aixi que l'objectiu tambe.
+    s = sum(target.values())
+    if s > 100:
+        target = {p: t * 100 / s for p, t in target.items()}
+    # Objectiu dels territoris que es calculen: el total estatal menys el que ja
+    # aporten els que tenen enquestes propies.
+    rest_w = sum(valid[c] for c in projs)
+    goal = {}
+    for p, t in target.items():
+        got = sum(sh.get(p, 0) * w for sh, w in fixed.values())
+        goal[p] = max(0.0, (t * total_w - got) / rest_w)
+    k = {p: 1.0 for p in goal}
+    cur = projs
+    for _ in range(rounds):
+        mean = {p: sum(cur[c].get(p, 0) * valid[c] for c in cur) / rest_w for p in goal}
+        if all(abs(mean[p] - goal[p]) < 0.005 for p in goal):
+            break
+        for p in goal:
+            if mean[p] > 0:
+                # Topall: un partit que no pot arribar a l'objectiu (no es presentava
+                # on avui te vot) no s'infla sense fi als pocs llocs on hi es.
+                k[p] = min(max(k[p] * goal[p] / mean[p], 0.25), 4.0)
+        cur = {}
+        for c, sh in projs.items():
+            adj = {p: s * k.get(p, 1.0) for p, s in sh.items()}
+            tot = sum(adj.values()) or 1
+            cur[c] = {p: s * 100 / tot for p, s in adj.items()}
+    return cur
+
+
 def _departments(election, national, polled=None):
     """Intencio de vot per departament (Franca): la mitjana d'avui projectada
     sobre el resultat de l'eleccio de base amb el swing proporcional, el mateix
@@ -1563,6 +1644,7 @@ def _departments(election, national, polled=None):
     family = parties.families().get(election["country"]) or {}
     deps = []
     polled = polled or {}
+    calibrated = {} if by_region else _calibrate(geo, base, now, polled, family)
     for code, shape in sorted(geo["dep"].items()):
         if code in polled:
             # Aquest territori te enquestes propies (Escocia, Gal.les, Baviera...):
@@ -1592,13 +1674,7 @@ def _departments(election, national, polled=None):
             u_before = base["regions"][reg]
         if not u_before:
             continue
-        proj = seatlib.proportional_swing(b, u_now, u_before, family=family)
-        # Els partits de la base que avui ja no surten a les enquestes (fusionats,
-        # rebatejats o desapareguts) es treuen: si no, es quedarien congelats al seu
-        # resultat i el seu vot es comptaria dues vegades amb el del seu successor.
-        proj = {p: s for p, s in proj.items() if p in u_now or p == "OTHER"}
-        tot = sum(proj.values()) or 1
-        proj = {p: s * 100 / tot for p, s in proj.items()}
+        proj = calibrated.get(code) or _swing_unit(b, u_now, u_before, family)
         ranked = sorted(((p, s) for p, s in proj.items() if p in u_meta and p != "OTHER"),
                         key=lambda x: -x[1])
         if not ranked:

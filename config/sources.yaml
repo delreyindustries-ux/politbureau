@@ -539,7 +539,9 @@ elections:
      page: "Next Czech parliamentary election", pub: {es: chequia, ca: txequia, name_es: Chequia, name_ca: Txèquia},
      departments: {geo: "cz/units.json", base: "cz/base.json", units_es: "regiones",
                    units_ca: "regions", base_es: "las legislativas de 2025", base_ca: "les legislatives del 2025"}}
-  - {id: eu-dk, group: europa, country: DK, scope: national, label: "Dinamarca — Folketing",
+  # "?SUPPORT"/"?OPPOSE" (24/12/2026): una enquesta de Megafon (20-24/11/2026) sobre si
+  # es dona suport al govern, que la taula de Wikipedia barreja amb les de vot.
+  - {id: eu-dk, group: europa, country: DK, scope: national, label: "Dinamarca — Folketing", drop: ["?SUPPORT", "?OPPOSE"],
      page: "Next Danish general election", pub: {es: dinamarca, ca: dinamarca, name_es: Dinamarca, name_ca: Dinamarca},
      departments: {geo: "dk/units.json", base: "dk/base.json", units_es: "regiones",
                    units_ca: "regions", base_es: "las generales de 2026", base_ca: "les generals del 2026"}}
