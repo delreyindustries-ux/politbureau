@@ -931,3 +931,61 @@ table.results td.lo2{background:color-mix(in srgb, var(--loT) 30%, transparent)}
 .tr-tip div{opacity:.85}
 .tr-tip div.on{opacity:1}
 @media (max-width:480px){table.results th[title],table.results td.chg{display:none}}
+
+/* ------------------------------------------------------------------ disseny 25/12/2026
+   Inspirat en un disseny de Dribbble («Ascendia - AI Saas Web Platform», Awsmd): nomes
+   les idees (llum de fons, menu en pindola flotant, titol gran que s'esvaeix, botons
+   amb resplendor, targetes arrodonides de vidre). Cap imatge ni codi d'alla. El to de la
+   llum es el blau de la marca, no el taronja de l'original: un color fort de fons pot
+   semblar el d'un partit. */
+:root{--glow1:#3d6fe8;--glow2:#7b5cf0;--radius:18px}
+@media (prefers-color-scheme: light){:root{--glow1:#7ea2ff;--glow2:#b9a6ff}}
+body{background:
+  radial-gradient(1200px 560px at 50% -200px, color-mix(in srgb,var(--glow1) 46%,transparent), transparent 72%),
+  radial-gradient(760px 420px at 90% -80px, color-mix(in srgb,var(--glow2) 30%,transparent), transparent 70%),
+  var(--bg);background-repeat:no-repeat}
+/* capçalera: transparent, amb el menu dins d'una pindola de vidre */
+header.top{background:transparent;border-bottom:0;backdrop-filter:none;-webkit-backdrop-filter:none;
+  position:sticky;top:0;z-index:20;padding-top:12px;padding-bottom:12px}
+header.top::before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;
+  background:color-mix(in srgb,var(--bg) 78%,transparent);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);
+  border-bottom:1px solid color-mix(in srgb,var(--ink) 6%,transparent)}
+header.top nav{background:color-mix(in srgb,var(--panel) 62%,transparent);border:1px solid color-mix(in srgb,var(--ink) 10%,transparent);
+  border-radius:999px;padding:4px;gap:2px;backdrop-filter:blur(12px) saturate(1.4);-webkit-backdrop-filter:blur(12px) saturate(1.4);
+  box-shadow:0 1px 0 color-mix(in srgb,#fff 6%,transparent) inset,0 8px 24px -12px rgba(0,0,0,.45)}
+header.top nav a{border:0;border-radius:999px;padding:5px 12px;font-size:13.5px;color:var(--dim);transition:background .15s,color .15s}
+header.top nav a:hover{background:color-mix(in srgb,var(--ink) 8%,transparent);color:var(--ink)}
+header.top nav a.on{background:var(--ink);color:var(--bg);border:0}
+header.top .lang{border:1px solid color-mix(in srgb,var(--ink) 14%,transparent);border-radius:999px;padding:5px 12px;
+  background:color-mix(in srgb,var(--panel) 60%,transparent);color:var(--ink);font-size:13px}
+header.top .lang:hover{background:var(--ink);color:var(--bg);text-decoration:none}
+header.top .find input{border-radius:999px}
+/* capçalera de pagina: l'engrunes fa d'etiqueta petita i el titol es mes gran i s'esvaeix */
+.crumbs{text-transform:uppercase;letter-spacing:.12em;font-size:11.5px;font-weight:600}
+h1{font-size:46px;letter-spacing:-.035em;line-height:1.06;width:fit-content;max-width:100%;
+  background:linear-gradient(100deg,var(--ink) 35%,color-mix(in srgb,var(--ink) 38%,transparent) 105%);
+  -webkit-background-clip:text;background-clip:text;color:transparent}
+@media (max-width:640px){h1{font-size:32px}}
+@media (forced-colors: active){h1{color:CanvasText;background:none}}
+/* botons: el principal clar amb resplendor, els altres de vidre */
+.btn{border-radius:999px;padding:9px 18px;border:1px solid color-mix(in srgb,var(--ink) 14%,transparent);
+  background:color-mix(in srgb,var(--panel) 55%,transparent);transition:transform .15s,box-shadow .15s,background .15s}
+.btn:hover{transform:translateY(-1px);text-decoration:none}
+.btn.primary{background:var(--ink);color:var(--bg);border-color:transparent;
+  box-shadow:0 0 0 4px color-mix(in srgb,var(--glow1) 22%,transparent),0 10px 30px -8px color-mix(in srgb,var(--glow1) 70%,transparent)}
+.btn.primary:hover{box-shadow:0 0 0 5px color-mix(in srgb,var(--glow1) 30%,transparent),0 14px 36px -8px color-mix(in srgb,var(--glow1) 80%,transparent)}
+/* xifres de capçalera: targetes de vidre */
+.facts{border:0;gap:12px}
+.facts span{border:1px solid color-mix(in srgb,var(--ink) 9%,transparent);border-radius:var(--radius);margin-right:0;
+  padding:14px 18px;background:linear-gradient(160deg,color-mix(in srgb,var(--panel) 90%,transparent),color-mix(in srgb,var(--panel) 55%,transparent))}
+.facts span:last-child{border-right:1px solid color-mix(in srgb,var(--ink) 9%,transparent)}
+/* grafics i mapes dins de targetes arrodonides */
+figure.trend,figure.depmap{border:1px solid color-mix(in srgb,var(--ink) 8%,transparent);border-radius:var(--radius);
+  padding:16px 14px 12px;background:color-mix(in srgb,var(--panel) 70%,transparent)}
+.tr-ranges{border-radius:999px}
+.tr-ranges button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+/* titols de seccio: la ratlla de color passa a ser un punt que brilla */
+h2::before{width:8px;height:8px;border-radius:50%;background:var(--glow1);
+  box-shadow:0 0 12px 2px color-mix(in srgb,var(--glow1) 70%,transparent)}
+/* al mobil la capçalera ocupa tres files: millor que no es quedi enganxada a dalt */
+@media (max-width:640px){header.top{position:relative}}
