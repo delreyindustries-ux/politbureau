@@ -537,6 +537,8 @@ METHOD_LOG = [
      "Previsió: l'error de cada partit ja no és una hipòtesi (0,59 × √%, mesurat amb l'error de les mitjanes a l'última elecció de 26 països); s'hi afegeix un error comú per comunitat autònoma (0,50) i el provincial baixa a 0,27, mesurats amb 2016-2023; els partits regionals fan servir el seu % al seu territori; i cada simulació sorteja la participació. Escenaris de participació: probabilitat de votar logística calibrada amb el vot declarat del 2023, factors per comunitat i interval per remostreig."),
     ("2026-11-21", "Perfiles de votantes: para cada colectivo, sus temas, cuánto se mueve su voto y qué partidos compiten por él; para cada partido, los votantes a su alcance (segunda opción o indecisos que lo sienten cercano) y de qué hablan. Microdatos del CIS.",
      "Perfils de votants: per a cada col·lectiu, els seus temes, quant es mou el seu vot i quins partits s'hi disputen; per a cada partit, els votants a l'abast (segona opció o indecisos que el senten proper) i de què parlen. Microdades del CIS."),
+    ("2026-12-25", "Gráficos revisados, con ideas de otras webs de medias de encuestas (DAWUM, Europe Elects; el código es propio). En la tabla de la media, cada barra lleva encima la horquilla entre institutos y una columna nueva da el cambio de las últimas cuatro semanas (la línea del gráfico de evolución, que está suavizada). En el gráfico de evolución, el partido más cercano al cursor se destaca con su franja y sus encuestas, y los demás se apagan; cada punto es más grande cuanto mayor es la muestra, y las etiquetas desplazadas para no pisarse llevan una línea hasta su punto. En la tabla de encuestas, cada cifra se tiñe de azul si queda por encima de la media y de naranja si queda por debajo. En los duelos de segunda vuelta, la mitad está marcada. Alemania: el BSW salía dos veces porque Wikipedia lo enlaza de otra manera desde el 11 de diciembre; ahora es un solo partido.",
+     "Gràfics revisats, amb idees d'altres webs de mitjanes d'enquestes (DAWUM, Europe Elects; el codi és propi). A la taula de la mitjana, cada barra porta a sobre la forquilla entre instituts i una columna nova dona el canvi de les últimes quatre setmanes (la línia del gràfic d'evolució, que està suavitzada). Al gràfic d'evolució, el partit més proper al cursor es destaca amb la seva franja i les seves enquestes, i els altres s'apaguen; cada punt és més gran com més gran és la mostra, i les etiquetes desplaçades per no trepitjar-se porten una línia fins al seu punt. A la taula d'enquestes, cada xifra es tenyeix de blau si queda per sobre de la mitjana i de taronja si queda per sota. Als duels de segona volta, la meitat està marcada. Alemanya: el BSW sortia dues vegades perquè la Wikipedia l'enllaça d'una altra manera des de l'11 de desembre; ara és un sol partit."),
     ("2026-12-24", "Mapas por territorio (Francia y los demás países con mapa): revisado el cálculo. El swing proporcional solo, sumado territorio a territorio con los votos válidos de la elección de base, no devolvía la media nacional: en Francia, Le Pen salía 1,9 puntos por debajo, Glucksmann 2,3 por debajo y Ensemble 2,2 por encima. Las causas: los topes del factor (×0,2 a ×5) cuando un partido se hunde o se multiplica, y el bloque «otros» de 2022, que se quedaba congelado mientras sus candidatos de hoy ya tenían su parte. Ahora, después del swing, cada partido se multiplica por el mismo factor en todo el país hasta que la suma de los territorios da la media de las encuestas, y cada territorio vuelve a sumar 100. Dónde es más fuerte cada uno sigue saliendo del swing. Dinamarca: fuera de la media una encuesta de Megafon sobre el apoyo al Gobierno (20-24 de noviembre), que Wikipedia pone en la misma tabla que las de voto y que salía como dos partidos, «Support» y «Oppose».",
      "Mapes per territori (França i els altres països amb mapa): revisat el càlcul. El swing proporcional sol, sumat territori a territori amb els vots vàlids de l'elecció de base, no tornava la mitjana estatal: a França, Le Pen sortia 1,9 punts per sota, Glucksmann 2,3 per sota i Ensemble 2,2 per sobre. Les causes: els topalls del factor (×0,2 a ×5) quan un partit s'enfonsa o es multiplica, i el bloc «altres» del 2022, que es quedava congelat mentre els seus candidats d'avui ja tenien la seva part. Ara, després del swing, cada partit es multiplica pel mateix factor a tot el país fins que la suma dels territoris dona la mitjana de les enquestes, i cada territori torna a sumar 100. On és més fort cadascú continua sortint del swing. Dinamarca: fora de la mitjana una enquesta de Megafon sobre el suport al Govern (20-24 de novembre), que la Wikipedia posa a la mateixa taula que les de vot i que sortia com dos partits, «Support» i «Oppose»."),
     ("2026-12-22", "Italia: nuevo apartado de encuestas de coalición, las que solo dan el total del centroizquierda, el centroderecha y los demás bloques, sin el voto de cada partido. No entran en la media, que se hace partido a partido; se muestran aparte, escenario por escenario (fuente: Wikipedia). La de Only Numbers para Mediaset se ha fechado con el registro oficial del Gobierno italiano (16-17 de diciembre, 800 entrevistas), que no coincide con Wikipedia.",
@@ -1544,6 +1546,24 @@ def _stab_senate(election, national):
             "life": senate.get("life")}
 
 
+def _with_change(avg, series, days=28):
+    """Canvi de cada partit en les ultimes quatre setmanes (25/12/2026, la idea de
+    DAWUM): la linia del grafic d'evolucio avui menys la de fa `days` dies. Les
+    dues son la mateixa serie suavitzada, aixi que el canvi no depen d'una sola
+    enquesta. Es posa a `chg` de cada fila; sense serie, res."""
+    if not series or not series.get("dates"):
+        return
+    dates = [dt.date.fromisoformat(d) for d in series["dates"]]
+    want = dates[-1] - dt.timedelta(days=days)
+    i0 = min(range(len(dates)), key=lambda i: abs((dates[i] - want).days))
+    if abs((dates[i0] - want).days) > 7:
+        return
+    for r in avg:
+        s = (series.get("s") or {}).get(r.get("code"))
+        if s and s[-1] is not None and s[i0] is not None:
+            r["chg"] = round(s[-1] - s[i0], 1)
+
+
 def _swing_unit(b, now, before, family):
     """El swing proporcional d'un territori, nomes amb els partits d'avui."""
     from ..model import seats as seatlib
@@ -2318,6 +2338,7 @@ def abroad_pages(env, cfg, conn):
             if data["trend"]:
                 data["trend"]["data"] = trendlib.interactive(
                     conn, eid, data["avg"], election_day=str((abroad_elections().get(eid) or {}).get("election_date") or "") or None)
+                _with_change(data["avg"], data["trend"]["data"])
         except Exception as exc:                          # noqa: BLE001
             print(f"     avis: grafic d'evolucio de {eid} no generat ({type(exc).__name__}: {exc})")
             data["trend"] = None

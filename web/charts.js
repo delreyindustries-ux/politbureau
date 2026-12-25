@@ -7,14 +7,17 @@
  *   - franja amb la dispersio entre instituts;
  *   - marques de les eleccions anteriors i del dia de la votacio;
  *   - tocar un partit de la llegenda l'amaga o el mostra.
+ * Revisio del 25/12/2026 (idees de DAWUM i Europe Elects): el partit mes proper
+ * al cursor es destaca i nomes ell porta franja; punts segons la mostra; linies
+ * que lliguen les etiquetes desplaçades al seu punt.
  * Les dades venen de site/trend.py:interactive dins de la mateixa figura.
  * Sense JavaScript es veu el grafic estatic (els ultims 12 mesos).
  */
 (function () {
   "use strict";
   var ES = (document.documentElement.lang || "ca").slice(0, 2) === "es";
-  var T = ES ? { m6: "6 meses", y1: "1 año", all: "Todo", days: "días", day: "día", today: "hoy", polls: "encuestas", band: "Franja: dispersión entre institutos" }
-             : { m6: "6 mesos", y1: "1 any", all: "Tot", days: "dies", day: "dia", today: "avui", polls: "enquestes", band: "Franja: dispersió entre instituts" };
+  var T = ES ? { m6: "6 meses", y1: "1 año", all: "Todo", days: "días", day: "día", today: "hoy", polls: "encuestas", band: "Pasa el cursor cerca de una línea para destacar el partido, con su franja (dispersión entre institutos) y sus encuestas. Cada punto es una encuesta: más grande, más muestra." }
+             : { m6: "6 mesos", y1: "1 any", all: "Tot", days: "dies", day: "dia", today: "avui", polls: "enquestes", band: "Passa el cursor a prop d'una línia per destacar el partit, amb la seva franja (dispersió entre instituts) i les seves enquestes. Cada punt és una enquesta: més gran, més mostra." };
   var MONTHS = ES ? ["ene", "feb", "mar", "abr", "may", "jun", "jul", "ago", "sep", "oct", "nov", "dic"]
                   : ["gen", "febr", "març", "abr", "maig", "juny", "jul", "ag", "set", "oct", "nov", "des"];
   var NS = "http://www.w3.org/2000/svg";
@@ -104,22 +107,28 @@
           up.push(X(dates[i]).toFixed(1) + " " + Y(D.hi[c][i]).toFixed(1));
           dn.unshift(X(dates[i]).toFixed(1) + " " + Y(D.lo[c][i]).toFixed(1));
         }
-        if (up.length > 1) h += '<path class="band" fill="' + D.colors[c] + '" d="M' + up.join(" L") + " L" + dn.join(" L") + 'Z"/>';
+        if (up.length > 1) h += '<path class="band" data-c="' + c + '" fill="' + D.colors[c] + '" d="M' + up.join(" L") + " L" + dn.join(" L") + 'Z"/>';
       });
+      // Un punt per enquesta, mes gran com mes gran es la mostra (25/12/2026). Amb
+      // moltes enquestes al periode (Alemanya), punts mes petits perque no tapin les linies.
+      var nIn = D.polls.filter(function (p) { return day(p[0]) >= x0d; }).length;
+      var dens = nIn > 150 ? 0.7 : nIn > 80 ? 0.85 : 1;
       vis.forEach(function (c) {
         var dd = "";
         D.polls.forEach(function (p) {
           var pd = day(p[0]);
-          if (pd >= x0d && p[2][c] !== undefined) dd += "M" + X(pd).toFixed(1) + " " + Y(p[2][c]).toFixed(1) + "h0";
+          if (pd < x0d || p[2][c] === undefined) return;
+          var n = p[3], r = dens * (n ? Math.min(4.6, Math.max(1.5, 1.2 + 1.5 * Math.sqrt(n / 1000))) : 2);
+          dd += '<circle cx="' + X(pd).toFixed(1) + '" cy="' + Y(p[2][c]).toFixed(1) + '" r="' + r.toFixed(1) + '"/>';
         });
-        if (dd) h += '<path class="dots" stroke="' + D.colors[c] + '" d="' + dd + '"/>';
+        if (dd) h += '<g class="dots" data-c="' + c + '" style="fill:' + D.colors[c] + '">' + dd + "</g>";
       });
       var ends = [];
       vis.forEach(function (c) {
         var pts = [];
         for (var i = idx0; i < dates.length; i++) if (D.s[c][i] !== null) pts.push([X(dates[i]), Y(D.s[c][i]), D.s[c][i]]);
         if (pts.length < 2) return;
-        h += '<path class="ln" stroke="' + D.colors[c] + '" d="M' + pts.map(function (p) { return p[0].toFixed(1) + " " + p[1].toFixed(1); }).join(" L") + '"/>';
+        h += '<path class="ln" data-c="' + c + '" stroke="' + D.colors[c] + '" d="M' + pts.map(function (p) { return p[0].toFixed(1) + " " + p[1].toFixed(1); }).join(" L") + '"/>';
         var e = pts[pts.length - 1];
         ends.push({ c: c, x: e[0], y: e[1], v: e[2] });
       });
@@ -130,14 +139,31 @@
       if (over > 0) ends.forEach(function (e) { e.ly -= over; });
       var lx = X(x1d) + 8;
       ends.forEach(function (e) {
-        h += '<circle class="endpt" cx="' + e.x.toFixed(1) + '" cy="' + e.y.toFixed(1) + '" r="3.4" fill="' + D.colors[e.c] + '"/>' +
-          '<text class="el" x="' + lx + '" y="' + (e.ly + 4).toFixed(1) + '"><tspan fill="' + D.colors[e.c] + '">●</tspan> ' + D.names[e.c] +
+        // Etiqueta desplaçada per no trepitjar-ne una altra: una linia la lliga al seu punt.
+        if (Math.abs(e.ly - e.y) > 2) h += '<path class="lead" data-c="' + e.c + '" stroke="' + D.colors[e.c] + '" d="M' + (e.x + 4).toFixed(1) + " " + e.y.toFixed(1) +
+          " L" + (lx - 10).toFixed(1) + " " + e.ly.toFixed(1) + " L" + (lx - 3) + " " + e.ly.toFixed(1) + '"/>';
+        h += '<circle class="endpt" data-c="' + e.c + '" cx="' + e.x.toFixed(1) + '" cy="' + e.y.toFixed(1) + '" r="3.4" fill="' + D.colors[e.c] + '"/>' +
+          '<text class="el" data-c="' + e.c + '" x="' + lx + '" y="' + (e.ly + 4).toFixed(1) + '"><tspan fill="' + D.colors[e.c] + '">●</tspan> ' + D.names[e.c] +
           ' <tspan class="ev">' + f1(e.v) + "</tspan></text>";
       });
       h += '<line class="cross" x1="0" x2="0" y1="' + TOP + '" y2="' + (H - B) + '" visibility="hidden"/><g class="hov"></g>' +
         '<rect class="hit" x="' + L + '" y="' + TOP + '" width="' + (W - L - R) + '" height="' + (H - B - TOP) + '" fill="transparent"/>';
       svg.innerHTML = h;
+      wrap.classList.toggle("few", vis.length <= 3);
+      svg.querySelectorAll(".el").forEach(function (t) {
+        t.addEventListener("mouseenter", function () { focus(t.getAttribute("data-c")); });
+        t.addEventListener("mouseleave", function () { focus(null); });
+      });
       bindHover();
+    }
+
+    var focused = null;
+    function focus(c) {
+      if (c === focused) return;
+      focused = c;
+      svg.classList.toggle("focus", !!c);
+      svg.querySelectorAll(".on").forEach(function (n) { n.classList.remove("on"); });
+      if (c) svg.querySelectorAll('[data-c="' + c + '"]').forEach(function (n) { n.classList.add("on"); });
     }
 
     function bindHover() {
@@ -150,6 +176,14 @@
         var best = idx0, bd = 1e9;
         for (var i = idx0; i < dates.length; i++) { var q = Math.abs(dates[i] - d); if (q < bd) { bd = q; best = i; } }
         var x = X(dates[best]);
+        // El partit mes proper al cursor es destaca: la seva linia, els seus punts i la seva franja.
+        var sy = (pt.clientY - r.top) * H / r.height, near = null, nd = 1e9;
+        D.codes.forEach(function (c) {
+          if (hidden[c] || D.s[c][best] === null) return;
+          var q = Math.abs(Y(D.s[c][best]) - sy);
+          if (q < nd) { nd = q; near = c; }
+        });
+        focus(nd < 22 ? near : null);
         cross.setAttribute("x1", x); cross.setAttribute("x2", x); cross.setAttribute("visibility", "visible");
         var vis = D.codes.filter(function (c) { return !hidden[c] && D.s[c][best] !== null; })
           .sort(function (a, b) { return D.s[b][best] - D.s[a][best]; });
@@ -159,14 +193,14 @@
         var n = D.polls.filter(function (p) { var pd = day(p[0]); return pd <= dates[best] && pd > dates[best] - 30; }).length;
         tip.innerHTML = "<b>" + fmtDate(dates[best]) + "</b>" + vis.map(function (c) {
           var band = D.lo[c][best] !== null ? ' <small>' + f1(D.lo[c][best]) + "–" + f1(D.hi[c][best]) + "</small>" : "";
-          return '<div><i style="background:' + D.colors[c] + '"></i>' + D.names[c] + " <b>" + f1(D.s[c][best]) + "</b>" + band + "</div>";
+          return '<div' + (c === focused ? ' class="on"' : "") + '><i style="background:' + D.colors[c] + '"></i>' + D.names[c] + " <b>" + f1(D.s[c][best]) + "</b>" + band + "</div>";
         }).join("") + "<small>" + n + " " + T.polls + " (30 " + T.days + ")</small>";
         tip.hidden = false;
         var px = x / W * r.width;
         tip.style.left = (px > r.width / 2 ? px - tip.offsetWidth - 12 : px + 12) + "px";
         tip.style.top = "8px";
       }
-      function leave() { cross.setAttribute("visibility", "hidden"); hov.innerHTML = ""; tip.hidden = true; }
+      function leave() { cross.setAttribute("visibility", "hidden"); hov.innerHTML = ""; tip.hidden = true; focus(null); }
       hit.addEventListener("mousemove", move);
       hit.addEventListener("touchstart", move, { passive: true });
       hit.addEventListener("touchmove", move, { passive: true });
@@ -180,6 +214,10 @@
       wrap.querySelectorAll(".tr-ranges button").forEach(function (x) { x.setAttribute("aria-pressed", x === b); });
       draw();
     });
+    wrap.querySelector(".tr-legend").addEventListener("mouseover", function (e) {
+      var b = e.target.closest("button"); if (b && !hidden[b.dataset.c]) focus(b.dataset.c);
+    });
+    wrap.querySelector(".tr-legend").addEventListener("mouseleave", function () { focus(null); });
     wrap.querySelector(".tr-legend").addEventListener("click", function (e) {
       var b = e.target.closest("button"); if (!b) return;
       var c = b.dataset.c;

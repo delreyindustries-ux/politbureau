@@ -26,7 +26,7 @@
       {% for x in du.all %}
       <tr{% if lk and x.duel == lk.duel %} class="lead"{% endif %}>
         <td>{% if x.a.share >= x.b.share %}<b>{{ x.a.name }} {{ fmt(x.a.share) }} %</b> · {{ x.b.name }} {{ fmt(x.b.share) }} %{% else %}{{ x.a.name }} {{ fmt(x.a.share) }} % · <b>{{ x.b.name }} {{ fmt(x.b.share) }} %</b>{% endif %}{% if lk and x.duel == lk.duel %} <span class="fine">{{ '(el más probable)' if es else '(el més probable)' }}</span>{% endif %}</td>
-        <td class="barcell" aria-hidden="true"><span class="duelbar"><span style="width:{{ '%.1f'|format(x.a.share) }}%;background:{{ (x.a.color or '#9aa0a6') | vis }}"></span><span style="width:{{ '%.1f'|format(x.b.share) }}%;background:{{ (x.b.color or '#9aa0a6') | vis }}"></span></span></td>
+        <td class="barcell" aria-hidden="true"><span class="duelbar"><span style="width:{{ '%.1f'|format(x.a.share) }}%;background:{{ (x.a.color or '#9aa0a6') | vis }}"></span><span style="width:{{ '%.1f'|format(x.b.share) }}%;background:{{ (x.b.color or '#9aa0a6') | vis }}"></span><i class="half"></i></span></td>
         <td class="n">{{ x.n }}{% if x.days > 90 %}*{% endif %}</td>
         <td class="n">{{ fdate(x.last) }}</td>
       </tr>

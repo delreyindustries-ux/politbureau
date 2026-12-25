@@ -885,3 +885,49 @@ figure.fchart rect.maj{fill:var(--ink)}
 .duelbar { display: flex; width: 100%; min-width: 120px; height: 10px; border-radius: 2px; overflow: hidden; }
 .duelbar span { display: block; height: 100%; }
 table.duel tr.lead td { background: rgba(0, 0, 0, .035); }
+
+/* Grafics, revisio del 25/12/2026 (idees de DAWUM i Europe Elects, codi propi) */
+/* Barra de la mitjana amb la forquilla entre instituts a sobre */
+td.barcell .vtrack{position:relative;display:block;height:10px}
+td.barcell .vtrack .vbar{position:absolute;left:0;top:0;height:10px}
+td.barcell .vrng{position:absolute;top:3px;height:4px;border-radius:2px;
+  background:color-mix(in srgb, var(--ink) 55%, transparent);
+  box-shadow:0 0 0 1px color-mix(in srgb, var(--panel) 70%, transparent)}
+/* Canvi en quatre setmanes: el text en tinta normal, la fletxa diu cap on */
+td.chg{color:var(--dim);font-variant-numeric:tabular-nums}
+td.chg .up{color:var(--up);font-size:10px}
+td.chg .dn{color:var(--dn);font-size:10px}
+td.chg .eq{color:var(--faint)}
+/* Taula d'enquestes: cada xifra tenyida segons si queda per sobre o per sota de la
+   mitjana. Divergent de dos tons (blau / taronja) amb el gris de la taula al mig. */
+:root{--hiT:#4f7fe0;--loT:#d4793a}
+table.results td.hi1{background:color-mix(in srgb, var(--hiT) 14%, transparent)}
+table.results td.hi2{background:color-mix(in srgb, var(--hiT) 30%, transparent)}
+table.results td.lo1{background:color-mix(in srgb, var(--loT) 14%, transparent)}
+table.results td.lo2{background:color-mix(in srgb, var(--loT) 30%, transparent)}
+.heatkey span{display:inline-block;width:14px;height:10px;vertical-align:-1px}
+.heatkey span.hi1{background:color-mix(in srgb, var(--hiT) 14%, transparent)}
+.heatkey span.hi2{background:color-mix(in srgb, var(--hiT) 30%, transparent)}
+.heatkey span.lo1{background:color-mix(in srgb, var(--loT) 14%, transparent)}
+.heatkey span.lo2{background:color-mix(in srgb, var(--loT) 30%, transparent)}
+/* Duel: la meitat marcada */
+.duelbar{position:relative;gap:2px;border-radius:0}
+.duelbar .half{position:absolute;left:50%;top:-3px;bottom:-3px;width:1px;background:var(--ink);opacity:.7}
+/* Grafic d'evolucio: franges nomes del partit destacat; la resta, molt suaus */
+.tr-ia .band{opacity:.035;transition:opacity .15s}
+.tr-ia.few .band{opacity:.12}
+.tr-ia svg.focus .band{opacity:0}
+.tr-ia svg.focus .band.on{opacity:.2}
+.tr-ia svg.focus .ln,.tr-ia svg.focus .dots,.tr-ia svg.focus .endpt,.tr-ia svg.focus .el,.tr-ia svg.focus .lead{opacity:.18}
+.tr-ia svg.focus .on{opacity:1}
+.tr-ia svg.focus .dots.on{opacity:.55}
+.tr-ia .ln{stroke-width:2.4}
+.tr-ia .dots{stroke-width:0;opacity:.2}
+.tr-ia .dot{opacity:1}
+.tr-ia .lead{stroke-width:1;fill:none;opacity:.6}
+.tr-ia .el{cursor:default}
+.tr-ia svg:not(.focus):hover .ln{opacity:1}
+.tr-tip div.on{font-weight:600}
+.tr-tip div{opacity:.85}
+.tr-tip div.on{opacity:1}
+@media (max-width:480px){table.results th[title],table.results td.chg{display:none}}

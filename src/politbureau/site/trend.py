@@ -149,10 +149,13 @@ def interactive(conn, election_id, rows, since=None, election_day=None, marks=()
         return None
     codes = [r["code"] for r in rows]
     polls = conn.execute(
-        "SELECT id, pollster, fieldwork_end FROM poll WHERE election_id = ? AND scope = 'national' "
+        "SELECT id, pollster, fieldwork_end, sample_size FROM poll WHERE election_id = ? AND scope = 'national' "
         "AND fieldwork_end IS NOT NULL ORDER BY fieldwork_end", (election_id,)).fetchall()
     if len(polls) < 8:
         return None
+    # Mostra de cada enquesta (25/12/2026): el punt es mes gran com mes gran es la
+    # mostra, com a Europe Elects (la idea, no el codi).
+    sample = {p[0]: p[3] for p in polls}
     last = _d(polls[-1][2])
     start = _d(since) if since else last - dt.timedelta(days=3 * 365)
     start = max(start, _d(polls[0][2]))
@@ -216,7 +219,7 @@ def interactive(conn, election_id, rows, since=None, election_day=None, marks=()
         "names": {c: by_code[c].get("person") or by_code[c]["name"] for c in codes},
         "colors": {c: visible(by_code[c]["color"]) for c in codes},
         "s": out_s, "lo": out_lo, "hi": out_hi,
-        "polls": [[e.isoformat(), who, {c: shares[p][c] for c in codes if c in shares[p]}]
+        "polls": [[e.isoformat(), who, {c: shares[p][c] for c in codes if c in shares[p]}, sample.get(p)]
                   for p, who, e in polls if e >= start],
         "marks": [{"d": m[0], "l": m[1]} for m in marks if _d(m[0]) >= start],
         "end": election_day if election_day and _d(election_day) > last else None,

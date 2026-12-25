@@ -553,7 +553,9 @@ elections:
      page: "Opinion polling for the 2027 Finnish parliamentary election", pub: {es: finlandia, ca: finlandia, name_es: Finlandia, name_ca: Finlàndia},
      departments: {geo: "fi/units.json", base: "fi/base.json", units_es: "circunscripciones",
                    units_ca: "circumscripcions", base_es: "las legislativas de 2023", base_ca: "les legislatives del 2023"}}
-  - {id: eu-de, group: europa, country: DE, scope: national, label: "Alemanya — Bundestag",
+  # "?BSW" (25/12/2026): des del 11/12/2026 la Wikipedia enllaça el BSW d'una altra
+  # manera i sortia com un partit nou al costat de "?SAHRAWAGENKNECHTALLIANCE".
+  - {id: eu-de, group: europa, country: DE, scope: national, label: "Alemanya — Bundestag", merge: {"?BSW": "?SAHRAWAGENKNECHTALLIANCE"},
      page: "Opinion polling for the next German federal election", pub: {es: alemania, ca: alemanya, name_es: Alemania, name_ca: Alemanya},
      departments: {geo: "de/laender.json", base: "de/bundestag-2025.json", units_es: "estados federados",
                    units_ca: "estats federats", base_es: "las federales de 2025", base_ca: "les federals del 2025"}}

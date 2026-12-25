@@ -63,6 +63,8 @@
       <th>{{ ('Candidato' if es else 'Candidat') if d.presidential else ('Partido' if es else 'Partit') }}</th>
       <th aria-hidden="true"></th>
       <th class="n">{{ 'Media' if es else 'Mitjana' }}</th>
+      {% set has_chg = d.avg | selectattr('chg', 'defined') | list %}
+      {% if has_chg %}<th class="n" title="{{ 'Cambio de la media en las últimas cuatro semanas' if es else 'Canvi de la mitjana en les últimes quatre setmanes' }}">{{ '4 semanas' if es else '4 setmanes' }}</th>{% endif %}
       <th class="n">{{ 'Horquilla entre institutos' if es else 'Forquilla entre instituts' }}</th>
       {% if d.seats %}<th class="n">{{ 'Escaños (orientativo)' if es else 'Escons (orientatiu)' }}</th>{% endif %}
     </tr></thead>
@@ -70,9 +72,12 @@
     {% for r in d.avg %}
     <tr>
       <td><span class="sw" style="background:{{ r.color }}"></span>{% if r.person %}{{ r.person }}{% if r.name != r.person %} <span class="fine">({{ r.name }})</span>{% endif %}{% elif r.code == 'OTHER' %}{{ 'Otros' if es else 'Altres' }}{% else %}{{ r.name }}{% endif %}{{ ideo(r.ideo, lang) }}</td>
-      {% set vmax = d.avg | map(attribute='share') | max %}
-      <td class="barcell" aria-hidden="true"><span class="vbar" style="width:{{ '%.1f'|format(100 * r.share / (vmax or 1)) }}%;background:{{ r.color | vis }}"></span></td>
+      {# Barra amb la forquilla entre instituts a sobre (25/12/2026, com DAWUM):
+         l'escala va fins a la forquilla mes alta perque cap no surti de la cel.la. #}
+      {% set vmax = [d.avg | map(attribute='share') | max, d.avg | rejectattr('hi', 'none') | map(attribute='hi') | max] | max %}
+      <td class="barcell" aria-hidden="true"><span class="vtrack"><span class="vbar" style="width:{{ '%.1f'|format(100 * r.share / (vmax or 1)) }}%;background:{{ r.color | vis }}"></span>{% if r.lo is not none and r.hi is not none and r.hi > r.lo %}<span class="vrng" style="left:{{ '%.1f'|format(100 * r.lo / (vmax or 1)) }}%;width:{{ '%.1f'|format(100 * (r.hi - r.lo) / (vmax or 1)) }}%"></span>{% endif %}</span></td>
       <td class="n">{{ fmt(r.share) }} %</td>
+      {% if has_chg %}<td class="n chg">{% if r.chg is defined %}{% if r.chg >= 0.3 %}<span class="up">▲</span> +{{ fmt(r.chg) }}{% elif r.chg <= -0.3 %}<span class="dn">▼</span> {{ fmt(r.chg) }}{% else %}<span class="eq">=</span>{% endif %}{% else %}—{% endif %}</td>{% endif %}
       <td class="n">{{ fmt(r.lo) }}–{{ fmt(r.hi) }}</td>
       {% if d.seats %}<td class="n">{{ r.seats if r.seats else '—' }}</td>{% endif %}
     </tr>
@@ -80,7 +85,7 @@
     {% for r in d.seat_extra or [] %}
     <tr class="fine">
       <td><span class="sw" style="background:{{ r.color }}"></span>{{ r.name }}</td>
-      <td></td><td class="n">—</td><td class="n">—</td>
+      <td></td><td class="n">—</td>{% if has_chg %}<td class="n">—</td>{% endif %}<td class="n">—</td>
       <td class="n">{{ r.seats }}</td>
     </tr>
     {% endfor %}
@@ -640,12 +645,15 @@
       <td>{{ fdate(p.end) }}</td>
       <td>{{ p.pollster }}</td>
       <td class="n">{{ p.sample | thousands if p.sample else '—' }}</td>
-      {% for v in p['values'] %}<td class="n">{{ fmt(v) }}</td>{% endfor %}
+      {% for v in p['values'] %}{% set ref = d.order[loop.index0].share %}{% set dv = (v - ref) if (v is not none and ref) else 0 %}<td class="n{% if dv >= 1.5 %} hi2{% elif dv >= 0.5 %} hi1{% elif dv <= -1.5 %} lo2{% elif dv <= -0.5 %} lo1{% endif %}">{{ fmt(v) }}</td>{% endfor %}
     </tr>
     {% endfor %}
     </tbody>
   </table>
   </div>
+  <p class="fine heatkey"><span class="hi2"></span><span class="hi1"></span> {{ 'por encima de la media' if es else 'per sobre de la mitjana' }}
+    · <span class="lo1"></span><span class="lo2"></span> {{ 'por debajo' if es else 'per sota' }}
+    ({{ 'medio punto o más; más intenso, punto y medio' if es else 'mig punt o més; més intens, punt i mig' }})</p>
 {% endif %}
 
 {% set le = d.lasterror %}
