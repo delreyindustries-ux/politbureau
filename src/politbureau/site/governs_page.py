@@ -69,17 +69,20 @@ def governs_page(env, cfg) -> int:
              {"k": "nx", "color": NOPARTY[0], "ca": NOPARTY[1], "es": NOPARTY[2]}]
     payload = json.dumps({"rows": rows, "cats": cats}, ensure_ascii=False,
                          separators=(",", ":")).replace("<", "\\u003c")
-    for lang in i18n.LANGS:
+    for lang in i18n.langs_for("governs"):
+        i18n.CURRENT.set(lang)
         canonical = i18n.page_url("governs", lang)
         html = render_page(
             env, cfg, "governs.html.j2", lang, canonical,
-            {lg: i18n.page_url("governs", lg) for lg in i18n.LANGS},
-            ("Quién gobierna el mundo: cada jefe de gobierno por familia política" if lang == "es"
-             else "Qui governa el món: cada cap de govern per família política"),
-            ("Mapa de los jefes de gobierno de cada país por la posición de su partido, y qué parte de "
-             "la población y la economía del mundo gobierna cada familia." if lang == "es" else
-             "Mapa dels caps de govern de cada país per la posició del seu partit, i quina part de la "
-             "població i l'economia del món governa cada família."),
+            {lg: i18n.page_url("governs", lg) for lg in i18n.langs_for("governs")},
+            (i18n.tr2(lang == "es", "Quién gobierna el mundo: cada jefe de gobierno por familia política", "Qui governa el món: cada cap de govern per família política")),
+            (i18n.tr2(lang == "es", "Mapa de los jefes de gobierno de cada país por la posición de su partido, y qué parte de "
+             "la población y la economía del mundo gobierna cada familia.", "Mapa dels caps de govern de cada país per la posició del seu partit, i quina part de la "
+             "població i l'economia del món governa cada família.")),
             payload=payload, computed=g.get("computed"), n=len(rows), fdate=_fdate)
         write(DIST / canonical.strip("/") / "index.html", html)
     return len(rows)
+
+
+# Fase 4 (26/12/2026): taules de text en frances, angles i italia.
+i18n.fill_constants(globals())

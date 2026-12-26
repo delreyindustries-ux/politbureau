@@ -24,10 +24,10 @@
       {% if b.metric == 'approval' %}
       <th class="n">{{ L(es='Aprueba', ca='Aprova', fr='Approuve', en='Approve', it='Approva') }}</th>
       <th class="n">{{ L(es='Desaprueba', ca='Desaprova', fr='Désapprouve', en='Disapprove', it='Disapprova') }}</th>
-      <th class="n">{{ 'Saldo' }}</th>
+      <th class="n">{{ L(es='Saldo', ca='Saldo', fr='Solde', en='Net', it='Saldo') }}</th>
       <th class="bar" aria-hidden="true"></th>
       {% elif b.metric == 'score' %}
-      <th class="n">{{ 'Nota' }}</th>
+      <th class="n">{{ L(es='Nota', ca='Nota', fr='Note', en='Score', it='Voto') }}</th>
       <th class="bar" aria-hidden="true"></th>
       {% else %}
       <th class="n">%</th>

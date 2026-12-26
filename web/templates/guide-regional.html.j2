@@ -1,7 +1,7 @@
 {% extends "base.html.j2" %}
 {% block content %}
 {% set es = lang == 'es' %}
-{% set L = lang %}
+{% set LG = lang %}
 {% macro n0(x) %}{{ '{:,.0f}'.format(x).replace(',', '.') }}{% endmacro %}
 {% macro n1(x) %}{{ ('%.1f'|format(x))|replace('.', ',') }}{% endmacro %}
 {% macro n2(x) %}{{ ('%.2f'|format(x))|replace('.', ',') }}{% endmacro %}
@@ -9,81 +9,102 @@
 <article class="doc wide">
   <nav class="crumbs"><a href="{{ root }}{{ link('home') }}">{{ t('world') }}</a> <span>›</span>
     <a href="{{ root }}{{ link('spain') }}">{{ t('nav_spain') }}</a> <span>›</span>
-    <a href="{{ root }}{{ link('guide') }}">{{ 'Cómo se vota' if es else 'Com es vota' }}</a></nav>
-  <h1>{{ ('Cómo se vota en ' if es else 'Com es vota a ') ~ place }}</h1>
+    <a href="{{ root }}{{ link('guide') }}">{{ L(es='Cómo se vota', ca='Com es vota', fr='Comment on vote', en='How voting works', it='Come si vota') }}</a></nav>
+  <h1>{{ (L(es='Cómo se vota en ', ca='Com es vota a ', fr='Comment on vote : ', en='How voting works in ', it='Come si vota in ')) ~ place }}</h1>
   <p class="lede">{% if es %}{{ v.chamber }}: {{ v.seats }} escaños, repartidos circunscripción por circunscripción.
-    Esta guía lo explica con el resultado real de {{ v.year }}.{% else %}{{ v.chamber }}: {{ v.seats }} escons, repartits
+    Esta guía lo explica con el resultado real de {{ v.year }}.{% elif lang == 'fr' %}{{ v.chamber }} : {{ v.seats }} sièges, répartis
+    circonscription par circonscription. Ce guide l'explique avec le résultat réel de {{ v.year }}.{% elif lang == 'en' %}{{ v.chamber }}: {{ v.seats }} seats, allocated
+    constituency by constituency. This guide explains it with the actual {{ v.year }} result.{% elif lang == 'it' %}{{ v.chamber }}: {{ v.seats }} seggi, ripartiti
+    circoscrizione per circoscrizione. Questa guida lo spiega con il risultato reale del {{ v.year }}.{% else %}{{ v.chamber }}: {{ v.seats }} escons, repartits
     circumscripció per circumscripció. Aquesta guia ho explica amb el resultat real del {{ v.year }}.{% endif %}</p>
 
-  <h2>{{ 'Las reglas' if es else 'Les regles' }}</h2>
+  <h2>{{ L(es='Las reglas', ca='Les regles', fr='Les règles', en='The rules', it='Le regole') }}</h2>
   <ul>
-    <li><b>{{ v.districts | length }} {{ 'circunscripciones' if es else 'circumscripcions' }}</b>:
-      {% for d in v.districts %}{{ d.name[L] }} ({{ d.seats }}){% if not loop.last %}, {% endif %}{% endfor %}.</li>
+    <li><b>{{ v.districts | length }} {{ L(es='circunscripciones', ca='circumscripcions', fr='circonscriptions', en='constituencies', it='circoscrizioni') }}</b>:
+      {% for d in v.districts %}{{ d.name[LG] }} ({{ d.seats }}){% if not loop.last %}, {% endif %}{% endfor %}.</li>
     <li>{% if v.scope == 'cn' %}{% if es %}En cada isla entra quien saca el <b>15 %</b> de la isla o el <b>4 %</b> de toda Canarias; en la lista regional, quien saca el 4 % de Canarias.
-      {% else %}A cada illa hi entra qui treu el <b>15 %</b> de l'illa o el <b>4 %</b> de tot Canàries; a la llista regional, qui treu el 4 % de Canàries.{% endif %}
+      {% elif lang == 'fr' %}Dans chaque île entre celui qui obtient <b>15 %</b> de l'île ou <b>4 %</b> de toutes les Canaries ; sur la liste régionale, celui qui obtient 4 % des Canaries.{% elif lang == 'en' %}In each island, a party gets in with <b>15%</b> of the island or <b>4%</b> of the whole Canary Islands; on the regional list, with 4% of the Canary Islands.{% elif lang == 'it' %}In ogni isola entra chi prende il <b>15 %</b> dell'isola o il <b>4 %</b> di tutte le Canarie; nella lista regionale, chi prende il 4 % delle Canarie.{% else %}A cada illa hi entra qui treu el <b>15 %</b> de l'illa o el <b>4 %</b> de tot Canàries; a la llista regional, qui treu el 4 % de Canàries.{% endif %}
       {% elif v.scope == 'region' %}{% if es %}Un partido necesita el <b>{{ n0(v.thr) }} %</b> de toda la comunidad para entrar en cualquier circunscripción.
-      {% else %}Un partit necessita el <b>{{ n0(v.thr) }} %</b> de tota la comunitat per entrar a qualsevol circumscripció.{% endif %}
+      {% elif lang == 'fr' %}Un parti a besoin de <b>{{ n0(v.thr) }} %</b> de toute la communauté pour entrer dans une circonscription quelconque.{% elif lang == 'en' %}A party needs <b>{{ n0(v.thr) }}%</b> of the whole region to get into any constituency.{% elif lang == 'it' %}Un partito ha bisogno del <b>{{ n0(v.thr) }} %</b> di tutta la comunità per entrare in qualsiasi circoscrizione.{% else %}Un partit necessita el <b>{{ n0(v.thr) }} %</b> de tota la comunitat per entrar a qualsevol circumscripció.{% endif %}
       {% else %}{% if es %}Dentro de cada circunscripción, un partido necesita el <b>{{ n0(v.thr) }} %</b> de los votos válidos.
-      {% else %}Dins de cada circumscripció, un partit necessita el <b>{{ n0(v.thr) }} %</b> dels vots vàlids.{% endif %}{% endif %}</li>
-    <li>{{ "Reparto con la ley d'Hondt." if es else "Repartiment amb la llei d'Hondt." }} {{ 'Mayoría absoluta' if es else 'Majoria absoluta' }}: <b>{{ v.majority }}</b>.</li>
+      {% elif lang == 'fr' %}Dans chaque circonscription, un parti a besoin de <b>{{ n0(v.thr) }} %</b> des suffrages valables.{% elif lang == 'en' %}Within each constituency, a party needs <b>{{ n0(v.thr) }}%</b> of the valid vote.{% elif lang == 'it' %}Dentro ogni circoscrizione, un partito ha bisogno del <b>{{ n0(v.thr) }} %</b> dei voti validi.{% else %}Dins de cada circumscripció, un partit necessita el <b>{{ n0(v.thr) }} %</b> dels vots vàlids.{% endif %}{% endif %}</li>
+    <li>{{ L(es="Reparto con la ley d'Hondt.", ca="Repartiment amb la llei d'Hondt.", fr="Répartition selon la méthode d'Hondt.", en="Allocation by the D'Hondt method.", it="Ripartizione con il metodo d'Hondt.") }} {{ L(es='Mayoría absoluta', ca='Majoria absoluta', fr='Majorité absolue', en='Absolute majority', it='Maggioranza assoluta') }}: <b>{{ v.majority }}</b>.</li>
   </ul>
 
   {% if v.cheap %}
-  <h2>{{ 'Un escaño no cuesta lo mismo en todas partes' if es else 'Un escó no costa el mateix a tot arreu' }}</h2>
-  <p>{% if es %}En {{ v.cheap.name[L] }} hay {{ n0(v.cheap.per_seat) }} electores por escaño y en {{ v.dear.name[L] }}, {{ n0(v.dear.per_seat) }}:
-    {{ n1(v.dear.per_seat / v.cheap.per_seat) }} veces más.{% else %}A {{ v.cheap.name[L] }} hi ha {{ n0(v.cheap.per_seat) }} electors per escó i a
-    {{ v.dear.name[L] }}, {{ n0(v.dear.per_seat) }}: {{ n1(v.dear.per_seat / v.cheap.per_seat) }} vegades més.{% endif %}</p>
+  <h2>{{ L(es='Un escaño no cuesta lo mismo en todas partes', ca='Un escó no costa el mateix a tot arreu', fr='Un siège ne coûte pas la même chose partout', en='A seat does not cost the same everywhere', it='Un seggio non costa lo stesso ovunque') }}</h2>
+  <p>{% if es %}En {{ v.cheap.name[LG] }} hay {{ n0(v.cheap.per_seat) }} electores por escaño y en {{ v.dear.name[LG] }}, {{ n0(v.dear.per_seat) }}:
+    {{ n1(v.dear.per_seat / v.cheap.per_seat) }} veces más.{% elif lang == 'fr' %}À {{ v.cheap.name[LG] }} il y a {{ n0(v.cheap.per_seat) }} électeurs par siège et à
+    {{ v.dear.name[LG] }}, {{ n0(v.dear.per_seat) }} : {{ n1(v.dear.per_seat / v.cheap.per_seat) }} fois plus.{% elif lang == 'en' %}{{ v.cheap.name[LG] }} has {{ n0(v.cheap.per_seat) }} voters per seat and
+    {{ v.dear.name[LG] }}, {{ n0(v.dear.per_seat) }}: {{ n1(v.dear.per_seat / v.cheap.per_seat) }} times as many.{% elif lang == 'it' %}A {{ v.cheap.name[LG] }} ci sono {{ n0(v.cheap.per_seat) }} elettori per seggio e a
+    {{ v.dear.name[LG] }}, {{ n0(v.dear.per_seat) }}: {{ n1(v.dear.per_seat / v.cheap.per_seat) }} volte di più.{% else %}A {{ v.cheap.name[LG] }} hi ha {{ n0(v.cheap.per_seat) }} electors per escó i a
+    {{ v.dear.name[LG] }}, {{ n0(v.dear.per_seat) }}: {{ n1(v.dear.per_seat / v.cheap.per_seat) }} vegades més.{% endif %}</p>
   {% endif %}
   <div class="tablewrap"><table class="results">
-    <thead><tr><th>{{ 'Circunscripción' if es else 'Circumscripció' }}</th><th class="num">{{ 'Escaños' if es else 'Escons' }}</th>
-      {% if v.cheap %}<th class="num">{{ 'Electores por escaño' if es else 'Electors per escó' }}</th>{% endif %}
-      <th class="num">{{ 'Para entrar hacía falta' if es else 'Per entrar calia' }}</th><th>{{ 'Reparto' if es else 'Repartiment' }}</th></tr></thead>
-    <tbody>{% for d in v.districts %}<tr><td>{{ d.name[L] }}</td><td class="num">{{ d.seats }}</td>
+    <thead><tr><th>{{ L(es='Circunscripción', ca='Circumscripció', fr='Circonscription', en='Constituency', it='Circoscrizione') }}</th><th class="num">{{ L(es='Escaños', ca='Escons', fr='Sièges', en='Seats', it='Seggi') }}</th>
+      {% if v.cheap %}<th class="num">{{ L(es='Electores por escaño', ca='Electors per escó', fr='Électeurs par siège', en='Voters per seat', it='Elettori per seggio') }}</th>{% endif %}
+      <th class="num">{{ L(es='Para entrar hacía falta', ca='Per entrar calia', fr='Il fallait pour entrer', en='Needed to get in', it='Per entrare serviva') }}</th><th>{{ L(es='Reparto', ca='Repartiment', fr='Répartition', en='Allocation', it='Ripartizione') }}</th></tr></thead>
+    <tbody>{% for d in v.districts %}<tr><td>{{ d.name[LG] }}</td><td class="num">{{ d.seats }}</td>
       {% if v.cheap %}<td class="num">{% if d.per_seat %}{{ n0(d.per_seat) }}{% else %}–{% endif %}</td>{% endif %}
       <td class="num">{% if d.last %}{{ n1(d.last) }} %{% else %}–{% endif %}</td>
       <td>{% for p, n in d.won | dictsort(by='value', reverse=true) %}{{ pn(p) }} {{ n }}{% if not loop.last %} · {% endif %}{% endfor %}</td></tr>{% endfor %}</tbody>
   </table></div>
-  <p class="note">{{ '«Para entrar hacía falta»: el porcentaje del cociente del último escaño repartido.' if es else "«Per entrar calia»: el percentatge del quocient de l'últim escó repartit." }}
-    {% if v.cheap %}{{ 'Electores: censo de las generales (INE).' if es else 'Electors: cens de les generals (INE).' }}{% endif %}</p>
+  <p class="note">{{ L(es='«Para entrar hacía falta»: el porcentaje del cociente del último escaño repartido.', ca="«Per entrar calia»: el percentatge del quocient de l'últim escó repartit.", fr='« Il fallait pour entrer » : le pourcentage du quotient du dernier siège attribué.', en='"Needed to get in": the percentage of the quotient of the last seat allocated.', it="«Per entrare serviva»: la percentuale del quoziente dell'ultimo seggio assegnato.") }}
+    {% if v.cheap %}{{ L(es='Electores: censo de las generales (INE).', ca='Electors: cens de les generals (INE).', fr='Électeurs : listes des législatives (INE).', en='Voters: general election roll (INE).', it='Elettori: corpo elettorale delle politiche (INE).') }}{% endif %}</p>
 
   {% if v.example %}{% set ex = v.example %}
-  <h2>{{ "La ley d'Hondt, paso a paso" if es else "La llei d'Hondt, pas a pas" }}: {{ ex.name[L] }}</h2>
-  <p>{% if es %}{{ ex.name[L] }} elige {{ ex.seats }} escaños. Se divide el porcentaje de cada partido entre 1, 2, 3... y los {{ ex.seats }} cocientes más altos
-    se llevan un escaño cada uno (el número indica el orden). Con porcentajes en lugar de votos, el reparto es el mismo.{% else %}{{ ex.name[L] }} tria {{ ex.seats }} escons.
+  <h2>{{ L(es="La ley d'Hondt, paso a paso", ca="La llei d'Hondt, pas a pas", fr="La méthode d'Hondt, pas à pas", en="The D'Hondt method, step by step", it="Il metodo d'Hondt, passo per passo") }}: {{ ex.name[LG] }}</h2>
+  <p>{% if es %}{{ ex.name[LG] }} elige {{ ex.seats }} escaños. Se divide el porcentaje de cada partido entre 1, 2, 3... y los {{ ex.seats }} cocientes más altos
+    se llevan un escaño cada uno (el número indica el orden). Con porcentajes en lugar de votos, el reparto es el mismo.{% elif lang == 'fr' %}{{ ex.name[LG] }} élit {{ ex.seats }} sièges.
+    On divise le pourcentage de chaque parti par 1, 2, 3... et les {{ ex.seats }} quotients les plus élevés obtiennent chacun un siège (le numéro indique l'ordre).
+    Avec des pourcentages au lieu de voix, la répartition est la même.{% elif lang == 'en' %}{{ ex.name[LG] }} elects {{ ex.seats }} seats.
+    Each party's percentage is divided by 1, 2, 3... and the {{ ex.seats }} highest quotients win a seat each (the number shows the order).
+    Using percentages instead of votes, the allocation is the same.{% elif lang == 'it' %}{{ ex.name[LG] }} elegge {{ ex.seats }} seggi.
+    Si divide la percentuale di ogni partito per 1, 2, 3... e i {{ ex.seats }} quozienti più alti prendono un seggio ciascuno (il numero indica l'ordine).
+    Con le percentuali invece dei voti, la ripartizione è la stessa.{% else %}{{ ex.name[LG] }} tria {{ ex.seats }} escons.
     Es divideix el percentatge de cada partit entre 1, 2, 3... i els {{ ex.seats }} quocients més alts s'enduen un escó cadascun (el número indica l'ordre).
     Amb percentatges en lloc de vots, el repartiment és el mateix.{% endif %}</p>
   <div class="tablewrap"><table class="results dh">
-    <thead><tr><th>{{ 'Partido' if es else 'Partit' }}</th><th class="num">%</th>{% for d in ex.divs %}<th class="num">÷ {{ d }}</th>{% endfor %}</tr></thead>
-    <tbody>{% for r in ex.rows %}<tr{% if r.out %} class="out"{% endif %}><td>{{ pn(r.code) }}{% if r.out %} <small>({{ 'no llega al umbral' if es else 'no arriba al llindar' }})</small>{% endif %}</td><td class="num">{{ n1(r.pct) }}</td>
+    <thead><tr><th>{{ L(es='Partido', ca='Partit', fr='Parti', en='Party', it='Partito') }}</th><th class="num">%</th>{% for d in ex.divs %}<th class="num">÷ {{ d }}</th>{% endfor %}</tr></thead>
+    <tbody>{% for r in ex.rows %}<tr{% if r.out %} class="out"{% endif %}><td>{{ pn(r.code) }}{% if r.out %} <small>({{ L(es='no llega al umbral', ca='no arriba al llindar', fr="n'atteint pas le seuil", en='does not reach the threshold', it='non raggiunge la soglia') }})</small>{% endif %}</td><td class="num">{{ n1(r.pct) }}</td>
       {% for q in r.q %}<td class="num{% if q.order %} win{% endif %}">{{ n2(q.v) }}{% if q.order %} <sup>{{ q.order }}</sup>{% endif %}</td>{% endfor %}</tr>{% endfor %}</tbody>
   </table></div>
   {% endif %}
 
-  <h2>{{ 'El umbral' if es else 'El llindar' }}</h2>
-  {% if v.lost_any %}<ul>{% for name, lost in v.lost_any %}<li>{% if es %}En {{ name[L] }}, sin el umbral habría sacado escaño:{% else %}A {{ name[L] }}, sense el llindar hauria tret escó:{% endif %}
+  <h2>{{ L(es='El umbral', ca='El llindar', fr='Le seuil', en='The threshold', it='La soglia') }}</h2>
+  {% if v.lost_any %}<ul>{% for name, lost in v.lost_any %}<li>{% if es %}En {{ name[LG] }}, sin el umbral habría sacado escaño:{% elif lang == 'fr' %}À {{ name[LG] }}, sans le seuil, aurait obtenu un siège :{% elif lang == 'en' %}In {{ name[LG] }}, without the threshold, this party would have won a seat:{% elif lang == 'it' %}A {{ name[LG] }}, senza la soglia avrebbe preso un seggio:{% else %}A {{ name[LG] }}, sense el llindar hauria tret escó:{% endif %}
     {% for p in lost %}{{ pn(p) }}{% if not loop.last %}, {% endif %}{% endfor %}.</li>{% endfor %}</ul>
-  {% else %}<p>{{ 'En ' ~ v.year ~ ' el umbral no dejó a nadie sin escaño: con tan pocos escaños por circunscripción, hacía falta más que eso para entrar.' if es else 'El ' ~ v.year ~ ' el llindar no va deixar ningú sense escó: amb tan pocs escons per circumscripció, calia més que això per entrar.' }}</p>{% endif %}
+  {% else %}<p>{{ L(es='En ', ca='El ', fr='En ', en='In ', it='Nel ') ~ v.year ~ L(es=' el umbral no dejó a nadie sin escaño: con tan pocos escaños por circunscripción, hacía falta más que eso para entrar.', ca=' el llindar no va deixar ningú sense escó: amb tan pocs escons per circumscripció, calia més que això per entrar.', fr=", le seuil n'a privé personne de siège : avec si peu de sièges par circonscription, il fallait davantage pour entrer.", en=', the threshold left nobody without a seat: with so few seats per constituency, more than that was needed to get in.', it=' la soglia non ha lasciato nessuno senza seggio: con così pochi seggi per circoscrizione, serviva di più per entrare.') }}</p>{% endif %}
 
-  <h2>{{ 'El mismo voto con una sola circunscripción' if es else 'El mateix vot amb una sola circumscripció' }}</h2>
+  <h2>{{ L(es='El mismo voto con una sola circunscripción', ca='El mateix vot amb una sola circumscripció', fr='Le même vote avec une seule circonscription', en='The same vote with a single constituency', it='Lo stesso voto con una sola circoscrizione') }}</h2>
   <p>{% if es %}Si los {{ v.seats }} escaños se repartieran con el voto de toda la comunidad, sin umbral. El índice de Gallagher mide cuánto se separan
     escaños y votos (0 = perfectamente proporcional): <b>{{ n1(v.gallagher) }}</b> con el sistema real y {{ n1(v.gallagher_single) }} con una sola circunscripción.
-    {% else %}Si els {{ v.seats }} escons es repartissin amb el vot de tota la comunitat, sense llindar. L'índex de Gallagher mesura quant se separen escons i
+    {% elif lang == 'fr' %}Si les {{ v.seats }} sièges étaient répartis avec le vote de toute la communauté, sans seuil. L'indice de Gallagher mesure l'écart entre sièges et
+    voix (0 = parfaitement proportionnel) : <b>{{ n1(v.gallagher) }}</b> avec le système réel et {{ n1(v.gallagher_single) }} avec une seule circonscription.{% elif lang == 'en' %}If the {{ v.seats }} seats were allocated using the vote of the whole region, with no threshold. The Gallagher index measures how far seats and
+    votes diverge (0 = perfectly proportional): <b>{{ n1(v.gallagher) }}</b> with the actual system and {{ n1(v.gallagher_single) }} with a single constituency.{% elif lang == 'it' %}Se i {{ v.seats }} seggi si ripartissero con il voto di tutta la comunità, senza soglia. L'indice di Gallagher misura quanto si discostano seggi e
+    voti (0 = perfettamente proporzionale): <b>{{ n1(v.gallagher) }}</b> con il sistema reale e {{ n1(v.gallagher_single) }} con una sola circoscrizione.{% else %}Si els {{ v.seats }} escons es repartissin amb el vot de tota la comunitat, sense llindar. L'índex de Gallagher mesura quant se separen escons i
     vots (0 = perfectament proporcional): <b>{{ n1(v.gallagher) }}</b> amb el sistema real i {{ n1(v.gallagher_single) }} amb una sola circumscripció.{% endif %}</p>
   <div class="tablewrap"><table class="results">
-    <thead><tr><th>{{ 'Partido' if es else 'Partit' }}</th><th class="num">% {{ 'del voto' if es else 'del vot' }}</th><th class="num">{{ 'Escaños reales' if es else 'Escons reals' }}</th>
-      <th class="num">{{ 'Con una sola circunscripción' if es else 'Amb una sola circumscripció' }}</th><th class="num">{{ 'Diferencia' if es else 'Diferència' }}</th></tr></thead>
+    <thead><tr><th>{{ L(es='Partido', ca='Partit', fr='Parti', en='Party', it='Partito') }}</th><th class="num">% {{ L(es='del voto', ca='del vot', fr='des voix', en='of the vote', it='del voto') }}</th><th class="num">{{ L(es='Escaños reales', ca='Escons reals', fr='Sièges réels', en='Actual seats', it='Seggi reali') }}</th>
+      <th class="num">{{ L(es='Con una sola circunscripción', ca='Amb una sola circumscripció', fr='Avec une seule circonscription', en='With a single constituency', it='Con una sola circoscrizione') }}</th><th class="num">{{ L(es='Diferencia', ca='Diferència', fr='Différence', en='Difference', it='Differenza') }}</th></tr></thead>
     <tbody>{% for r in v.compare %}<tr><td>{{ pn(r.code) }}</td><td class="num">{{ n1(r.pct) }}</td><td class="num"><b>{{ r.real }}</b></td><td class="num">{{ r.single }}</td>
       <td class="num">{% set dd = r.real - r.single %}{% if dd %}<span class="{{ 'up' if dd > 0 else 'down' }}">{{ '+' if dd > 0 else '−' }}{{ dd | abs }}</span>{% else %}={% endif %}</td></tr>{% endfor %}</tbody>
   </table></div>
-  <p class="note">{{ '«Diferencia»: lo que gana (+) o pierde (−) cada partido por repartir circunscripción por circunscripción.' if es else "«Diferència»: el que guanya (+) o perd (−) cada partit per repartir circumscripció per circumscripció." }}</p>
+  <p class="note">{{ L(es='«Diferencia»: lo que gana (+) o pierde (−) cada partido por repartir circunscripción por circunscripción.', ca="«Diferència»: el que guanya (+) o perd (−) cada partit per repartir circumscripció per circumscripció.", fr='« Différence » : ce que gagne (+) ou perd (−) chaque parti en répartissant circonscription par circonscription.', en='"Difference": what each party gains (+) or loses (−) from allocating constituency by constituency.', it='«Differenza»: quanto guadagna (+) o perde (−) ogni partito ripartendo circoscrizione per circoscrizione.') }}</p>
 
-  <p>{% if sandbox_url %}<a href="{{ root }}{{ sandbox_url.lstrip('/') }}">{{ 'Pruébalo en el simulador' if es else 'Prova-ho al simulador' }} →</a> · {% endif %}
-    <a href="{{ root }}{{ polls_url.lstrip('/') }}">{{ 'Encuestas' if es else 'Enquestes' }} →</a> ·
-    <a href="{{ root }}{{ link('guide') }}">{{ 'Cómo se vota al Congreso' if es else 'Com es vota al Congrés' }} →</a></p>
+  <p>{% if sandbox_url %}<a href="{{ root }}{{ sandbox_url.lstrip('/') }}">{{ L(es='Pruébalo en el simulador', ca='Prova-ho al simulador', fr='Essayez-le dans le simulateur', en='Try it in the simulator', it='Provalo nel simulatore') }} →</a> · {% endif %}
+    <a href="{{ root }}{{ polls_url.lstrip('/') }}">{{ L(es='Encuestas', ca='Enquestes', fr='Sondages', en='Polls', it='Sondaggi') }} →</a> ·
+    <a href="{{ root }}{{ link('guide') }}">{{ L(es='Cómo se vota al Congreso', ca='Com es vota al Congrés', fr='Comment on vote au Congrès', en='How the Congress is elected', it='Come si vota al Congresso') }} →</a></p>
   <p class="note">{% if es %}Resultado de cada circunscripción: artículo de Wikipedia de las elecciones de {{ v.year }} (CC BY-SA 4.0), en porcentaje sobre el voto válido.
-    Reglas: sección «Electoral system» del mismo artículo. {% if v.mismatch %}Con porcentajes de un decimal, en {% for n in v.mismatch %}{{ n[L] }}{% if not loop.last %}, {% endif %}{% endfor %} el reparto calculado no coincide con el real: la tabla muestra el real.{% else %}Repartido con esos porcentajes, salen los mismos escaños que en la realidad.{% endif %}{% else %}Resultat de cada circumscripció:
+    Reglas: sección «Electoral system» del mismo artículo. {% if v.mismatch %}Con porcentajes de un decimal, en {% for n in v.mismatch %}{{ n[LG] }}{% if not loop.last %}, {% endif %}{% endfor %} el reparto calculado no coincide con el real: la tabla muestra el real.{% else %}Repartido con esos porcentajes, salen los mismos escaños que en la realidad.{% endif %}{% elif lang == 'fr' %}Résultat de chaque circonscription :
+    article de Wikipédia sur les élections de {{ v.year }} (CC BY-SA 4.0), en pourcentage des suffrages valables. Règles : section « Electoral system » du même article.
+    {% if v.mismatch %}Avec des pourcentages à une décimale, à {% for n in v.mismatch %}{{ n[LG] }}{% if not loop.last %}, {% endif %}{% endfor %} la répartition calculée ne coïncide pas avec la réelle : le tableau montre la réelle.{% else %}Répartis avec ces pourcentages, on obtient les mêmes sièges que dans la réalité.{% endif %}{% elif lang == 'en' %}Result in each constituency:
+    Wikipedia article on the {{ v.year }} election (CC BY-SA 4.0), as a percentage of the valid vote. Rules: "Electoral system" section of the same article.
+    {% if v.mismatch %}With percentages to one decimal place, in {% for n in v.mismatch %}{{ n[LG] }}{% if not loop.last %}, {% endif %}{% endfor %} the calculated allocation does not match the actual one: the table shows the actual one.{% else %}Allocated with these percentages, the seats come out the same as in reality.{% endif %}{% elif lang == 'it' %}Risultato di ogni circoscrizione:
+    voce di Wikipedia sulle elezioni del {{ v.year }} (CC BY-SA 4.0), in percentuale sul voto valido. Regole: sezione «Electoral system» della stessa voce.
+    {% if v.mismatch %}Con percentuali a un decimale, a {% for n in v.mismatch %}{{ n[LG] }}{% if not loop.last %}, {% endif %}{% endfor %} la ripartizione calcolata non coincide con quella reale: la tabella mostra quella reale.{% else %}Ripartendo con queste percentuali, escono gli stessi seggi della realtà.{% endif %}{% else %}Resultat de cada circumscripció:
     article de Wikipedia de les eleccions del {{ v.year }} (CC BY-SA 4.0), en percentatge sobre el vot vàlid. Regles: secció «Electoral system» del mateix article.
-    {% if v.mismatch %}Amb percentatges d'un decimal, a {% for n in v.mismatch %}{{ n[L] }}{% if not loop.last %}, {% endif %}{% endfor %} el repartiment calculat no coincideix amb el real: la taula ensenya el real.{% else %}Repartit amb aquests percentatges, surten els mateixos escons que en la realitat.{% endif %}{% endif %}</p>
+    {% if v.mismatch %}Amb percentatges d'un decimal, a {% for n in v.mismatch %}{{ n[LG] }}{% if not loop.last %}, {% endif %}{% endfor %} el repartiment calculat no coincideix amb el real: la taula ensenya el real.{% else %}Repartit amb aquests percentatges, surten els mateixos escons que en la realitat.{% endif %}{% endif %}</p>
 </article>
 <style>
 .dh td.win{font-weight:700;background:var(--soft,rgba(127,127,127,.12))}

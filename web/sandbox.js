@@ -16,6 +16,12 @@
   if (!el) return;
   var D = JSON.parse(el.textContent);
   var ES = (document.documentElement.lang || "ca").slice(0, 2) === "es";
+  /* Frances, angles i italia (fase 4, 26/12/2026): X(es, ca) tria el text de l'idioma de la pagina. */
+  var LG = (document.documentElement.lang || "ca").slice(0, 2);
+  var XT = {"fr": {"punt": "point", "punts": "points", " vots)": " voix)", "empat": "égalité", " vots": " voix", " punts": " points", "Escons per partit": "Sièges par parti", "últim escó, ": "dernier siège, ", "Tanca": "Fermer", "escó": "siège", "escons": "sièges", "Com es reparteix": "Comment se fait la répartition", "Escó a escó i altres mesures del marge": "Siège par siège et autres mesures de la marge", "Escó a escó": "Siège par siège", "Quocient": "Quotient", " de prima + ": " de prime + ", " escons abans": " sièges avant", " escons de prima per a ": " sièges de prime pour ", "Últim escó": "Dernier siège", "El primer que es queda fora és ": "Le premier à rester dehors est ", " se l'enduria si arribés al llindar del ": " l'emporterait s'il atteignait le seuil de ", "li falten ": "il lui manque ", "La prima depèn del vot del primer partit i no es compta en aquests marges.": "La prime dépend du vote du premier parti et n'est pas comptée dans ces marges.", "resta més gran": "plus fort reste", " l'hi prendria amb un traspàs de ": " le lui prendrait avec un transfert de ", "La prima depèn del vot del primer partit i no es compta en aquest marge.": "La prime dépend du vote du premier parti et n'est pas comptée dans cette marge.", "últim escó: ": "dernier siège : ", "primer fora: ": "premier dehors : ", "Els més ajustats": "Les plus serrés", "davant de": "devant", "últim escó repartit": "dernier siège attribué", "vots que li falten al primer que es queda fora (el seu color) per prendre'l": "voix qui manquent au premier qui reste dehors (sa couleur) pour le prendre", "punts que li falten al primer que es queda fora (el seu color) per prendre'l": "points qui manquent au premier qui reste dehors (sa couleur) pour le prendre", "punts que haurien de passar al primer que es queda fora (el seu color) perquè canviés de mans": "points qui devraient passer au premier qui reste dehors (sa couleur) pour qu'il change de mains", "menys de mig punt. Toca una província per veure'n el repartiment.": "moins d'un demi-point. Touchez une province pour en voir la répartition.", "Participació": "Participation", "Bloc de la investidura": "Bloc de l'investiture", " (com el 2023)": " (comme en 2023)", " M": " M", "abr. ": "avr. ", "nov. ": "nov. ", "Vot vàlid": "Vote valide", "del cens": "des inscrits", "vots · % del cens": "voix · % des inscrits", "votants de PP i Vox per sobre del sostre, que no voten": "électeurs du PP et de Vox au-dessus du plafond, qui ne votent pas", "per sota de la més baixa (": "en dessous de la plus basse (", "per sobre de la més alta (": "au-dessus de la plus haute (", "per sobre del màxim (": "au-dessus du maximum (", "per sota del mínim (": "en dessous du minimum (", "més de ": "plus de ", " de vots": " de voix", "Aquesta participació no té precedents des del ": "Cette participation est sans précédent depuis ", ". Per això els blocs també surten del rang; el que compta és la participació. ": ". C'est pourquoi les blocs sortent aussi de la fourchette ; ce qui compte, c'est la participation. ", "Amb el sostre de ": "Avec le plafond de ", ", ": ", ", " de votants de PP i Vox es queden a casa. ": " d'électeurs du PP et de Vox restent chez eux. ", "Amb aquesta participació, PP i Vox no arriben al sostre de ": "Avec cette participation, le PP et Vox n'atteignent pas le plafond de ", "del cens, ": "des inscrits, ", "Amb aquesta participació, els dos blocs queden dins del que han votat entre ": "Avec cette participation, les deux blocs restent dans ce qu'ils ont obtenu entre ", " i ": " et ", "majoria absoluta ✔": "majorité absolue ✔", "en falten ": "il en manque ", " per a la majoria (": " pour la majorité (", "Toca els partits per sumar-los.": "Touchez les partis pour les additionner.", "contigua": "contiguë", "Cap combinació no arriba a la majoria.": "Aucune combinaison n'atteint la majorité."}, "en": {"punt": "point", "punts": "points", " vots)": " votes)", "empat": "tie", " vots": " votes", " punts": " points", "Escons per partit": "Seats by party", "últim escó, ": "last seat, ", "Tanca": "Close", "escó": "seat", "escons": "seats", "Com es reparteix": "How it is allocated", "Escó a escó i altres mesures del marge": "Seat by seat and other measures of the margin", "Escó a escó": "Seat by seat", "Quocient": "Quotient", " de prima + ": " bonus + ", " escons abans": " seats before", " escons de prima per a ": " bonus seats for ", "Últim escó": "Last seat", "El primer que es queda fora és ": "The first one left out is ", " se l'enduria si arribés al llindar del ": " would take it if it reached the threshold of ", "li falten ": "it needs ", "La prima depèn del vot del primer partit i no es compta en aquests marges.": "The bonus depends on the first party's vote and is not counted in these margins.", "resta més gran": "largest remainder", " l'hi prendria amb un traspàs de ": " would take it from them with a swing of ", "La prima depèn del vot del primer partit i no es compta en aquest marge.": "The bonus depends on the first party's vote and is not counted in this margin.", "últim escó: ": "last seat: ", "primer fora: ": "first out: ", "Els més ajustats": "The closest", "davant de": "ahead of", "últim escó repartit": "last seat allocated", "vots que li falten al primer que es queda fora (el seu color) per prendre'l": "votes the first one left out (its colour) needs to take it", "punts que li falten al primer que es queda fora (el seu color) per prendre'l": "points the first one left out (its colour) needs to take it", "punts que haurien de passar al primer que es queda fora (el seu color) perquè canviés de mans": "points that would have to move to the first one left out (its colour) for it to change hands", "menys de mig punt. Toca una província per veure'n el repartiment.": "less than half a point. Tap a province to see its allocation.", "Participació": "Turnout", "Bloc de la investidura": "Investiture bloc", " (com el 2023)": " (as in 2023)", " M": " m", "abr. ": "Apr. ", "nov. ": "Nov. ", "Vot vàlid": "Valid vote", "del cens": "of the electoral roll", "vots · % del cens": "votes · % of the roll", "votants de PP i Vox per sobre del sostre, que no voten": "PP and Vox voters above the ceiling, who do not vote", "per sota de la més baixa (": "below the lowest (", "per sobre de la més alta (": "above the highest (", "per sobre del màxim (": "above the maximum (", "per sota del mínim (": "below the minimum (", "més de ": "more than ", " de vots": " votes", "Aquesta participació no té precedents des del ": "This turnout has no precedent since ", ". Per això els blocs també surten del rang; el que compta és la participació. ": ". That is why the blocs also leave the range; what matters is the turnout. ", "Amb el sostre de ": "With the ceiling of ", ", ": ", ", " de votants de PP i Vox es queden a casa. ": " PP and Vox voters stay at home. ", "Amb aquesta participació, PP i Vox no arriben al sostre de ": "With this turnout, PP and Vox do not reach the ceiling of ", "del cens, ": "of the roll, ", "Amb aquesta participació, els dos blocs queden dins del que han votat entre ": "With this turnout, both blocs stay within what they polled between ", " i ": " and ", "majoria absoluta ✔": "absolute majority ✔", "en falten ": "short by ", " per a la majoria (": " of a majority (", "Toca els partits per sumar-los.": "Tap the parties to add them up.", "contigua": "connected", "Cap combinació no arriba a la majoria.": "No combination reaches a majority."}, "it": {"punt": "punto", "punts": "punti", " vots)": " voti)", "empat": "parità", " vots": " voti", " punts": " punti", "Escons per partit": "Seggi per partito", "últim escó, ": "ultimo seggio, ", "Tanca": "Chiudi", "escó": "seggio", "escons": "seggi", "Com es reparteix": "Come si ripartisce", "Escó a escó i altres mesures del marge": "Seggio per seggio e altre misure del margine", "Escó a escó": "Seggio per seggio", "Quocient": "Quoziente", " de prima + ": " di premio + ", " escons abans": " seggi prima", " escons de prima per a ": " seggi di premio per ", "Últim escó": "Ultimo seggio", "El primer que es queda fora és ": "Il primo a restare fuori è ", " se l'enduria si arribés al llindar del ": " lo prenderebbe se arrivasse alla soglia del ", "li falten ": "gli mancano ", "La prima depèn del vot del primer partit i no es compta en aquests marges.": "Il premio dipende dal voto del primo partito e non si conta in questi margini.", "resta més gran": "resto più alto", " l'hi prendria amb un traspàs de ": " glielo prenderebbe con un travaso di ", "La prima depèn del vot del primer partit i no es compta en aquest marge.": "Il premio dipende dal voto del primo partito e non si conta in questo margine.", "últim escó: ": "ultimo seggio: ", "primer fora: ": "primo fuori: ", "Els més ajustats": "I più combattuti", "davant de": "davanti a", "últim escó repartit": "ultimo seggio assegnato", "vots que li falten al primer que es queda fora (el seu color) per prendre'l": "voti che mancano al primo che resta fuori (il suo colore) per prenderlo", "punts que li falten al primer que es queda fora (el seu color) per prendre'l": "punti che mancano al primo che resta fuori (il suo colore) per prenderlo", "punts que haurien de passar al primer que es queda fora (el seu color) perquè canviés de mans": "punti che dovrebbero passare al primo che resta fuori (il suo colore) perché cambi di mano", "menys de mig punt. Toca una província per veure'n el repartiment.": "meno di mezzo punto. Tocca una provincia per vederne la ripartizione.", "Participació": "Affluenza", "Bloc de la investidura": "Blocco dell'investitura", " (com el 2023)": " (come nel 2023)", " M": " mln", "abr. ": "apr. ", "nov. ": "nov. ", "Vot vàlid": "Voto valido", "del cens": "degli aventi diritto", "vots · % del cens": "voti · % degli aventi diritto", "votants de PP i Vox per sobre del sostre, que no voten": "elettori di PP e Vox oltre il tetto, che non votano", "per sota de la més baixa (": "sotto la più bassa (", "per sobre de la més alta (": "sopra la più alta (", "per sobre del màxim (": "sopra il massimo (", "per sota del mínim (": "sotto il minimo (", "més de ": "più di ", " de vots": " di voti", "Aquesta participació no té precedents des del ": "Questa affluenza non ha precedenti dal ", ". Per això els blocs també surten del rang; el que compta és la participació. ": ". Per questo anche i blocchi escono dall'intervallo; quello che conta è l'affluenza. ", "Amb el sostre de ": "Con il tetto di ", ", ": ", ", " de votants de PP i Vox es queden a casa. ": " di elettori di PP e Vox restano a casa. ", "Amb aquesta participació, PP i Vox no arriben al sostre de ": "Con questa affluenza, PP e Vox non arrivano al tetto di ", "del cens, ": "degli aventi diritto, ", "Amb aquesta participació, els dos blocs queden dins del que han votat entre ": "Con questa affluenza, i due blocchi restano dentro quanto hanno votato tra il ", " i ": " e il ", "majoria absoluta ✔": "maggioranza assoluta ✔", "en falten ": "ne mancano ", " per a la majoria (": " per la maggioranza (", "Toca els partits per sumar-los.": "Tocca i partiti per sommarli.", "contigua": "contigua", "Cap combinació no arriba a la majoria.": "Nessuna combinazione arriva alla maggioranza."}}[LG] || null;
+  function X(es, ca) { return ES ? es : XT ? (ca in XT ? XT[ca] : es) : ca; }
+  function X5(es, ca, fr, en, it) { return ES ? es : LG === "fr" ? fr : LG === "en" ? en : LG === "it" ? it : ca; }
+
   var T = ES ? {
     all: "Toda España", party: "Partido", vote: "Voto", seats: "Escaños", diff: "Cambio", others: "Otros",
     maj: "mayoría absoluta", right: "PP + Vox", left: "La suma que invistió a Sánchez en 2023",
@@ -29,6 +35,7 @@
     copied: "Enllaç copiat", share: "Copia l'enllaç d'aquest escenari", region: "On canvies el vot",
     nobody: "Ningú no té majoria absoluta", has: "té majoria absoluta", noseat: "sense escó"
   };
+  if (XT) T = {"fr": {"all": "Toute l'Espagne", "party": "Parti", "vote": "Vote", "seats": "Sièges", "diff": "Variation", "others": "Autres", "maj": "majorité absolue", "right": "PP + Vox", "left": "La somme qui a investi Sánchez en 2023", "count": "dépouillé", "night": "▶ Soirée électorale", "stop": "■ Arrêter", "reset": "Revenir au point de départ", "copied": "Lien copié", "share": "Copier le lien de ce scénario", "region": "Où vous changez le vote", "nobody": "Personne n'a la majorité absolue", "has": "a la majorité absolue", "noseat": "sans siège"}, "en": {"all": "All of Spain", "party": "Party", "vote": "Vote", "seats": "Seats", "diff": "Change", "others": "Others", "maj": "absolute majority", "right": "PP + Vox", "left": "The sum that invested Sánchez in 2023", "count": "counted", "night": "▶ Election night", "stop": "■ Stop", "reset": "Back to the starting point", "copied": "Link copied", "share": "Copy the link to this scenario", "region": "Where you change the vote", "nobody": "Nobody has an absolute majority", "has": "has an absolute majority", "noseat": "no seat"}, "it": {"all": "Tutta la Spagna", "party": "Partito", "vote": "Voto", "seats": "Seggi", "diff": "Variazione", "others": "Altri", "maj": "maggioranza assoluta", "right": "PP + Vox", "left": "La somma che ha investito Sánchez nel 2023", "count": "scrutinato", "night": "▶ Notte elettorale", "stop": "■ Ferma", "reset": "Torna al punto di partenza", "copied": "Link copiato", "share": "Copia il link di questo scenario", "region": "Dove cambi il voto", "nobody": "Nessuno ha la maggioranza assoluta", "has": "ha la maggioranza assoluta", "noseat": "senza seggio"}}[LG];
   var P = D.provinces, META = D.meta, MAIN = D.main.now;
   var state = { base: "now", nat: {}, reg: {}, where: "", t: null, tm: "cis", coal: [], cap: false };
   var night = null;
@@ -339,11 +346,11 @@
     return out;
   }
   function fmtM(x) { return x < 0.01 ? (Math.round(x * 1000) / 1000).toFixed(3).replace(".", ",") : fmt2(x); }
-  function pts(x) { return fmtM(x) + " " + (Math.abs(x - 1) < 0.005 ? (ES ? "punto" : "punt") : (ES ? "puntos" : "punts")); }
+  function pts(x) { return fmtM(x) + " " + (Math.abs(x - 1) < 0.005 ? (X("punto", "punt")) : (X("puntos", "punts"))); }
   function votes(x, p) {
     if (!D.votes || !p.v) return "";
     var v = Math.max(1, Math.round(x * p.v / 100 * (turnoutOn() ? state.t / D.turnout.ref : 1)));
-    return " (≈ " + String(v).replace(/\B(?=(\d{3})+(?!\d))/g, ".") + (ES ? " votos)" : " vots)");
+    return " (≈ " + String(v).replace(/\B(?=(\d{3})+(?!\d))/g, ".") + (X(" votos)", " vots)"));
   }
   function lastInfo(p) {
     if (!LAST || !LAST.by[p.c]) return null;
@@ -373,10 +380,10 @@
   }
   function lsNeed(R) {
     var x = R.first.next.need;
-    if (x / R.unit < 0.02) return ES ? "empate" : "empat";
+    if (x / R.unit < 0.02) return X("empate", "empat");
     return R.votes ? window.PBLast.th(x) : f2(x);
   }
-  function lsUnit(R) { return R.votes ? (ES ? " votos" : " vots") : (ES ? " puntos" : " punts"); }
+  function lsUnit(R) { return R.votes ? (X(" votos", " vots")) : (X(" puntos", " punts")); }
 
   /* ------------------------------------------------------------ dibuix */
   var $ = function (s) { return document.querySelector(s); };
@@ -397,7 +404,7 @@
         return { c: color(k), s: total[k], n: name(k), dim: state.coal.length && state.coal.indexOf(k) < 0 };
       });
       bar.className = "sbhemi";
-      bar.innerHTML = PBHemi.svg(gs, n, D.majority || Math.floor(n / 2) + 1, ES ? "Escaños por partido" : "Escons per partit");
+      bar.innerHTML = PBHemi.svg(gs, n, D.majority || Math.floor(n / 2) + 1, X("Escaños por partido", "Escons per partit"));
       return;
     }
     var out = "", used = 0;
@@ -425,8 +432,8 @@
           fill = color(L.last.k);
           var tr = L.transfer;
           op = tr === undefined ? 1 : Math.max(0.3, 1 - tr / 4);
-          tip += ": " + (ES ? "último escaño, " : "últim escó, ") + name(L.last.k) +
-            (L.rival ? (ES ? "; " + name(L.rival.k) + " a " : "; " + name(L.rival.k) + " a ") + pts(tr) : "");
+          tip += ": " + (X("último escaño, ", "últim escó, ")) + name(L.last.k) +
+            (L.rival ? X5("; " + name(L.rival.k) + " a ", "; " + name(L.rival.k) + " a ", "; " + name(L.rival.k) + " à ", "; " + name(L.rival.k) + " at ", "; " + name(L.rival.k) + " a ") + pts(tr) : "");
         }
       } else if (w) {
         var best = null;
@@ -462,8 +469,8 @@
     var sh = LAST.shares[p.c], w = LAST.by[p.c] || {}, m = mag(p);
     var codes = Object.keys(sh).filter(function (k) { return (w[k] || 0) > 0 || sh[k] >= 0.5; })
       .sort(function (a, b) { return (w[b] || 0) - (w[a] || 0) || sh[b] - sh[a]; });
-    var h = '<button type="button" class="sb-x" aria-label="' + (ES ? "Cerrar" : "Tanca") + '">×</button>' +
-      "<h3>" + p.n + "</h3><p>" + m + " " + (m === 1 ? (ES ? "escaño" : "escó") : (ES ? "escaños" : "escons")) + "</p>" +
+    var h = '<button type="button" class="sb-x" aria-label="' + (X("Cerrar", "Tanca")) + '">×</button>' +
+      "<h3>" + p.n + "</h3><p>" + m + " " + (m === 1 ? (X("escaño", "escó")) : (X("escaños", "escons"))) + "</p>" +
       '<table class="results"><thead><tr><th>' + T.party + '</th><th class="num">' + T.vote + '</th><th class="num">' +
       T.seats + "</th></tr></thead><tbody>";
     codes.forEach(function (k) {
@@ -472,17 +479,17 @@
     });
     h += "</tbody></table>";
     var L = lastInfo(p), LS = lsOf(p);
-    if (LS) h += '<h4>' + (ES ? "Cómo se reparte" : "Com es reparteix") + '</h4><div class="sb-ls"></div>';
-    if (LS && L && L.rival) h += '<details class="minor"><summary>' + (ES ? "Escaño a escaño y otras medidas del margen" : "Escó a escó i altres mesures del marge") + "</summary>";
+    if (LS) h += '<h4>' + (X("Cómo se reparte", "Com es reparteix")) + '</h4><div class="sb-ls"></div>';
+    if (LS && L && L.rival) h += '<details class="minor"><summary>' + (X("Escaño a escaño y otras medidas del margen", "Escó a escó i altres mesures del marge")) + "</summary>";
     if (L && L.seq && L.seq.length) {
       // Escó a escó: tots si en són pocs; si no, els cinc últims.
       var from = L.seq.length > 12 ? L.seq.length - 5 : 0;
-      h += "<h4>" + (ES ? "Escaño a escaño" : "Escó a escó") + "</h4>" +
+      h += "<h4>" + (X("Escaño a escaño", "Escó a escó")) + "</h4>" +
         '<table class="results sb-seq"><thead><tr><th class="num">#</th><th>' + T.party + '</th><th class="num">' +
-        (ES ? "Cociente" : "Quocient") + "</th></tr></thead><tbody>";
-      if (from) h += '<tr class="sb-gap"><td colspan="3">… ' + (L.bonus ? L.bonus + (ES ? " de prima + " : " de prima + ") : "") +
-        from + (ES ? " escaños antes" : " escons abans") + "</td></tr>";
-      else if (L.bonus) h += '<tr class="sb-gap"><td colspan="3">' + L.bonus + (ES ? " escaños de prima para " : " escons de prima per a ") +
+        (X("Cociente", "Quocient")) + "</th></tr></thead><tbody>";
+      if (from) h += '<tr class="sb-gap"><td colspan="3">… ' + (L.bonus ? L.bonus + (X(" de prima + ", " de prima + ")) : "") +
+        from + (X(" escaños antes", " escons abans")) + "</td></tr>";
+      else if (L.bonus) h += '<tr class="sb-gap"><td colspan="3">' + L.bonus + (X(" escaños de prima para ", " escons de prima per a ")) +
         name(Object.keys(L.run).reduce(function (a, b) { return L.run[b] > L.run[a] ? b : a; })) + "</td></tr>";
       var row = function (n, x, cls) {
         return "<tr" + (cls ? ' class="' + cls + '"' : "") + '><td class="num">' + n + '</td><td><span class="sw" style="background:' +
@@ -495,33 +502,35 @@
       h += "</tbody></table>";
     }
     if (L && L.last && !L.lr) {
-      h += '<p class="note"><b>' + (ES ? "Último escaño" : "Últim escó") + "</b>: " + name(L.last.k) + ".";
+      h += '<p class="note"><b>' + (X("Último escaño", "Últim escó")) + "</b>: " + name(L.last.k) + ".";
       if (L.rival) {
-        h += " " + (ES ? "El primero que se queda fuera es " : "El primer que es queda fora és ") + "<b>" + name(L.rival.k) + "</b>.</p>" +
-          '<ul class="sb-marg"><li>' + (ES ? "Si " + pts(L.transfer) + " pasaran de " + name(L.last.k) + " a " + name(L.rival.k) +
-          ", el escaño cambiaría de manos" : "Si " + pts(L.transfer) + " passessin de " + name(L.last.k) + " a " + name(L.rival.k) +
-          ", l'escó canviaria de mans") + votes(L.transfer, p) + ".</li>";
+        h += " " + (X("El primero que se queda fuera es ", "El primer que es queda fora és ")) + "<b>" + name(L.rival.k) + "</b>.</p>" +
+          '<ul class="sb-marg"><li>' + X5("Si " + pts(L.transfer) + " pasaran de " + name(L.last.k) + " a " + name(L.rival.k) +
+          ", el escaño cambiaría de manos", "Si " + pts(L.transfer) + " passessin de " + name(L.last.k) + " a " + name(L.rival.k) +
+          ", l'escó canviaria de mans", "Si " + pts(L.transfer) + " passaient de " + name(L.last.k) + " à " + name(L.rival.k) +
+          ", le siège changerait de mains", "If " + pts(L.transfer) + " moved from " + name(L.last.k) + " to " + name(L.rival.k) +
+          ", the seat would change hands", "Se " + pts(L.transfer) + " passassero da " + name(L.last.k) + " a " + name(L.rival.k) +
+          ", il seggio cambierebbe di mano") + votes(L.transfer, p) + ".</li>";
         if (!L.lr) {
-          h += "<li>" + (ES ? name(L.rival.k) + " subiendo sola: +" + pts(L.gain) : name(L.rival.k) + " pujant tot sol: +" + pts(L.gain)) +
-            votes(L.gain, p) + ".</li><li>" + (ES ? name(L.last.k) + " puede perder " + pts(L.lose) + " antes de perderlo" :
-            name(L.last.k) + " pot perdre " + pts(L.lose) + " abans de perdre'l") + votes(L.lose, p) + ".</li>";
+          h += "<li>" + X5(name(L.rival.k) + " subiendo sola: +" + pts(L.gain), name(L.rival.k) + " pujant tot sol: +" + pts(L.gain), name(L.rival.k) + " en progressant seul : +" + pts(L.gain), name(L.rival.k) + " rising on its own: +" + pts(L.gain), name(L.rival.k) + " salendo da solo: +" + pts(L.gain)) +
+            votes(L.gain, p) + ".</li><li>" + X5(name(L.last.k) + " puede perder " + pts(L.lose) + " antes de perderlo",
+            name(L.last.k) + " pot perdre " + pts(L.lose) + " abans de perdre'l", name(L.last.k) + " peut perdre " + pts(L.lose) + " avant de le perdre",
+            name(L.last.k) + " can lose " + pts(L.lose) + " before losing it", name(L.last.k) + " può perdere " + pts(L.lose) + " prima di perderlo") + votes(L.lose, p) + ".</li>";
         }
         h += "</ul>";
       } else h += "</p>";
       if (L.cut) {
-        h += '<p class="note">' + name(L.cut.k) + (ES ? " se lo llevaría si llegara al umbral del " : " se l'enduria si arribés al llindar del ") +
-          fmt(L.cut.thr) + " %: " + (ES ? "le faltan " : "li falten ") + pts(L.cut.need) + ".</p>";
+        h += '<p class="note">' + name(L.cut.k) + (X(" se lo llevaría si llegara al umbral del ", " se l'enduria si arribés al llindar del ")) +
+          fmt(L.cut.thr) + " %: " + (X("le faltan ", "li falten ")) + pts(L.cut.need) + ".</p>";
       }
-      if (L.bonus) h += '<p class="note">' + (ES ? "La prima depende del voto del primer partido y no se cuenta en estos márgenes." :
-        "La prima depèn del vot del primer partit i no es compta en aquests marges.") + "</p>";
+      if (L.bonus) h += '<p class="note">' + (X("La prima depende del voto del primer partido y no se cuenta en estos márgenes.", "La prima depèn del vot del primer partit i no es compta en aquests marges.")) + "</p>";
     }
     if (LS && L && L.rival) h += "</details>";
     if (L && L.lr && L.last) {
-      h += '<p class="note"><b>' + (ES ? "Último escaño" : "Últim escó") + "</b> (" + (ES ? "resto mayor" : "resta més gran") + "): " +
-        name(L.last.k) + ". " + name(L.rival.k) + (ES ? " se lo quitaría con un traspaso de " : " l'hi prendria amb un traspàs de ") +
+      h += '<p class="note"><b>' + (X("Último escaño", "Últim escó")) + "</b> (" + (X("resto mayor", "resta més gran")) + "): " +
+        name(L.last.k) + ". " + name(L.rival.k) + (X(" se lo quitaría con un traspaso de ", " l'hi prendria amb un traspàs de ")) +
         pts(L.transfer) + votes(L.transfer, p) + ".</p>";
-      if (L.bonus) h += '<p class="note">' + (ES ? "La prima depende del voto del primer partido y no se cuenta en este margen." :
-        "La prima depèn del vot del primer partit i no es compta en aquest marge.") + "</p>";
+      if (L.bonus) h += '<p class="note">' + (X("La prima depende del voto del primer partido y no se cuenta en este margen.", "La prima depèn del vot del primer partit i no es compta en aquest marge.")) + "</p>";
     }
     box.innerHTML = h;
     if (LS) window.PBLast.ladder(box.querySelector(".sb-ls"), LS, { name: name, color: color });
@@ -568,10 +577,10 @@
       order(Object.keys(w)).forEach(function (k) { for (var i = 0; i < w[k]; i++) seq.push(k); });
       var li = L && L.last ? seq.lastIndexOf(L.last.k) : -1;
       var hot = LS && LS.first ? LS.first.next.need / LS.unit < 0.5 : (L && L.rival && L.transfer < 0.5);
-      var tip = p.n + " · " + mag(p) + " " + T.seats.toLowerCase() + (L && L.rival ? " · " + (ES ? "último escaño: " : "últim escó: ") + name(L.last.k) +
-        "; " + name(L.rival.k) + " a " + f2(L.transfer) + (ES ? " puntos" : " punts") + votes(L.transfer, p) : "");
-      if (LS && LS.first) tip = p.n + " · " + mag(p) + " " + T.seats.toLowerCase() + " · " + (ES ? "último escaño: " : "últim escó: ") + name(LS.last.k) +
-        "; " + (ES ? "primero fuera: " : "primer fora: ") + name(LS.first.k) + ", " + (ES ? "le faltan " : "li falten ") + lsNeed(LS) + lsUnit(LS);
+      var tip = p.n + " · " + mag(p) + " " + T.seats.toLowerCase() + (L && L.rival ? " · " + (X("último escaño: ", "últim escó: ")) + name(L.last.k) +
+        "; " + name(L.rival.k) + " a " + f2(L.transfer) + (X(" puntos", " punts")) + votes(L.transfer, p) : "");
+      if (LS && LS.first) tip = p.n + " · " + mag(p) + " " + T.seats.toLowerCase() + " · " + (X("último escaño: ", "últim escó: ")) + name(LS.last.k) +
+        "; " + (X("primero fuera: ", "primer fora: ")) + name(LS.first.k) + ", " + (X("le faltan ", "li falten ")) + lsNeed(LS) + lsUnit(LS);
       tiles += '<div class="sg-t' + (hot ? " hot" : "") + (p.c === picked ? " on" : "") + '" data-c="' + p.c + '" tabindex="0" role="button"' + style +
         ' title="' + tip.replace(/"/g, "&quot;") + '"><span class="sg-h"><b>' + pos[2] + "</b><small>" + mag(p) + '</small></span><span class="sg-s">' +
         seq.map(function (k, i) { return '<i style="background:' + color(k) + '"' + (i === li ? ' class="last"' : "") + "></i>"; }).join("") + "</span>" +
@@ -581,24 +590,23 @@
       else if (L && L.rival) close.push({ p: p, L: L, m: L.transfer });
     });
     close.sort(function (a, b) { return a.m - b.m; });
-    box.innerHTML = '<div class="sg-close"><b>' + (ES ? "Los más ajustados" : "Els més ajustats") + ":</b> " + close.slice(0, 6).map(function (x) {
+    box.innerHTML = '<div class="sg-close"><b>' + (X("Los más ajustados", "Els més ajustats")) + ":</b> " + close.slice(0, 6).map(function (x) {
       if (x.LS) {
         var nd = lsNeed(x.LS), num = /\d/.test(nd);
         return '<button type="button" class="sg-chip" data-c="' + x.p.c + '"><b>' + x.p.n + '</b> <i style="background:' + color(x.LS.last.k) + '"></i>' +
-          name(x.LS.last.k) + ' <span class="vs">' + (ES ? "por delante de" : "davant de") + '</span> <i style="background:' + color(x.LS.first.k) + '"></i>' + name(x.LS.first.k) +
-          " <em>" + (num ? "a " + nd + lsUnit(x.LS) : nd) + "</em></button>";
+          name(x.LS.last.k) + ' <span class="vs">' + (X("por delante de", "davant de")) + '</span> <i style="background:' + color(x.LS.first.k) + '"></i>' + name(x.LS.first.k) +
+          " <em>" + (num ? X5("a ", "a ", "à ", "by ", "a ") + nd + lsUnit(x.LS) : nd) + "</em></button>";
       }
       return '<button type="button" class="sg-chip" data-c="' + x.p.c + '"><b>' + x.p.n + '</b> <i style="background:' + color(x.L.last.k) + '"></i>' +
         name(x.L.last.k) + ' <span class="vs">vs</span> <i style="background:' + color(x.L.rival.k) + '"></i>' + name(x.L.rival.k) + " <em>" + f2(x.L.transfer) + "</em></button>";
     }).join("") + '</div><div class="sg-wrap"><div class="sg" style="--cols:11;--rows:9">' + tiles +
       '<div class="sg-legend" style="grid-column:8 / span 4;grid-row:7 / span 3"><p><i class="sg-demo last"></i> ' +
-      (ES ? "último escaño repartido" : "últim escó repartit") + '</p><p><i class="sg-demo" style="background:var(--dim)"></i> ' +
+      (X("último escaño repartido", "últim escó repartit")) + '</p><p><i class="sg-demo" style="background:var(--dim)"></i> ' +
       (window.PBLast && !(D.method && (D.method.bonus || D.method.name === "hare" || D.method.name === "droop"))
-        ? (D.votes ? (ES ? "votos que le faltan al primero que se queda fuera (su color) para quitarlo" : "vots que li falten al primer que es queda fora (el seu color) per prendre'l")
-                   : (ES ? "puntos que le faltan al primero que se queda fuera (su color) para quitarlo" : "punts que li falten al primer que es queda fora (el seu color) per prendre'l"))
-        : (ES ? "puntos que tendrían que pasar al primero que se queda fuera (su color) para que cambiara de manos" :
-        "punts que haurien de passar al primer que es queda fora (el seu color) perquè canviés de mans")) + '</p><p><span class="sg-hotdemo"></span> ' +
-      (ES ? "menos de medio punto. Toca una provincia para ver su reparto." : "menys de mig punt. Toca una província per veure'n el repartiment.") + "</p></div></div></div>";
+        ? (D.votes ? (X("votos que le faltan al primero que se queda fuera (su color) para quitarlo", "vots que li falten al primer que es queda fora (el seu color) per prendre'l"))
+                   : (X("puntos que le faltan al primero que se queda fuera (su color) para quitarlo", "punts que li falten al primer que es queda fora (el seu color) per prendre'l")))
+        : (X("puntos que tendrían que pasar al primero que se queda fuera (su color) para que cambiara de manos", "punts que haurien de passar al primer que es queda fora (el seu color) perquè canviés de mans"))) + '</p><p><span class="sg-hotdemo"></span> ' +
+      (X("menos de medio punto. Toca una provincia para ver su reparto.", "menys de mig punt. Toca una província per veure'n el repartiment.")) + "</p></div></div></div>";
   }
 
   /* Diputat a diputat: l'ultim que te cada partit i el primer que es queda fora. */
@@ -767,6 +775,7 @@
     law: "Llei actual", single: "Una sola circumscripció (d'Hondt, llindar a tot el territori)", sl: "Sainte-Laguë a cada circumscripció",
     dh1: "D'Hondt amb el mateix llindar", sl1: "Sainte-Laguë amb el mateix llindar", pure: "Proporcional pur, sense llindar"
   };
+  if (XT) ALT_LABEL = {"fr": {"law": "Loi actuelle", "single": "Une seule circonscription (d'Hondt, seuil sur tout le territoire)", "sl": "Sainte-Laguë dans chaque circonscription", "dh1": "D'Hondt avec le même seuil", "sl1": "Sainte-Laguë avec le même seuil", "pure": "Proportionnelle pure, sans seuil"}, "en": {"law": "Current law", "single": "A single constituency (D'Hondt, nationwide threshold)", "sl": "Sainte-Laguë in each constituency", "dh1": "D'Hondt with the same threshold", "sl1": "Sainte-Laguë with the same threshold", "pure": "Pure proportional, no threshold"}, "it": {"law": "Legge attuale", "single": "Una sola circoscrizione (d'Hondt, soglia su tutto il territorio)", "sl": "Sainte-Laguë in ogni circoscrizione", "dh1": "D'Hondt con la stessa soglia", "sl1": "Sainte-Laguë con la stessa soglia", "pure": "Proporzionale puro, senza soglia"}}[LG];
   function altTable(shares, current) {
     var t = $("#sb-alt"); if (!t) return;
     var rows = alternatives(shares, current);
@@ -812,13 +821,13 @@
     var cols = MAIN.filter(function (k) { return rows.some(function (r) { return r.seats[k]; }); }).slice(0, 8);
     var t = $("#sb-turnout");
     var sum = function (r, list) { return list.reduce(function (a, k) { return a + (r.seats[k] || 0); }, 0); };
-    t.querySelector("thead").innerHTML = "<tr><th>" + (ES ? "Participación" : "Participació") + "</th>" + cols.map(function (k) {
+    t.querySelector("thead").innerHTML = "<tr><th>" + (X("Participación", "Participació")) + "</th>" + cols.map(function (k) {
       return '<th class="num"><span class="sw" style="background:' + color(k) + '"></span>' + name(k) + "</th>";
-    }).join("") + (D.blocs ? '<th class="num">' + T.right + '</th><th class="num">' + (ES ? "Bloque de la investidura" : "Bloc de la investidura") + "</th>" : "") + "</tr>";
+    }).join("") + (D.blocs ? '<th class="num">' + T.right + '</th><th class="num">' + (X("Bloque de la investidura", "Bloc de la investidura")) + "</th>" : "") + "</tr>";
     t.querySelector("tbody").innerHTML = rows.map(function (r) {
       var R = D.blocs ? sum(r, D.blocs.right) : 0, L = D.blocs ? sum(r, D.blocs.left) : 0;
       return '<tr data-t="' + r.t + '" tabindex="0"' + (r.t === cur ? ' class="total"' : "") + "><td>" + r.t + " %" +
-        (r.t === ref ? (ES ? " (como en 2023)" : " (com el 2023)") : "") + "</td>" + cols.map(function (k) {
+        (r.t === ref ? (X(" (como en 2023)", " (com el 2023)")) : "") + "</td>" + cols.map(function (k) {
           return '<td class="num">' + (r.seats[k] || "–") + ' <small>' + fmt(r.nat[k] || 0) + " %</small></td>";
         }).join("") + (D.blocs ? '<td class="num">' + (R >= D.majority ? "<b>" + R + "</b>" : R) + '</td><td class="num">' +
         (L >= D.majority ? "<b>" + L + "</b>" : L) + "</td>" : "") + "</tr>";
@@ -836,36 +845,36 @@
     if (!C || !D.votes) { box.hidden = true; return; }
     box.hidden = false;
     var V23 = C.valid || P.reduce(function (a, p) { return a + (p.v || 0); }, 0), ref = D.turnout.ref;
-    var M = function (x) { return (Math.round(x / 1e5) / 10).toFixed(1).replace(".", ",") + (ES ? " M" : " M"); };
+    var M = function (x) { return (Math.round(x / 1e5) / 10).toFixed(1).replace(".", ",") + (X(" M", " M")); };
     var names = { right: "PP + Vox", left: "PSOE + Frente Amplio + Podemos" };
-    var yr = function (y) { return y.slice(0, 4) === "2019" ? (y.slice(5) === "04" ? (ES ? "abr. " : "abr. ") : (ES ? "nov. " : "nov. ")) + "2019" : y.slice(0, 4); };
+    var yr = function (y) { return y.slice(0, 4) === "2019" ? (y.slice(5) === "04" ? (X("abr. ", "abr. ")) : (X("nov. ", "nov. "))) + "2019" : y.slice(0, 4); };
     var TV = C.turnout;
-    var head = "<tr><th>" + (ES ? "Participación" : "Participació") + "</th>" + (TV ? '<th class="num">' + (ES ? "Voto válido" : "Vot vàlid") +
-      "<br><small>% " + (ES ? "del censo" : "del cens") + " (" + fmt(TV.min) + "-" + fmt(TV.max) + " %)</small></th>" : "");
+    var head = "<tr><th>" + (X("Participación", "Participació")) + "</th>" + (TV ? '<th class="num">' + (X("Voto válido", "Vot vàlid")) +
+      "<br><small>% " + (X("del censo", "del cens")) + " (" + fmt(TV.min) + "-" + fmt(TV.max) + " %)</small></th>" : "");
     ["right", "left"].forEach(function (k) {
       var B = C.blocs[k];
-      head += '<th class="num">' + names[k] + "<br><small>" + (ES ? "votos · % del censo" : "vots · % del cens") + " (" + C.from + "-" + C.to + ": " +
+      head += '<th class="num">' + names[k] + "<br><small>" + (X("votos · % del censo", "vots · % del cens")) + " (" + C.from + "-" + C.to + ": " +
         fmt(B.min) + "-" + fmt(B.max) + " %)</small></th>";
     });
     head += "</tr>";
     var flags = [], tflag = {};
     var body = rows.map(function (r) {
       var Vt = V23 * r.t / ref - (r.capx || 0), tr = "<tr" + (r.t === (state.t === null ? Math.round(ref) : state.t) ? ' class="total"' : "") + "><td>" + r.t + " %" +
-        (r.capx ? ' <small title="' + (ES ? "votantes de PP y Vox por encima del techo, que no votan" : "votants de PP i Vox per sobre del sostre, que no voten") + '">(−' + M(r.capx) + ")</small>" : "") + "</td>";
+        (r.capx ? ' <small title="' + (X("votantes de PP y Vox por encima del techo, que no votan", "votants de PP i Vox per sobre del sostre, que no voten")) + '">(−' + M(r.capx) + ")</small>" : "") + "</td>";
       if (TV) {
         var tp = 100 * Vt / C.census, out = tp < TV.min - 0.05 || tp > TV.max + 0.05;
-        if (out) tflag[r.t] = tp < TV.min ? (ES ? "por debajo de la más baja (" : "per sota de la més baixa (") + fmt(TV.min) + " %, " + yr(TV.min_y) + ")" :
-          (ES ? "por encima de la más alta (" : "per sobre de la més alta (") + fmt(TV.max) + " %, " + yr(TV.max_y) + ")";
+        if (out) tflag[r.t] = tp < TV.min ? (X("por debajo de la más baja (", "per sota de la més baixa (")) + fmt(TV.min) + " %, " + yr(TV.min_y) + ")" :
+          (X("por encima de la más alta (", "per sobre de la més alta (")) + fmt(TV.max) + " %, " + yr(TV.max_y) + ")";
         tr += '<td class="num' + (out ? " sb-out" : "") + '"><b>' + fmt(tp) + " %</b>" + (out ? " ⚠" : "") + "</td>";
       }
       ["right", "left"].forEach(function (k) {
         var B = C.blocs[k], sh = B.now.reduce(function (a, q) { return a + (r.nat[q] || 0); }, 0);
         var votes = r.capv ? r.capv[k] : sh / 100 * Vt, pc = 100 * votes / C.census, cls = "", tip = "";
         var overCap = k === "right" && C.cap && votes > C.cap + 5e4;
-        if (pc > B.max + 0.05) { cls = "up"; tip = (ES ? "por encima del máximo (" : "per sobre del màxim (") + fmt(B.max) + " %, " + yr(B.max_y) + ")"; }
-        else if (pc < B.min - 0.05) { cls = "down"; tip = (ES ? "por debajo del mínimo (" : "per sota del mínim (") + fmt(B.min) + " %, " + yr(B.min_y) + ")"; }
+        if (pc > B.max + 0.05) { cls = "up"; tip = (X("por encima del máximo (", "per sobre del màxim (")) + fmt(B.max) + " %, " + yr(B.max_y) + ")"; }
+        else if (pc < B.min - 0.05) { cls = "down"; tip = (X("por debajo del mínimo (", "per sota del mínim (")) + fmt(B.min) + " %, " + yr(B.min_y) + ")"; }
         if (tip) flags.push({ t: r.t, k: k, tip: tip, pc: pc });
-        if (overCap) tip += (tip ? "; " : "") + (ES ? "más de " : "més de ") + M(C.cap) + (ES ? " de votos" : " de vots");
+        if (overCap) tip += (tip ? "; " : "") + (X("más de ", "més de ")) + M(C.cap) + (X(" de votos", " de vots"));
         tr += '<td class="num' + (cls || overCap ? " sb-out" : "") + '"' + (tip ? ' title="' + tip + '"' : "") + ">" + (overCap ? "<b>" + M(votes) + "</b>" : M(votes)) + " · <b" +
           (cls ? ' class="' + cls + '"' : "") + ">" + fmt(pc) + " %</b>" + (tip ? " ⚠" : "") + "</td>";
       });
@@ -874,16 +883,15 @@
     box.querySelector("thead").innerHTML = head;
     box.querySelector("tbody").innerHTML = body;
     var cur = state.t === null ? Math.round(ref) : state.t, now = flags.filter(function (f) { return f.t === cur; });
-    var pre = tflag[cur] ? (ES ? "Esta participación no tiene precedentes desde " : "Aquesta participació no té precedents des del ") + C.from + ": " + tflag[cur] +
-      (ES ? ". Por eso los bloques también salen del rango; lo que cuenta es la participación. " : ". Per això els blocs també surten del rang; el que compta és la participació. ") : "";
+    var pre = tflag[cur] ? (X("Esta participación no tiene precedentes desde ", "Aquesta participació no té precedents des del ")) + C.from + ": " + tflag[cur] +
+      (X(". Por eso los bloques también salen del rango; lo que cuenta es la participación. ", ". Per això els blocs també surten del rang; el que compta és la participació. ")) : "";
     var cx = rows.filter(function (r) { return r.t === cur; })[0];
-    if (state.cap && C.cap) pre = (cx && cx.capx ? (ES ? "Con el techo de " : "Amb el sostre de ") + M(C.cap) + (ES ? ", " : ", ") + M(cx.capx) +
-      (ES ? " de votantes de PP y Vox se quedan en casa. " : " de votants de PP i Vox es queden a casa. ") :
-      (ES ? "Con esta participación, PP y Vox no llegan al techo de " : "Amb aquesta participació, PP i Vox no arriben al sostre de ") + M(C.cap) + ". ") + pre;
+    if (state.cap && C.cap) pre = (cx && cx.capx ? (X("Con el techo de ", "Amb el sostre de ")) + M(C.cap) + (X(", ", ", ")) + M(cx.capx) +
+      (X(" de votantes de PP y Vox se quedan en casa. ", " de votants de PP i Vox es queden a casa. ")) :
+      (X("Con esta participación, PP y Vox no llegan al techo de ", "Amb aquesta participació, PP i Vox no arriben al sostre de ")) + M(C.cap) + ". ") + pre;
     var txt = pre + (now.length ? now.map(function (f) {
-      return "<b>" + names[f.k] + "</b>: " + fmt(f.pc) + " % " + (ES ? "del censo, " : "del cens, ") + f.tip;
-    }).join(". ") + "." : (ES ? "Con esta participación, los dos bloques quedan dentro de lo que han votado entre " :
-      "Amb aquesta participació, els dos blocs queden dins del que han votat entre ") + C.from + (ES ? " y " : " i ") + C.to + ".");
+      return "<b>" + names[f.k] + "</b>: " + fmt(f.pc) + " % " + (X("del censo, ", "del cens, ")) + f.tip;
+    }).join(". ") + "." : (X("Con esta participación, los dos bloques quedan dentro de lo que han votado entre ", "Amb aquesta participació, els dos blocs queden dins del que han votat entre ")) + C.from + (X(" y ", " i ")) + C.to + ".");
     $("#sb-tcheck-read").innerHTML = txt;
   }
   function setTurnout(t) {
@@ -896,7 +904,7 @@
   function turnoutLabel() {
     var o = $("#sb-tout"); if (!o || !D.turnout) return;
     var ref = Math.round(D.turnout.ref), v = state.t === null ? ref : state.t;
-    o.textContent = v + " %" + (v === ref ? (ES ? " (como en 2023)" : " (com el 2023)") : "");
+    o.textContent = v + " %" + (v === ref ? (X(" (como en 2023)", " (com el 2023)")) : "");
     var w = $("#sb-twrap"); if (w) w.hidden = state.base !== "now";
   }
 
@@ -941,16 +949,16 @@
     var pct = Math.min(100, 100 * sum / D.seats), mp = 100 * maj / D.seats;
     $("#sb-coalbar").innerHTML = '<div class="sb-cfill" style="width:' + pct.toFixed(1) + '%"></div><div class="sb-cmaj" style="left:' +
       mp.toFixed(1) + '%"></div>';
-    $("#sb-coalsum").innerHTML = state.coal.length ? "<b>" + sum + "</b> " + (ES ? "escaños" : "escons") + " · " +
-      (sum >= maj ? (ES ? "mayoría absoluta ✔" : "majoria absoluta ✔") :
-       (ES ? "faltan " : "en falten ") + (maj - sum) + (ES ? " para la mayoría (" : " per a la majoria (") + maj + ")") :
-      (ES ? "Toca los partidos para sumarlos." : "Toca els partits per sumar-los.");
+    $("#sb-coalsum").innerHTML = state.coal.length ? "<b>" + sum + "</b> " + (X("escaños", "escons")) + " · " +
+      (sum >= maj ? (X("mayoría absoluta ✔", "majoria absoluta ✔")) :
+       (X("faltan ", "en falten ")) + (maj - sum) + (X(" para la mayoría (", " per a la majoria (")) + maj + ")") :
+      (X("Toca los partidos para sumarlos.", "Toca els partits per sumar-los."));
     var list = coalitions(total).slice(0, 16);
     $("#sb-coallist").innerHTML = list.length ? list.map(function (c) {
       return '<li><button type="button" class="sb-clink" data-ks="' + c.ks.join(",") + '">' + c.ks.map(function (k) {
         return '<span class="sw" style="background:' + color(k) + '"></span>' + name(k);
-      }).join(" + ") + "</button> <b>" + c.seats + "</b>" + (c.contig ? ' <small>' + (ES ? "contigua" : "contigua") + "</small>" : "") + "</li>";
-    }).join("") : "<li>" + (ES ? "Ninguna combinación llega a la mayoría." : "Cap combinació no arriba a la majoria.") + "</li>";
+      }).join(" + ") + "</button> <b>" + c.seats + "</b>" + (c.contig ? ' <small>' + (X("contigua", "contigua")) + "</small>" : "") + "</li>";
+    }).join("") : "<li>" + (X("Ninguna combinación llega a la mayoría.", "Cap combinació no arriba a la majoria.")) + "</li>";
   }
 
   function render() {

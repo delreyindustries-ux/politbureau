@@ -65,9 +65,12 @@ def world(live=None):
         if r.get("status") != "ok" or len(ps) < 2 or not e or not e.get("pub") or (live is not None and eid not in live):
             continue
         pub = e["pub"]
-        out.append({"name": {"ca": pub["name_ca"], "es": pub["name_es"]},
+        from .pages import abroad_url
+        out.append({"name": {"ca": pub["name_ca"], "es": pub["name_es"],
+                             **{lg: i18n.country({**e, "id": eid}, lg)[0] for lg in i18n.EXTRA if i18n.has_country({**e, "id": eid}, lg)}},
                     "url": {"ca": f"/ca/enquestes-{pub['ca']}/#valoracio-instituts",
-                            "es": f"/es/encuestas-{pub['es']}/#valoracio-instituts"},
+                            "es": f"/es/encuestas-{pub['es']}/#valoracio-instituts",
+                            **{lg: abroad_url({**e, "id": eid}, lg) + "#valoracio-instituts" for lg in i18n.abroad_langs({**e, "id": eid}) if lg in i18n.EXTRA}},
                     "year": r["date"][:4], "n": len(ps), "best": ps[0], "worst": ps[-1],
                     "avg_mae": r["mae"], "mean_mae": round(sum(p["mae"] for p in ps) / len(ps), 2),
                     "beat": r["mae"] < sum(p["mae"] for p in ps) / len(ps)})
@@ -78,17 +81,20 @@ def rating_page(env, cfg):
     ctx = context(set(cfg.get("_abroad") or []) if "_abroad" in cfg else None)
     if not ctx:
         return 0
-    for lang in i18n.LANGS:
+    for lang in i18n.langs_for("pollsters"):
+        i18n.CURRENT.set(lang)
         canonical = i18n.page_url("pollsters", lang)
         html = render_page(
             env, cfg, "pollsters.html.j2", lang, canonical,
-            {lg: i18n.page_url("pollsters", lg) for lg in i18n.LANGS},
-            ("Valoración de los institutos de encuestas: quién acierta más" if lang == "es"
-             else "Valoració dels instituts d'enquestes: qui l'encerta més"),
-            ("Cuánto se equivocó cada instituto en las elecciones generales de 2016, 2019 y 2023, "
-             "comparado con el resultado oficial." if lang == "es" else
-             "Quant es va equivocar cada institut a les eleccions generals del 2016, el 2019 i "
-             "el 2023, comparat amb el resultat oficial."),
+            {lg: i18n.page_url("pollsters", lg) for lg in i18n.langs_for("pollsters")},
+            (i18n.tr2(lang == "es", "Valoración de los institutos de encuestas: quién acierta más", "Valoració dels instituts d'enquestes: qui l'encerta més")),
+            (i18n.tr2(lang == "es", "Cuánto se equivocó cada instituto en las elecciones generales de 2016, 2019 y 2023, "
+             "comparado con el resultado oficial.", "Quant es va equivocar cada institut a les eleccions generals del 2016, el 2019 i "
+             "el 2023, comparat amb el resultat oficial.")),
             **ctx)
         write(DIST / canonical.strip("/") / "index.html", html)
     return len(ctx["rated"]) + len(ctx["others"])
+
+
+# Fase 4 (26/12/2026): taules de text en frances, angles i italia.
+i18n.fill_constants(globals())

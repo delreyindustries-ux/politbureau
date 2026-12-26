@@ -8,6 +8,18 @@
   <h1>Perfiles de votantes</h1>
   <p class="lede">Qué preocupa a cada grupo de la sociedad, cuánto se mueve su voto y qué partidos compiten por él.
     Y, para cada partido, dónde tiene votantes a su alcance y de qué hablan. Con {{ d.n | thousands }} entrevistas del CIS.</p>
+{% elif lang == 'fr' %}
+  <h1>Profils d'électeurs</h1>
+  <p class="lede">Ce qui préoccupe chaque groupe de la société, à quel point son vote bouge et quels partis se le disputent.
+    Et, pour chaque parti, où il a des électeurs à portée et de quoi ils parlent. Avec {{ d.n | thousands }} entretiens du CIS.</p>
+{% elif lang == 'en' %}
+  <h1>Voter profiles</h1>
+  <p class="lede">What worries each group in society, how much its vote moves and which parties compete for it.
+    And, for each party, where it has voters within reach and what they talk about. With {{ d.n | thousands }} CIS interviews.</p>
+{% elif lang == 'it' %}
+  <h1>Profili degli elettori</h1>
+  <p class="lede">Cosa preoccupa ogni gruppo della società, quanto si muove il suo voto e quali partiti se lo contendono.
+    E, per ogni partito, dove ha elettori alla portata e di cosa parlano. Con {{ d.n | thousands }} interviste del CIS.</p>
 {% else %}
   <h1>Perfils de votants</h1>
   <p class="lede">Què preocupa a cada grup de la societat, quant es mou el seu vot i quins partits s'hi disputen.
@@ -15,23 +27,31 @@
 {% endif %}
 
   {% if links %}<section class="pf-cards-nav">
-    <h2>{{ 'Ficha de cada partido' if es else 'Fitxa de cada partit' }}</h2>
-    <p>{{ 'Quién le vota, qué preocupa a los votantes que puede ganar, qué propuestas conectan con cada grupo y qué escaños se juega.' if es else
-      "Qui el vota, què preocupa als votants que pot guanyar, quines propostes connecten amb cada grup i quins escons es juga." }}</p>
+    <h2>{{ L(es='Ficha de cada partido', ca='Fitxa de cada partit', fr='Fiche de chaque parti', en='Profile of each party', it='Scheda di ogni partito') }}</h2>
+    <p>{{ L(es='Quién le vota, qué preocupa a los votantes que puede ganar, qué propuestas conectan con cada grupo y qué escaños se juega.', ca="Qui el vota, què preocupa als votants que pot guanyar, quines propostes connecten amb cada grup i quins escons es juga.", fr="Qui vote pour lui, ce qui préoccupe les électeurs qu'il peut gagner, quelles propositions touchent chaque groupe et quels sièges il joue.", en='Who votes for it, what worries the voters it can win, which proposals resonate with each group and which seats are at stake for it.', it='Chi lo vota, cosa preoccupa gli elettori che può conquistare, quali proposte fanno presa su ogni gruppo e quali seggi si gioca.') }}</p>
     <nav class="pf-plinks">{% for l in links %}<a href="{{ root }}{{ l.url.lstrip('/') }}"><span class="sw" style="background:{{ l.color | vis }}"></span>{{ l.name }}</a>{% endfor %}</nav>
   </section>{% endif %}
 
-  <nav class="pf-toc"><a href="#pf-partysec">{{ 'Por partido' if es else 'Per partit' }}</a> · <a href="#pf-cardsec">{{ 'Por colectivo' if es else 'Per col·lectiu' }}</a> ·
-    <a href="#pf-topicsec">{{ 'Por tema o política' if es else 'Per tema o política' }}</a></nav>
+  <nav class="pf-toc"><a href="#pf-partysec">{{ L(es='Por partido', ca='Per partit', fr='Par parti', en='By party', it='Per partito') }}</a> · <a href="#pf-cardsec">{{ L(es='Por colectivo', ca='Per col·lectiu', fr='Par groupe', en='By group', it='Per gruppo') }}</a> ·
+    <a href="#pf-topicsec">{{ L(es='Por tema o política', ca='Per tema o política', fr='Par thème ou politique', en='By issue or policy', it='Per tema o politica') }}</a></nav>
 
   <section id="pf-partysec">
-    <h2>{{ 'Por partido' if es else 'Per partit' }}: <span id="pf-h-party"></span></h2>
-    <div class="pf-pick"><label>{{ 'Partido' if es else 'Partit' }} <select id="pf-party"></select></label></div>
+    <h2>{{ L(es='Por partido', ca='Per partit', fr='Par parti', en='By party', it='Per partito') }}: <span id="pf-h-party"></span></h2>
+    <div class="pf-pick"><label>{{ L(es='Partido', ca='Partit', fr='Parti', en='Party', it='Partito') }} <select id="pf-party"></select></label></div>
     <div id="pf-kpis"></div>
     <p class="note">{% if es %}<b>A su alcance</b>: votantes probables (dicen 5 o más sobre 10 en la probabilidad de ir a votar) que hoy no votarían
       a este partido pero lo tienen como segunda opción, o que aún no saben a quién votarán y lo sienten el más cercano. Las personas son una aproximación
       sobre el censo de 2023 ({{ d.electorate | thousands }} electores residentes). Un mismo votante puede estar al alcance de dos partidos.
-      <b>Fieles</b>: de quienes lo votaron en 2023, cuántos lo volverían a votar.{% else %}<b>A l'abast</b>: votants probables (diuen 5 o més sobre 10
+      <b>Fieles</b>: de quienes lo votaron en 2023, cuántos lo volverían a votar.{% elif lang == 'fr' %}<b>À portée</b> : électeurs probables (ils disent 5 ou plus sur 10
+      pour la probabilité d'aller voter) qui aujourd'hui ne voteraient pas pour ce parti mais l'ont en deuxième choix, ou qui ne savent pas encore pour qui voter et
+      le sentent le plus proche. Les personnes sont une approximation sur les inscrits de 2023 ({{ d.electorate | thousands }} électeurs résidents). Un même électeur
+      peut être à portée de deux partis. <b>Fidèles</b> : parmi ceux qui ont voté pour lui en 2023, combien voteraient de nouveau pour lui.{% elif lang == 'en' %}<b>Within reach</b>: likely voters (they say 5 or more out of 10
+      for how likely they are to vote) who today would not vote for this party but have it as their second choice, or who do not yet know who to vote for and
+      feel closest to it. The numbers of people are an approximation based on the 2023 electorate ({{ d.electorate | thousands }} resident voters). The same voter
+      can be within reach of two parties. <b>Loyal</b>: of those who voted for it in 2023, how many would vote for it again.{% elif lang == 'it' %}<b>Alla portata</b>: elettori probabili (dicono 5 o più su 10
+      sulla probabilità di andare a votare) che oggi non voterebbero questo partito ma lo hanno come seconda scelta, o che ancora non sanno chi voteranno e lo
+      sentono il più vicino. Le persone sono un'approssimazione sul corpo elettorale del 2023 ({{ d.electorate | thousands }} elettori residenti). Uno stesso elettore
+      può essere alla portata di due partiti. <b>Fedeli</b>: di quelli che lo hanno votato nel 2023, quanti lo voterebbero di nuovo.{% else %}<b>A l'abast</b>: votants probables (diuen 5 o més sobre 10
       en la probabilitat d'anar a votar) que avui no votarien aquest partit però el tenen de segona opció, o que encara no saben a qui votaran i el
       senten el més proper. Les persones són una aproximació sobre el cens del 2023 ({{ d.electorate | thousands }} electors residents). Un mateix votant
       pot estar a l'abast de dos partits. <b>Fidels</b>: dels qui el van votar el 2023, quants el tornarien a votar.{% endif %}</p>
@@ -43,20 +63,20 @@
   </section>
 
   <section id="pf-cardsec">
-    <h2>{{ 'Ficha de cada colectivo' if es else 'Fitxa de cada col·lectiu' }}</h2>
-    <div class="pf-pick"><label>{{ 'Colectivo' if es else 'Col·lectiu' }} <select id="pf-group"></select></label></div>
+    <h2>{{ L(es='Ficha de cada colectivo', ca='Fitxa de cada col·lectiu', fr='Fiche de chaque groupe', en='Profile of each group', it='Scheda di ogni gruppo') }}</h2>
+    <div class="pf-pick"><label>{{ L(es='Colectivo', ca='Col·lectiu', fr='Groupe', en='Group', it='Gruppo') }} <select id="pf-group"></select></label></div>
     <div id="pf-card" class="pf-card"></div>
   </section>
 
   <section id="pf-topicsec">
-    <h2>{{ 'Por tema o política' if es else 'Per tema o política' }}</h2>
-    <p>{{ '¿Qué colectivos apoyan más una medida o hablan más de un problema? Elige uno:' if es else "Quins col·lectius donen més suport a una mesura o parlen més d'un problema? Tria'n un:" }}</p>
-    <div class="pf-pick"><label>{{ 'Tema o política' if es else 'Tema o política' }} <select id="pf-topicsel"></select></label></div>
+    <h2>{{ L(es='Por tema o política', ca='Per tema o política', fr='Par thème ou politique', en='By issue or policy', it='Per tema o politica') }}</h2>
+    <p>{{ L(es='¿Qué colectivos apoyan más una medida o hablan más de un problema? Elige uno:', ca="Quins col·lectius donen més suport a una mesura o parlen més d'un problema? Tria'n un:", fr="Quels groupes soutiennent le plus une mesure ou parlent le plus d'un problème ? Choisissez-en un :", en='Which groups most support a measure or talk most about an issue? Pick one:', it='Quali gruppi sostengono di più una misura o parlano di più di un problema? Scegline uno:') }}</p>
+    <div class="pf-pick"><label>{{ L(es='Tema o política', ca='Tema o política', fr='Thème ou politique', en='Issue or policy', it='Tema o politica') }} <select id="pf-topicsel"></select></label></div>
     <div id="pf-topic"></div>
   </section>
 
   <details class="minor">
-    <summary>{{ 'Cómo se ha hecho y qué no dice' if es else "Com s'ha fet i què no diu" }}</summary>
+    <summary>{{ L(es='Cómo se ha hecho y qué no dice', ca="Com s'ha fet i què no diu", fr="Comment c'est fait et ce que ça ne dit pas", en='How it was done and what it does not say', it='Come è fatto e cosa non dice') }}</summary>
   {% if es %}
     <ul>
       <li>Fuente: microdatos de los barómetros del CIS {{ d.studies | join(', ') }}, ponderados con su peso (PESO). Las mismas entrevistas que
@@ -72,6 +92,54 @@
       <li><b>Datos sensibles.</b> Origen, religión e ideología se muestran para entender la sociedad. Usarlos para dirigir publicidad política a personas
         concretas está prohibido: el Reglamento (UE) 2024/900 (artículo 18) no permite la segmentación de anuncios políticos con categorías especiales de datos
         (RGPD, artículo 9). Aquí todo son agregados: no se puede identificar a nadie.</li>
+    </ul>
+  {% elif lang == 'fr' %}
+    <ul>
+      <li>Source : microdonnées des baromètres du CIS {{ d.studies | join(', ') }}, pondérées avec leur poids (PESO). Les mêmes entretiens que
+        <a href="{{ root }}{{ link('groups') }}">vote par groupes</a>.</li>
+      <li>Thèmes : les trois premiers problèmes de l'Espagne que cite chaque personne (question ouverte, codée par le CIS). « Le distingue » veut dire que le
+        groupe le cite au moins 1,25 fois plus que la moyenne et qu'au moins 5 % le mentionnent.</li>
+      <li>Politiques : les questions d'actualité de chaque baromètre (logement en novembre, frontières et incendies en septembre, le pape en juillet ;
+        le changement climatique, l'Ukraine et le Moyen-Orient dans les trois). Le % porte sur ceux qui répondent. Si une question n'est que dans un baromètre, elle vient de ce baromètre.</li>
+      <li>Vote : « vote + sympathie » du CIS, sur ceux qui citent un parti. Le CIS donne au PSOE plus que les autres sondages : comparez des groupes, pas des chiffres isolés.</li>
+      <li>Groupes de moins de 100 entretiens exclus. Si les électeurs à portée d'un parti dans un groupe sont moins de 50, on ne dit pas de quoi ils parlent.
+        Avec 100 entretiens, la marge d'erreur d'un pourcentage de 50 % est d'environ ±10 points.</li>
+      <li>C'est une photo d'opinions déclarées, pas une recette. Elle dit quels thèmes pèsent dans chaque groupe et quel vote bouge ; elle ne dit pas quel message fonctionnera.</li>
+      <li><b>Données sensibles.</b> L'origine, la religion et l'idéologie sont montrées pour comprendre la société. Les utiliser pour cibler de la publicité politique sur
+        des personnes précises est interdit : le règlement (UE) 2024/900 (article 18) n'autorise pas le ciblage d'annonces politiques avec des catégories particulières
+        de données (RGPD, article 9). Ici, tout est agrégé : personne ne peut être identifié.</li>
+    </ul>
+  {% elif lang == 'en' %}
+    <ul>
+      <li>Source: microdata from the CIS barometers {{ d.studies | join(', ') }}, weighted with their weight (PESO). The same interviews as
+        <a href="{{ root }}{{ link('groups') }}">vote by group</a>.</li>
+      <li>Issues: the top three problems in Spain that each person mentions (open question, coded by the CIS). "Distinguishes it" means the
+        group mentions it at least 1.25 times more than average and at least 5% mention it.</li>
+      <li>Policies: the topical questions in each barometer (housing in November, borders and wildfires in September, the Pope in July;
+        climate change, Ukraine and the Middle East in all three). The % is of those who answer. If a question is only in one barometer, it comes from that barometer.</li>
+      <li>Vote: the CIS "vote + sympathy", among those who name a party. The CIS gives the PSOE more than other polls: compare groups, not single figures.</li>
+      <li>Groups with fewer than 100 interviews are left out. If a party's within-reach voters in a group number fewer than 50, what they talk about is not shown.
+        With 100 interviews, the margin of error on a 50% figure is about ±10 points.</li>
+      <li>It is a snapshot of stated opinions, not a recipe. It says which issues weigh in each group and which votes move; it does not say which message will work.</li>
+      <li><b>Sensitive data.</b> Origin, religion and ideology are shown to understand society. Using them to target political advertising at
+        specific people is prohibited: Regulation (EU) 2024/900 (article 18) does not allow political ads to be targeted using special categories
+        of data (GDPR, article 9). Everything here is aggregated: nobody can be identified.</li>
+    </ul>
+  {% elif lang == 'it' %}
+    <ul>
+      <li>Fonte: microdati dei barometri del CIS {{ d.studies | join(', ') }}, ponderati con il loro peso (PESO). Le stesse interviste di
+        <a href="{{ root }}{{ link('groups') }}">voto per gruppi</a>.</li>
+      <li>Temi: i tre principali problemi della Spagna citati da ogni persona (domanda aperta, codificata dal CIS). «Lo distingue» vuol dire che il
+        gruppo lo cita almeno 1,25 volte più della media e che lo menziona almeno il 5 %.</li>
+      <li>Politiche: le domande di attualità di ogni barometro (casa in quello di novembre, frontiere e incendi in quello di settembre, il papa in quello di luglio;
+        il cambiamento climatico, l'Ucraina e il Medio Oriente in tutti e tre). La % è su chi risponde. Se una domanda è in un solo barometro, viene da quel barometro.</li>
+      <li>Voto: «voto + simpatia» del CIS, su chi indica un partito. Il CIS dà al PSOE più delle altre indagini: confrontate gruppi, non cifre isolate.</li>
+      <li>Gruppi con meno di 100 interviste, esclusi. Se gli elettori alla portata di un partito in un gruppo sono meno di 50, non si dice di cosa parlano.
+        Con 100 interviste, il margine di errore di una percentuale del 50 % è di circa ±10 punti.</li>
+      <li>È una foto di opinioni dichiarate, non una ricetta. Dice quali temi pesano in ogni gruppo e quale voto si muove; non dice quale messaggio funzionerà.</li>
+      <li><b>Dati sensibili.</b> Origine, religione e ideologia sono mostrate per capire la società. Usarle per indirizzare pubblicità politica a
+        persone concrete è vietato: il Regolamento (UE) 2024/900 (articolo 18) non permette la profilazione di annunci politici con categorie particolari
+        di dati (GDPR, articolo 9). Qui tutto è aggregato: non si può identificare nessuno.</li>
     </ul>
   {% else %}
     <ul>

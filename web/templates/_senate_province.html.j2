@@ -2,16 +2,16 @@
 {%- if senate %}
   <section id="senat">
     {%- set off = senate[0].official is defined %}
-    <h2>{% if off %}{{ 'Senado: resultado del 29N' if lang == 'es' else 'Senat: resultat del 29N' }}{% else %}{{ 'Senado: quién saldría el 29N' if lang == 'es' else 'Senat: qui sortiria el 29N' }}{% endif %}</h2>
+    <h2>{% if off %}{{ L(es='Senado: resultado del 29N', ca='Senat: resultat del 29N', fr='Sénat : résultat du 29N', en='Senate: 29N result', it='Senato: risultato del 29N') }}{% else %}{{ L(es='Senado: quién saldría el 29N', ca='Senat: qui sortiria el 29N', fr='Sénat : qui serait élu le 29N', en='Senate: who would be elected on 29N', it='Senato: chi verrebbe eletto il 29N') }}{% endif %}</h2>
     {%- for c in senate %}
     {%- if senate | length > 1 %}
-    <h3>{{ c.name[lang] }} <span class="fine">· {{ c.seats }} {{ ('senador' if c.seats == 1 else 'senadores') if lang == 'es' else ('senador' if c.seats == 1 else 'senadors') }}</span></h3>
+    <h3>{{ c.name[lang] }} <span class="fine">· {{ c.seats }} {{ L(es='senador', ca='senador', fr='sénateur', en='senator', it='senatore') if c.seats == 1 else L(es='senadores', ca='senadors', fr='sénateurs', en='senators', it='senatori') }}</span></h3>
     {%- endif %}
     <ul class="deps">
       {%- for l in ([] if c.elected else (c.official or [])) %}
       <li><span class="sw" style="background:{{ l.color }}"></span>
           <span class="nm">{{ l.sigla }}</span>
-          <span class="pt">{{ l.n }} {{ ('escaño' if l.n == 1 else 'escaños') if lang == 'es' else ('escó' if l.n == 1 else 'escons') }}</span></li>
+          <span class="pt">{{ l.n }} {{ L(es='escaño', ca='escó', fr='siège', en='seat', it='seggio') if l.n == 1 else L(es='escaños', ca='escons', fr='sièges', en='seats', it='seggi') }}</span></li>
       {%- endfor %}
       {%- for e in c.elected %}
       <li><span class="sw" style="background:{{ e.color }}"></span>
@@ -19,9 +19,9 @@
           <span class="pt">{{ e.list }}</span></li>
       {%- endfor %}
     </ul>
-    <p class="fine">{% if off %}{{ 'Recuento provisional del Ministerio del Interior' if lang == 'es' else "Recompte provisional del Ministeri de l'Interior" }}{% if c.totalized is not none %} ({{ ('%.2f'|format(c.totalized))|replace('.', ',') }} % {{ 'escrutado' if lang == 'es' else 'escrutat' }}){% endif %}.{% elif c.held %}{{ 'Partido insular sin encuestas: se mantiene el escaño de 2023.' if lang == 'es' else "Partit insular sense enquestes: es manté l'escó del 2023." }}{% elif c.margin is not none %}{{ 'El último escaño se decide por' if lang == 'es' else "L'últim escó es decideix per" }} {{ ('%.1f'|format(c.margin))|replace('.', ',') }} {{ 'puntos' if lang == 'es' else 'punts' }}.{% endif %}
-      {% if not c.merged_2023 %}{{ 'En 2023:' if lang == 'es' else 'El 2023:' }} {% for b in c.before %}{{ b.name }} {{ b.n }}{{ ', ' if not loop.last }}{% endfor %}.{% endif %}</p>
+    <p class="fine">{% if off %}{{ L(es='Recuento provisional del Ministerio del Interior', ca="Recompte provisional del Ministeri de l'Interior", fr="Dépouillement provisoire du ministère de l'Intérieur", en='Ministry of the Interior provisional count', it="Scrutinio provvisorio del Ministero dell'Interno") }}{% if c.totalized is not none %} ({{ ('%.2f'|format(c.totalized))|replace('.', ',') }} % {{ L(es='escrutado', ca='escrutat', fr='dépouillé', en='counted', it='scrutinato') }}){% endif %}.{% elif c.held %}{{ L(es='Partido insular sin encuestas: se mantiene el escaño de 2023.', ca="Partit insular sense enquestes: es manté l'escó del 2023.", fr='Parti insulaire sans sondages : le siège de 2023 est maintenu.', en='Island party without polls: the 2023 seat is kept.', it='Partito insulare senza sondaggi: si mantiene il seggio del 2023.') }}{% elif c.margin is not none %}{{ L(es='El último escaño se decide por', ca="L'últim escó es decideix per", fr='Le dernier siège se joue à', en='The last seat is decided by', it="L'ultimo seggio si decide per") }} {{ ('%.1f'|format(c.margin))|replace('.', ',') }} {{ L(es='puntos', ca='punts', fr='points', en='points', it='punti') }}.{% endif %}
+      {% if not c.merged_2023 %}{{ L(es='En 2023:', ca='El 2023:', fr='En 2023 :', en='In 2023:', it='Nel 2023:') }} {% for b in c.before %}{{ b.name }} {{ b.n }}{{ ', ' if not loop.last }}{% endfor %}.{% endif %}</p>
     {%- endfor %}
-    <p class="fine"><a href="{{ root }}{{ link('senate') }}">{% if off %}{{ 'El Senado entero' if lang == 'es' else 'El Senat sencer' }}{% else %}{{ 'Cómo se calcula y el Senado entero' if lang == 'es' else 'Com es calcula i el Senat sencer' }}{% endif %}</a></p>
+    <p class="fine"><a href="{{ root }}{{ link('senate') }}">{% if off %}{{ L(es='El Senado entero', ca='El Senat sencer', fr='Le Sénat au complet', en='The whole Senate', it='Il Senato al completo') }}{% else %}{{ L(es='Cómo se calcula y el Senado entero', ca='Com es calcula i el Senat sencer', fr='Le calcul et le Sénat au complet', en='How it is calculated and the whole Senate', it='Come si calcola e il Senato al completo') }}{% endif %}</a></p>
   </section>
 {%- endif %}

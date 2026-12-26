@@ -42,14 +42,14 @@ svg{width:100%;display:block}
 {% elif kind == 'escons' %}
   {{ hemi | safe }}
   <div class="leg">{% for s in seats %}<span><span class="sw" style="background:{{ s.color }}"></span>{{ s.name }} <b>{{ s.seats }}</b></span>{% endfor %}</div>
-  <p class="foot">{{ 'Mayoría absoluta: 176.' if es else 'Majoria absoluta: 176.' }}</p>
+  <p class="foot">{{ L(es='Mayoría absoluta: 176.', ca='Majoria absoluta: 176.', fr='Majorité absolue : 176.', en='Absolute majority: 176.', it='Maggioranza assoluta: 176.') }}</p>
 {% else %}
   <div class="cols">
-    <div><div class="big">{{ ((((blocs.right or {}).majority or 0) * 100) | round) | int }} %</div>{{ 'PP y Vox suman mayoría absoluta' if es else 'PP i Vox sumen majoria absoluta' }}</div>
-    <div><div class="big">{{ ((((blocs.left or {}).majority or 0) * 100) | round) | int }} %</div>{{ 'la suma que invistió a Sánchez en 2023 llega a 176' if es else 'la suma que va investir Sánchez el 2023 arriba a 176' }}</div>
+    <div><div class="big">{{ ((((blocs.right or {}).majority or 0) * 100) | round) | int }} %</div>{{ L(es='PP y Vox suman mayoría absoluta', ca='PP i Vox sumen majoria absoluta', fr='Le PP et Vox ont la majorité absolue', en='PP and Vox have an absolute majority', it='PP e Vox hanno la maggioranza assoluta') }}</div>
+    <div><div class="big">{{ ((((blocs.left or {}).majority or 0) * 100) | round) | int }} %</div>{{ L(es='la suma que invistió a Sánchez en 2023 llega a 176', ca='la suma que va investir Sánchez el 2023 arriba a 176', fr="l'alliance qui a investi Sánchez en 2023 atteint 176", en='the alliance that elected Sánchez in 2023 reaches 176', it="l'alleanza che ha eletto Sánchez nel 2023 arriva a 176") }}</div>
   </div>
 {% endif %}
-<p class="foot">{% if es %}Media ponderada de encuestas, {{ day[8:10] }}/{{ day[5:7] }}/{{ day[:4] }}. No es una encuesta propia.{% else %}Mitjana ponderada d'enquestes, {{ day[8:10] }}/{{ day[5:7] }}/{{ day[:4] }}. No és una enquesta pròpia.{% endif %}
+<p class="foot">{% if es %}Media ponderada de encuestas, {{ day[8:10] }}/{{ day[5:7] }}/{{ day[:4] }}. No es una encuesta propia.{% elif lang == 'fr' %}Moyenne pondérée de sondages, {{ day[8:10] }}/{{ day[5:7] }}/{{ day[:4] }}. Ce n'est pas un sondage propre.{% elif lang == 'en' %}Weighted polling average, {{ day[8:10] }}/{{ day[5:7] }}/{{ day[:4] }}. Not our own poll.{% elif lang == 'it' %}Media ponderata dei sondaggi, {{ day[8:10] }}/{{ day[5:7] }}/{{ day[:4] }}. Non è un sondaggio proprio.{% else %}Mitjana ponderada d'enquestes, {{ day[8:10] }}/{{ day[5:7] }}/{{ day[:4] }}. No és una enquesta pròpia.{% endif %}
   <a href="{{ site }}/{{ lang }}/{{ 'espana' if es else 'espanya' }}/" target="_blank" rel="noopener">Polit Bureau</a> · CC BY-SA 4.0</p>
 </div></body>
 </html>

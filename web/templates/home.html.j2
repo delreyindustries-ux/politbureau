@@ -19,33 +19,42 @@
 
 {% if highlights %}
 <section class="doc">
-  <h2>{% if result_anchor() %}{{ 'Resultado del 29N' if lang == 'es' else 'Resultat del 29N' }}{% else %}{{ t('estimate_today') }}{% endif %}</h2>
+  <h2>{% if result_anchor() %}{{ L(es='Resultado del 29N', ca='Resultat del 29N', fr='Résultat du 29N', en='29N result', it='Risultato del 29N') }}{% else %}{{ t('estimate_today') }}{% endif %}</h2>
   {% if congress %}
   {% from "_chamber.html.j2" import chamber %}
   {{ chamber('es-congreso', congress, 'ES', 176, 350, lang, 'seats',
-             ('Congreso de los Diputados: resultado provisional del 29N' if lang == 'es' else 'Congrés dels Diputats: resultat provisional del 29N')
+             (L(es='Congreso de los Diputados: resultado provisional del 29N', ca='Congrés dels Diputats: resultat provisional del 29N', fr='Congrès des députés : résultat provisoire du 29N', en='Congress of Deputies: provisional 29N result', it='Congresso dei Deputati: risultato provvisorio del 29N'))
              if result_anchor() else
-             ('Congreso de los Diputados: estimación de hoy' if lang == 'es' else "Congrés dels Diputats: estimació d'avui"),
+             (L(es='Congreso de los Diputados: estimación de hoy', ca="Congrés dels Diputats: estimació d'avui", fr='Congrès des députés : estimation du jour', en="Congress of Deputies: today's estimate", it='Congresso dei Deputati: stima di oggi')),
              (root ~ people_url) if people_url else '') }}
   {% if people %}
   <details class="mplist">
     {% if result_anchor() %}
-    <summary>{{ 'Diputados elegidos el 29N (lista completa)' if lang == 'es' else 'Diputats escollits el 29N (llista completa)' }}</summary>
+    <summary>{{ L(es='Diputados elegidos el 29N (lista completa)', ca='Diputats escollits el 29N (llista completa)', fr='Députés élus le 29N (liste complète)', en='Deputies elected on 29N (full list)', it='Deputati eletti il 29N (elenco completo)') }}</summary>
     <p class="fine">{% if lang == 'es' %}Escaños por provincia del recuento provisional del Ministerio del Interior y
       listas proclamadas (BOE del 3/11/2026): con listas cerradas, los escaños de cada partido son para los primeros
-      de su lista. Si alguien renuncia antes de tomar posesión, entra el siguiente.{% else %}Escons per província del recompte provisional del Ministeri de l'Interior i
+      de su lista. Si alguien renuncia antes de tomar posesión, entra el siguiente.{% elif lang == 'fr' %}Sièges par province du dépouillement provisoire du ministère de l'Intérieur et
+      listes proclamées (BOE du 3/11/2026) : avec des listes bloquées, les sièges de chaque parti reviennent aux premiers de
+      sa liste. Si quelqu'un renonce avant de siéger, le suivant entre.{% elif lang == 'en' %}Seats by province from the Ministry of the Interior's provisional count and the
+      proclaimed lists (BOE of 3/11/2026): with closed lists, each party's seats go to the top names on
+      its list. If someone resigns before taking their seat, the next one takes it.{% elif lang == 'it' %}Seggi per provincia dello scrutinio provvisorio del Ministero dell'Interno e
+      liste proclamate (BOE del 3/11/2026): con liste bloccate, i seggi di ogni partito vanno ai primi della
+      sua lista. Se qualcuno rinuncia prima di insediarsi, entra il successivo.{% else %}Escons per província del recompte provisional del Ministeri de l'Interior i
       llistes proclamades (BOE del 3/11/2026): amb llistes tancades, els escons de cada partit són per als primers de la
       seva llista. Si algú renuncia abans de prendre possessió, entra el següent.{% endif %}</p>
     {% else %}
-    <summary>{{ 'Quién ocuparía cada escaño (lista completa)' if lang == 'es' else 'Qui ocuparia cada escó (llista completa)' }}</summary>
+    <summary>{{ L(es='Quién ocuparía cada escaño (lista completa)', ca='Qui ocuparia cada escó (llista completa)', fr='Qui occuperait chaque siège (liste complète)', en='Who would hold each seat (full list)', it='Chi occuperebbe ogni seggio (elenco completo)') }}</summary>
     <p class="fine">{% if lang == 'es' %}Con la estimación de hoy y las listas proclamadas (BOE del 3/11/2026): el número
-      k de cada lista ocupa el escaño k que el partido gana en la provincia.{% else %}Amb l'estimació d'avui i les llistes proclamades (BOE del 3/11/2026): el número k de cada
+      k de cada lista ocupa el escaño k que el partido gana en la provincia.{% elif lang == 'fr' %}Avec l'estimation du jour et les listes proclamées (BOE du 3/11/2026) : le numéro k de chaque
+      liste occupe le k-ième siège que le parti gagne dans la province.{% elif lang == 'en' %}With today's estimate and the proclaimed lists (BOE of 3/11/2026): number k on each
+      list takes the k-th seat the party wins in the province.{% elif lang == 'it' %}Con la stima di oggi e le liste proclamate (BOE del 3/11/2026): il numero k di ogni
+      lista occupa il k-esimo seggio che il partito vince nella provincia.{% else %}Amb l'estimació d'avui i les llistes proclamades (BOE del 3/11/2026): el número k de cada
       llista ocupa l'escó k que el partit guanya a la província.{% endif %}</p>
     {% endif %}
     {% for g in people if g.members %}
     <h3><span class="sw" style="background:{{ g.color }}"></span>{{ g.name }} · {{ g.seats }}</h3>
     <ul class="cols">
-      {% for m in g.members %}<li>{% if m.n %}{{ m.n }}{% else %}—{% endif %} <span class="fine">· {% if m.u %}<a href="{{ root }}{{ m.u.lstrip('/') }}">{{ m.pv }}</a>{% else %}{{ m.pv }}{% endif %}, {{ 'n.º' if lang == 'es' else 'núm.' }} {{ m.pos }}</span></li>
+      {% for m in g.members %}<li>{% if m.n %}{{ m.n }}{% else %}—{% endif %} <span class="fine">· {% if m.u %}<a href="{{ root }}{{ m.u.lstrip('/') }}">{{ m.pv }}</a>{% else %}{{ m.pv }}{% endif %}, {{ L(es='n.º', ca='núm.', fr='n°', en='no.', it='n.') }} {{ m.pos }}</span></li>
       {% endfor %}
     </ul>
     {% endfor %}
@@ -71,19 +80,24 @@
     </tbody>
   </table>
   {% if seatgrid %}{% from "_seatgrid.html.j2" import seatgrid as sgrid %}
-  <h3 id="repartiment">{{ 'El reparto, provincia a provincia, y la lucha por el último escaño' if lang == 'es' else "El repartiment, província a província, i la lluita per l'últim escó" }}</h3>
+  <h3 id="repartiment">{{ L(es='El reparto, provincia a provincia, y la lucha por el último escaño', ca="El repartiment, província a província, i la lluita per l'últim escó", fr='La répartition, province par province, et la lutte pour le dernier siège', en='The allocation, province by province, and the fight for the last seat', it="La ripartizione, provincia per provincia, e la lotta per l'ultimo seggio") }}</h3>
   {% if es_map %}{% from "_seatmap.html.j2" import seatmap %}
   {{ seatmap(es_map.map, es_map.x, lang,
-             'Un punto por escaño en cada provincia, del color del partido que lo gana hoy' if lang == 'es'
-             else "Un punt per escó a cada província, del color del partit que el guanya avui") }}{% endif %}
+             L(es='Un punto por escaño en cada provincia, del color del partido que lo gana hoy', ca="Un punt per escó a cada província, del color del partit que el guanya avui", fr="Un point par siège dans chaque province, de la couleur du parti qui le remporte aujourd'hui", en='One dot per seat in each province, in the colour of the party winning it today', it='Un punto per seggio in ogni provincia, del colore del partito che oggi lo vince')) }}{% endif %}
   {{ sgrid(seatgrid, lang, root ~ lang ~ '/' ~ page('sandbox') ~ '/', root) }}{% endif %}
   {% if trend %}{% from "_trend.html.j2" import trendchart %}
-  <h3>{{ 'Cómo ha cambiado en el último año' if lang == 'es' else "Com ha canviat l'últim any" }}</h3>
+  <h3>{{ L(es='Cómo ha cambiado en el último año', ca="Com ha canviat l'últim any", fr="L'évolution sur un an", en='How it has changed over the last year', it="Com'è cambiato nell'ultimo anno") }}</h3>
   {{ trendchart(trend, lang, fdate, root) }}{% endif %}
   {% if majorities and majorities.list %}
-  <h3 id="majorias">{{ 'Mayorías posibles en el nuevo Congreso' if lang == 'es' else 'Majories possibles al nou Congrés' }}</h3>
+  <h3 id="majorias">{{ L(es='Mayorías posibles en el nuevo Congreso', ca='Majories possibles al nou Congrés', fr='Majorités possibles au nouveau Congrès', en='Possible majorities in the new Congress', it='Maggioranze possibili nel nuovo Congresso') }}</h3>
   <p class="fine">{% if lang == 'es' %}Combinaciones de uno o dos partidos que llegan a la mayoría absoluta (176 de {{ majorities.total }})
-    y en las que no sobra ninguno. Es aritmética: no dice quién querría pactar con quién.{% else %}Combinacions d'un o dos
+    y en las que no sobra ninguno. Es aritmética: no dice quién querría pactar con quién.{% elif lang == 'fr' %}Combinaisons d'un ou deux
+    partis qui atteignent la majorité absolue (176 sur {{ majorities.total }}) et où aucun n'est de trop. C'est de l'arithmétique : cela ne dit pas
+    qui voudrait s'allier avec qui.{% elif lang == 'en' %}Combinations of one or two
+    parties that reach an absolute majority (176 of {{ majorities.total }}) with none to spare. It is arithmetic: it does not say
+    who would want to make a deal with whom.{% elif lang == 'it' %}Combinazioni di uno o due
+    partiti che arrivano alla maggioranza assoluta (176 su {{ majorities.total }}) e in cui nessuno è superfluo. È aritmetica: non dice
+    chi vorrebbe allearsi con chi.{% else %}Combinacions d'un o dos
     partits que arriben a la majoria absoluta (176 de {{ majorities.total }}) i en què no en sobra cap. És aritmètica: no diu
     qui voldria pactar amb qui.{% endif %}</p>
   <ol class="coal">
@@ -92,18 +106,27 @@
     {% endfor %}
   </ol>
   <p class="fine">{% if lang == 'es' %}Los {{ majorities.rest_n }} partidos con escaño que no son ni el PP ni Vox suman {{ majorities.rest_seats }}.
-    Para combinar partidos a mano, el <a href="{{ root }}{{ link('sandbox') }}">simulador</a>.{% else %}Els
+    Para combinar partidos a mano, el <a href="{{ root }}{{ link('sandbox') }}">simulador</a>.{% elif lang == 'fr' %}Les
+    {{ majorities.rest_n }} partis avec des sièges qui ne sont ni le PP ni Vox totalisent {{ majorities.rest_seats }}. Pour combiner des partis
+    à la main, le <a href="{{ root }}{{ link('sandbox') }}">simulateur</a>.{% elif lang == 'en' %}The
+    {{ majorities.rest_n }} parties with seats other than the PP and Vox add up to {{ majorities.rest_seats }}. To combine parties
+    by hand, use the <a href="{{ root }}{{ link('sandbox') }}">simulator</a>.{% elif lang == 'it' %}I
+    {{ majorities.rest_n }} partiti con seggi che non sono né il PP né Vox sommano {{ majorities.rest_seats }}. Per combinare i partiti
+    a mano, il <a href="{{ root }}{{ link('sandbox') }}">simulatore</a>.{% else %}Els
     {{ majorities.rest_n }} partits amb escó que no són ni el PP ni Vox sumen {{ majorities.rest_seats }}. Per combinar partits a
     mà, el <a href="{{ root }}{{ link('sandbox') }}">simulador</a>.{% endif %}</p>
   {% endif %}
   {% if result_anchor() %}
   <p class="note">{% if lang == 'es' %}Resultado provisional del Ministerio del Interior (99,99 % escrutado). % sobre voto válido.
-    <a href="{{ root }}{{ link('accuracy') }}">Qué acertó nuestra media y qué no</a>.{% else %}Resultat provisional del Ministeri de l'Interior (99,99 % escrutat). % sobre vot vàlid.
+    <a href="{{ root }}{{ link('accuracy') }}">Qué acertó nuestra media y qué no</a>.{% elif lang == 'fr' %}Résultat provisoire du ministère de l'Intérieur (99,99 % dépouillé). % des suffrages valables.
+    <a href="{{ root }}{{ link('accuracy') }}">Ce que notre moyenne a vu juste et ce qu'elle a manqué</a>.{% elif lang == 'en' %}Provisional result from the Ministry of the Interior (99.99% counted). % of the valid vote.
+    <a href="{{ root }}{{ link('accuracy') }}">What our average got right and what it missed</a>.{% elif lang == 'it' %}Risultato provvisorio del Ministero dell'Interno (99,99 % scrutinato). % sul voto valido.
+    <a href="{{ root }}{{ link('accuracy') }}">Cosa ha azzeccato la nostra media e cosa no</a>.{% else %}Resultat provisional del Ministeri de l'Interior (99,99 % escrutat). % sobre vot vàlid.
     <a href="{{ root }}{{ link('accuracy') }}">Què va encertar la nostra mitjana i què no</a>.{% endif %}</p>
   {% else %}
   <p class="warn">{{ t('estimate_warning') | safe }}</p>
   {% endif %}
-  <p class="note">{{ 'Posición e ideología de cada partido: ' if lang == 'es' else 'Posició i ideologia de cada partit: ' }}<a href="https://www.wikidata.org" rel="noopener">Wikidata</a> (CC0).</p>
+  <p class="note">{{ L(es='Posición e ideología de cada partido: ', ca='Posició i ideologia de cada partit: ', fr='Position et idéologie de chaque parti : ', en='Position and ideology of each party: ', it='Posizione e ideologia di ogni partito: ') }}<a href="https://www.wikidata.org" rel="noopener">Wikidata</a> (CC0).</p>
 </section>
 {% endif %}
 
@@ -111,33 +134,33 @@
 {% set es = lang == 'es' %}
 {% macro prob(x) %}{% if x < 0.01 %}&lt;1{% elif x > 0.99 %}&gt;99{% else %}{{ (x * 100) | round | int }}{% endif %}&nbsp;%{% endmacro %}
 <section class="doc forecast" id="previsio">
-  <h2>{{ 'Previsión con probabilidades' if es else 'Previsió amb probabilitats' }}</h2>
-  <p class="lede small">{% if es %}Las encuestas fallan: hemos simulado las elecciones {{ forecast.n | thousands }} veces con el error típico de las medias de encuestas, circunscripción a circunscripción.{% else %}Les enquestes s'equivoquen: hem simulat les eleccions {{ forecast.n | thousands }} vegades amb l'error típic de les mitjanes d'enquestes, circumscripció a circumscripció.{% endif %}</p>
+  <h2>{{ L(es='Previsión con probabilidades', ca='Previsió amb probabilitats', fr='Prévision avec probabilités', en='Forecast with probabilities', it='Previsione con probabilità') }}</h2>
+  <p class="lede small">{% if es %}Las encuestas fallan: hemos simulado las elecciones {{ forecast.n | thousands }} veces con el error típico de las medias de encuestas, circunscripción a circunscripción.{% elif lang == 'fr' %}Les sondages se trompent : nous avons simulé les élections {{ forecast.n | thousands }} fois avec l'erreur typique des moyennes de sondages, circonscription par circonscription.{% elif lang == 'en' %}Polls get it wrong: we simulated the election {{ forecast.n | thousands }} times with the typical error of polling averages, constituency by constituency.{% elif lang == 'it' %}I sondaggi sbagliano: abbiamo simulato le elezioni {{ forecast.n | thousands }} volte con l'errore tipico delle medie dei sondaggi, circoscrizione per circoscrizione.{% else %}Les enquestes s'equivoquen: hem simulat les eleccions {{ forecast.n | thousands }} vegades amb l'error típic de les mitjanes d'enquestes, circumscripció a circumscripció.{% endif %}</p>
   <div class="facts">
-    <span><b>{{ prob(forecast.blocs.right.majority) }}</b> {{ 'PP y Vox suman mayoría absoluta' if es else 'PP i Vox sumen majoria absoluta' }}</span>
-    <span><b>{{ prob(forecast.blocs.left.majority) }}</b> {{ 'la suma que invistió a Sánchez en 2023 llega a 176' if es else 'la suma que va investir Sánchez el 2023 arriba a 176' }}</span>
-    {% for r in forecast.parties[:2] %}<span><b>{{ prob(r.first) }}</b> {{ r.name }} {{ 'primer partido' if es else 'primer partit' }}</span>{% endfor %}
-    <span><b>{{ prob(forecast.pp_alone) }}</b> {{ 'mayoría absoluta del PP solo' if es else 'majoria absoluta del PP sol' }}</span>
+    <span><b>{{ prob(forecast.blocs.right.majority) }}</b> {{ L(es='PP y Vox suman mayoría absoluta', ca='PP i Vox sumen majoria absoluta', fr='Le PP et Vox ont la majorité absolue', en='PP and Vox have an absolute majority', it='PP e Vox hanno la maggioranza assoluta') }}</span>
+    <span><b>{{ prob(forecast.blocs.left.majority) }}</b> {{ L(es='la suma que invistió a Sánchez en 2023 llega a 176', ca='la suma que va investir Sánchez el 2023 arriba a 176', fr="l'alliance qui a investi Sánchez en 2023 atteint 176", en='the alliance that elected Sánchez in 2023 reaches 176', it="l'alleanza che ha eletto Sánchez nel 2023 arriva a 176") }}</span>
+    {% for r in forecast.parties[:2] %}<span><b>{{ prob(r.first) }}</b> {{ r.name }} {{ L(es='primer partido', ca='primer partit', fr='premier parti', en='largest party', it='primo partito') }}</span>{% endfor %}
+    <span><b>{{ prob(forecast.pp_alone) }}</b> {{ L(es='mayoría absoluta del PP solo', ca='majoria absoluta del PP sol', fr='majorité absolue du PP seul', en='PP absolute majority on its own', it='maggioranza assoluta del solo PP') }}</span>
   </div>
   {% set nb = forecast.bars | length %}{% set bw = 560 / nb %}
   {% set x0 = forecast.bars[0].x %}{% set x1 = forecast.bars[-1].x %}
   <figure class="fchart">
-    <svg viewBox="0 0 600 170" role="img" aria-label="{{ 'Escaños de PP y Vox en las simulaciones' if es else 'Escons de PP i Vox a les simulacions' }}">
+    <svg viewBox="0 0 600 170" role="img" aria-label="{{ L(es='Escaños de PP y Vox en las simulaciones', ca='Escons de PP i Vox a les simulacions', fr='Sièges du PP et de Vox dans les simulations', en='PP and Vox seats in the simulations', it='Seggi di PP e Vox nelle simulazioni') }}">
       {% for b in forecast.bars %}<rect x="{{ '%.1f'|format(20 + (b.x - x0) / (x1 - x0 + 1) * 560) }}" y="{{ '%.1f'|format(130 - b.h * 110) }}" width="{{ '%.2f'|format([560 / (x1 - x0 + 1) - 0.6, 0.6]|max) }}" height="{{ '%.1f'|format(b.h * 110) }}" class="{{ 'maj' if b.maj else '' }}"><title>{{ b.x }}</title></rect>{% endfor %}
       {% set mx = 20 + (forecast.majority - x0) / (x1 - x0 + 1) * 560 %}
-      {% if forecast.majority >= x0 and forecast.majority <= x1 %}<line x1="{{ '%.1f'|format(mx) }}" x2="{{ '%.1f'|format(mx) }}" y1="14" y2="134" class="ml"/><text x="{{ '%.1f'|format(mx + 4) }}" y="11">{{ 'mayoría' if es else 'majoria' }} 176</text>
-      <text class="pr maj" x="576" y="34" text-anchor="end">{{ prob(forecast.blocs.right.majority) }}</text><text class="prl" x="576" y="49" text-anchor="end">{{ 'con mayoría' if es else 'amb majoria' }}</text>
-      <text class="pr" x="24" y="34">{{ prob(1 - forecast.blocs.right.majority) }}</text><text class="prl" x="24" y="49">{{ 'sin mayoría' if es else 'sense majoria' }}</text>{% endif %}
+      {% if forecast.majority >= x0 and forecast.majority <= x1 %}<line x1="{{ '%.1f'|format(mx) }}" x2="{{ '%.1f'|format(mx) }}" y1="14" y2="134" class="ml"/><text x="{{ '%.1f'|format(mx + 4) }}" y="11">{{ L(es='mayoría', ca='majoria', fr='majorité', en='majority', it='maggioranza') }} 176</text>
+      <text class="pr maj" x="576" y="34" text-anchor="end">{{ prob(forecast.blocs.right.majority) }}</text><text class="prl" x="576" y="49" text-anchor="end">{{ L(es='con mayoría', ca='amb majoria', fr='avec majorité', en='with a majority', it='con maggioranza') }}</text>
+      <text class="pr" x="24" y="34">{{ prob(1 - forecast.blocs.right.majority) }}</text><text class="prl" x="24" y="49">{{ L(es='sin mayoría', ca='sense majoria', fr='sans majorité', en='without a majority', it='senza maggioranza') }}</text>{% endif %}
       <line x1="20" x2="580" y1="130.5" y2="130.5" class="ax"/>
       <text x="20" y="150">{{ x0 }}</text><text x="580" y="150" text-anchor="end">{{ x1 }}</text>
-      <text x="300" y="164" text-anchor="middle">{{ 'escaños de PP + Vox' if es else 'escons de PP + Vox' }}</text>
+      <text x="300" y="164" text-anchor="middle">{{ L(es='escaños de PP + Vox', ca='escons de PP + Vox', fr='sièges PP + Vox', en='PP + Vox seats', it='seggi PP + Vox') }}</text>
     </svg>
-    <figcaption>{{ 'Cuántas simulaciones acaban con cada número de escaños de PP y Vox. A la derecha de la raya, mayoría absoluta.' if es else "Quantes simulacions acaben amb cada nombre d'escons de PP i Vox. A la dreta de la ratlla, majoria absoluta." }}</figcaption>
+    <figcaption>{{ L(es='Cuántas simulaciones acaban con cada número de escaños de PP y Vox. A la derecha de la raya, mayoría absoluta.', ca="Quantes simulacions acaben amb cada nombre d'escons de PP i Vox. A la dreta de la ratlla, majoria absoluta.", fr='Combien de simulations aboutissent à chaque nombre de sièges du PP et de Vox. À droite du trait, majorité absolue.', en='How many simulations end with each number of PP and Vox seats. Right of the line, an absolute majority.', it='Quante simulazioni finiscono con ciascun numero di seggi di PP e Vox. A destra della linea, maggioranza assoluta.') }}</figcaption>
   </figure>
   <div class="tablewrap">
   <table class="results">
     {% set ivmax = forecast.parties | map(attribute='hi') | max %}
-    <thead><tr><th>{{ t('party') }}</th><th class="ivh" aria-hidden="true"></th><th class="n">{{ 'Escaños (mediana)' if es else 'Escons (mediana)' }}</th><th class="n">{{ 'Intervalo del 80 %' if es else 'Interval del 80 %' }}</th><th class="n">{{ 'Primer partido' if es else 'Primer partit' }}</th></tr></thead>
+    <thead><tr><th>{{ t('party') }}</th><th class="ivh" aria-hidden="true"></th><th class="n">{{ L(es='Escaños (mediana)', ca='Escons (mediana)', fr='Sièges (médiane)', en='Seats (median)', it='Seggi (mediana)') }}</th><th class="n">{{ L(es='Intervalo del 80 %', ca='Interval del 80 %', fr='Intervalle à 80 %', en='80% interval', it="Intervallo all'80 %") }}</th><th class="n">{{ L(es='Primer partido', ca='Primer partit', fr='Premier parti', en='Largest party', it='Primo partito') }}</th></tr></thead>
     <tbody>
     {% for r in forecast.parties %}
       <tr><td><span class="sw" style="background:{{ r.color | vis }}"></span>{{ r.name }}</td>
@@ -148,19 +171,19 @@
   </table>
   </div>
   {% if forecast.by_turnout %}
-  <h3>{{ 'Según la participación' if es else 'Segons la participació' }}</h3>
+  <h3>{{ L(es='Según la participación', ca='Segons la participació', fr='Selon la participation', en='By turnout', it="Secondo l'affluenza") }}</h3>
   <div class="tablewrap"><table class="results">
-    <thead><tr><th>{{ 'Participación' if es else 'Participació' }}</th><th class="num">{{ 'Simulaciones' if es else 'Simulacions' }}</th>
-      <th class="num">{{ 'PP + Vox, mayoría' if es else 'PP + Vox, majoria' }}</th><th class="num">{{ 'Bloque de la investidura, 176' if es else 'Bloc de la investidura, 176' }}</th>
+    <thead><tr><th>{{ L(es='Participación', ca='Participació', fr='Participation', en='Turnout', it='Affluenza') }}</th><th class="num">{{ L(es='Simulaciones', ca='Simulacions', fr='Simulations', en='Simulations', it='Simulazioni') }}</th>
+      <th class="num">{{ L(es='PP + Vox, mayoría', ca='PP + Vox, majoria', fr='PP + Vox, majorité', en='PP + Vox, majority', it='PP + Vox, maggioranza') }}</th><th class="num">{{ L(es='Bloque de la investidura, 176', ca='Bloc de la investidura, 176', fr="Bloc de l'investiture, 176", en='Investiture bloc, 176', it="Blocco dell'investitura, 176") }}</th>
       {% for r in forecast.by_turnout[0].parties %}<th class="num"><span class="sw" style="background:{{ r.color | vis }}"></span>{{ r.name }}</th>{% endfor %}</tr></thead>
     <tbody>{% for b in forecast.by_turnout %}<tr>
-      <td>{% if b.lo is none %}{{ 'menos del' if es else 'menys del' }} {{ b.hi }} %{% elif b.hi is none %}{{ b.lo }} % {{ 'o más' if es else 'o més' }}{% else %}{{ b.lo }}–{{ b.hi }} %{% endif %}</td>
+      <td>{% if b.lo is none %}{{ L(es='menos del', ca='menys del', fr='moins de', en='under', it='meno del') }} {{ b.hi }} %{% elif b.hi is none %}{{ b.lo }} % {{ L(es='o más', ca='o més', fr='ou plus', en='or more', it='o più') }}{% else %}{{ b.lo }}–{{ b.hi }} %{% endif %}</td>
       <td class="num">{{ prob(b.share) }}</td><td class="num"><b>{{ prob(b.right) }}</b></td><td class="num">{{ prob(b.left) }}</td>
       {% for r in b.parties %}<td class="num">{{ r.median }}</td>{% endfor %}</tr>{% endfor %}</tbody>
   </table></div>
-  <p class="note">{% if es %}Cada simulación sortea también la participación (en 2023, el {{ forecast.turnout_ref | replace('.', ',') }} % del censo votó válidamente; desviación de {{ forecast.turnout_sd | replace('.', ',') }} puntos, la de las cuatro últimas generales) y aplica cómo se mueve cada electorado según el CIS. Con los datos de hoy, la participación cambia poco las probabilidades: la mayoría de PP y Vox depende más del error de las encuestas. Escaños: mediana. <a href="{{ root }}{{ link('sandbox') }}">Pruébalo en el simulador</a>.{% else %}Cada simulació sorteja també la participació (el 2023 va votar vàlidament el {{ forecast.turnout_ref | replace('.', ',') }} % del cens; desviació de {{ forecast.turnout_sd | replace('.', ',') }} punts, la de les quatre últimes generals) i aplica com es mou cada electorat segons el CIS. Amb les dades d'avui, la participació canvia poc les probabilitats: la majoria de PP i Vox depèn més de l'error de les enquestes. Escons: mediana. <a href="{{ root }}{{ link('sandbox') }}">Prova-ho al simulador</a>.{% endif %}</p>
+  <p class="note">{% if es %}Cada simulación sortea también la participación (en 2023, el {{ forecast.turnout_ref | replace('.', ',') }} % del censo votó válidamente; desviación de {{ forecast.turnout_sd | replace('.', ',') }} puntos, la de las cuatro últimas generales) y aplica cómo se mueve cada electorado según el CIS. Con los datos de hoy, la participación cambia poco las probabilidades: la mayoría de PP y Vox depende más del error de las encuestas. Escaños: mediana. <a href="{{ root }}{{ link('sandbox') }}">Pruébalo en el simulador</a>.{% elif lang == 'fr' %}Chaque simulation tire aussi au sort la participation (en 2023, {{ forecast.turnout_ref | replace('.', ',') }} % des inscrits ont émis un suffrage valable ; écart-type de {{ forecast.turnout_sd | replace('.', ',') }} points, celui des quatre dernières législatives) et applique la façon dont chaque électorat bouge selon le CIS. Avec les données du jour, la participation change peu les probabilités : la majorité du PP et de Vox dépend davantage de l'erreur des sondages. Sièges : médiane. <a href="{{ root }}{{ link('sandbox') }}">Essayez-le dans le simulateur</a>.{% elif lang == 'en' %}Each simulation also draws turnout at random (in 2023, {{ forecast.turnout_ref }}% of the electorate cast a valid vote; standard deviation of {{ forecast.turnout_sd }} points, that of the last four general elections) and applies how each electorate moves according to the CIS. With today's data, turnout changes the probabilities little: a PP and Vox majority depends more on polling error. Seats: median. <a href="{{ root }}{{ link('sandbox') }}">Try it in the simulator</a>.{% elif lang == 'it' %}Ogni simulazione sorteggia anche l'affluenza (nel 2023 ha votato validamente il {{ forecast.turnout_ref | replace('.', ',') }} % degli iscritti; deviazione di {{ forecast.turnout_sd | replace('.', ',') }} punti, quella delle ultime quattro politiche) e applica come si muove ogni elettorato secondo il CIS. Con i dati di oggi, l'affluenza cambia poco le probabilità: la maggioranza di PP e Vox dipende più dall'errore dei sondaggi. Seggi: mediana. <a href="{{ root }}{{ link('sandbox') }}">Provalo nel simulatore</a>.{% else %}Cada simulació sorteja també la participació (el 2023 va votar vàlidament el {{ forecast.turnout_ref | replace('.', ',') }} % del cens; desviació de {{ forecast.turnout_sd | replace('.', ',') }} punts, la de les quatre últimes generals) i aplica com es mou cada electorat segons el CIS. Amb les dades d'avui, la participació canvia poc les probabilitats: la majoria de PP i Vox depèn més de l'error de les enquestes. Escons: mediana. <a href="{{ root }}{{ link('sandbox') }}">Prova-ho al simulador</a>.{% endif %}</p>
   {% endif %}
-  <p class="note">{% if es %}<b>Cómo se calcula.</b> En cada simulación: (1) cada partido recibe un error estatal respecto a la media de encuestas, de {{ forecast.sigma | replace('.', ',') }} × √(su %) puntos: es el error que tuvieron las medias de encuestas en la última elección de {{ forecast.sigma_countries }} países ({{ forecast.sigma_n }} partidos), así que ya no es una hipótesis; para los partidos que solo se presentan en una parte de España cuenta su % allí. (2) Un error común a cada comunidad autónoma ({{ forecast.regional | replace('.', ',') }}) y otro propio de cada provincia ({{ forecast.local | replace('.', ',') }}), medidos con cuánto se apartaron los resultados reales de 2016 a 2023 del reparto proporcional del voto. (3) La participación, como en la tabla de arriba. (4) La ley d'Hondt en las 52 circunscripciones. Las sumas de bloques son aritméticas, no coaliciones anunciadas. <a href="{{ root }}{{ link('pollsters') }}">Cuánto se equivoca cada instituto</a>.{% else %}<b>Com es calcula.</b> A cada simulació: (1) cada partit rep un error estatal respecte de la mitjana d'enquestes, de {{ forecast.sigma | replace('.', ',') }} × √(el seu %) punts: és l'error que van tenir les mitjanes d'enquestes a l'última elecció de {{ forecast.sigma_countries }} països ({{ forecast.sigma_n }} partits), així que ja no és una hipòtesi; per als partits que només es presenten en una part d'Espanya compta el seu % allà. (2) Un error comú a cada comunitat autònoma ({{ forecast.regional | replace('.', ',') }}) i un altre de propi de cada província ({{ forecast.local | replace('.', ',') }}), mesurats amb quant es van apartar els resultats reals del 2016 al 2023 del repartiment proporcional del vot. (3) La participació, com a la taula de dalt. (4) La llei d'Hondt a les 52 circumscripcions. Les sumes de blocs són aritmètiques, no coalicions anunciades. <a href="{{ root }}{{ link('pollsters') }}">Quant s'equivoca cada institut</a>.{% endif %}</p>
+  <p class="note">{% if es %}<b>Cómo se calcula.</b> En cada simulación: (1) cada partido recibe un error estatal respecto a la media de encuestas, de {{ forecast.sigma | replace('.', ',') }} × √(su %) puntos: es el error que tuvieron las medias de encuestas en la última elección de {{ forecast.sigma_countries }} países ({{ forecast.sigma_n }} partidos), así que ya no es una hipótesis; para los partidos que solo se presentan en una parte de España cuenta su % allí. (2) Un error común a cada comunidad autónoma ({{ forecast.regional | replace('.', ',') }}) y otro propio de cada provincia ({{ forecast.local | replace('.', ',') }}), medidos con cuánto se apartaron los resultados reales de 2016 a 2023 del reparto proporcional del voto. (3) La participación, como en la tabla de arriba. (4) La ley d'Hondt en las 52 circunscripciones. Las sumas de bloques son aritméticas, no coaliciones anunciadas. <a href="{{ root }}{{ link('pollsters') }}">Cuánto se equivoca cada instituto</a>.{% elif lang == 'fr' %}<b>Le calcul.</b> Dans chaque simulation : (1) chaque parti reçoit une erreur nationale par rapport à la moyenne des sondages, de {{ forecast.sigma | replace('.', ',') }} × √(son %) points : c'est l'erreur qu'ont eue les moyennes de sondages lors de la dernière élection de {{ forecast.sigma_countries }} pays ({{ forecast.sigma_n }} partis), ce n'est donc plus une hypothèse ; pour les partis qui ne se présentent que dans une partie de l'Espagne, c'est leur % là-bas qui compte. (2) Une erreur commune à chaque communauté autonome ({{ forecast.regional | replace('.', ',') }}) et une autre propre à chaque province ({{ forecast.local | replace('.', ',') }}), mesurées d'après l'écart entre les résultats réels de 2016 à 2023 et la répartition proportionnelle du vote. (3) La participation, comme dans le tableau ci-dessus. (4) La méthode d'Hondt dans les 52 circonscriptions. Les sommes de blocs sont arithmétiques, pas des coalitions annoncées. <a href="{{ root }}{{ link('pollsters') }}">De combien se trompe chaque institut</a>.{% elif lang == 'en' %}<b>How it is calculated.</b> In each simulation: (1) each party gets a national error relative to the polling average of {{ forecast.sigma }} × √(its %) points: this is the error polling averages had at the latest election in {{ forecast.sigma_countries }} countries ({{ forecast.sigma_n }} parties), so it is no longer an assumption; for parties that only stand in part of Spain, their % there is what counts. (2) An error shared within each autonomous community ({{ forecast.regional }}) and another specific to each province ({{ forecast.local }}), measured by how far the actual results from 2016 to 2023 strayed from a proportional spread of the vote. (3) Turnout, as in the table above. (4) The D'Hondt method in the 52 constituencies. Bloc totals are arithmetic, not announced coalitions. <a href="{{ root }}{{ link('pollsters') }}">How wrong each pollster gets it</a>.{% elif lang == 'it' %}<b>Come si calcola.</b> In ogni simulazione: (1) ogni partito riceve un errore nazionale rispetto alla media dei sondaggi, di {{ forecast.sigma | replace('.', ',') }} × √(la sua %) punti: è l'errore che hanno avuto le medie dei sondaggi all'ultima elezione di {{ forecast.sigma_countries }} paesi ({{ forecast.sigma_n }} partiti), quindi non è più un'ipotesi; per i partiti che si presentano solo in una parte della Spagna conta la loro % lì. (2) Un errore comune a ogni comunità autonoma ({{ forecast.regional | replace('.', ',') }}) e un altro proprio di ogni provincia ({{ forecast.local | replace('.', ',') }}), misurati con quanto si sono discostati i risultati reali dal 2016 al 2023 dalla ripartizione proporzionale del voto. (3) L'affluenza, come nella tabella qui sopra. (4) Il metodo d'Hondt nelle 52 circoscrizioni. Le somme dei blocchi sono aritmetiche, non coalizioni annunciate. <a href="{{ root }}{{ link('pollsters') }}">Quanto sbaglia ogni istituto</a>.{% else %}<b>Com es calcula.</b> A cada simulació: (1) cada partit rep un error estatal respecte de la mitjana d'enquestes, de {{ forecast.sigma | replace('.', ',') }} × √(el seu %) punts: és l'error que van tenir les mitjanes d'enquestes a l'última elecció de {{ forecast.sigma_countries }} països ({{ forecast.sigma_n }} partits), així que ja no és una hipòtesi; per als partits que només es presenten en una part d'Espanya compta el seu % allà. (2) Un error comú a cada comunitat autònoma ({{ forecast.regional | replace('.', ',') }}) i un altre de propi de cada província ({{ forecast.local | replace('.', ',') }}), mesurats amb quant es van apartar els resultats reals del 2016 al 2023 del repartiment proporcional del vot. (3) La participació, com a la taula de dalt. (4) La llei d'Hondt a les 52 circumscripcions. Les sumes de blocs són aritmètiques, no coalicions anunciades. <a href="{{ root }}{{ link('pollsters') }}">Quant s'equivoca cada institut</a>.{% endif %}</p>
 </section>
 {% endif %}
 
@@ -184,21 +207,21 @@
 </section>
 {% if subs %}
 <section class="doc">
-  <h2 id="subnacionals">{{ 'Elecciones autonómicas y municipales' if lang == 'es' else 'Eleccions autonòmiques i municipals' }}</h2>
-  {% if mun27 %}<p><a class="btn" href="{{ root }}{{ link('municipals') }}">{{ 'Municipales 2027: estimación de concejales en los 8.131 municipios' if lang == 'es' else 'Municipals 2027: estimació de regidors als 8.131 municipis' }}</a></p>{% endif %}
+  <h2 id="subnacionals">{{ L(es='Elecciones autonómicas y municipales', ca='Eleccions autonòmiques i municipals', fr='Élections régionales et municipales', en='Regional and local elections', it='Elezioni regionali e comunali') }}</h2>
+  {% if mun27 %}<p><a class="btn" href="{{ root }}{{ link('municipals') }}">{{ L(es='Municipales 2027: estimación de concejales en los 8.131 municipios', ca='Municipals 2027: estimació de regidors als 8.131 municipis', fr='Municipales 2027 : estimation des conseillers dans les 8 131 communes', en='Local elections 2027: estimated councillors in all 8,131 municipalities', it='Comunali 2027: stima dei consiglieri negli 8.131 comuni') }}</a></p>{% endif %}
   <div class="tablewrap">
   <table class="results part">
     <thead><tr>
-      <th>{{ 'Elección' if lang == 'es' else 'Elecció' }}</th>
-      <th>{{ 'Primero' if lang == 'es' else 'Primer' }}</th>
-      <th class="n">{{ 'Encuestas' if lang == 'es' else 'Enquestes' }}</th>
-      <th class="n">{{ 'Última' }}</th>
+      <th>{{ L(es='Elección', ca='Elecció', fr='Élection', en='Election', it='Elezione') }}</th>
+      <th>{{ L(es='Primero', ca='Primer', fr='Premier', en='First', it='Primo') }}</th>
+      <th class="n">{{ L(es='Encuestas', ca='Enquestes', fr='Sondages', en='Polls', it='Sondaggi') }}</th>
+      <th class="n">{{ L(es='Última', ca='Última', fr='Dernier', en='Latest', it='Ultimo') }}</th>
     </tr></thead>
     <tbody>
     {% for c in subs %}
     <tr>
       <td><a href="{{ root }}{{ c.urls[lang].lstrip('/') }}">{{ c.names[lang] }}</a> <span class="fine">({{ c.kind[lang] }})</span></td>
-      <td>{% if c.first %}<span class="sw" style="background:{{ c.first.color }}"></span>{{ c.first.person or c.first.name }} {{ fmt(c.first.share) }} %{% else %}—{% endif %}</td>
+      <td>{% if c.first %}<span class="sw" style="background:{{ c.first.color }}"></span>{{ c.first.person or (L(es='Otros', ca='Altres', fr='Autres', en='Others', it='Altri') if c.first.name in ('Altres', 'Otros') else c.first.name) }} {{ fmt(c.first.share) }} %{% else %}—{% endif %}</td>
       <td class="n">{{ c.n }}</td>
       <td class="n">{{ fdate(c.last) if c.last else '—' }}</td>
     </tr>

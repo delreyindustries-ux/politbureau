@@ -11,6 +11,21 @@
   <p class="lede">Quién ocupa la conversación y quién tiene los votos. Cuánto se habla de cada partido
     y de su líder en las redes sociales y en Wikipedia, comparado con lo que le dan las
     encuestas. La diferencia entre las dos cosas es el dato.</p>
+{% elif lang == 'fr' %}
+  <h1>Thermomètre de la conversation</h1>
+  <p class="lede">Qui occupe la conversation et qui a les voix. Combien on parle de chaque parti et de son
+    leader sur les réseaux sociaux et sur Wikipédia, comparé à ce que lui donnent les
+    sondages. La différence entre les deux, c'est la donnée.</p>
+{% elif lang == 'en' %}
+  <h1>Conversation thermometer</h1>
+  <p class="lede">Who holds the conversation and who has the votes. How much each party and its
+    leader are talked about on social media and on Wikipedia, compared with what the
+    polls give them. The difference between the two is the story.</p>
+{% elif lang == 'it' %}
+  <h1>Termometro della conversazione</h1>
+  <p class="lede">Chi occupa la conversazione e chi ha i voti. Quanto si parla di ogni partito e del suo
+    leader sui social e su Wikipedia, rispetto a quanto gli danno i
+    sondaggi. La differenza tra le due cose è il dato.</p>
 {% else %}
   <h1>Termòmetre de conversa</h1>
   <p class="lede">Qui ocupa la conversa i qui té els vots. Quant es parla de cada partit i del seu
@@ -21,22 +36,31 @@
   <p class="note">{% if es %}<b>Esto no es una encuesta ni una estimación de voto</b>, y no entra en la
     media. Hablar mucho de un partido no quiere decir votarlo: en las generales de 2023, Vox tuvo el 21 %
     de las visitas a Wikipedia de los grandes partidos y sacó el 12 % de los votos, y el PSOE tuvo el 18 % y
-    sacó el 32 %. Mide atención, buena o mala.{% else %}<b>Això no és una enquesta ni una estimació de
+    sacó el 32 %. Mide atención, buena o mala.{% elif lang == 'fr' %}<b>Ce n'est ni un sondage ni une estimation du
+    vote</b>, et cela n'entre pas dans la moyenne. Qu'on parle beaucoup d'un parti ne veut pas dire qu'on vote pour lui : aux législatives
+    de 2023, Vox a eu 21 % des visites sur Wikipédia des grands partis et a obtenu 12 % des
+    voix, et le PSOE en a eu 18 % et a obtenu 32 %. Cela mesure l'attention, bonne ou mauvaise.{% elif lang == 'en' %}<b>This is neither a poll nor a vote
+    estimate</b>, and it is not part of the average. A party being talked about a lot does not mean people vote for it: at the 2023
+    general election, Vox had 21% of the Wikipedia visits among the big parties and got 12% of the
+    vote, while the PSOE had 18% and got 32%. It measures attention, good or bad.{% elif lang == 'it' %}<b>Non è un sondaggio né una stima di
+    voto</b>, e non entra nella media. Che si parli molto di un partito non vuol dire che lo votino: alle politiche
+    del 2023, Vox ha avuto il 21 % delle visite su Wikipedia dei grandi partiti e ha preso il 12 % dei
+    voti, e il PSOE ne ha avuto il 18 % e ha preso il 32 %. Misura l'attenzione, buona o cattiva.{% else %}<b>Això no és una enquesta ni una estimació de
     vot</b>, i no entra a la mitjana. Que es parli molt d'un partit no vol dir que el votin: a les generals
     del 2023, Vox va tenir el 21 % de les visites a la Viquipèdia dels grans partits i va treure el 12 % dels
     vots, i el PSOE en va tenir el 18 % i en va treure el 32 %. Mesura atenció, bona o dolenta.{% endif %}</p>
 
   <div class="tablewrap">
   <table class="results">
-    <caption>{% if es %}Cuota de atención de los últimos {{ s.window }} días, hasta el {{ fdate(s.end) }}{% else %}Quota d'atenció dels últims {{ s.window }} dies, fins al {{ fdate(s.end) }}{% endif %}</caption>
+    <caption>{% if es %}Cuota de atención de los últimos {{ s.window }} días, hasta el {{ fdate(s.end) }}{% elif lang == 'fr' %}Part d'attention des {{ s.window }} derniers jours, jusqu'au {{ fdate(s.end) }}{% elif lang == 'en' %}Share of attention over the last {{ s.window }} days, up to {{ fdate(s.end) }}{% elif lang == 'it' %}Quota di attenzione degli ultimi {{ s.window }} giorni, fino al {{ fdate(s.end) }}{% else %}Quota d'atenció dels últims {{ s.window }} dies, fins al {{ fdate(s.end) }}{% endif %}</caption>
     <thead><tr>
-      <th>{{ 'Partido' if es else 'Partit' }}</th>
-      <th class="num">{{ 'Voto (encuestas)' if es else 'Vot (enquestes)' }}</th>
-      {% for k in s.sources %}<th class="num">{% if k == 'bsky' %}{{ 'Redes' if es else 'Xarxes' }}<small> Bluesky</small>{% else %}{{ 'Wikipedia' if es else 'Viquipèdia' }}{% endif %}</th>{% endfor %}
-      <th class="num">{{ 'Atención' if es else 'Atenció' }}</th>
-      <th class="num">{{ 'Atención − voto' if es else 'Atenció − vot' }}</th>
-      <th class="num">{{ 'Semana' if es else 'Setmana' }}</th>
-      <th>{{ 'Últimos 60 días' if es else 'Últims 60 dies' }}</th>
+      <th>{{ L(es='Partido', ca='Partit', fr='Parti', en='Party', it='Partito') }}</th>
+      <th class="num">{{ L(es='Voto (encuestas)', ca='Vot (enquestes)', fr='Vote (sondages)', en='Vote (polls)', it='Voto (sondaggi)') }}</th>
+      {% for k in s.sources %}<th class="num">{% if k == 'bsky' %}{{ L(es='Redes', ca='Xarxes', fr='Réseaux', en='Social media', it='Social') }}<small> Bluesky</small>{% else %}{{ L(es='Wikipedia', ca='Viquipèdia', fr='Wikipédia', en='Wikipedia', it='Wikipedia') }}{% endif %}</th>{% endfor %}
+      <th class="num">{{ L(es='Atención', ca='Atenció', fr='Attention', en='Attention', it='Attenzione') }}</th>
+      <th class="num">{{ L(es='Atención − voto', ca='Atenció − vot', fr='Attention − vote', en='Attention − vote', it='Attenzione − voto') }}</th>
+      <th class="num">{{ L(es='Semana', ca='Setmana', fr='Semaine', en='Week', it='Settimana') }}</th>
+      <th>{{ L(es='Últimos 60 días', ca='Últims 60 dies', fr='60 derniers jours', en='Last 60 days', it='Ultimi 60 giorni') }}</th>
     </tr></thead>
     <tbody>
     {%- for r in s.rows %}
@@ -54,7 +78,7 @@
   </table>
   </div>
 
-  <h2>{{ 'Cómo se mide' if es else 'Com es mesura' }}</h2>
+  <h2>{{ L(es='Cómo se mide', ca='Com es mesura', fr='Comment on mesure', en='How it is measured', it='Come si misura') }}</h2>
   <ul>
   {% if es %}
     <li><b>Redes</b>: mensajes publicados en Bluesky que mencionan el partido o a su líder. Solo se
@@ -68,6 +92,42 @@
       vota. <b>Semana</b>: cambio de la atención respecto a los {{ s.window }} días anteriores, en puntos.</li>
     <li>Redes: mensajes en castellano y catalán. El gráfico de 60 días es la cuota de Wikipedia.
       La prensa (GDELT) se añadirá cuando su servicio responda de forma fiable.</li>
+  {% elif lang == 'fr' %}
+    <li><b>Réseaux</b> : messages publiés sur Bluesky qui mentionnent le parti ou son leader. Ils sont seulement
+      comptés ; aucun texte, auteur ni lien n'est conservé. X, Instagram, TikTok et Facebook n'offrent aucune voie
+      ouverte permettant de les compter en respectant leurs conditions, c'est pourquoi ils n'y figurent pas.</li>
+    <li><b>Wikipédia</b> : visites de personnes (pas de robots) aux articles du parti et de son
+      leader, en espagnol, catalan, basque et galicien.</li>
+    <li>Chaque colonne est le pourcentage de l'attention totale portée à ces {{ s.rows | length }} partis.
+      L'<b>attention</b> est la moyenne des deux. <b>Attention − vote</b> compare avec le vote des sondages
+      pour les mêmes partis : un nombre positif veut dire qu'on en parle plus qu'on ne vote pour lui.
+      <b>Semaine</b> : évolution de l'attention par rapport aux {{ s.window }} jours précédents, en points.</li>
+    <li>Réseaux : messages en espagnol et en catalan. Le graphique sur 60 jours est la part de Wikipédia.
+      La presse (GDELT) y sera ajoutée quand son service répondra de manière fiable.</li>
+  {% elif lang == 'en' %}
+    <li><b>Social media</b>: posts on Bluesky that mention the party or its leader. They are only
+      counted; no text, author or link is stored. X, Instagram, TikTok and Facebook offer no open
+      way to count them while respecting their terms, which is why they are not included.</li>
+    <li><b>Wikipedia</b>: visits by people (not bots) to the articles on the party and its
+      leader, in Spanish, Catalan, Basque and Galician.</li>
+    <li>Each column is the percentage of the total attention to these {{ s.rows | length }} parties.
+      <b>Attention</b> is the average of the two. <b>Attention − vote</b> compares it with the polling vote
+      for the same parties: a positive number means it is talked about more than it is voted for.
+      <b>Week</b>: change in attention from the previous {{ s.window }} days, in points.</li>
+    <li>Social media: posts in Spanish and Catalan. The 60-day chart is the Wikipedia share.
+      The press (GDELT) will be added when its service responds reliably.</li>
+  {% elif lang == 'it' %}
+    <li><b>Social</b>: messaggi pubblicati su Bluesky che menzionano il partito o il suo leader. Vengono solo
+      contati; non si conserva alcun testo, autore né link. X, Instagram, TikTok e Facebook non hanno alcuna via
+      aperta che permetta di contarli rispettando le loro condizioni, e per questo non ci sono.</li>
+    <li><b>Wikipedia</b>: visite di persone (non di bot) alle voci del partito e del suo
+      leader, in spagnolo, catalano, basco e galiziano.</li>
+    <li>Ogni colonna è la percentuale dell'attenzione totale a questi {{ s.rows | length }} partiti.
+      L'<b>attenzione</b> è la media delle due. <b>Attenzione − voto</b> confronta con il voto dei sondaggi
+      sugli stessi partiti: un numero positivo vuol dire che se ne parla più di quanto lo si voti.
+      <b>Settimana</b>: variazione dell'attenzione rispetto ai {{ s.window }} giorni precedenti, in punti.</li>
+    <li>Social: messaggi in spagnolo e catalano. Il grafico di 60 giorni è la quota di Wikipedia.
+      La stampa (GDELT) si aggiungerà quando il suo servizio risponderà in modo affidabile.</li>
   {% else %}
     <li><b>Xarxes</b>: missatges publicats a Bluesky que mencionen el partit o el seu líder. Només es
       compten; no es desa cap text, autor ni enllaç. X, Instagram, TikTok i Facebook no tenen cap via
@@ -84,9 +144,15 @@
   </ul>
   <p class="note">{% if es %}Bluesky tiene un público más joven y más de izquierdas que el conjunto
     de la población, y algunos partidos casi no tienen cuenta allí: la columna de redes describe la
-    conversación en Bluesky, no la de España.{% else %}Bluesky té un públic més jove i més d'esquerres
+    conversación en Bluesky, no la de España.{% elif lang == 'fr' %}Bluesky a un public plus jeune et plus à gauche
+    que l'ensemble de la population, et certains partis n'y ont presque pas de compte : la colonne des réseaux
+    décrit la conversation sur Bluesky, pas celle de l'Espagne.{% elif lang == 'en' %}Bluesky has a younger and more left-wing audience
+    than the population as a whole, and some parties barely have an account there: the social media column
+    describes the conversation on Bluesky, not in Spain.{% elif lang == 'it' %}Bluesky ha un pubblico più giovane e più di sinistra
+    dell'insieme della popolazione, e alcuni partiti quasi non hanno un account: la colonna dei social
+    descrive la conversazione su Bluesky, non quella della Spagna.{% else %}Bluesky té un públic més jove i més d'esquerres
     que el conjunt de la població, i alguns partits gairebé no hi tenen compte: la columna de xarxes
     descriu la conversa a Bluesky, no la d'Espanya.{% endif %}</p>
-  <p class="note">{{ 'Fuentes' if es else 'Fonts' }}: Bluesky (API pública), Wikimedia Pageviews API (CC0). {{ 'Actualizado el' if es else 'Actualitzat el' }} {{ fdate(s.computed) }}.</p>
+  <p class="note">{{ L(es='Fuentes', ca='Fonts', fr='Sources', en='Sources', it='Fonti') }}: Bluesky (API pública), Wikimedia Pageviews API (CC0). {{ L(es='Actualizado el', ca='Actualitzat el', fr='Mis à jour le', en='Updated on', it='Aggiornato il') }} {{ fdate(s.computed) }}.</p>
 </article>
 {% endblock %}

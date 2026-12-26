@@ -164,7 +164,7 @@ def pages(env, cfg, data) -> list[dict]:
             sandbox_url = f"/{lang}/{i18n.page_url('sandbox', lang).strip('/').split('/', 1)[1]}/{pub[lang]}/"
             html = render_page(env, cfg, "guide-regional.html.j2", lang, urls[lang], urls, title, desc,
                                v=v, meta=meta, place=place, sandbox_url=sandbox_url if eid != "sub-es-cn" else None,
-                               polls_url=f"/{lang}/" + (("encuestas-" if es else "enquestes-") + pub[lang]) + "/")
+                               polls_url=f"/{lang}/" + ((i18n.tr2(es, "encuestas-", "enquestes-")) + pub[lang]) + "/")
             write(DIST / urls[lang].strip("/") / "index.html", html)
         done.append({"eid": eid, "url": urls, "name": {"es": pub["name_es"], "ca": pub["name_ca"]},
                      "chamber": ch["name"]})

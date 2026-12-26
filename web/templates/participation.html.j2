@@ -10,6 +10,33 @@
   últimas cuatro elecciones generales, ordenados de más a menos electores. El 29 de noviembre
   esta tabla se actualiza con cada dato de participación del Ministerio del Interior
   (14:00, 18:00 y escrutinio) y se compara con la misma hora de 2023.</p>
+{% elif lang == 'fr' %}
+  <nav class="crumbs"><a href="{{ root }}{{ link('home') }}">{{ t('world') }}</a> <span>›</span>
+    <a href="{{ root }}{{ link('spain') }}">{{ t('nav_spain') }}</a></nav>
+  {% include "_elecsw.html.j2" %}
+  <h1>Participation dans les bastions progressistes</h1>
+  <p class="lede">Les {{ rows | length }} communes qui ont le plus voté à gauche lors des quatre
+  dernières élections législatives, classées du plus grand au plus petit nombre d'électeurs. Le 29 novembre, ce tableau
+  se met à jour avec chaque donnée de participation du ministère de l'Intérieur (14 h, 18 h et
+  dépouillement) et se compare à la même heure en 2023.</p>
+{% elif lang == 'en' %}
+  <nav class="crumbs"><a href="{{ root }}{{ link('home') }}">{{ t('world') }}</a> <span>›</span>
+    <a href="{{ root }}{{ link('spain') }}">{{ t('nav_spain') }}</a></nav>
+  {% include "_elecsw.html.j2" %}
+  <h1>Turnout in the progressive strongholds</h1>
+  <p class="lede">The {{ rows | length }} municipalities that voted most for the left at the last
+  four general elections, ordered from most to fewest voters. On 29 November this table
+  updates with each turnout figure from the Ministry of the Interior (2 pm, 6 pm and
+  final count) and is compared with the same time in 2023.</p>
+{% elif lang == 'it' %}
+  <nav class="crumbs"><a href="{{ root }}{{ link('home') }}">{{ t('world') }}</a> <span>›</span>
+    <a href="{{ root }}{{ link('spain') }}">{{ t('nav_spain') }}</a></nav>
+  {% include "_elecsw.html.j2" %}
+  <h1>Affluenza nelle roccaforti progressiste</h1>
+  <p class="lede">I {{ rows | length }} comuni che hanno votato di più a sinistra nelle ultime
+  quattro elezioni politiche, ordinati da quelli con più elettori a quelli con meno. Il 29 novembre questa tabella
+  si aggiorna con ogni dato di affluenza del Ministero dell'Interno (14:00, 18:00 e
+  scrutinio) e si confronta con la stessa ora del 2023.</p>
 {% else %}
   <nav class="crumbs"><a href="{{ root }}{{ link('home') }}">{{ t('world') }}</a> <span>›</span>
     <a href="{{ root }}{{ link('spain') }}">{{ t('nav_spain') }}</a></nav>
@@ -21,41 +48,46 @@
   escrutini) i es compara amb la mateixa hora del 2023.</p>
 {% endif %}
 
-  <p>{{ 'Lista completa, con el voto a la izquierda en cada elección:' if lang == 'es' else "Llista completa, amb el vot a l'esquerra a cada elecció:" }}
+  <p>{{ L(es='Lista completa, con el voto a la izquierda en cada elección:', ca="Llista completa, amb el vot a l'esquerra a cada elecció:", fr='Liste complète, avec le vote à gauche à chaque élection :', en='Full list, with the left-wing vote at each election:', it='Elenco completo, con il voto a sinistra in ogni elezione:') }}
     <a href="{{ root }}{{ link('strongholds') }}">{{ t('nav_strongholds') }}</a>.</p>
 
   {% if live.updated %}
-  <p class="note">{{ 'Última actualización' if lang == 'es' else 'Darrera actualització' }}:
+  <p class="note">{{ L(es='Última actualización', ca='Darrera actualització', fr='Dernière mise à jour', en='Last updated', it='Ultimo aggiornamento') }}:
     <b>{{ live.updated }}</b> · {{ live.stage_label }}</p>
   {% if live.munis %}
   <p class="note">{% if lang == 'es' %}Participación final de cada municipio: escrutinio provisional del
     Ministerio del Interior{% if live.retrieved %} (consultado el {{ live.retrieved[8:10]|int }}/{{ live.retrieved[5:7]|int }}/{{ live.retrieved[:4] }}){% endif %}.
     Los avances de las 14:00 y las 18:00 solo están para el total de España.{% if live.missing %}
     {{ live.missing }} {{ 'municipio no tiene' if live.missing == 1 else 'municipios no tienen' }} el dato todavía.{% endif %}
-    {% else %}Participació final de cada municipi: escrutini provisional del Ministeri de
+    {% elif lang == 'fr' %}Participation finale de chaque commune : dépouillement provisoire du ministère de
+    l'Intérieur{% if live.retrieved %} (consulté le {{ live.retrieved[8:10]|int }}/{{ live.retrieved[5:7]|int }}/{{ live.retrieved[:4] }}){% endif %}.
+    Les estimations de 14 h et 18 h ne sont disponibles que pour le total de l'Espagne.{% if live.missing %}
+    {{ live.missing }} {{ "commune n'a" if live.missing == 1 else "communes n'ont" }} pas encore la donnée.{% endif %}{% elif lang == 'en' %}Final turnout for each municipality: provisional count from the Ministry of the
+    Interior{% if live.retrieved %} (accessed on {{ live.retrieved[8:10]|int }}/{{ live.retrieved[5:7]|int }}/{{ live.retrieved[:4] }}){% endif %}.
+    The 2 pm and 6 pm updates are only available for the whole of Spain.{% if live.missing %}
+    {{ live.missing }} {{ 'municipality does' if live.missing == 1 else 'municipalities do' }} not have the figure yet.{% endif %}{% elif lang == 'it' %}Affluenza finale di ogni comune: scrutinio provvisorio del Ministero
+    dell'Interno{% if live.retrieved %} (consultato il {{ live.retrieved[8:10]|int }}/{{ live.retrieved[5:7]|int }}/{{ live.retrieved[:4] }}){% endif %}.
+    I dati delle 14:00 e delle 18:00 ci sono solo per il totale della Spagna.{% if live.missing %}
+    {{ live.missing }} {{ 'comune non ha' if live.missing == 1 else 'comuni non hanno' }} ancora il dato.{% endif %}{% else %}Participació final de cada municipi: escrutini provisional del Ministeri de
     l'Interior{% if live.retrieved %} (consultat el {{ live.retrieved[8:10]|int }}/{{ live.retrieved[5:7]|int }}/{{ live.retrieved[:4] }}){% endif %}.
     Els avanços de les 14:00 i les 18:00 només hi són per al total d'Espanya.{% if live.missing %}
     {{ live.missing }} {{ 'municipi encara no té' if live.missing == 1 else 'municipis encara no tenen' }} la dada.{% endif %}{% endif %}</p>
   {% endif %}
   {% if not live.munis %}
-  <p class="note">{{ 'La participación del 29N municipio a municipio todavía no se ha incorporado: el resumen de toda España sí es el oficial, pero las columnas «29N» de cada municipio estarán vacías hasta que se carguen los datos por municipio del Ministerio del Interior.'
-      if lang == 'es' else
-      "La participació del 29N municipi a municipi encara no s'ha incorporat: el resum de tot Espanya sí que és l'oficial, però les columnes «29N» de cada municipi seran buides fins que es carreguin les dades per municipi del Ministeri de l'Interior." }}</p>
+  <p class="note">{{ L(es='La participación del 29N municipio a municipio todavía no se ha incorporado: el resumen de toda España sí es el oficial, pero las columnas «29N» de cada municipio estarán vacías hasta que se carguen los datos por municipio del Ministerio del Interior.', ca="La participació del 29N municipi a municipi encara no s'ha incorporat: el resum de tot Espanya sí que és l'oficial, però les columnes «29N» de cada municipi seran buides fins que es carreguin les dades per municipi del Ministeri de l'Interior.", fr="La participation du 29N commune par commune n'a pas encore été intégrée : le total pour toute l'Espagne est bien l'officiel, mais les colonnes « 29N » de chaque commune resteront vides jusqu'au chargement des données par commune du ministère de l'Intérieur.", en="Turnout on 29N municipality by municipality has not yet been added: the total for all of Spain is the official one, but each municipality's \"29N\" columns will stay empty until the Ministry of the Interior's municipal data are loaded.", it="L'affluenza del 29N comune per comune non è ancora stata incorporata: il totale di tutta la Spagna è quello ufficiale, ma le colonne «29N» di ogni comune resteranno vuote finché non si caricheranno i dati per comune del Ministero dell'Interno.") }}</p>
   {% endif %}
   {% else %}
-  <p class="note">{{ 'Los datos del 29N aparecerán aquí a partir del primer avance de participación, a las 14:00. Mientras tanto, la tabla muestra la participación de 2023.'
-      if lang == 'es' else
-      'Les dades del 29N apareixeran aquí a partir del primer avanç de participació, a les 14:00. Mentrestant, la taula mostra la participació del 2023.' }}</p>
+  <p class="note">{{ L(es='Los datos del 29N aparecerán aquí a partir del primer avance de participación, a las 14:00. Mientras tanto, la tabla muestra la participación de 2023.', ca='Les dades del 29N apareixeran aquí a partir del primer avanç de participació, a les 14:00. Mentrestant, la taula mostra la participació del 2023.', fr='Les données du 29N apparaîtront ici à partir de la première estimation de participation, à 14 h. En attendant, le tableau montre la participation de 2023.', en='29N data will appear here from the first turnout update, at 2 pm. Until then, the table shows 2023 turnout.', it="I dati del 29N compariranno qui dal primo dato di affluenza, alle 14:00. Nel frattempo, la tabella mostra l'affluenza del 2023.") }}</p>
   {% endif %}
 
-  <h2>{{ 'Resumen' if lang == 'es' else 'Resum' }}</h2>
+  <h2>{{ L(es='Resumen', ca='Resum', fr='Résumé', en='Summary', it='Riepilogo') }}</h2>
   <div class="tablewrap">
   <table class="results part">
     <thead><tr>
       <th></th>
       <th class="n">14:00 · 2023</th><th class="n">14:00 · 29N</th>
       <th class="n">18:00 · 2023</th><th class="n">18:00 · 29N</th>
-      <th class="n">{{ 'Final' }} · 2023</th><th class="n">{{ 'Final' }} · 29N</th>
+      <th class="n">{{ L(es='Final', ca='Final', fr='Final', en='Final', it='Finale') }} · 2023</th><th class="n">{{ L(es='Final', ca='Final', fr='Final', en='Final', it='Finale') }} · 29N</th>
     </tr></thead>
     <tbody>
     {% for s in summary %}
@@ -72,15 +104,15 @@
   </table>
   </div>
 
-  <h2>{{ 'Los ' ~ rows|length ~ ' municipios' if lang == 'es' else 'Els ' ~ rows|length ~ ' municipis' }}</h2>
+  <h2>{{ L(es='Los ', ca='Els ', fr='Les ', en='The ', it='I ') ~ rows|length ~ L(es=' municipios', ca=' municipis', fr=' communes', en=' municipalities', it=' comuni') }}</h2>
   <div class="tablewrap">
   <table class="results part">
     <thead><tr>
       <th class="n">#</th>
-      <th>{{ 'Municipio' if lang == 'es' else 'Municipi' }}</th>
-      <th>{{ 'Provincia' if lang == 'es' else 'Província' }}</th>
-      <th class="n">{{ 'Electores 29N' if lang == 'es' else 'Electors 29N' }}</th>
-      <th class="n" title="{{ 'Media 2016–2023' if lang == 'es' else 'Mitjana 2016–2023' }}">{{ 'Voto izq.' if lang == 'es' else 'Vot esq.' }}</th>
+      <th>{{ L(es='Municipio', ca='Municipi', fr='Commune', en='Municipality', it='Comune') }}</th>
+      <th>{{ L(es='Provincia', ca='Província', fr='Province', en='Province', it='Provincia') }}</th>
+      <th class="n">{{ L(es='Electores 29N', ca='Electors 29N', fr='Électeurs 29N', en='Voters 29N', it='Elettori 29N') }}</th>
+      <th class="n" title="{{ L(es='Media 2016–2023', ca='Mitjana 2016–2023', fr='Moyenne 2016–2023', en='Average 2016–2023', it='Media 2016–2023') }}">{{ L(es='Voto izq.', ca='Vot esq.', fr='Vote gauche', en='Left vote', it='Voto sin.') }}</th>
       <th class="n">14:00 · 2023</th><th class="n">14:00 · 29N</th>
       <th class="n">18:00 · 2023</th><th class="n">18:00 · 29N</th>
       <th class="n">Final · 2023</th><th class="n">Final · 29N</th>
@@ -117,6 +149,45 @@
     <li>Muchos son pueblos pequeños: en un municipio de pocos centenares de electores, unos
       pocos votos mueven mucho el porcentaje.</li>
   </ul>
+{% elif lang == 'fr' %}
+  <h2>Comment la liste a été établie</h2>
+  <ul>
+    <li><b>Vote de gauche</b> : le PSOE et tout ce qui se trouve à sa gauche (Podemos, Sumar,
+      IU, ERC, EH Bildu, BNG, CUP, Compromís, Más País, Chunta, Nueva Canarias, Geroa Bai…).</li>
+    <li><b>« Traditionnellement »</b> : la moyenne de son pourcentage aux législatives de 2016,
+      d'avril 2019, de novembre 2019 et de 2023. Y entrent les {{ rows | length }} avec la
+      moyenne la plus élevée (à partir de {{ pct(cut) }}), classées par nombre d'électeurs.</li>
+    <li><b>Participation</b> : votants sur les électeurs inscrits résidant en Espagne dans chaque commune.
+      Celles de 2023 à 14 h et 18 h sont les estimations officielles de ce jour-là.</li>
+    <li>Beaucoup sont de petits villages : dans une commune de quelques centaines d'électeurs, peu de voix font
+      beaucoup bouger le pourcentage.</li>
+  </ul>
+{% elif lang == 'en' %}
+  <h2>How the list was made</h2>
+  <ul>
+    <li><b>Left-wing vote</b>: the PSOE and everything to its left (Podemos, Sumar,
+      IU, ERC, EH Bildu, BNG, CUP, Compromís, Más País, Chunta, Nueva Canarias, Geroa Bai…).</li>
+    <li><b>"Traditionally"</b>: the average of its share at the general elections of 2016,
+      April 2019, November 2019 and 2023. The {{ rows | length }} with the
+      highest average (from {{ pct(cut) }}) are included, ordered by number of voters.</li>
+    <li><b>Turnout</b>: voters over each municipality's roll of residents in Spain.
+      The 2023 figures at 2 pm and 6 pm are the official updates from that day.</li>
+    <li>Many are small villages: in a municipality of a few hundred voters, a few votes move
+      the percentage a lot.</li>
+  </ul>
+{% elif lang == 'it' %}
+  <h2>Come è stato fatto l'elenco</h2>
+  <ul>
+    <li><b>Voto di sinistra</b>: il PSOE e tutto ciò che sta alla sua sinistra (Podemos, Sumar,
+      IU, ERC, EH Bildu, BNG, CUP, Compromís, Más País, Chunta, Nueva Canarias, Geroa Bai…).</li>
+    <li><b>«Tradizionalmente»</b>: la media della sua percentuale alle politiche del 2016,
+      di aprile 2019, di novembre 2019 e del 2023. Entrano i {{ rows | length }} con la
+      media più alta (dal {{ pct(cut) }}) e si ordinano per elettori.</li>
+    <li><b>Affluenza</b>: votanti sul corpo elettorale residente in Spagna di ogni comune.
+      Quelle del 2023 alle 14:00 e alle 18:00 sono i dati ufficiali di quel giorno.</li>
+    <li>Molti sono piccoli paesi: in un comune di poche centinaia di elettori, pochi voti spostano
+      molto la percentuale.</li>
+  </ul>
 {% else %}
   <h2>Com s'ha fet la llista</h2>
   <ul>
@@ -131,9 +202,9 @@
       molt el percentatge.</li>
   </ul>
 {% endif %}
-  <p class="fine">{{ 'Fuentes' if lang == 'es' else 'Fonts' }}: Ministerio del Interior
+  <p class="fine">{{ L(es='Fuentes', ca='Fonts', fr='Sources', en='Sources', it='Fonti') }}: Ministerio del Interior
     (<a href="https://infoelectoral.interior.gob.es/" rel="noopener" target="_blank">Infoelectoral</a>),
-    generales de 2016, 2019 y 2023; {{ 'censo del 29N' if lang == 'es' else 'cens del 29N' }}:
+    generales de 2016, 2019 y 2023; {{ L(es='censo del 29N', ca='cens del 29N', fr='électeurs inscrits du 29N', en='29N electoral roll', it='corpo elettorale del 29N') }}:
     <a href="https://www.ine.es/dyngs/Prensa/es/EG2026.htm" rel="noopener" target="_blank">INE</a>.</p>
 </article>
 {% endblock %}

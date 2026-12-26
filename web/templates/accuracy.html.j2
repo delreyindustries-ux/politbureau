@@ -3,26 +3,26 @@
 {% set es = lang == 'es' %}
 <article class="doc wide">
   <nav class="crumbs"><a href="{{ root }}{{ link('home') }}">{{ t('world') }}</a> › <a href="{{ root }}{{ link('spain') }}">{{ t('nav_spain') }}</a></nav>
-  <h1>{{ '29N: cuánto acertamos' if es else "29N: quant l'hem encertat" }}</h1>
-  <p class="lede">{% if es %}Lo prometimos antes de las elecciones: aquí está nuestra media de encuestas, tal como estaba antes de la veda, frente al resultado. Sin retoques.{% else %}Ho vam prometre abans de les eleccions: aquí hi ha la nostra mitjana d'enquestes, tal com era abans de la veda, davant del resultat. Sense retocs.{% endif %}</p>
-  {% if r.provisional %}<p class="warn">{{ 'Resultado provisional del Ministerio del Interior. Se actualizará con el escrutinio definitivo.' if es else "Resultat provisional del Ministeri de l'Interior. S'actualitzarà amb l'escrutini definitiu." }}</p>{% endif %}
+  <h1>{{ L(es='29N: cuánto acertamos', ca="29N: quant l'hem encertat", fr='29N : à quel point nous avons vu juste', en='29N: how close we got', it='29N: quanto ci abbiamo azzeccato') }}</h1>
+  <p class="lede">{% if es %}Lo prometimos antes de las elecciones: aquí está nuestra media de encuestas, tal como estaba antes de la veda, frente al resultado. Sin retoques.{% elif lang == 'fr' %}Nous l'avions promis avant les élections : voici notre moyenne des sondages, telle qu'elle était avant la période de silence, face au résultat. Sans retouches.{% elif lang == 'en' %}We promised it before the election: here is our polling average, as it stood before the blackout, next to the result. No touch-ups.{% elif lang == 'it' %}Lo avevamo promesso prima delle elezioni: ecco la nostra media dei sondaggi, così com'era prima del silenzio elettorale, accanto al risultato. Senza ritocchi.{% else %}Ho vam prometre abans de les eleccions: aquí hi ha la nostra mitjana d'enquestes, tal com era abans de la veda, davant del resultat. Sense retocs.{% endif %}</p>
+  {% if r.provisional %}<p class="warn">{{ L(es='Resultado provisional del Ministerio del Interior. Se actualizará con el escrutinio definitivo.', ca="Resultat provisional del Ministeri de l'Interior. S'actualitzarà amb l'escrutini definitiu.", fr="Résultat provisoire du ministère de l'Intérieur. Il sera mis à jour avec le dépouillement définitif.", en='Provisional result from the Ministry of the Interior. It will be updated with the final count.', it="Risultato provvisorio del Ministero dell'Interno. Sarà aggiornato con lo scrutinio definitivo.") }}</p>{% endif %}
 
   <div class="facts">
-    <span><b>{{ fmt(r.mae) }}</b> {{ 'puntos de error medio por partido' if es else "punts d'error mitjà per partit" }}</span>
-    {% if r.pollster_mae is not none %}<span><b>{{ fmt(r.pollster_mae) }}</b> {{ 'el instituto medio' if es else "l'institut mitjà" }}</span>
-    <span><b>{{ r.rank }}.º</b> {{ 'de' if es else 'de' }} {{ r.n_polls + 1 }} {{ '(contando la media con los institutos)' if es else '(comptant la mitjana amb els instituts)' }}</span>{% endif %}
-    {% if r.n_inside %}<span><b>{{ r.inside }}/{{ r.n_inside }}</b> {{ 'partidos con los escaños dentro del intervalo del 80 %' if es else "partits amb els escons dins de l'interval del 80 %" }}</span>{% endif %}
+    <span><b>{{ fmt(r.mae) }}</b> {{ L(es='puntos de error medio por partido', ca="punts d'error mitjà per partit", fr="points d'erreur moyenne par parti", en='points of average error per party', it='punti di errore medio per partito') }}</span>
+    {% if r.pollster_mae is not none %}<span><b>{{ fmt(r.pollster_mae) }}</b> {{ L(es='el instituto medio', ca="l'institut mitjà", fr="l'institut moyen", en='the average pollster', it="l'istituto medio") }}</span>
+    <span><b>{{ r.rank }}.º</b> {{ L(es='de', ca='de', fr='sur', en='of', it='su') }} {{ r.n_polls + 1 }} {{ L(es='(contando la media con los institutos)', ca='(comptant la mitjana amb els instituts)', fr='(en comptant la moyenne avec les instituts)', en='(counting the average among the pollsters)', it='(contando la media con gli istituti)') }}</span>{% endif %}
+    {% if r.n_inside %}<span><b>{{ r.inside }}/{{ r.n_inside }}</b> {{ L(es='partidos con los escaños dentro del intervalo del 80 %', ca="partits amb els escons dins de l'interval del 80 %", fr="partis avec leurs sièges dans l'intervalle à 80 %", en='parties with their seats inside the 80% interval', it="partiti con i seggi dentro l'intervallo dell'80 %") }}</span>{% endif %}
   </div>
 
   <div class="tablewrap">
   <table class="results">
     <thead><tr>
       <th>{{ t('party') }}</th>
-      <th class="n">{{ 'Nuestra media' if es else 'La nostra mitjana' }}</th>
-      <th class="n">{{ 'Resultado' if es else 'Resultat' }}</th>
+      <th class="n">{{ L(es='Nuestra media', ca='La nostra mitjana', fr='Notre moyenne', en='Our average', it='La nostra media') }}</th>
+      <th class="n">{{ L(es='Resultado', ca='Resultat', fr='Résultat', en='Result', it='Risultato') }}</th>
       <th class="n">Error</th>
-      <th class="n">{{ 'Escaños previstos (80 %)' if es else 'Escons previstos (80 %)' }}</th>
-      <th class="n">{{ 'Escaños reales' if es else 'Escons reals' }}</th>
+      <th class="n">{{ L(es='Escaños previstos (80 %)', ca='Escons previstos (80 %)', fr='Sièges prévus (80 %)', en='Forecast seats (80%)', it='Seggi previsti (80 %)') }}</th>
+      <th class="n">{{ L(es='Escaños reales', ca='Escons reals', fr='Sièges réels', en='Actual seats', it='Seggi reali') }}</th>
     </tr></thead>
     <tbody>
     {% for p in r.parties %}
@@ -38,35 +38,35 @@
     </tbody>
   </table>
   </div>
-  <p class="fine">{% if es %}Media congelada antes de la veda (último trabajo de campo: {{ fdate(r.frozen.last_fieldwork) }}). Error = media − resultado, en puntos sobre el voto válido. El error medio cuenta los partidos que sacaron al menos el 3 %.{% else %}Mitjana congelada abans de la veda (últim treball de camp: {{ fdate(r.frozen.last_fieldwork) }}). Error = mitjana − resultat, en punts sobre el vot vàlid. L'error mitjà compta els partits que van treure almenys el 3 %.{% endif %}</p>
+  <p class="fine">{% if es %}Media congelada antes de la veda (último trabajo de campo: {{ fdate(r.frozen.last_fieldwork) }}). Error = media − resultado, en puntos sobre el voto válido. El error medio cuenta los partidos que sacaron al menos el 3 %.{% elif lang == 'fr' %}Moyenne gelée avant la période de silence (dernier terrain : {{ fdate(r.frozen.last_fieldwork) }}). Erreur = moyenne − résultat, en points des suffrages valables. L'erreur moyenne compte les partis ayant obtenu au moins 3 %.{% elif lang == 'en' %}Average frozen before the blackout (last fieldwork: {{ fdate(r.frozen.last_fieldwork) }}). Error = average − result, in points of the valid vote. The average error counts the parties that got at least 3%.{% elif lang == 'it' %}Media congelata prima del silenzio elettorale (ultima rilevazione: {{ fdate(r.frozen.last_fieldwork) }}). Errore = media − risultato, in punti sul voto valido. L'errore medio conta i partiti che hanno preso almeno il 3 %.{% else %}Mitjana congelada abans de la veda (últim treball de camp: {{ fdate(r.frozen.last_fieldwork) }}). Error = mitjana − resultat, en punts sobre el vot vàlid. L'error mitjà compta els partits que van treure almenys el 3 %.{% endif %}</p>
 
   {% if r.blocs %}
-  <h2>{{ 'Las probabilidades' if es else 'Les probabilitats' }}</h2>
+  <h2>{{ L(es='Las probabilidades', ca='Les probabilitats', fr='Les probabilités', en='The probabilities', it='Le probabilità') }}</h2>
   <ul>
-    <li>{{ 'PP y Vox: les dábamos un' if es else 'PP i Vox: els donàvem un' }} {{ ((r.blocs.right.prob or 0) * 100) | round | int }} % {{ 'de mayoría absoluta; han sacado' if es else 'de majoria absoluta; n’han tret' }} {{ r.blocs.right.seats }}.</li>
-    <li>{{ 'La suma que invistió a Sánchez en 2023: le dábamos un' if es else 'La suma que va investir Sánchez el 2023: li donàvem un' }} {{ ((r.blocs.left.prob or 0) * 100) | round | int }} %; {{ 'ha sacado' if es else 'n’ha tret' }} {{ r.blocs.left.seats }}.</li>
+    <li>{{ L(es='PP y Vox: les dábamos un', ca='PP i Vox: els donàvem un', fr='PP et Vox : nous leur donnions', en='PP and Vox: we gave them', it='PP e Vox: gli davamo') }} {{ ((r.blocs.right.prob or 0) * 100) | round | int }} % {{ L(es='de mayoría absoluta; han sacado', ca='de majoria absoluta; n’han tret', fr='de majorité absolue ; ils ont obtenu', en='of an absolute majority; they got', it='di maggioranza assoluta; ne hanno ottenuti') }} {{ r.blocs.right.seats }}.</li>
+    <li>{{ L(es='La suma que invistió a Sánchez en 2023: le dábamos un', ca='La suma que va investir Sánchez el 2023: li donàvem un', fr="L'alliance qui a investi Sánchez en 2023 : nous lui donnions", en='The alliance that elected Sánchez in 2023: we gave it', it="L'alleanza che ha eletto Sánchez nel 2023: le davamo") }} {{ ((r.blocs.left.prob or 0) * 100) | round | int }} %; {{ L(es='ha sacado', ca='n’ha tret', fr='elle a obtenu', en='it got', it='ne ha ottenuti') }} {{ r.blocs.left.seats }}.</li>
   </ul>
-  <p class="note">{{ 'Una probabilidad del 80 % falla una de cada cinco veces: una sola elección no basta para saber si estaba bien calibrada.' if es else 'Una probabilitat del 80 % falla una de cada cinc vegades: una sola elecció no n’hi ha prou per saber si estava ben calibrada.' }}</p>
+  <p class="note">{{ L(es='Una probabilidad del 80 % falla una de cada cinco veces: una sola elección no basta para saber si estaba bien calibrada.', ca='Una probabilitat del 80 % falla una de cada cinc vegades: una sola elecció no n’hi ha prou per saber si estava ben calibrada.', fr='Une probabilité de 80 % se trompe une fois sur cinq : une seule élection ne suffit pas pour savoir si elle était bien calibrée.', en='An 80% probability is wrong one time in five: a single election is not enough to know whether it was well calibrated.', it="Una probabilità dell'80 % sbaglia una volta su cinque: una sola elezione non basta per sapere se era ben calibrata.") }}</p>
   {% endif %}
 
   {% if r.polls %}
-  <h2>{{ 'Los institutos' if es else 'Els instituts' }}</h2>
+  <h2>{{ L(es='Los institutos', ca='Els instituts', fr='Les instituts', en='The pollsters', it='Gli istituti') }}</h2>
   <div class="tablewrap">
   <table class="results">
-    <thead><tr><th>{{ 'Instituto' if es else 'Institut' }}</th><th class="n">{{ 'Fin del campo' if es else 'Fi del camp' }}</th><th class="n">{{ 'Error medio' if es else 'Error mitjà' }}</th></tr></thead>
+    <thead><tr><th>{{ L(es='Instituto', ca='Institut', fr='Institut', en='Pollster', it='Istituto') }}</th><th class="n">{{ L(es='Fin del campo', ca='Fi del camp', fr='Fin du terrain', en='Fieldwork end', it='Fine rilevazione') }}</th><th class="n">{{ L(es='Error medio', ca='Error mitjà', fr='Erreur moyenne', en='Average error', it='Errore medio') }}</th></tr></thead>
     <tbody>
     {% set ns = namespace(done=false) %}
     {% for p in r.polls %}
-      {% if not ns.done and r.mae is not none and p.mae >= r.mae %}{% set ns.done = true %}<tr><td><b>Polit Bureau ({{ 'media' if es else 'mitjana' }})</b></td><td class="n">—</td><td class="n"><b>{{ fmt(r.mae) }}</b></td></tr>{% endif %}
+      {% if not ns.done and r.mae is not none and p.mae >= r.mae %}{% set ns.done = true %}<tr><td><b>Polit Bureau ({{ L(es='media', ca='mitjana', fr='moyenne', en='average', it='media') }})</b></td><td class="n">—</td><td class="n"><b>{{ fmt(r.mae) }}</b></td></tr>{% endif %}
       <tr><td>{{ p.pollster }}</td><td class="n">{{ fdate(p.end) }}</td><td class="n">{{ fmt(p.mae) }}</td></tr>
     {% endfor %}
-    {% if not ns.done and r.mae is not none %}<tr><td><b>Polit Bureau ({{ 'media' if es else 'mitjana' }})</b></td><td class="n">—</td><td class="n"><b>{{ fmt(r.mae) }}</b></td></tr>{% endif %}
+    {% if not ns.done and r.mae is not none %}<tr><td><b>Polit Bureau ({{ L(es='media', ca='mitjana', fr='moyenne', en='average', it='media') }})</b></td><td class="n">—</td><td class="n"><b>{{ fmt(r.mae) }}</b></td></tr>{% endif %}
     </tbody>
   </table>
   </div>
-  <p class="fine">{{ 'Última encuesta de cada instituto con el campo terminado en las tres semanas anteriores a la veda.' if es else "Última enquesta de cada institut amb el camp acabat les tres setmanes d'abans de la veda." }} <a href="{{ root }}{{ link('pollsters') }}">{{ 'Valoración histórica de los institutos' if es else 'Valoració històrica dels instituts' }}</a>.</p>
+  <p class="fine">{{ L(es='Última encuesta de cada instituto con el campo terminado en las tres semanas anteriores a la veda.', ca="Última enquesta de cada institut amb el camp acabat les tres setmanes d'abans de la veda.", fr="Dernier sondage de chaque institut dont le terrain s'est terminé dans les trois semaines précédant la période de silence.", en="Each pollster's last poll with fieldwork ending in the three weeks before the blackout.", it='Ultimo sondaggio di ogni istituto con la rilevazione conclusa nelle tre settimane prima del silenzio elettorale.') }} <a href="{{ root }}{{ link('pollsters') }}">{{ L(es='Valoración histórica de los institutos', ca='Valoració històrica dels instituts', fr='Évaluation historique des instituts', en='Historical pollster ratings', it='Valutazione storica degli istituti') }}</a>.</p>
   {% endif %}
 
-  <p class="note">{{ 'Resultado:' if es else 'Resultat:' }} {% if r.source %}<a href="{{ r.source }}" rel="noopener">{{ 'Ministerio del Interior' if es else "Ministeri de l'Interior" }}</a>{% else %}{{ 'Ministerio del Interior' if es else "Ministeri de l'Interior" }}{% endif %}{% if r.retrieved %}, {{ 'consultado el' if es else 'consultat el' }} {{ fdate(r.retrieved | string) }}{% endif %}. {{ 'Cómo se calculaba todo:' if es else 'Com es calculava tot:' }} <a href="{{ root }}{{ link('method') }}">{{ 'metodología' if es else 'metodologia' }}</a>.</p>
+  <p class="note">{{ L(es='Resultado:', ca='Resultat:', fr='Résultat :', en='Result:', it='Risultato:') }} {% if r.source %}<a href="{{ r.source }}" rel="noopener">{{ L(es='Ministerio del Interior', ca="Ministeri de l'Interior", fr="ministère de l'Intérieur", en='Ministry of the Interior', it="Ministero dell'Interno") }}</a>{% else %}{{ L(es='Ministerio del Interior', ca="Ministeri de l'Interior", fr="ministère de l'Intérieur", en='Ministry of the Interior', it="Ministero dell'Interno") }}{% endif %}{% if r.retrieved %}, {{ L(es='consultado el', ca='consultat el', fr='consulté le', en='accessed on', it='consultato il') }} {{ fdate(r.retrieved | string) }}{% endif %}. {{ L(es='Cómo se calculaba todo:', ca='Com es calculava tot:', fr='Comment tout était calculé :', en='How everything was calculated:', it='Come si calcolava tutto:') }} <a href="{{ root }}{{ link('method') }}">{{ L(es='metodología', ca='metodologia', fr='méthodologie', en='methodology', it='metodologia') }}</a>.</p>
 </article>
 {% endblock %}

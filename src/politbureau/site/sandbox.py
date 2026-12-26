@@ -291,20 +291,19 @@ def sandbox_page(env, cfg, data, root=ROOT, conn=None) -> int:
     except Exception as exc:                              # noqa: BLE001
         print(f"      avis: simuladors estrangers no generats ({type(exc).__name__}: {exc})")
         flinks = []
-    for lang in i18n.LANGS:
+    for lang in i18n.langs_for("sandbox"):
+        i18n.CURRENT.set(lang)
         canonical = i18n.page_url("sandbox", lang)
         html = render_page(
             env, cfg, "sandbox.html.j2", lang, canonical,
-            {lg: i18n.page_url("sandbox", lg) for lg in i18n.LANGS},
-            ("Simulador electoral: mueve el voto y mira dónde van los escaños" if lang == "es"
-             else "Simulador electoral: mou el vot i mira on van els escons"),
-            ("Cambia el voto de cada partido en toda España o comunidad por comunidad y mira el "
-             "reparto del Congreso provincia por provincia, con noche electoral incluida." if lang == "es"
-             else "Canvia el vot de cada partit a tot Espanya o comunitat per comunitat i mira el "
-             "repartiment del Congrés província per província, amb nit electoral inclosa."),
+            {lg: i18n.page_url("sandbox", lg) for lg in i18n.langs_for("sandbox")},
+            (i18n.tr2(lang == "es", "Simulador electoral: mueve el voto y mira dónde van los escaños", "Simulador electoral: mou el vot i mira on van els escons")),
+            (i18n.tr2(lang == "es", "Cambia el voto de cada partido en toda España o comunidad por comunidad y mira el "
+             "reparto del Congreso provincia por provincia, con noche electoral incluida.", "Canvia el vot de cada partit a tot Espanya o comunitat per comunitat i mira el "
+             "repartiment del Congrés província per província, amb nit electoral inclosa.")),
             payload=js, turnout=_turnout_view(meta), held=pagemod_anchor(),
-            regional_links=[{"url": x["url"][lang], "name": x["name"][lang]} for x in links],
-            foreign_links=[{"url": x["url"][lang], "name": x["name"][lang]} for x in flinks])
+            regional_links=[{"url": x["url"].get(lang) or x["url"]["es"], "name": i18n.tx(dict(x["name"])).get(lang) or x["name"]["es"]} for x in links],
+            foreign_links=[{"url": x["url"].get(lang) or x["url"]["es"], "name": i18n.tx(dict(x["name"])).get(lang) or x["name"]["es"]} for x in flinks])
         write(DIST / canonical.strip("/") / "index.html", html)
     return len(provs)
 
@@ -430,15 +429,19 @@ def regional_pages(env, cfg, conn, names) -> list[dict]:
                 env, cfg, "sandbox.html.j2", lang, canonical,
                 {lg: f"/{lg}/{i18n.page_url('sandbox', lg).strip('/').split('/', 1)[1]}/{pub[lg]}/"
                  for lg in i18n.LANGS},
-                (f"Simulador electoral de {place}: mueve el voto y mira los escaños" if lang == "es"
-                 else f"Simulador electoral de {place}: mou el vot i mira els escons"),
-                (f"Cambia el voto de cada partido y mira el reparto del {ch['name']} "
-                 "circunscripción por circunscripción." if lang == "es" else
-                 f"Canvia el vot de cada partit i mira el repartiment del {ch['name']} "
-                 "circumscripció per circumscripció."),
+                (i18n.tr3(lang == "es", f"Simulador electoral de {place}: mueve el voto y mira los escaños", f"Simulador electoral de {place}: mou el vot i mira els escons",
+ fr=f"Simulateur électoral : {place} — faites bouger le vote et voyez les sièges",
+ en=f"{place} election simulator: move the vote and see the seats",
+ it=f"Simulatore elettorale: {place} — sposta il voto e guarda i seggi")),
+                (i18n.tr3(lang == "es", f"Cambia el voto de cada partido y mira el reparto del {ch['name']} "
+                 "circunscripción por circunscripción.", f"Canvia el vot de cada partit i mira el repartiment del {ch['name']} "
+                 "circumscripció per circumscripció.",
+ fr=f"Changez le vote de chaque parti et regardez la répartition du {ch['name']} circonscription par circonscription.",
+ en=f"Change each party's vote and see the {ch['name']} allocation constituency by constituency.",
+ it=f"Cambia il voto di ogni partito e guarda la ripartizione del {ch['name']} circoscrizione per circoscrizione.")),
                 payload=js, regional={"place": place, "chamber": ch["name"], "year": base["base"][:4],
                                       "seats": ch["seats"], "url": f"/{lang}/" + (
-                                          ("encuestas-" if lang == "es" else "enquestes-") + slug) + "/"})
+                                          (i18n.tr2(lang == "es", "encuestas-", "enquestes-")) + slug) + "/"})
             write(DIST / canonical.strip("/") / "index.html", html)
         done.append({"eid": eid,
                      "url": {lg: f"/{lg}/{i18n.page_url('sandbox', lg).strip('/').split('/', 1)[1]}/{pub[lg]}/"
@@ -503,13 +506,17 @@ def foreign_pages(env, cfg, conn) -> list[dict]:
                 env, cfg, "sandbox.html.j2", lang, canonical,
                 {lg: f"/{lg}/{i18n.page_url('sandbox', lg).strip('/').split('/', 1)[1]}/{pub[lg]}/"
                  for lg in i18n.LANGS},
-                (f"Simulador electoral de {place}: mueve el voto y mira los escaños" if es
-                 else f"Simulador electoral de {place}: mou el vot i mira els escons"),
-                (f"Cambia el voto de cada partido y mira cómo se reparten los {seats} escaños de {name}."
-                 if es else f"Canvia el vot de cada partit i mira com es reparteixen els {seats} escons de {name}."),
+                (i18n.tr3(es, f"Simulador electoral de {place}: mueve el voto y mira los escaños", f"Simulador electoral de {place}: mou el vot i mira els escons",
+ fr=f"Simulateur électoral : {place} — faites bouger le vote et voyez les sièges",
+ en=f"{place} election simulator: move the vote and see the seats",
+ it=f"Simulatore elettorale: {place} — sposta il voto e guarda i seggi")),
+                (i18n.tr3(es, f"Cambia el voto de cada partido y mira cómo se reparten los {seats} escaños de {name}.", f"Canvia el vot de cada partit i mira com es reparteixen els {seats} escons de {name}.",
+ fr=f"Changez le vote de chaque parti et regardez comment se répartissent les {seats} sièges de {name}.",
+ en=f"Change each party's vote and see how the {seats} seats of {name} are allocated.",
+ it=f"Cambia il voto di ogni partito e guarda come si ripartiscono i {seats} seggi di {name}.")),
                 payload=js, regional={"place": place, "chamber": name, "year": None, "seats": seats,
                                       "url": d["urls"][lang], "foreign": True,
-                                      "method": METHOD_TEXT[method][0 if es else 1],
+                                      "method": i18n.pair(METHOD_TEXT[method], es),
                                       "thr": round(thr * 100, 2), "bonus": ch.get("bonus"),
                                       "first": ch.get("first_divisor")})
             write(DIST / canonical.strip("/") / "index.html", html)
@@ -517,3 +524,7 @@ def foreign_pages(env, cfg, conn) -> list[dict]:
                                          for lg in i18n.LANGS},
                      "name": {"es": pub["name_es"], "ca": pub["name_ca"]}})
     return sorted(done, key=lambda x: x["name"]["ca"])
+
+
+# Fase 4 (26/12/2026): taules de text en frances, angles i italia.
+i18n.fill_constants(globals())

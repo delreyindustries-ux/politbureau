@@ -1,34 +1,34 @@
 {# Repartiment d'un cop d'ull (site/seatgrid.py) i l'ultim esco (web/lastseat.js). Cal: sg, lang. #}
 {% macro seatgrid(sg, lang, sim_url, root='') %}
 {% set es = lang == 'es' %}
-{% macro need(i) %}{% if i.pts < 0.02 %}{{ 'empate' if es else 'empat' }}{% elif i.votes %}{{ i.need | thousands }}{% else %}{{ ('%.2f'|format(i.need)) | replace('.', ',') }}{% endif %}{% endmacro %}
+{% macro need(i) %}{% if i.pts < 0.02 %}{{ L(es='empate', ca='empat', fr='égalité', en='tie', it='pareggio') }}{% elif i.votes %}{{ i.need | thousands }}{% else %}{{ ('%.2f'|format(i.need)) | replace('.', ',') }}{% endif %}{% endmacro %}
 <div class="sg-close">
-  <b>{{ 'Los últimos escaños más ajustados' if es else 'Els últims escons més ajustats' }}:</b>
-  {% for t in sg.close[:6] %}<button type="button" class="sg-chip" data-c="{{ t.code }}"><b>{{ t.name }}</b> <i style="background:{{ t.info.last_c | vis }}"></i>{{ t.info.last }} <span class="vs">{{ 'por delante de' if es else 'davant de' }}</span> <i style="background:{{ t.info.rival_c | vis }}"></i>{{ t.info.rival }} <em>{% if t.info.pts < 0.02 %}{{ need(t.info) }}{% else %}a {{ need(t.info) }}{% if t.info.votes %} {{ 'votos' if es else 'vots' }}{% endif %}{% endif %}</em></button>{% endfor %}
+  <b>{{ L(es='Los últimos escaños más ajustados', ca='Els últims escons més ajustats', fr='Les derniers sièges les plus serrés', en='The tightest last seats', it='Gli ultimi seggi più in bilico') }}:</b>
+  {% for t in sg.close[:6] %}<button type="button" class="sg-chip" data-c="{{ t.code }}"><b>{{ t.name }}</b> <i style="background:{{ t.info.last_c | vis }}"></i>{{ t.info.last }} <span class="vs">{{ L(es='por delante de', ca='davant de', fr='devant', en='ahead of', it='davanti a') }}</span> <i style="background:{{ t.info.rival_c | vis }}"></i>{{ t.info.rival }} <em>{% if t.info.pts < 0.02 %}{{ need(t.info) }}{% else %}{{ L(es='a', ca='a', fr='à', en='by', it='a') }} {{ need(t.info) }}{% if t.info.votes %} {{ L(es='votos', ca='vots', fr='voix', en='votes', it='voti') }}{% endif %}{% endif %}</em></button>{% endfor %}
 </div>
 <div class="sg-wrap"><div class="sg" data-ls style="--cols:{{ sg.cols }};--rows:{{ sg.rows }}">
   {% for t in sg.tiles %}
   <div class="sg-t{% if t.info and t.info.hot %} hot{% endif %}" data-c="{{ t.code }}" tabindex="0" role="button" style="grid-column:{{ t.col }};grid-row:{{ t.row }}"
-       title="{{ t.name }} · {{ t.m }} {{ 'escaños' if es else 'escons' }}{% if t.info %} · {{ 'último escaño' if es else 'últim escó' }}: {{ t.info.last }}; {{ 'primero fuera' if es else 'primer fora' }}: {{ t.info.rival }}, {% if t.info.pts < 0.02 %}{{ need(t.info) }}{% else %}{{ 'le faltan' if es else 'li falten' }} {{ need(t.info) }}{% if t.info.votes %} {{ 'votos' if es else 'vots' }}{% endif %}{% endif %}{% endif %}">
+       title="{{ t.name }} · {{ t.m }} {{ L(es='escaños', ca='escons', fr='sièges', en='seats', it='seggi') }}{% if t.info %} · {{ L(es='último escaño', ca='últim escó', fr='dernier siège', en='last seat', it='ultimo seggio') }}: {{ t.info.last }}; {{ L(es='primero fuera', ca='primer fora', fr='premier exclu', en='first out', it='primo escluso') }}: {{ t.info.rival }}, {% if t.info.pts < 0.02 %}{{ need(t.info) }}{% else %}{{ L(es='le faltan', ca='li falten', fr='il lui manque', en='short by', it='gli mancano') }} {{ need(t.info) }}{% if t.info.votes %} {{ L(es='votos', ca='vots', fr='voix', en='votes', it='voti') }}{% endif %}{% endif %}{% endif %}">
     <span class="sg-h"><b>{{ t.abbr }}</b><small>{{ t.m }}</small></span>
     <span class="sg-s">{% for s in t.seq %}<i style="background:{{ s.c | vis }}"{% if loop.index0 == t.last_idx %} class="last"{% endif %}></i>{% endfor %}</span>
     {% if t.info %}<span class="sg-f"><i style="background:{{ t.info.rival_c | vis }}"></i>{% if t.info.pts >= 0.02 %}+{% endif %}{{ need(t.info) }}</span>{% endif %}
   </div>
   {% endfor %}
   <div class="sg-legend" style="grid-column:8 / span 4;grid-row:7 / span 3">
-    <p><i class="sg-demo last"></i> {{ 'último escaño repartido' if es else 'últim escó repartit' }}</p>
-    <p><i class="sg-demo sg-dot" style="background:var(--dim)"></i> {{ 'votos que le faltan al primero que se queda fuera (su color) para quitarlo' if es else "vots que li falten al primer que es queda fora (el seu color) per prendre'l" }}</p>
-    <p><span class="sg-hotdemo"></span> {{ 'menos de medio punto' if es else 'menys de mig punt' }}</p>
-    <p><b>{{ 'Toca una provincia para ver cómo se reparte.' if es else 'Toca una província per veure com es reparteix.' }}</b></p>
+    <p><i class="sg-demo last"></i> {{ L(es='último escaño repartido', ca='últim escó repartit', fr='dernier siège attribué', en='last seat allocated', it='ultimo seggio assegnato') }}</p>
+    <p><i class="sg-demo sg-dot" style="background:var(--dim)"></i> {{ L(es='votos que le faltan al primero que se queda fuera (su color) para quitarlo', ca='vots que li falten al primer que es queda fora (el seu color) per prendre\'l', fr='voix qui manquent au premier exclu (sa couleur) pour le prendre', en='votes the first party left out (its colour) needs to take it', it='voti che mancano al primo escluso (il suo colore) per prenderlo') }}</p>
+    <p><span class="sg-hotdemo"></span> {{ L(es='menos de medio punto', ca='menys de mig punt', fr='moins d\'un demi-point', en='less than half a point', it='meno di mezzo punto') }}</p>
+    <p><b>{{ L(es='Toca una provincia para ver cómo se reparte.', ca='Toca una província per veure com es reparteix.', fr='Touchez une province pour voir comment elle se répartit.', en='Tap a province to see how it is allocated.', it='Tocca una provincia per vedere come si ripartisce.') }}</b></p>
   </div>
 </div></div>
 <div id="ls-panel" class="ls-panel" aria-live="polite" hidden>
   <h4 class="ls-title"></h4>
   <div class="ls-body"></div>
-  {% if sim_url %}<p class="ls-more"><a href="{{ sim_url }}">{{ 'Muévelo en el simulador →' if es else 'Mou-ho al simulador →' }}</a></p>{% endif %}
+  {% if sim_url %}<p class="ls-more"><a href="{{ sim_url }}">{{ L(es='Muévelo en el simulador →', ca='Mou-ho al simulador →', fr='Faites-le bouger dans le simulateur →', en='Move it in the simulator →', it='Muovilo nel simulatore →') }}</a></p>{% endif %}
 </div>
-<h4 class="lp-title">{{ 'Diputado a diputado: el último que tiene cada partido y el primero que se le queda fuera' if es else "Diputat a diputat: l'últim que té cada partit i el primer que se li queda fora" }}</h4>
-<div id="lp-chart" class="lp"><p class="note">{{ 'Hace falta JavaScript para ver este gráfico.' if es else 'Cal JavaScript per veure aquest gràfic.' }}</p></div>
+<h4 class="lp-title">{{ L(es='Diputado a diputado: el último que tiene cada partido y el primero que se le queda fuera', ca='Diputat a diputat: l\'últim que té cada partit i el primer que se li queda fora', fr='Député par député : le dernier qu\'obtient chaque parti et le premier qui lui échappe', en='Seat by seat: each party\'s last MP and the first one it misses out on', it='Deputato per deputato: l\'ultimo che ottiene ogni partito e il primo che resta fuori') }}</h4>
+<div id="lp-chart" class="lp"><p class="note">{{ L(es='Hace falta JavaScript para ver este gráfico.', ca='Cal JavaScript per veure aquest gràfic.', fr='Ce graphique a besoin de JavaScript.', en='This chart needs JavaScript.', it='Questo grafico richiede JavaScript.') }}</p></div>
 <script type="application/json" id="ls-data">{{ sg.data | tojson }}</script>
 <script src="{{ root }}assets/lastseat.js" defer></script>
 {% endmacro %}

@@ -2,30 +2,42 @@
 {% block content %}
 {% set es = lang == 'es' %}
 <article class="doc wide">
-  <nav class="crumbs"><a href="{{ root }}{{ link('home') }}">{{ t('world') }}</a> › <a href="{{ root }}{{ link('spain') }}">{{ 'España' if es else 'Espanya' }}</a></nav>
-  <h1>{{ 'Elecciones municipales del 23 de mayo de 2027' if es else 'Eleccions municipals del 23 de maig del 2027' }}</h1>
+  <nav class="crumbs"><a href="{{ root }}{{ link('home') }}">{{ t('world') }}</a> › <a href="{{ root }}{{ link('spain') }}">{{ L(es='España', ca='Espanya', fr='Espagne', en='Spain', it='Spagna') }}</a></nav>
+  <h1>{{ L(es='Elecciones municipales del 23 de mayo de 2027', ca='Eleccions municipals del 23 de maig del 2027', fr='Élections municipales du 23 mai 2027', en='Local elections of 23 May 2027', it='Elezioni comunali del 23 maggio 2027') }}</h1>
   <p class="lede">{% if es %}Estimación de los concejales de cada partido en los {{ n_est | thousands }} municipios que votan con
     listas cerradas, a partir del resultado de 2023 y de cómo ha cambiado el voto de cada partido entre las generales del 23J
-    y las del 29N, o de su media de encuestas en las ciudades que las tienen.{% else %}Estimació dels regidors de cada partit als {{ n_est | thousands }} municipis que voten amb llistes
+    y las del 29N, o de su media de encuestas en las ciudades que las tienen.{% elif lang == 'fr' %}Estimation des conseillers de chaque parti dans les {{ n_est | thousands }} communes qui votent avec des listes
+    bloquées, à partir du résultat de 2023 et de l'évolution du vote de chaque parti entre les législatives du 23J et celles du
+    29N, ou de sa moyenne de sondages dans les villes qui en ont.{% elif lang == 'en' %}Estimated councillors for each party in the {{ n_est | thousands }} municipalities that vote with closed
+    lists, based on the 2023 result and on how each party's vote changed between the general elections of 23J and
+    29N, or on its polling average in the cities that have one.{% elif lang == 'it' %}Stima dei consiglieri di ogni partito negli {{ n_est | thousands }} comuni che votano con liste
+    bloccate, a partire dal risultato del 2023 e da come è cambiato il voto di ogni partito tra le politiche del 23J e quelle del
+    29N, o dalla sua media dei sondaggi nelle città che ne hanno.{% else %}Estimació dels regidors de cada partit als {{ n_est | thousands }} municipis que voten amb llistes
     tancades, a partir del resultat del 2023 i de com ha canviat el vot de cada partit entre les generals del 23J i les del
     29N, o de la seva mitjana d'enquestes a les ciutats que en tenen.{% endif %}</p>
   <p class="note">{% if es %}<b>Es una estimación, no una encuesta ni una predicción.</b> No hay encuestas municipales de ámbito
     estatal: solo de algunas ciudades. En {% for c in polled_cities %}{{ c.name }}{{ ', ' if loop.revindex > 2 else (' y ' if loop.revindex == 2) }}{% endfor %},
-    que sí tienen encuestas propias, se usa su media en lugar del modelo.{% else %}<b>És una estimació, no una enquesta ni una predicció.</b> No hi ha enquestes municipals d'àmbit
+    que sí tienen encuestas propias, se usa su media en lugar del modelo.{% elif lang == 'fr' %}<b>C'est une estimation, pas un sondage ni une prédiction.</b> Il n'y a pas de sondages municipaux à l'échelle
+    nationale : seulement pour quelques villes. À {% for c in polled_cities %}{{ c.name }}{{ ', ' if loop.revindex > 2 else (' et ' if loop.revindex == 2) }}{% endfor %},
+    qui ont leurs propres sondages, on utilise leur moyenne au lieu du modèle.{% elif lang == 'en' %}<b>It is an estimate, not a poll or a prediction.</b> There are no nationwide municipal
+    polls: only for some cities. In {% for c in polled_cities %}{{ c.name }}{{ ', ' if loop.revindex > 2 else (' and ' if loop.revindex == 2) }}{% endfor %},
+    which do have their own polls, their average is used instead of the model.{% elif lang == 'it' %}<b>È una stima, non un sondaggio né una previsione.</b> Non ci sono sondaggi comunali di ambito
+    nazionale: solo di alcune città. A {% for c in polled_cities %}{{ c.name }}{{ ', ' if loop.revindex > 2 else (' e ' if loop.revindex == 2) }}{% endfor %},
+    che hanno sondaggi propri, si usa la loro media invece del modello.{% else %}<b>És una estimació, no una enquesta ni una predicció.</b> No hi ha enquestes municipals d'àmbit
     estatal: només d'algunes ciutats. A {% for c in polled_cities %}{{ c.name }}{{ ', ' if loop.revindex > 2 else (' i ' if loop.revindex == 2) }}{% endfor %},
     que sí que tenen enquestes pròpies, es fa servir la seva mitjana en lloc del model.{% endif %}</p>
 
-  <h2 id="regidors">{{ 'Concejales por partido' if es else 'Regidors per partit' }}</h2>
+  <h2 id="regidors">{{ L(es='Concejales por partido', ca='Regidors per partit', fr='Conseillers par parti', en='Councillors by party', it='Consiglieri per partito') }}</h2>
   <div class="tablewrap">
   <table class="results">
     <thead><tr>
-      <th>{{ 'Partido' if es else 'Partit' }}</th>
-      <th class="n">{{ 'Concejales 2023' if es else 'Regidors 2023' }}</th>
-      <th class="n">{{ 'Estimación 2027' if es else 'Estimació 2027' }}</th>
-      <th class="n">{{ 'Diferencia' if es else 'Diferència' }}</th>
-      <th class="n">{{ 'Mayorías absolutas 2023' if es else 'Majories absolutes 2023' }}</th>
-      <th class="n">{{ 'Mayorías absolutas 2027' if es else 'Majories absolutes 2027' }}</th>
-      <th class="n">{{ 'Lista más votada 2027' if es else 'Llista més votada 2027' }}</th>
+      <th>{{ L(es='Partido', ca='Partit', fr='Parti', en='Party', it='Partito') }}</th>
+      <th class="n">{{ L(es='Concejales 2023', ca='Regidors 2023', fr='Conseillers 2023', en='Councillors 2023', it='Consiglieri 2023') }}</th>
+      <th class="n">{{ L(es='Estimación 2027', ca='Estimació 2027', fr='Estimation 2027', en='Estimate 2027', it='Stima 2027') }}</th>
+      <th class="n">{{ L(es='Diferencia', ca='Diferència', fr='Différence', en='Difference', it='Differenza') }}</th>
+      <th class="n">{{ L(es='Mayorías absolutas 2023', ca='Majories absolutes 2023', fr='Majorités absolues 2023', en='Absolute majorities 2023', it='Maggioranze assolute 2023') }}</th>
+      <th class="n">{{ L(es='Mayorías absolutas 2027', ca='Majories absolutes 2027', fr='Majorités absolues 2027', en='Absolute majorities 2027', it='Maggioranze assolute 2027') }}</th>
+      <th class="n">{{ L(es='Lista más votada 2027', ca='Llista més votada 2027', fr='Liste arrivée en tête 2027', en='Most voted list 2027', it='Lista più votata 2027') }}</th>
     </tr></thead>
     <tbody>
     {% for r in rows %}
@@ -35,7 +47,7 @@
       <td class="n">{{ r.maj23 | thousands }}</td><td class="n">{{ r.maj27 | thousands }}</td><td class="n">{{ r.first27 | thousands }}</td></tr>
     {% endfor %}
     <tr><td><b>Total</b></td><td class="n"><b>{{ s23_est | thousands }}</b></td><td class="n"><b>{{ s27_est | thousands }}</b></td><td></td>
-      <td class="n" colspan="3">{% if es %}Sin mayoría absoluta: {{ n_none23 | thousands }} (2023) y {{ n_none27 | thousands }} (2027){% else %}Sense majoria absoluta: {{ n_none23 | thousands }} (2023) i {{ n_none27 | thousands }} (2027){% endif %}</td></tr>
+      <td class="n" colspan="3">{% if es %}Sin mayoría absoluta: {{ n_none23 | thousands }} (2023) y {{ n_none27 | thousands }} (2027){% elif lang == 'fr' %}Sans majorité absolue : {{ n_none23 | thousands }} (2023) et {{ n_none27 | thousands }} (2027){% elif lang == 'en' %}No absolute majority: {{ n_none23 | thousands }} (2023) and {{ n_none27 | thousands }} (2027){% elif lang == 'it' %}Senza maggioranza assoluta: {{ n_none23 | thousands }} (2023) e {{ n_none27 | thousands }} (2027){% else %}Sense majoria absoluta: {{ n_none23 | thousands }} (2023) i {{ n_none27 | thousands }} (2027){% endif %}</td></tr>
     </tbody>
   </table>
   </div>
@@ -43,40 +55,55 @@
     {{ n_open | thousands }} votan con listas abiertas y eligen {{ s27_open | thousands }} concejales: allí se vota a personas y
     no hay voto por partido que se pueda mover. El total de concejales cambia porque los de 2027 salen del padrón a 1 de
     enero de {{ pop_year }}, no del de 2023. Cada candidatura cuenta con su partido aunque se presente con otro nombre
-    (PSC, PSdeG, Compromís, Barcelona en Comú, Más Madrid…).{% else %}Només els {{ n_est | thousands }} municipis amb llistes
+    (PSC, PSdeG, Compromís, Barcelona en Comú, Más Madrid…).{% elif lang == 'fr' %}Seulement les {{ n_est | thousands }} communes avec des listes
+    bloquées (plus de 250 habitants). Les {{ n_open | thousands }} autres votent avec des listes ouvertes et élisent
+    {{ s27_open | thousands }} conseillers : là, on vote pour des personnes et il n'y a pas de vote par parti qu'on puisse déplacer. Le total de
+    conseillers change parce que ceux de 2027 découlent du recensement du 1er janvier {{ pop_year }}, et non de celui de 2023. Chaque candidature
+    compte avec son parti même si elle se présente sous un autre nom (PSC, PSdeG, Compromís, Barcelona en Comú, Más
+    Madrid…).{% elif lang == 'en' %}Only the {{ n_est | thousands }} municipalities with closed
+    lists (more than 250 inhabitants). The other {{ n_open | thousands }} vote with open lists and elect
+    {{ s27_open | thousands }} councillors: there people vote for individuals and there is no party vote that can be shifted. The total number of
+    councillors changes because the 2027 figures come from the population register of 1 January {{ pop_year }}, not 2023. Each candidacy
+    counts with its party even if it stands under another name (PSC, PSdeG, Compromís, Barcelona en Comú, Más
+    Madrid…).{% elif lang == 'it' %}Solo gli {{ n_est | thousands }} comuni con liste
+    bloccate (più di 250 abitanti). Gli altri {{ n_open | thousands }} votano con liste aperte ed eleggono
+    {{ s27_open | thousands }} consiglieri: lì si votano persone e non c'è un voto per partito che si possa spostare. Il totale dei
+    consiglieri cambia perché quelli del 2027 derivano dall'anagrafe del 1° gennaio {{ pop_year }}, non da quella del 2023. Ogni candidatura
+    conta con il suo partito anche se si presenta con un altro nome (PSC, PSdeG, Compromís, Barcelona en Comú, Más
+    Madrid…).{% else %}Només els {{ n_est | thousands }} municipis amb llistes
     tancades (més de 250 habitants). Els altres {{ n_open | thousands }} voten amb llistes obertes i trien
     {{ s27_open | thousands }} regidors: allà es vota persones i no hi ha vot per partit que es pugui moure. El total de
     regidors canvia perquè els del 2027 surten del padró de l'1 de gener del {{ pop_year }}, no del del 2023. Cada candidatura
     compta amb el seu partit encara que es presenti amb un altre nom (PSC, PSdeG, Compromís, Barcelona en Comú, Más
     Madrid…).{% endif %}</p>
 
-  <h2 id="ciutats">{{ 'Ciudades de más de 100.000 habitantes' if es else 'Ciutats de més de 100.000 habitants' }}</h2>
+  <h2 id="ciutats">{{ L(es='Ciudades de más de 100.000 habitantes', ca='Ciutats de més de 100.000 habitants', fr='Villes de plus de 100 000 habitants', en='Cities of more than 100,000 inhabitants', it='Città con più di 100.000 abitanti') }}</h2>
   <div class="tablewrap">
   <table class="results part">
-    <thead><tr><th>{{ 'Municipio' if es else 'Municipi' }}</th><th class="n">{{ 'Concejales' if es else 'Regidors' }}</th>
-      <th>{{ 'Estimación 2027' if es else 'Estimació 2027' }}</th><th>{{ 'Mayoría absoluta o lista más votada' if es else 'Majoria absoluta o llista més votada' }}</th></tr></thead>
+    <thead><tr><th>{{ L(es='Municipio', ca='Municipi', fr='Commune', en='Municipality', it='Comune') }}</th><th class="n">{{ L(es='Concejales', ca='Regidors', fr='Conseillers', en='Councillors', it='Consiglieri') }}</th>
+      <th>{{ L(es='Estimación 2027', ca='Estimació 2027', fr='Estimation 2027', en='Estimate 2027', it='Stima 2027') }}</th><th>{{ L(es='Mayoría absoluta o lista más votada', ca='Majoria absoluta o llista més votada', fr='Majorité absolue ou liste en tête', en='Absolute majority or most voted list', it='Maggioranza assoluta o lista più votata') }}</th></tr></thead>
     <tbody>
     {% for c in cities %}
-    <tr><td>{% if c.url %}<a href="{{ root }}{{ c.url.lstrip('/') }}">{{ c.name }}</a>{% else %}{{ c.name }}{% endif %}{% if c.poll %}<br><a class="fine" href="{{ root }}{{ c.polled.lstrip('/') }}">{% if es %}media de {{ c.poll.n }} encuestas{% if c.poll.last %}, la última del {{ c.poll.last }}{% endif %}{% else %}mitjana de {{ c.poll.n }} enquestes{% if c.poll.last %}, l'última del {{ c.poll.last }}{% endif %}{% endif %}</a>{% endif %}</td>
+    <tr><td>{% if c.url %}<a href="{{ root }}{{ c.url.lstrip('/') }}">{{ c.name }}</a>{% else %}{{ c.name }}{% endif %}{% if c.poll %}<br><a class="fine" href="{{ root }}{{ c.polled.lstrip('/') }}">{% if es %}media de {{ c.poll.n }} encuestas{% if c.poll.last %}, la última del {{ c.poll.last }}{% endif %}{% elif lang == 'fr' %}moyenne de {{ c.poll.n }} sondages{% if c.poll.last %}, le dernier du {{ c.poll.last }}{% endif %}{% elif lang == 'en' %}average of {{ c.poll.n }} polls{% if c.poll.last %}, the latest from {{ c.poll.last }}{% endif %}{% elif lang == 'it' %}media di {{ c.poll.n }} sondaggi{% if c.poll.last %}, l'ultimo del {{ c.poll.last }}{% endif %}{% else %}mitjana de {{ c.poll.n }} enquestes{% if c.poll.last %}, l'última del {{ c.poll.last }}{% endif %}{% endif %}</a>{% endif %}</td>
       <td class="n">{{ c.s27 }}</td>
       <td>{% for s in c.seats %}<span class="sw" style="background:{{ s.color }}"></span>{{ s.name }} {{ s.seats }}{{ ' · ' if not loop.last }}{% endfor %}</td>
-      <td>{% if c.maj %}<b>{{ c.maj }}</b> ({{ 'mayoría absoluta' if es else 'majoria absoluta' }}){% else %}{{ c.first }}{% endif %}</td></tr>
+      <td>{% if c.maj %}<b>{{ c.maj }}</b> ({{ L(es='mayoría absoluta', ca='majoria absoluta', fr='majorité absolue', en='absolute majority', it='maggioranza assoluta') }}){% else %}{{ c.first }}{% endif %}</td></tr>
     {% endfor %}
     </tbody>
   </table>
   </div>
   {% if cities_mid %}
-  <details class="bydist"><summary>{{ 'Municipios de 50.000 a 100.000 habitantes' if es else 'Municipis de 50.000 a 100.000 habitants' }} ({{ cities_mid | length }})</summary>
+  <details class="bydist"><summary>{{ L(es='Municipios de 50.000 a 100.000 habitantes', ca='Municipis de 50.000 a 100.000 habitants', fr='Communes de 50 000 à 100 000 habitants', en='Municipalities of 50,000 to 100,000 inhabitants', it='Comuni da 50.000 a 100.000 abitanti') }} ({{ cities_mid | length }})</summary>
   <div class="tablewrap">
   <table class="results part">
-    <thead><tr><th>{{ 'Municipio' if es else 'Municipi' }}</th><th class="n">{{ 'Concejales' if es else 'Regidors' }}</th>
-      <th>{{ 'Estimación 2027' if es else 'Estimació 2027' }}</th><th>{{ 'Mayoría absoluta o lista más votada' if es else 'Majoria absoluta o llista més votada' }}</th></tr></thead>
+    <thead><tr><th>{{ L(es='Municipio', ca='Municipi', fr='Commune', en='Municipality', it='Comune') }}</th><th class="n">{{ L(es='Concejales', ca='Regidors', fr='Conseillers', en='Councillors', it='Consiglieri') }}</th>
+      <th>{{ L(es='Estimación 2027', ca='Estimació 2027', fr='Estimation 2027', en='Estimate 2027', it='Stima 2027') }}</th><th>{{ L(es='Mayoría absoluta o lista más votada', ca='Majoria absoluta o llista més votada', fr='Majorité absolue ou liste en tête', en='Absolute majority or most voted list', it='Maggioranza assoluta o lista più votata') }}</th></tr></thead>
     <tbody>
     {% for c in cities_mid %}
     <tr><td>{% if c.url %}<a href="{{ root }}{{ c.url.lstrip('/') }}">{{ c.name }}</a>{% else %}{{ c.name }}{% endif %}</td>
       <td class="n">{{ c.s27 }}</td>
       <td>{% for s in c.seats %}<span class="sw" style="background:{{ s.color }}"></span>{{ s.name }} {{ s.seats }}{{ ' · ' if not loop.last }}{% endfor %}</td>
-      <td>{% if c.maj %}<b>{{ c.maj }}</b> ({{ 'mayoría absoluta' if es else 'majoria absoluta' }}){% else %}{{ c.first }}{% endif %}</td></tr>
+      <td>{% if c.maj %}<b>{{ c.maj }}</b> ({{ L(es='mayoría absoluta', ca='majoria absoluta', fr='majorité absolue', en='absolute majority', it='maggioranza assoluta') }}){% else %}{{ c.first }}{% endif %}</td></tr>
     {% endfor %}
     </tbody>
   </table>
@@ -84,11 +111,17 @@
   </details>
   {% endif %}
   <p class="fine">{% if es %}Si nadie tiene mayoría absoluta, el alcalde sale de la votación del pleno: si ningún candidato reúne
-    la mayoría absoluta, es alcalde el cabeza de la lista más votada (LOREG, art. 196). Los pactos no se estiman.{% else %}Si
+    la mayoría absoluta, es alcalde el cabeza de la lista más votada (LOREG, art. 196). Los pactos no se estiman.{% elif lang == 'fr' %}Si
+    personne n'a la majorité absolue, le maire sort du vote du conseil : si aucun candidat ne réunit la majorité absolue,
+    c'est la tête de la liste arrivée en tête qui est maire (LOREG, art. 196). Les alliances ne sont pas estimées.{% elif lang == 'en' %}If
+    nobody has an absolute majority, the mayor is chosen by a vote of the full council: if no candidate gets an absolute majority,
+    the head of the most voted list becomes mayor (LOREG, art. 196). Deals are not estimated.{% elif lang == 'it' %}Se
+    nessuno ha la maggioranza assoluta, il sindaco esce dal voto del consiglio: se nessun candidato raggiunge la maggioranza assoluta,
+    è sindaco il capolista della lista più votata (LOREG, art. 196). Le alleanze non si stimano.{% else %}Si
     ningú no té majoria absoluta, l'alcalde surt de la votació del ple: si cap candidat no reuneix la majoria absoluta, és
     alcalde el cap de la llista més votada (LOREG, art. 196). Els pactes no s'estimen.{% endif %}</p>
 
-  <h2 id="metode">{{ 'Cómo se calcula' if es else 'Com es calcula' }}</h2>
+  <h2 id="metode">{{ L(es='Cómo se calcula', ca='Com es calcula', fr='Le calcul', en='How it is calculated', it='Come si calcola') }}</h2>
   <ol>
     {% if es %}
     <li>Se parte del resultado de cada candidatura en cada municipio el 28 de mayo de 2023.</li>
@@ -98,6 +131,30 @@
       Adelante Andalucía (que no se presentó el 23J) cuenta dentro del espacio de Sumar.</li>
     <li>Los concejales del 2027 se reparten con la ley d'Hondt entre las candidaturas que pasan del 5 % (LOREG, arts. 179 y 180).</li>
     <li>Donde hay encuestas de la ciudad ({% for c in polled_cities %}{{ c.name }}{{ ', ' if not loop.last }}{% endfor %}), manda su media, con los mismos concejales y la misma ley.</li>
+    {% elif lang == 'fr' %}
+    <li>On part du résultat de chaque candidature dans chaque commune le 28 mai 2023.</li>
+    <li>Chaque candidature est multipliée par l'évolution de son parti <b>dans sa province</b> entre les législatives du 23J 2023 (deux mois
+      après les municipales) et celles du 29N 2026, avec le résultat réel de chaque province. Ensuite, la commune est remise à l'échelle
+      pour que le total reste le même. Le tableau ci-dessous donne l'évolution pour toute l'Espagne, à titre de référence. En Andalousie, Adelante
+      Andalucía (qui ne s'est pas présentée le 23J) compte dans l'espace de Sumar.</li>
+    <li>Les conseillers de 2027 sont répartis avec la méthode d'Hondt entre les candidatures qui dépassent 5 % (LOREG, art. 179 et 180).</li>
+    <li>Là où il y a des sondages de la ville ({% for c in polled_cities %}{{ c.name }}{{ ', ' if not loop.last }}{% endfor %}), c'est leur moyenne qui prime, avec les mêmes conseillers et la même loi.</li>
+    {% elif lang == 'en' %}
+    <li>The starting point is each candidacy's result in each municipality on 28 May 2023.</li>
+    <li>Each candidacy is multiplied by the change in its party's vote <b>in its province</b> between the general election of 23J 2023 (two months
+      after the local elections) and that of 29N 2026, using each province's actual result. The municipality is then rescaled
+      so that it adds up to the same total. The table below gives the change for all of Spain, for reference. In Andalusia, Adelante
+      Andalucía (which did not stand on 23J) counts within Sumar's space.</li>
+    <li>The 2027 councillors are allocated with the D'Hondt method among the candidacies above 5% (LOREG, arts. 179 and 180).</li>
+    <li>Where there are city polls ({% for c in polled_cities %}{{ c.name }}{{ ', ' if not loop.last }}{% endfor %}), their average takes precedence, with the same councillors and the same law.</li>
+    {% elif lang == 'it' %}
+    <li>Si parte dal risultato di ogni candidatura in ogni comune il 28 maggio 2023.</li>
+    <li>Ogni candidatura si moltiplica per la variazione del suo partito <b>nella sua provincia</b> tra le politiche del 23J 2023 (due mesi
+      dopo le comunali) e quelle del 29N 2026, con il risultato reale di ogni provincia. Poi si riporta in scala il
+      comune perché sommi lo stesso. La tabella qui sotto dà la variazione in tutta la Spagna, come riferimento. In Andalusia, Adelante
+      Andalucía (che non si è presentata il 23J) conta nello spazio di Sumar.</li>
+    <li>I consiglieri del 2027 si ripartiscono con il metodo d'Hondt tra le candidature che superano il 5 % (LOREG, artt. 179 e 180).</li>
+    <li>Dove ci sono sondaggi della città ({% for c in polled_cities %}{{ c.name }}{{ ', ' if not loop.last }}{% endfor %}), comanda la loro media, con gli stessi consiglieri e la stessa legge.</li>
     {% else %}
     <li>Es parteix del resultat de cada candidatura a cada municipi el 28 de maig del 2023.</li>
     <li>Cada candidatura es multiplica pel canvi del seu partit <b>a la seva província</b> entre les generals del 23J del 2023 (dos mesos
@@ -110,7 +167,7 @@
   </ol>
   <div class="tablewrap">
   <table class="results">
-    <thead><tr><th>{{ 'Partido' if es else 'Partit' }}</th><th class="n">{{ 'Generales 23J' if es else 'Generals 23J' }}</th><th class="n">{{ 'Generales 29N' if es else 'Generals 29N' }}</th><th class="n">{{ 'Factor' }}</th></tr></thead>
+    <thead><tr><th>{{ L(es='Partido', ca='Partit', fr='Parti', en='Party', it='Partito') }}</th><th class="n">{{ L(es='Generales 23J', ca='Generals 23J', fr='Législatives 23J', en='General 23J', it='Politiche 23J') }}</th><th class="n">{{ L(es='Generales 29N', ca='Generals 29N', fr='Législatives 29N', en='General 29N', it='Politiche 29N') }}</th><th class="n">{{ 'Factor' }}</th></tr></thead>
     <tbody>
     {% for s in swing %}
     <tr><td><span class="sw" style="background:{{ s.color }}"></span>{{ s.name }}</td><td class="n">{{ fmt(s.before) }} %</td><td class="n">{{ fmt(s.after) }} %</td><td class="n">× {{ '%.2f' | format(s.factor) | replace('.', ',') }}</td></tr>
@@ -118,7 +175,7 @@
     </tbody>
   </table>
   </div>
-  <h3>{{ 'Lo que el modelo no sabe' if es else 'El que el model no sap' }}</h3>
+  <h3>{{ L(es='Lo que el modelo no sabe', ca='El que el model no sap', fr='Ce que le modèle ne sait pas', en='What the model does not know', it='Cosa non sa il modello') }}</h3>
   <ul>
     {% if es %}
     <li><b>Las listas locales e independientes</b>, Ciudadanos y la CUP no tienen un resultado en las dos generales con el que
@@ -135,6 +192,51 @@
       a 1/1/{{ pop_year }}{% if capitals_2026 %}, salvo en las capitales de provincia, que ya usan el oficial de 1/1/2026
       (<a href="https://www.boe.es/diario_boe/txt.php?id=BOE-A-2026-25458" rel="noopener" target="_blank">Real Decreto 1089/2026</a>,
       BOE del 3/12/2026). El resto de municipios lo usará cuando el INE publique las cifras municipio a municipio en su API{% else %}: el definitivo es el de 1/1/2026, que el INE publica en diciembre{% endif %}{% endif %}.</li>
+    {% elif lang == 'fr' %}
+    <li><b>Les listes locales et indépendantes</b>, Ciudadanos et la CUP n'ont pas de résultat aux deux législatives pour en mesurer
+      l'évolution : elles restent comme en 2023.</li>
+    <li><b>On suppose que les mêmes candidatures se représentent.</b> Le modèle ne voit pas qu'une tête de liste se retire
+      ni qu'une liste change de nom : c'est pourquoi les tableaux utilisent le nom du parti et non celui de la liste de 2023
+      (Junts et non « TriasxBCN »), et c'est pourquoi là où il y a des sondages, ce sont les sondages qui priment.</li>
+    <li><b>Les partis qui ne se sont pas présentés en 2023</b> (Se Acabó La Fiesta, Aliança Catalana dans beaucoup de communes…) n'y
+      figurent pas : il n'y a pas de base de départ. Ils n'apparaissent que là où il y a des sondages (Aliança Catalana à Barcelone).</li>
+    <li><b>L'évolution est la même dans toute la province.</b> Dans une province, un parti bouge de la même façon dans le chef-lieu et dans les
+      villages. Et le vote municipal n'est pas celui des législatives : les maires connus et les listes locales y pèsent beaucoup.</li>
+    <li>Les 5 % sont calculés sur le vote aux candidatures, sans le vote blanc, que le fichier de 2023 ne donne pas commune par commune.</li>
+    <li>Le résultat du 29N est le provisoire du ministère de l'Intérieur{% if pop_year < 2026 %}, et les conseillers découlent du recensement
+      du 1/1/{{ pop_year }}{% if capitals_2026 %}, sauf pour les chefs-lieux de province, qui utilisent déjà l'officiel du 1/1/2026
+      (<a href="https://www.boe.es/diario_boe/txt.php?id=BOE-A-2026-25458" rel="noopener" target="_blank">décret royal 1089/2026</a>,
+      BOE du 3/12/2026). Les autres communes l'utiliseront quand l'INE en publiera les chiffres commune par commune dans son API{% else %} : le définitif est celui du 1/1/2026, que l'INE publie en décembre{% endif %}{% endif %}.</li>
+    {% elif lang == 'en' %}
+    <li><b>Local and independent lists</b>, Ciudadanos and the CUP have no result at both general elections to measure
+      their change: they stay as they were in 2023.</li>
+    <li><b>The same candidacies are assumed to stand again.</b> The model cannot see a list leader stepping down
+      or a list changing its name: that is why the tables use the party name and not the 2023 list name
+      (Junts, not "TriasxBCN"), and why the polls take precedence where there are polls.</li>
+    <li><b>Parties that did not stand in 2023</b> (Se Acabó La Fiesta, Aliança Catalana in many municipalities…) are not
+      shown: there is no base to start from. They only appear where there are polls (Aliança Catalana in Barcelona).</li>
+    <li><b>The change is the same across the whole province.</b> Within a province, a party moves the same in the capital and in the
+      villages. And the local vote is not the general-election vote: well-known mayors and local lists weigh heavily.</li>
+    <li>The 5% is calculated on the vote for candidacies, without blank votes, which the 2023 file does not give municipality by municipality.</li>
+    <li>The 29N result is the Ministry of the Interior's provisional one{% if pop_year < 2026 %}, and the councillors come from the population register
+      of 1/1/{{ pop_year }}{% if capitals_2026 %}, except for provincial capitals, which already use the official one of 1/1/2026
+      (<a href="https://www.boe.es/diario_boe/txt.php?id=BOE-A-2026-25458" rel="noopener" target="_blank">Royal Decree 1089/2026</a>,
+      BOE of 3/12/2026). The other municipalities will use it when the INE publishes the figures municipality by municipality in its API{% else %}: the final one is that of 1/1/2026, which the INE publishes in December{% endif %}{% endif %}.</li>
+    {% elif lang == 'it' %}
+    <li><b>Le liste locali e indipendenti</b>, Ciudadanos e la CUP non hanno un risultato alle due politiche con cui misurarne
+      la variazione: restano come nel 2023.</li>
+    <li><b>Si suppone che si ripresentino le stesse candidature.</b> Il modello non vede che un capolista si ritira
+      né che una lista cambia nome: per questo le tabelle usano il nome del partito e non quello della lista del 2023
+      (Junts e non «TriasxBCN»), e per questo dove ci sono sondaggi comandano i sondaggi.</li>
+    <li><b>I partiti che non si sono presentati nel 2023</b> (Se Acabó La Fiesta, Aliança Catalana in molti comuni…) non
+      compaiono: non c'è una base da cui partire. Compaiono solo dove ci sono sondaggi (Aliança Catalana a Barcellona).</li>
+    <li><b>La variazione è la stessa in tutta la provincia.</b> Dentro una provincia, un partito si muove allo stesso modo nel capoluogo e nei
+      paesi. E il voto comunale non è quello delle politiche: i sindaci conosciuti e le liste locali pesano molto.</li>
+    <li>Il 5 % si calcola sul voto alle candidature, senza le schede bianche, che il file del 2023 non dà comune per comune.</li>
+    <li>Il risultato del 29N è quello provvisorio del Ministero dell'Interno{% if pop_year < 2026 %}, e i consiglieri derivano dall'anagrafe
+      del 1/1/{{ pop_year }}{% if capitals_2026 %}, tranne i capoluoghi di provincia, che usano già quella ufficiale del 1/1/2026
+      (<a href="https://www.boe.es/diario_boe/txt.php?id=BOE-A-2026-25458" rel="noopener" target="_blank">regio decreto 1089/2026</a>,
+      BOE del 3/12/2026). Gli altri comuni la useranno quando l'INE ne pubblicherà le cifre comune per comune nella sua API{% else %}: quella definitiva è del 1/1/2026, che l'INE pubblica a dicembre{% endif %}{% endif %}.</li>
     {% else %}
     <li><b>Les llistes locals i independents</b>, Ciutadans i la CUP no tenen un resultat a les dues generals amb què mesurar-ne
       el canvi: es queden com estaven el 2023.</li>
@@ -154,6 +256,12 @@
   </ul>
   <p class="note">{% if es %}Fuentes: Ministerio del Interior (municipales de 2023 y generales del 23J), resultado provisional
     del 29N por provincia (Ministerio del Interior, vía <a href="https://votomunicipal.es/datos-abiertos/" rel="noopener" target="_blank">votomunicipal.es</a>, CC BY 4.0), INE (padrón) y LOREG. Los datos de cada municipio, en <a href="{{ root }}api/v1/municipals-2027.json">/api/v1/municipals-2027.json</a>
+    (CC BY 4.0).{% elif lang == 'fr' %}Sources : ministère de l'Intérieur (municipales de 2023 et législatives du 23J), résultat provisoire du
+    29N par province (ministère de l'Intérieur, via <a href="https://votomunicipal.es/datos-abiertos/" rel="noopener" target="_blank">votomunicipal.es</a>, CC BY 4.0), INE (recensement) et LOREG. Les données de chaque commune, dans <a href="{{ root }}api/v1/municipals-2027.json">/api/v1/municipals-2027.json</a>
+    (CC BY 4.0).{% elif lang == 'en' %}Sources: Ministry of the Interior (2023 local elections and the 23J general election), provisional 29N
+    result by province (Ministry of the Interior, via <a href="https://votomunicipal.es/datos-abiertos/" rel="noopener" target="_blank">votomunicipal.es</a>, CC BY 4.0), INE (population register) and LOREG. Each municipality's data, in <a href="{{ root }}api/v1/municipals-2027.json">/api/v1/municipals-2027.json</a>
+    (CC BY 4.0).{% elif lang == 'it' %}Fonti: Ministero dell'Interno (comunali del 2023 e politiche del 23J), risultato provvisorio del
+    29N per provincia (Ministero dell'Interno, via <a href="https://votomunicipal.es/datos-abiertos/" rel="noopener" target="_blank">votomunicipal.es</a>, CC BY 4.0), INE (anagrafe) e LOREG. I dati di ogni comune, in <a href="{{ root }}api/v1/municipals-2027.json">/api/v1/municipals-2027.json</a>
     (CC BY 4.0).{% else %}Fonts: Ministeri de l'Interior (municipals del 2023 i generals del 23J), resultat provisional del
     29N per província (Ministeri de l'Interior, via <a href="https://votomunicipal.es/datos-abiertos/" rel="noopener" target="_blank">votomunicipal.es</a>, CC BY 4.0), INE (padró) i LOREG. Les dades de cada municipi, a <a href="{{ root }}api/v1/municipals-2027.json">/api/v1/municipals-2027.json</a>
     (CC BY 4.0).{% endif %}</p>

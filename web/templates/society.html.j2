@@ -11,6 +11,21 @@
   <p class="lede">La estimación de voto para el 29 de noviembre, y el cambio respecto al voto real
     de 2023, en los municipios grandes y pequeños, ricos y pobres, jóvenes y envejecidos, con más o
     menos población extranjera y con más o menos paro.</p>
+{% elif lang == 'fr' %}
+  <h1>Comment vote chaque type de commune</h1>
+  <p class="lede">L'estimation du vote pour le 29 novembre, et le changement par rapport au vote réel de
+    2023, dans les communes grandes et petites, riches et pauvres, jeunes et vieillissantes, avec plus ou moins de population
+    étrangère et plus ou moins de chômage.</p>
+{% elif lang == 'en' %}
+  <h1>How each type of municipality votes</h1>
+  <p class="lede">The vote estimate for 29 November, and the change from the actual
+    2023 vote, in large and small, rich and poor, young and ageing municipalities, with more or less foreign
+    population and more or less unemployment.</p>
+{% elif lang == 'it' %}
+  <h1>Come vota ogni tipo di comune</h1>
+  <p class="lede">La stima di voto per il 29 novembre, e il cambiamento rispetto al voto reale del
+    2023, nei comuni grandi e piccoli, ricchi e poveri, giovani e invecchiati, con più o meno popolazione
+    straniera e con più o meno disoccupazione.</p>
 {% else %}
   <h1>Com vota cada tipus de municipi</h1>
   <p class="lede">L'estimació de vot per al 29 de novembre, i el canvi respecte del vot real del
@@ -22,7 +37,22 @@
     pesa más que un pueblo de 200 habitantes. Salvo el tamaño, los grupos son quintiles: cinco
     grupos con el mismo número de votantes, ordenados de menos a más. Entre paréntesis, el cambio
     en puntos respecto a 2023. Es una descripción de municipios, no de personas: que los municipios
-    con más paro voten más a un partido no quiere decir que lo voten los parados.{% else %}Cada
+    con más paro voten más a un partido no quiere decir que lo voten los parados.{% elif lang == 'fr' %}Chaque
+    groupe pondère ses communes par les suffrages valables de 2023 : Madrid pèse plus qu'un village de 200
+    habitants. Sauf pour la taille, les groupes sont des quintiles : cinq groupes avec le même nombre
+    d'électeurs, classés du moins au plus. Entre parenthèses, le changement en points par rapport à 2023. C'est une
+    description de communes, pas de personnes : que les communes avec plus de chômage votent davantage pour un parti ne
+    veut pas dire que les chômeurs votent pour lui.{% elif lang == 'en' %}Each
+    group weights its municipalities by valid votes in 2023: Madrid weighs more than a village of 200
+    inhabitants. Except for size, the groups are quintiles: five groups with the same number of
+    voters, ordered from lowest to highest. In brackets, the change in points from 2023. It is a
+    description of municipalities, not of people: that municipalities with more unemployment vote more for a party does
+    not mean that the unemployed vote for it.{% elif lang == 'it' %}Ogni
+    gruppo pesa i suoi comuni per i voti validi del 2023: Madrid pesa più di un paese di 200
+    abitanti. Tranne che per la dimensione, i gruppi sono quintili: cinque gruppi con lo stesso numero di
+    votanti, ordinati dal meno al più. Tra parentesi, il cambiamento in punti rispetto al 2023. È una
+    descrizione di comuni, non di persone: che i comuni con più disoccupazione votino di più un partito non
+    vuol dire che lo votino i disoccupati.{% else %}Cada
     grup pesa els seus municipis pels vots vàlids del 2023: Madrid pesa més que un poble de 200
     habitants. Llevat de la mida, els grups són quintils: cinc grups amb el mateix nombre de
     votants, ordenats de menys a més. Entre parèntesis, el canvi en punts respecte del 2023. És una
@@ -34,10 +64,10 @@
   <div class="tablewrap">
   <table class="results part society">
     <thead><tr>
-      <th>{{ 'Grupo' if es else 'Grup' }}</th>
-      <th class="n">{{ 'Municipios' if es else 'Municipis' }}</th>
+      <th>{{ L(es='Grupo', ca='Grup', fr='Groupe', en='Group', it='Gruppo') }}</th>
+      <th class="n">{{ L(es='Municipios', ca='Municipis', fr='Communes', en='Municipalities', it='Comuni') }}</th>
       {% for p in parties %}<th class="n"><span class="sw" style="background:{{ p.color }}"></span>{{ p.name }}</th>{% endfor %}
-      <th class="n">{{ 'Otros' if es else 'Altres' }}</th>
+      <th class="n">{{ L(es='Otros', ca='Altres', fr='Autres', en='Others', it='Altri') }}</th>
     </tr></thead>
     <tbody>
     {% for r in d.rows %}
@@ -50,11 +80,11 @@
   </div>
 {% endfor %}
 
-  <h2>{{ 'Fuentes' if es else 'Fonts' }}</h2>
+  <h2>{{ L(es='Fuentes', ca='Fonts', fr='Sources', en='Sources', it='Fonti') }}</h2>
   <ul class="plain fine">
-    <li>INE, {{ 'Atlas de Distribución de Renta de los Hogares' if es else 'Atles de Distribució de Renda de les Llars' }}: {{ 'indicadores demográficos' if es else 'indicadors demogràfics' }} {{ year }} ({{ 'población, edad media y población extranjera' if es else 'població, edat mitjana i població estrangera' }}) {{ 'y renta neta por persona' if es else 'i renda neta per persona' }} 2023.</li>
-    <li>SEPE, {{ 'paro registrado por municipios' if es else 'atur registrat per municipis' }}, {{ month }} ({{ 'datos abiertos' if es else 'dades obertes' }}). {{ 'El porcentaje es sobre la población de 18 a 64 años: no es la tasa de paro de la EPA, que no existe por municipio.' if es else "El percentatge és sobre la població de 18 a 64 anys: no és la taxa d'atur de l'EPA, que no existeix per municipi." }}</li>
-    <li>{{ 'Ministerio del Interior, resultados de las generales de 2023; y la estimación de voto de esta web' if es else "Ministeri de l'Interior, resultats de les generals del 2023; i l'estimació de vot d'aquesta web" }} (<a href="{{ root }}{{ link('method') }}">{{ t('nav_method') }}</a>).</li>
+    <li>INE, {{ L(es='Atlas de Distribución de Renta de los Hogares', ca='Atles de Distribució de Renda de les Llars', fr='Atlas de distribution des revenus des ménages', en='Household Income Distribution Atlas', it='Atlante della distribuzione del reddito delle famiglie') }}: {{ L(es='indicadores demográficos', ca='indicadors demogràfics', fr='indicateurs démographiques', en='demographic indicators', it='indicatori demografici') }} {{ year }} ({{ L(es='población, edad media y población extranjera', ca='població, edat mitjana i població estrangera', fr='population, âge moyen et population étrangère', en='population, average age and foreign population', it='popolazione, età media e popolazione straniera') }}) {{ L(es='y renta neta por persona', ca='i renda neta per persona', fr='et revenu net par personne', en='and net income per person', it='e reddito netto per persona') }} 2023.</li>
+    <li>SEPE, {{ L(es='paro registrado por municipios', ca='atur registrat per municipis', fr='chômage enregistré par commune', en='registered unemployment by municipality', it='disoccupazione registrata per comune') }}, {{ month }} ({{ L(es='datos abiertos', ca='dades obertes', fr='données ouvertes', en='open data', it='dati aperti') }}). {{ L(es='El porcentaje es sobre la población de 18 a 64 años: no es la tasa de paro de la EPA, que no existe por municipio.', ca="El percentatge és sobre la població de 18 a 64 anys: no és la taxa d'atur de l'EPA, que no existeix per municipi.", fr="Le pourcentage porte sur la population de 18 à 64 ans : ce n'est pas le taux de chômage de l'EPA, qui n'existe pas par commune.", en='The percentage is of the population aged 18 to 64: it is not the EPA (Labour Force Survey) unemployment rate, which does not exist by municipality.', it="La percentuale è sulla popolazione tra i 18 e i 64 anni: non è il tasso di disoccupazione dell'EPA, che non esiste per comune.") }}</li>
+    <li>{{ L(es='Ministerio del Interior, resultados de las generales de 2023; y la estimación de voto de esta web', ca="Ministeri de l'Interior, resultats de les generals del 2023; i l'estimació de vot d'aquesta web", fr="ministère de l'Intérieur, résultats des législatives de 2023 ; et l'estimation du vote de ce site", en="Ministry of the Interior, 2023 general election results; and this site's vote estimate", it="Ministero dell'Interno, risultati delle politiche del 2023; e la stima di voto di questo sito") }} (<a href="{{ root }}{{ link('method') }}">{{ t('nav_method') }}</a>).</li>
   </ul>
 </article>
 {% endblock %}

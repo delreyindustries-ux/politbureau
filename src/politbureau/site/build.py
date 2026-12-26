@@ -412,7 +412,7 @@ def lede_for(data, level, code, rows, lang):
     # "en la comunidad de Region de Murcia".
     if any(name.startswith(w) for w in ("Región", "Regió", "Comunidad", "Comunitat",
                                         "Ciudad", "Principado", "Illes", "País", "Pais")):
-        kind = "en" if lang == "es" else "a"
+        kind = i18n.tr2(lang == "es", "en", "a")
     # El mes votat DE DEBO, no el primer de la taula: les files van ordenades per
     # l'estimacio d'avui, i confondre-ho fa que la frase digui que va guanyar un
     # partit que en realitat va quedar segon.
@@ -515,16 +515,27 @@ def build_urls(data):
     urls = {}
     for lang in i18n.LANGS:
         for code in data["names"]["region"]:
-            urls.setdefault(("region", code), {})[lang] = \
+            urls.setdefault(("region", code), _EsFallback())[lang] = \
                 f"/{lang}/{i18n.path_for('region', lang)}/{slugs['region'][code]}/"
         for code in data["names"]["province"]:
-            urls.setdefault(("province", code), {})[lang] = \
+            urls.setdefault(("province", code), _EsFallback())[lang] = \
                 f"/{lang}/{i18n.path_for('province', lang)}/{slugs['province'][code]}/"
         for code in data["names"]["municipality"]:
             prov = slugs["province"].get(code[:2], code[:2])
-            urls.setdefault(("municipality", code), {})[lang] = \
+            urls.setdefault(("municipality", code), _EsFallback())[lang] = \
                 f"/{lang}/{i18n.path_for('municipality', lang)}/{prov}/{slugs['municipality'][code]}/"
     return urls, slugs, prov_region
+
+
+class _EsFallback(dict):
+    """Adreces d'una fitxa de territori per idioma. Les fitxes encara no es fan en
+    frances, angles ni italia (fase 4b): des d'aquestes pagines, l'enllac porta a la
+    versio en castella. Recorrer el diccionari (hreflang) nomes dona les que hi son."""
+    def __missing__(self, lang):
+        return self["es"]
+
+    def get(self, lang, default=None):
+        return self[lang] if lang in self or "es" in self else default
 
 
 def dhondt_for(data, code):

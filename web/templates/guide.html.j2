@@ -10,19 +10,46 @@
   <h1>Cómo se vota al Congreso</h1>
   <p class="lede">Los 350 diputados no se reparten con el voto de toda España: cada provincia elige los suyos.
     Esta guía lo explica con los números reales del 23 de julio de 2023.</p>
+{% elif lang == 'fr' %}
+  <h1>Comment on élit le Congrès</h1>
+  <p class="lede">Les 350 députés ne sont pas répartis avec le vote de toute l'Espagne : chaque province élit les siens.
+    Ce guide l'explique avec les chiffres réels du 23 juillet 2023.</p>
+{% elif lang == 'en' %}
+  <h1>How the Congress is elected</h1>
+  <p class="lede">The 350 deputies are not shared out using the vote of all of Spain: each province elects its own.
+    This guide explains it with the real figures from 23 July 2023.</p>
+{% elif lang == 'it' %}
+  <h1>Come si vota al Congresso</h1>
+  <p class="lede">I 350 deputati non si ripartiscono con il voto di tutta la Spagna: ogni provincia elegge i suoi.
+    Questa guida lo spiega con i numeri reali del 23 luglio 2023.</p>
 {% else %}
   <h1>Com es vota al Congrés</h1>
   <p class="lede">Els 350 diputats no es reparteixen amb el vot de tot Espanya: cada província tria els seus.
     Aquesta guia ho explica amb els números reals del 23 de juliol del 2023.</p>
 {% endif %}
 
-  <h2>{{ 'Las reglas' if es else 'Les regles' }}</h2>
+  <h2>{{ L(es='Las reglas', ca='Les regles', fr='Les règles', en='The rules', it='Le regole') }}</h2>
   <ul>
   {% if es %}
     <li><b>52 circunscripciones</b>: las 50 provincias, Ceuta y Melilla.</li>
     <li>Cada provincia tiene <b>2 escaños fijos</b>; Ceuta y Melilla, 1. Los otros 248 se reparten según la población.</li>
     <li>Dentro de cada provincia, la <b>ley d'Hondt</b>, y un partido necesita el <b>3 %</b> del voto válido de esa provincia (contando el voto en blanco).</li>
     <li>La mayoría absoluta es de <b>176</b>.</li>
+  {% elif lang == 'fr' %}
+    <li><b>52 circonscriptions</b> : les 50 provinces, Ceuta et Melilla.</li>
+    <li>Chaque province a <b>2 sièges fixes</b> ; Ceuta et Melilla, 1. Les 248 autres sont répartis selon la population.</li>
+    <li>Dans chaque province, la <b>méthode d'Hondt</b>, et un parti a besoin de <b>3 %</b> des suffrages valables de cette province (en comptant le vote blanc).</li>
+    <li>La majorité absolue est de <b>176</b>.</li>
+  {% elif lang == 'en' %}
+    <li><b>52 constituencies</b>: the 50 provinces, Ceuta and Melilla.</li>
+    <li>Each province has <b>2 fixed seats</b>; Ceuta and Melilla, 1. The other 248 are shared out by population.</li>
+    <li>Within each province, the <b>D'Hondt method</b>, and a party needs <b>3%</b> of that province's valid vote (counting blank votes).</li>
+    <li>The absolute majority is <b>176</b>.</li>
+  {% elif lang == 'it' %}
+    <li><b>52 circoscrizioni</b>: le 50 province, Ceuta e Melilla.</li>
+    <li>Ogni provincia ha <b>2 seggi fissi</b>; Ceuta e Melilla, 1. Gli altri 248 si ripartiscono secondo la popolazione.</li>
+    <li>Dentro ogni provincia, il <b>metodo d'Hondt</b>, e un partito ha bisogno del <b>3 %</b> del voto valido di quella provincia (contando le schede bianche).</li>
+    <li>La maggioranza assoluta è di <b>176</b>.</li>
   {% else %}
     <li><b>52 circumscripcions</b>: les 50 províncies, Ceuta i Melilla.</li>
     <li>Cada província té <b>2 escons fixos</b>; Ceuta i Melilla, 1. Els altres 248 es reparteixen segons la població.</li>
@@ -31,57 +58,72 @@
   {% endif %}
   </ul>
 
-  <h2>{{ 'Un escaño no cuesta lo mismo en todas partes' if es else 'Un escó no costa el mateix a tot arreu' }}</h2>
+  <h2>{{ L(es='Un escaño no cuesta lo mismo en todas partes', ca='Un escó no costa el mateix a tot arreu', fr='Un siège ne coûte pas la même chose partout', en='A seat does not cost the same everywhere', it='Un seggio non costa lo stesso ovunque') }}</h2>
   <p>{% if es %}Como los dos escaños fijos pesan mucho en las provincias pequeñas, en {{ cheapest.name }} había
     {{ n0(cheapest.per_seat) }} votos válidos por escaño y en {{ dearest.name }}, {{ n0(dearest.per_seat) }}:
-    {{ n1(dearest.per_seat / cheapest.per_seat) }} veces más.{% else %}Com que els dos escons fixos pesen molt a les
+    {{ n1(dearest.per_seat / cheapest.per_seat) }} veces más.{% elif lang == 'fr' %}Comme les deux sièges fixes pèsent beaucoup dans les
+    petites provinces, à {{ cheapest.name }} il y avait {{ n0(cheapest.per_seat) }} suffrages valables par siège et à
+    {{ dearest.name }}, {{ n0(dearest.per_seat) }} : {{ n1(dearest.per_seat / cheapest.per_seat) }} fois plus.{% elif lang == 'en' %}Because the two fixed seats weigh heavily in the
+    small provinces, {{ cheapest.name }} had {{ n0(cheapest.per_seat) }} valid votes per seat and
+    {{ dearest.name }}, {{ n0(dearest.per_seat) }}: {{ n1(dearest.per_seat / cheapest.per_seat) }} times as many.{% elif lang == 'it' %}Poiché i due seggi fissi pesano molto nelle
+    province piccole, a {{ cheapest.name }} c'erano {{ n0(cheapest.per_seat) }} voti validi per seggio e a
+    {{ dearest.name }}, {{ n0(dearest.per_seat) }}: {{ n1(dearest.per_seat / cheapest.per_seat) }} volte di più.{% else %}Com que els dos escons fixos pesen molt a les
     províncies petites, a {{ cheapest.name }} hi havia {{ n0(cheapest.per_seat) }} vots vàlids per escó i a
     {{ dearest.name }}, {{ n0(dearest.per_seat) }}: {{ n1(dearest.per_seat / cheapest.per_seat) }} vegades més.{% endif %}</p>
-  <details class="minor"><summary>{{ 'Las 52 circunscripciones' if es else 'Les 52 circumscripcions' }}</summary>
+  <details class="minor"><summary>{{ L(es='Las 52 circunscripciones', ca='Les 52 circumscripcions', fr='Les 52 circonscriptions', en='The 52 constituencies', it='Le 52 circoscrizioni') }}</summary>
   <div class="tablewrap"><table class="results">
-    <thead><tr><th>{{ 'Circunscripción' if es else 'Circumscripció' }}</th><th class="num">{{ 'Escaños' if es else 'Escons' }}</th>
-      <th class="num">{{ 'Voto válido' if es else 'Vot vàlid' }}</th><th class="num">{{ 'Votos por escaño' if es else 'Vots per escó' }}</th>
-      <th class="num">{{ 'Para entrar hacía falta' if es else 'Per entrar calia' }}</th></tr></thead>
+    <thead><tr><th>{{ L(es='Circunscripción', ca='Circumscripció', fr='Circonscription', en='Constituency', it='Circoscrizione') }}</th><th class="num">{{ L(es='Escaños', ca='Escons', fr='Sièges', en='Seats', it='Seggi') }}</th>
+      <th class="num">{{ L(es='Voto válido', ca='Vot vàlid', fr='Suffrages valables', en='Valid vote', it='Voto valido') }}</th><th class="num">{{ L(es='Votos por escaño', ca='Vots per escó', fr='Voix par siège', en='Votes per seat', it='Voti per seggio') }}</th>
+      <th class="num">{{ L(es='Para entrar hacía falta', ca='Per entrar calia', fr='Il fallait pour entrer', en='Needed to get in', it='Per entrare serviva') }}</th></tr></thead>
     <tbody>{% for r in rows %}<tr><td>{{ r.name }}</td><td class="num">{{ r.seats }}</td><td class="num">{{ n0(r.valid) }}</td>
       <td class="num">{{ n0(r.per_seat) }}</td><td class="num">{% if r.last_pct %}{{ n1(r.last_pct) }} %{% else %}–{% endif %}</td></tr>{% endfor %}</tbody>
   </table></div>
-  <p class="note">{{ '«Para entrar hacía falta»: el porcentaje del cociente del último escaño repartido. Por debajo de eso, ningún partido sacaba escaño aunque superara el 3 %.' if es else "«Per entrar calia»: el percentatge del quocient de l'últim escó repartit. Per sota d'això, cap partit treia escó encara que passés del 3 %." }}</p>
+  <p class="note">{{ L(es='«Para entrar hacía falta»: el porcentaje del cociente del último escaño repartido. Por debajo de eso, ningún partido sacaba escaño aunque superara el 3 %.', ca="«Per entrar calia»: el percentatge del quocient de l'últim escó repartit. Per sota d'això, cap partit treia escó encara que passés del 3 %.", fr="« Il fallait pour entrer » : le pourcentage du quotient du dernier siège attribué. En dessous, aucun parti n'obtenait de siège même s'il dépassait 3 %.", en='"Needed to get in": the percentage of the quotient of the last seat allocated. Below that, no party won a seat even if it passed 3%.', it="«Per entrare serviva»: la percentuale del quoziente dell'ultimo seggio assegnato. Sotto quella soglia, nessun partito otteneva seggi anche se superava il 3 %.") }}</p>
   </details>
 
-  <h2>{{ "La ley d'Hondt, paso a paso" if es else "La llei d'Hondt, pas a pas" }}: {{ example.name }}</h2>
+  <h2>{{ L(es="La ley d'Hondt, paso a paso", ca="La llei d'Hondt, pas a pas", fr="La méthode d'Hondt, pas à pas", en="The D'Hondt method, step by step", it="Il metodo d'Hondt, passo per passo") }}: {{ example.name }}</h2>
   <p>{% if es %}{{ example.name }} elegía {{ example.seats }} diputados. Se dividen los votos de cada partido entre 1, 2, 3... y los
-    {{ example.seats }} cocientes más altos se llevan un escaño cada uno (el número indica el orden).{% else %}{{ example.name }}
+    {{ example.seats }} cocientes más altos se llevan un escaño cada uno (el número indica el orden).{% elif lang == 'fr' %}{{ example.name }}
+    élisait {{ example.seats }} députés. On divise les voix de chaque parti par 1, 2, 3... et les {{ example.seats }}
+    quotients les plus élevés obtiennent chacun un siège (le numéro indique l'ordre).{% elif lang == 'en' %}{{ example.name }}
+    elected {{ example.seats }} deputies. Each party's votes are divided by 1, 2, 3... and the {{ example.seats }}
+    highest quotients win a seat each (the number shows the order).{% elif lang == 'it' %}{{ example.name }}
+    eleggeva {{ example.seats }} deputati. Si dividono i voti di ogni partito per 1, 2, 3... e i {{ example.seats }}
+    quozienti più alti prendono un seggio ciascuno (il numero indica l'ordine).{% else %}{{ example.name }}
     triava {{ example.seats }} diputats. Es divideixen els vots de cada partit entre 1, 2, 3... i els {{ example.seats }}
     quocients més alts s'enduen un escó cadascun (el número indica l'ordre).{% endif %}</p>
   <div class="tablewrap"><table class="results">
-    <thead><tr><th>{{ 'Partido' if es else 'Partit' }}</th><th class="num">{{ 'Votos' if es else 'Vots' }}</th>
+    <thead><tr><th>{{ L(es='Partido', ca='Partit', fr='Parti', en='Party', it='Partito') }}</th><th class="num">{{ L(es='Votos', ca='Vots', fr='Voix', en='Votes', it='Voti') }}</th>
       {% for d in example.divs %}<th class="num">÷ {{ d }}</th>{% endfor %}</tr></thead>
     <tbody>{% for r in example.rows %}<tr><td><span class="sw" style="background:{{ r.color }}"></span>{{ r.name }} <small>{{ n1(r.pct) }} %</small></td>
       <td class="num">{{ n0(r.votes) }}</td>
       {% for q in r.q %}<td class="num">{% if q.win %}<b>{{ n0(q.v) }}</b> <small>({{ q.order }})</small>{% else %}{{ n0(q.v) }}{% endif %}</td>{% endfor %}</tr>{% endfor %}</tbody>
   </table></div>
 
-  <h2>{{ 'El umbral del 3 %, ¿cuándo importa?' if es else 'El llindar del 3 %, quan importa?' }}</h2>
+  <h2>{{ L(es='El umbral del 3 %, ¿cuándo importa?', ca='El llindar del 3 %, quan importa?', fr='Le seuil de 3 % : quand compte-t-il ?', en='The 3% threshold: when does it matter?', it='La soglia del 3 %: quando conta?') }}</h2>
   {% set bit = rows | selectattr('lost') | list %}
   <p>{% if es %}Casi nunca. En una provincia de 3 o 4 escaños hace falta mucho más del 3 % para entrar: el umbral solo decide algo
-    en las provincias grandes.{% else %}Gairebé mai. En una província de 3 o 4 escons cal molt més del 3 % per entrar: el llindar
+    en las provincias grandes.{% elif lang == 'fr' %}Presque jamais. Dans une province de 3 ou 4 sièges, il faut bien plus de 3 % pour entrer : le seuil
+    ne décide quelque chose que dans les grandes provinces.{% elif lang == 'en' %}Almost never. In a province with 3 or 4 seats you need far more than 3% to get in: the threshold
+    only decides anything in the large provinces.{% elif lang == 'it' %}Quasi mai. In una provincia di 3 o 4 seggi serve molto più del 3 % per entrare: la soglia
+    decide qualcosa solo nelle province grandi.{% else %}Gairebé mai. En una província de 3 o 4 escons cal molt més del 3 % per entrar: el llindar
     només decideix alguna cosa a les províncies grans.{% endif %}
-    {% if bit %}{% if es %}En 2023 dejó fuera de un escaño a:{% else %}El 2023 va deixar fora d'un escó:{% endif %}
+    {% if bit %}{% if es %}En 2023 dejó fuera de un escaño a:{% elif lang == 'fr' %}En 2023, il a privé d'un siège :{% elif lang == 'en' %}In 2023 it kept out of a seat:{% elif lang == 'it' %}Nel 2023 ha lasciato senza seggio:{% else %}El 2023 va deixar fora d'un escó:{% endif %}
     {% for r in bit %}{{ r.lost | join(', ') }} ({{ r.name }}){{ ', ' if not loop.last else '.' }}{% endfor %}
-    {% else %}{{ 'En 2023 no dejó a nadie sin escaño: sin umbral, el reparto habría sido el mismo en las 52 circunscripciones.' if es else "El 2023 no va deixar ningú sense escó: sense llindar, el repartiment hauria estat el mateix a les 52 circumscripcions." }}{% endif %}</p>
+    {% else %}{{ L(es='En 2023 no dejó a nadie sin escaño: sin umbral, el reparto habría sido el mismo en las 52 circunscripciones.', ca="El 2023 no va deixar ningú sense escó: sense llindar, el repartiment hauria estat el mateix a les 52 circumscripcions.", fr="En 2023, il n'a privé personne de siège : sans seuil, la répartition aurait été la même dans les 52 circonscriptions.", en='In 2023 it left nobody without a seat: without a threshold, the allocation would have been the same in all 52 constituencies.', it='Nel 2023 non ha lasciato nessuno senza seggio: senza soglia, la ripartizione sarebbe stata la stessa nelle 52 circoscrizioni.') }}{% endif %}</p>
 
-  <p>{{ 'Pruébalo tú mismo en el' if es else 'Prova-ho tu mateix al' }} <a href="{{ root }}{{ link('sandbox') }}">{{ 'simulador electoral' }}</a>{{ ': con el resultado de 2023 da exactamente estos escaños, y puedes ver qué pasaría con otro sistema.' if es else ": amb el resultat del 2023 dona exactament aquests escons, i pots veure què passaria amb un altre sistema." }}</p>
+  <p>{{ L(es='Pruébalo tú mismo en el', ca='Prova-ho tu mateix al', fr='Essayez vous-même dans le', en='Try it yourself in the', it='Provalo tu stesso nel') }} <a href="{{ root }}{{ link('sandbox') }}">{{ L(es='simulador electoral', ca='simulador electoral', fr='simulateur électoral', en='election simulator', it='simulatore elettorale') }}</a>{{ L(es=': con el resultado de 2023 da exactamente estos escaños, y puedes ver qué pasaría con otro sistema.', ca=": amb el resultat del 2023 dona exactament aquests escons, i pots veure què passaria amb un altre sistema.", fr=' : avec le résultat de 2023, il donne exactement ces sièges, et vous pouvez voir ce qui se passerait avec un autre système.', en=': with the 2023 result it gives exactly these seats, and you can see what would happen under another system.', it=': con il risultato del 2023 dà esattamente questi seggi, e puoi vedere cosa succederebbe con un altro sistema.') }}</p>
   {% if regional %}
-  <h2>{{ 'Cómo se vota en cada comunidad' if es else 'Com es vota a cada comunitat' }}</h2>
-  <p>{{ 'Los parlamentos autonómicos con varias circunscripciones, cada uno con sus reglas y su último resultado:' if es else 'Els parlaments autonòmics amb diverses circumscripcions, cadascun amb les seves regles i el seu últim resultat:' }}</p>
+  <h2>{{ L(es='Cómo se vota en cada comunidad', ca='Com es vota a cada comunitat', fr='Comment on vote dans chaque communauté', en='How each region votes', it='Come si vota in ogni comunità') }}</h2>
+  <p>{{ L(es='Los parlamentos autonómicos con varias circunscripciones, cada uno con sus reglas y su último resultado:', ca='Els parlaments autonòmics amb diverses circumscripcions, cadascun amb les seves regles i el seu últim resultat:', fr='Les parlements régionaux à plusieurs circonscriptions, chacun avec ses règles et son dernier résultat :', en='The regional parliaments with several constituencies, each with its rules and latest result:', it='I parlamenti regionali con più circoscrizioni, ognuno con le sue regole e il suo ultimo risultato:') }}</p>
   <ul class="cols">{% for g in regional %}<li><a href="{{ root }}{{ g.url[lang].lstrip('/') }}">{{ g.name[lang] }}</a> <small>{{ g.chamber }}</small></li>{% endfor %}</ul>
   {% endif %}
   {% if foreign %}
-  <h2>{{ 'Cómo se vota en el mundo' if es else 'Com es vota al món' }}</h2>
-  <p>{{ 'Guías de ' if es else 'Guies de ' }}{{ foreign | length }} {{ 'parlamentos de otros países, con la media de encuestas de hoy:' if es else "parlaments d'altres països, amb la mitjana d'enquestes d'avui:" }}
+  <h2>{{ L(es='Cómo se vota en el mundo', ca='Com es vota al món', fr='Comment on vote dans le monde', en='How the world votes', it='Come si vota nel mondo') }}</h2>
+  <p>{{ L(es='Guías de ', ca='Guies de ', fr='Guides de ', en='Guides to ', it='Guide di ') }}{{ foreign | length }} {{ L(es='parlamentos de otros países, con la media de encuestas de hoy:', ca="parlaments d'altres països, amb la mitjana d'enquestes d'avui:", fr="parlements d'autres pays, avec la moyenne des sondages du jour :", en="parliaments of other countries, with today's polling average:", it='parlamenti di altri paesi, con la media dei sondaggi di oggi:') }}
     {% for g in foreign %}<a href="{{ root }}{{ g.url[lang].lstrip('/') }}">{{ g.name[lang] }}</a>{% if not loop.last %}, {% endif %}{% endfor %}.
-    <a href="{{ root }}{{ link('guide') }}{{ 'mundo' if es else 'mon' }}/">{{ 'Todos los sistemas' if es else 'Tots els sistemes' }} →</a></p>
+    <a href="{{ root }}{{ link('guide') if lang in ('es', 'ca') else link('guide', 'es') }}{{ 'mon' if lang == 'ca' else 'mundo' }}/">{{ L(es='Todos los sistemas', ca='Tots els sistemes', fr='Tous les systèmes', en='All systems', it='Tutti i sistemi') }} →</a></p>
   {% endif %}
-  <p class="note">{{ 'Fuentes' if es else 'Fonts' }}: {{ 'resultados del Ministerio del Interior (23/07/2023); reglas: LOREG, artículos 162 y 163.' if es else "resultats del Ministeri de l'Interior (23/07/2023); regles: LOREG, articles 162 i 163." }}</p>
+  <p class="note">{{ L(es='Fuentes', ca='Fonts', fr='Sources', en='Sources', it='Fonti') }}: {{ L(es='resultados del Ministerio del Interior (23/07/2023); reglas: LOREG, artículos 162 y 163.', ca="resultats del Ministeri de l'Interior (23/07/2023); regles: LOREG, articles 162 i 163.", fr="résultats du ministère de l'Intérieur (23/07/2023) ; règles : LOREG, articles 162 et 163.", en='Ministry of the Interior results (23/07/2023); rules: LOREG, articles 162 and 163.', it="risultati del Ministero dell'Interno (23/07/2023); regole: LOREG, articoli 162 e 163.") }}</p>
 </article>
 {% endblock %}

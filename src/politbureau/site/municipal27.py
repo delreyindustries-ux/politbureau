@@ -81,7 +81,7 @@ def context(lang, urls):
                                      for n, s, _p, c, _f in sorted(est, key=lambda e: -e[1]) if s],
                            "maj": maj[0] if maj else None, "first": first[0],
                            "url": (urls.get(("municipality", code)) or {}).get(lang),
-                           "polled": polled[lang] if polled else None,
+                           "polled": (polled.get(lang) or polled["es"]) if polled else None,
                            "poll": ({"n": poll["polls"], "last": _fdate(poll["last"]),
                                      "stale": poll["stale"]} if poll else None)})
     rows = []
@@ -120,26 +120,28 @@ def municipals_page(env, cfg, urls) -> bool:
         return False
     from .pages import _fmt
     done = False
-    for lang in i18n.LANGS:
+    for lang in i18n.langs_for("municipals"):
+        i18n.CURRENT.set(lang)
         ctx = context(lang, urls)
         if not ctx:
             return False
         canonical = i18n.page_url("municipals", lang)
         html = render_page(
             env, cfg, "municipals.html.j2", lang, canonical,
-            {lg: i18n.page_url("municipals", lg) for lg in i18n.LANGS},
-            ("Elecciones municipales de 2027: estimación de concejales" if lang == "es"
-             else "Eleccions municipals del 2027: estimació de regidors"),
-            ("Estimación de los concejales de cada partido en los municipios españoles para el 23 de mayo "
+            {lg: i18n.page_url("municipals", lg) for lg in i18n.langs_for("municipals")},
+            (i18n.tr2(lang == "es", "Elecciones municipales de 2027: estimación de concejales", "Eleccions municipals del 2027: estimació de regidors")),
+            (i18n.tr2(lang == "es", "Estimación de los concejales de cada partido en los municipios españoles para el 23 de mayo "
              "de 2027, con las encuestas de cada ciudad donde las hay y, en el resto, el resultado de 2023 "
-             "y el cambio de voto entre las generales del 23J y el 29N."
-             if lang == "es" else
-             "Estimació dels regidors de cada partit als municipis espanyols per al 23 de maig del 2027, amb "
+             "y el cambio de voto entre las generales del 23J y el 29N.", "Estimació dels regidors de cada partit als municipis espanyols per al 23 de maig del 2027, amb "
              "les enquestes de cada ciutat on n'hi ha i, a la resta, el resultat del 2023 i el canvi de vot "
-             "entre les generals del 23J i el 29N."),
+             "entre les generals del 23J i el 29N.")),
             None, fmt=_fmt, **ctx)
         write(DIST / canonical.strip("/") / "index.html", html)
         done = True
     if done:
         cfg.setdefault("_extra_pages", []).append("municipals")
     return done
+
+
+# Fase 4 (26/12/2026): taules de text en frances, angles i italia.
+i18n.fill_constants(globals())

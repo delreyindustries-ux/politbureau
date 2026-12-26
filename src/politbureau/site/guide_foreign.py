@@ -131,7 +131,7 @@ def pages(env, cfg, conn) -> list[dict]:
         for lang in i18n.LANGS:
             es = lang == "es"
             place = d["name"][lang]
-            of = (d.get("of") or {}).get(lang) or pub.get(f"of_{lang}") or (("de " if es else "de ") + place)
+            of = (d.get("of") or {}).get(lang) or pub.get(f"of_{lang}") or ((i18n.tr2(es, "de ", "de ")) + place)
             name = ch.get("name_es") if es and ch.get("name_es") else ch.get("name", "")
             where = _in(of, place, es)
             title = (f"Cómo se vota {where}: {name}, método y umbral" if es
@@ -156,10 +156,9 @@ def pages(env, cfg, conn) -> list[dict]:
             html = render_page(env, cfg, "guide-world.html.j2", lang, index[lang], index,
                                ("Cómo se vota en el mundo: sistemas electorales de " + str(len(done) + len(notes)) + " países"
                                 if es else "Com es vota al món: sistemes electorals de " + str(len(done) + len(notes)) + " països"),
-                               ("Método, umbral y prima de cada parlamento, con la media de encuestas de hoy, y cómo se vota "
-                                "donde los escaños no se pueden simular." if es else
-                                "Mètode, llindar i prima de cada parlament, amb la mitjana d'enquestes d'avui, i com es vota "
-                                "allà on els escons no es poden simular."),
+                               (i18n.tr2(es, "Método, umbral y prima de cada parlamento, con la media de encuestas de hoy, y cómo se vota "
+                                "donde los escaños no se pueden simular.", "Mètode, llindar i prima de cada parlament, amb la mitjana d'enquestes d'avui, i com es vota "
+                                "allà on els escons no es poden simular.")),
                                guides=sorted(done, key=lambda x: _key(x["name"][lang])),
                                notes=sorted(notes, key=lambda x: _key(x["name"][lang])), label=LABEL)
             write(DIST / index[lang].strip("/") / "index.html", html)

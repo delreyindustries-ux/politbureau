@@ -10,9 +10,9 @@
   <div class="tablewrap">
   <table class="results">
     <thead><tr>
-      <th>{{ 'Sindicato' if lang == 'es' else 'Sindicat' }}</th><th aria-hidden="true"></th>
-      <th class="n">{{ 'Representantes' if lang == 'es' else 'Representants' }}</th><th class="n">%</th>
-      {% if prev %}<th class="n">{{ prev_label or (('Cambio desde ' if lang == 'es' else 'Canvi des del ') ~ prev) }}</th>{% endif %}
+      <th>{{ L(es='Sindicato', ca='Sindicat', fr='Syndicat', en='Union', it='Sindacato') }}</th><th aria-hidden="true"></th>
+      <th class="n">{{ L(es='Representantes', ca='Representants', fr='Représentants', en='Representatives', it='Rappresentanti') }}</th><th class="n">%</th>
+      {% if prev %}<th class="n">{{ prev_label or ((L(es='Cambio desde ', ca='Canvi des del ', fr='Évolution depuis ', en='Change since ', it='Variazione dal ')) ~ prev) }}</th>{% endif %}
     </tr></thead>
     <tbody>{% for s in rows %}<tr>
       <td><span class="sw" style="background:{{ s.color }}"></span><span title="{{ s['full_' ~ lang] }}">{{ s[lang] }}</span></td>
@@ -28,9 +28,9 @@
 
 {#- Grafic de linies (% de cada columna) -#}
 {% macro line_chart(chart, cols) %}
-  <p class="fine">{{ '% de los representantes de cada año.' if lang == 'es' else '% dels representants de cada any.' }}</p>
+  <p class="fine">{{ L(es='% de los representantes de cada año.', ca='% dels representants de cada any.', fr='% des représentants de chaque année.', en="% of each year's representatives.", it='% dei rappresentanti di ogni anno.') }}</p>
   <svg viewBox="0 0 {{ chart.w }} {{ chart.h }}" class="unions-chart" role="img"
-       aria-label="{{ ('Porcentaje de representantes de cada sindicato, ' if lang == 'es' else 'Percentatge de representants de cada sindicat, ') ~ chart.first ~ '–' ~ chart.last }}">
+       aria-label="{{ (L(es='Porcentaje de representantes de cada sindicato, ', ca='Percentatge de representants de cada sindicat, ', fr='Pourcentage de représentants de chaque syndicat, ', en='Share of representatives of each union, ', it='Percentuale di rappresentanti di ogni sindacato, ')) ~ chart.first ~ '–' ~ chart.last }}">
     {% for g in chart.grid %}<line x1="{{ chart.pad }}" x2="{{ chart.w - chart.pad }}" y1="{{ g.y }}" y2="{{ g.y }}" class="grid"/>
     <text x="{{ chart.pad - 4 }}" y="{{ g.y }}" class="ax" text-anchor="end" dominant-baseline="middle">{{ g.label }}</text>{% endfor %}
     {% for tk in chart.ticks %}<text x="{{ tk.x }}" y="{{ chart.h - chart.pad + 14 }}" class="ax" text-anchor="middle">{{ tk.label }}</text>{% endfor %}
@@ -44,8 +44,8 @@
 {% macro rows_table(rows, cols, head, label='name', with_first=False, cap=False) %}
   <div class="tablewrap">
   <table class="results">
-    <thead><tr><th>{{ head }}</th><th class="n">{{ 'Representantes' if lang == 'es' else 'Representants' }}</th>
-      {% if with_first %}<th>{{ 'Primero' if lang == 'es' else 'Primer' }}</th>{% endif %}
+    <thead><tr><th>{{ head }}</th><th class="n">{{ L(es='Representantes', ca='Representants', fr='Représentants', en='Representatives', it='Rappresentanti') }}</th>
+      {% if with_first %}<th>{{ L(es='Primero', ca='Primer', fr='Premier', en='First', it='Primo') }}</th>{% endif %}
       {% for c in cols %}<th class="n" title="{{ c['full_' ~ lang] }}">{{ c[lang] }}</th>{% endfor %}</tr></thead>
     <tbody>{% for r in rows %}<tr>
       <td>{% set fc = (cols | selectattr('code', 'equalto', r.first) | map(attribute='color') | first) %}<span class="sw" style="background:{{ fc or '#bbb' }}"></span>{% if label == 'lang' %}<span title="{{ r.name }}">{{ r[lang] }}</span>{% elif cap %}{{ r.name | capitalize }}{% else %}{{ r.name }}{% endif %}</td>
@@ -59,7 +59,7 @@
 {% macro series_table(series, cols) %}
     <div class="tablewrap">
     <table class="results">
-      <thead><tr><th>{{ 'Año' if lang == 'es' else 'Any' }}</th><th class="n">{{ 'Representantes' if lang == 'es' else 'Representants' }}</th>
+      <thead><tr><th>{{ L(es='Año', ca='Any', fr='Année', en='Year', it='Anno') }}</th><th class="n">{{ L(es='Representantes', ca='Representants', fr='Représentants', en='Representatives', it='Rappresentanti') }}</th>
         {% for c in cols %}<th class="n">{{ c[lang] }}</th>{% endfor %}</tr></thead>
       <tbody>{% for r in series %}<tr><td>{{ r.year }}</td><td class="n">{{ r.elected | thousands }}</td>
         {% for c in cols %}<td class="n">{{ pc(r.cells[c.code]) }}</td>{% endfor %}</tr>{% endfor %}</tbody>
@@ -67,12 +67,27 @@
 {% endmacro %}
 
 <article class="doc wide unions">
-  <nav class="crumbs"><a href="{{ root }}{{ link('home') }}">{{ t('world') }}</a> › <a href="{{ root }}{{ link('spain') }}">{{ 'España' if es else 'Espanya' }}</a></nav>
+  <nav class="crumbs"><a href="{{ root }}{{ link('home') }}">{{ t('world') }}</a> › <a href="{{ root }}{{ link('spain') }}">{{ L(es='España', ca='Espanya', fr='Espagne', en='Spain', it='Spagna') }}</a></nav>
 {% if es %}
   <h1>Elecciones sindicales</h1>
   <p class="lede">Delegados y miembros de comités elegidos en las elecciones sindicales, sindicato a sindicato,
     por territorios y por sectores. Solo hay las comunidades que publican los resultados como datos abiertos:
     Cataluña, las Illes Balears y Navarra.</p>
+{% elif lang == 'fr' %}
+  <h1>Élections syndicales</h1>
+  <p class="lede">Délégués et membres de comités élus aux élections syndicales, syndicat par syndicat,
+    par territoires et par secteurs. Seules figurent les communautés qui publient leurs résultats en données ouvertes :
+    la Catalogne, les Îles Baléares et la Navarre.</p>
+{% elif lang == 'en' %}
+  <h1>Union elections</h1>
+  <p class="lede">Delegates and works-council members elected in union elections, union by union,
+    by territory and by sector. Only the regions that publish their results as open data are included:
+    Catalonia, the Balearic Islands and Navarre.</p>
+{% elif lang == 'it' %}
+  <h1>Elezioni sindacali</h1>
+  <p class="lede">Delegati e membri dei comitati eletti alle elezioni sindacali, sindacato per sindacato,
+    per territori e per settori. Ci sono solo le comunità che pubblicano i risultati come dati aperti:
+    Catalogna, Isole Baleari e Navarra.</p>
 {% else %}
   <h1>Eleccions sindicals</h1>
   <p class="lede">Delegats i membres de comitès elegits a les eleccions sindicals, sindicat a sindicat,
@@ -80,109 +95,145 @@
     Catalunya, les Illes Balears i Navarra.</p>
 {% endif %}
   <ul class="toc">
-    <li><a href="#catalunya">{{ 'Cataluña: empresas' if es else 'Catalunya: empreses' }}</a> ({{ cat.total | thousands }})</li>
-    {% if func %}<li><a href="#funcionaris">{{ 'Cataluña: funcionarios' if es else 'Catalunya: funcionaris' }}</a> ({{ func.total | thousands }})</li>{% endif %}
-    {% if ib %}<li><a href="#balears">{{ 'Illes Balears: por sectores' if es else 'Illes Balears: per sectors' }}</a> ({{ ib.total | thousands }})</li>{% endif %}
-    {% if na %}<li><a href="#navarra">{{ 'Navarra: Administración foral' if es else 'Navarra: Administració foral' }}</a> ({{ na.total | thousands }})</li>{% endif %}
-    <li><a href="#notes">{{ 'Cómo leer estos datos' if es else 'Com llegir aquestes dades' }}</a></li>
+    <li><a href="#catalunya">{{ L(es='Cataluña: empresas', ca='Catalunya: empreses', fr='Catalogne : entreprises', en='Catalonia: companies', it='Catalogna: imprese') }}</a> ({{ cat.total | thousands }})</li>
+    {% if func %}<li><a href="#funcionaris">{{ L(es='Cataluña: funcionarios', ca='Catalunya: funcionaris', fr='Catalogne : fonctionnaires', en='Catalonia: civil servants', it='Catalogna: funzionari') }}</a> ({{ func.total | thousands }})</li>{% endif %}
+    {% if ib %}<li><a href="#balears">{{ L(es='Illes Balears: por sectores', ca='Illes Balears: per sectors', fr='Îles Baléares : par secteurs', en='Balearic Islands: by sector', it='Isole Baleari: per settori') }}</a> ({{ ib.total | thousands }})</li>{% endif %}
+    {% if na %}<li><a href="#navarra">{{ L(es='Navarra: Administración foral', ca='Navarra: Administració foral', fr='Navarre : administration forale', en='Navarre: regional administration', it='Navarra: amministrazione forale') }}</a> ({{ na.total | thousands }})</li>{% endif %}
+    <li><a href="#notes">{{ L(es='Cómo leer estos datos', ca='Com llegir aquestes dades', fr='Comment lire ces données', en='How to read these data', it='Come leggere questi dati') }}</a></li>
   </ul>
 
 {# ---------------- Catalunya, Estatut dels treballadors ---------------- #}
   <section id="catalunya">
-  <h2>{{ 'Cataluña: empresas y personal laboral' if es else 'Catalunya: empreses i personal laboral' }}, {{ cat.last }}</h2>
+  <h2>{{ L(es='Cataluña: empresas y personal laboral', ca='Catalunya: empreses i personal laboral', fr='Catalogne : entreprises et personnel contractuel', en='Catalonia: companies and contract staff', it='Catalogna: imprese e personale a contratto') }}, {{ cat.last }}</h2>
   <p>{% if es %}Representantes vigentes a 31 de diciembre de {{ cat.last }} en las empresas y entidades con el
-    Estatuto de los trabajadores: {{ cat.total | thousands }}. {{ cat.lead }} es el primer sindicato.{% else %}Representants
+    Estatuto de los trabajadores: {{ cat.total | thousands }}. {{ cat.lead }} es el primer sindicato.{% elif lang == 'fr' %}Représentants
+    en fonction au 31 décembre {{ cat.last }} dans les entreprises et entités relevant du Statut des travailleurs :
+    {{ cat.total | thousands }}. {{ cat.lead }} est le premier syndicat.{% elif lang == 'en' %}Representatives
+    in office on 31 December {{ cat.last }} in companies and bodies covered by the Workers' Statute:
+    {{ cat.total | thousands }}. {{ cat.lead }} is the leading union.{% elif lang == 'it' %}Rappresentanti
+    in carica al 31 dicembre {{ cat.last }} nelle imprese ed enti con lo Statuto dei lavoratori:
+    {{ cat.total | thousands }}. {{ cat.lead }} è il primo sindacato.{% else %}Representants
     vigents a 31 de desembre del {{ cat.last }} a les empreses i entitats amb l'Estatut dels treballadors:
     {{ cat.total | thousands }}. {{ cat.lead }} és el primer sindicat.{% endif %}</p>
   {{ summary_table(cat.summary, cat.total, cat.prev, cat.total_prev) }}
-  <h3>{{ 'Evolución desde' if es else 'Evolució des del' }} {{ cat.first_year }}</h3>
+  <h3>{{ L(es='Evolución desde', ca='Evolució des del', fr='Évolution depuis', en='Change since', it='Evoluzione dal') }} {{ cat.first_year }}</h3>
   {{ line_chart(cat.chart, cat.cols) }}
-  <details><summary>{{ 'Todos los años' if es else 'Tots els anys' }}</summary>{{ series_table(cat.series, cat.cols) }}</details>
-  <h3>{{ 'Por provincias' if es else 'Per províncies' }}, {{ cat.last }}</h3>
-  {{ rows_table(cat.provinces, cat.cols, 'Provincia' if es else 'Província') }}
-  <h3>{{ 'Por comarcas' if es else 'Per comarques' }}, {{ cat.last }}</h3>
+  <details><summary>{{ L(es='Todos los años', ca='Tots els anys', fr='Toutes les années', en='All years', it='Tutti gli anni') }}</summary>{{ series_table(cat.series, cat.cols) }}</details>
+  <h3>{{ L(es='Por provincias', ca='Per províncies', fr='Par provinces', en='By province', it='Per province') }}, {{ cat.last }}</h3>
+  {{ rows_table(cat.provinces, cat.cols, L(es='Provincia', ca='Província', fr='Province', en='Province', it='Provincia')) }}
+  <h3>{{ L(es='Por comarcas', ca='Per comarques', fr='Par comarques', en='By comarca', it='Per comarche') }}, {{ cat.last }}</h3>
   {{ rows_table(cat.comarques, cat.cols, 'Comarca') }}
-  <p class="fine">{{ 'En negrita, el primer sindicato de cada territorio. (..) Dato confidencial o no disponible.' if es else 'En negreta, el primer sindicat de cada territori. (..) Dada confidencial o no disponible.' }}
-    {{ 'Fuente' if es else 'Font' }}: <a href="{{ cat.url }}">Idescat, {{ 'Anuario estadístico de Cataluña' if es else "Anuari estadístic de Catalunya" }}</a>
-    ({{ 'con datos del' if es else 'amb dades del' }} Departament d'Empresa i Treball).
-    {% if cat.updated %}{{ 'Última actualización' if es else 'Darrera actualització' }}: {{ cat.updated }}.{% endif %}
-    {{ 'Consultado el' if es else 'Consultat el' }} {{ fdate(cat.retrieved) }}.</p>
+  <p class="fine">{{ L(es='En negrita, el primer sindicato de cada territorio. (..) Dato confidencial o no disponible.', ca='En negreta, el primer sindicat de cada territori. (..) Dada confidencial o no disponible.', fr='En gras, le premier syndicat de chaque territoire. (..) Donnée confidentielle ou non disponible.', en='In bold, the leading union in each territory. (..) Confidential or unavailable data.', it='In grassetto, il primo sindacato di ogni territorio. (..) Dato riservato o non disponibile.') }}
+    {{ L(es='Fuente', ca='Font', fr='Source', en='Source', it='Fonte') }}: <a href="{{ cat.url }}">Idescat, {{ L(es='Anuario estadístico de Cataluña', ca="Anuari estadístic de Catalunya", fr='Annuaire statistique de la Catalogne', en='Statistical Yearbook of Catalonia', it='Annuario statistico della Catalogna') }}</a>
+    ({{ L(es='con datos del', ca='amb dades del', fr='avec des données de', en='with data from', it='con dati del') }} Departament d'Empresa i Treball).
+    {% if cat.updated %}{{ L(es='Última actualización', ca='Darrera actualització', fr='Dernière mise à jour', en='Last updated', it='Ultimo aggiornamento') }}: {{ cat.updated }}.{% endif %}
+    {{ L(es='Consultado el', ca='Consultat el', fr='Consulté le', en='Accessed on', it='Consultato il') }} {{ fdate(cat.retrieved) }}.</p>
   </section>
 
 {# ---------------- Catalunya, funcionaris ---------------- #}
 {% if func %}
   <section id="funcionaris">
-  <h2>{{ 'Cataluña: funcionarios' if es else 'Catalunya: funcionaris' }}, {{ func.last }}</h2>
+  <h2>{{ L(es='Cataluña: funcionarios', ca='Catalunya: funcionaris', fr='Catalogne : fonctionnaires', en='Catalonia: civil servants', it='Catalogna: funzionari') }}, {{ func.last }}</h2>
   <p>{% if es %}Representantes en las juntas de personal de los funcionarios (Generalitat, ayuntamientos,
     Estado y demás administraciones en Cataluña), vigentes a 31 de diciembre de {{ func.last }}:
-    {{ func.total | thousands }}. {{ func.lead }} es el primer sindicato.{% else %}Representants a les juntes de
+    {{ func.total | thousands }}. {{ func.lead }} es el primer sindicato.{% elif lang == 'fr' %}Représentants dans les comités
+    du personnel fonctionnaire (Generalitat, mairies, État et autres administrations en Catalogne), en fonction au
+    31 décembre {{ func.last }} : {{ func.total | thousands }}. {{ func.lead }} est le premier syndicat.{% elif lang == 'en' %}Representatives on civil-service
+    staff boards (Generalitat, town councils, the State and other administrations in Catalonia), in office on
+    31 December {{ func.last }}: {{ func.total | thousands }}. {{ func.lead }} is the leading union.{% elif lang == 'it' %}Rappresentanti nelle giunte del
+    personale dei funzionari (Generalitat, comuni, Stato e altre amministrazioni in Catalogna), in carica al
+    31 dicembre {{ func.last }}: {{ func.total | thousands }}. {{ func.lead }} è il primo sindacato.{% else %}Representants a les juntes de
     personal dels funcionaris (Generalitat, ajuntaments, Estat i altres administracions a Catalunya), vigents a
     31 de desembre del {{ func.last }}: {{ func.total | thousands }}. {{ func.lead }} és el primer sindicat.{% endif %}</p>
   {{ summary_table(func.summary, func.total, func.prev, func.total_prev) }}
-  <h3>{{ 'Evolución desde' if es else 'Evolució des del' }} {{ func.first_year }}</h3>
+  <h3>{{ L(es='Evolución desde', ca='Evolució des del', fr='Évolution depuis', en='Change since', it='Evoluzione dal') }} {{ func.first_year }}</h3>
   {{ line_chart(func.chart, func.cols) }}
-  <details><summary>{{ 'Todos los años' if es else 'Tots els anys' }}</summary>{{ series_table(func.series, func.cols) }}</details>
-  <h3>{{ 'Por provincias' if es else 'Per províncies' }}, {{ func.last }}</h3>
-  {{ rows_table(func.provinces, func.cols, 'Provincia' if es else 'Província') }}
-  <details><summary>{{ 'Por comarcas' if es else 'Per comarques' }}, {{ func.last }}</summary>
+  <details><summary>{{ L(es='Todos los años', ca='Tots els anys', fr='Toutes les années', en='All years', it='Tutti gli anni') }}</summary>{{ series_table(func.series, func.cols) }}</details>
+  <h3>{{ L(es='Por provincias', ca='Per províncies', fr='Par provinces', en='By province', it='Per province') }}, {{ func.last }}</h3>
+  {{ rows_table(func.provinces, func.cols, L(es='Provincia', ca='Província', fr='Province', en='Province', it='Provincia')) }}
+  <details><summary>{{ L(es='Por comarcas', ca='Per comarques', fr='Par comarques', en='By comarca', it='Per comarche') }}, {{ func.last }}</summary>
   {{ rows_table(func.comarques, func.cols, 'Comarca') }}</details>
   <p class="fine">{% if es %}«Otros» incluye a la Intersindical-CSC, CEMSATSE, CGT y el resto de candidaturas
-    según el año (el Idescat solo da aparte los mayores de cada año).{% else %}«Altres» inclou la Intersindical-CSC,
+    según el año (el Idescat solo da aparte los mayores de cada año).{% elif lang == 'fr' %}« Autres » comprend l'Intersindical-CSC,
+    CEMSATSE, la CGT et les autres candidatures selon l'année (l'Idescat ne donne à part que les plus grands de chaque
+    année).{% elif lang == 'en' %}"Others" includes Intersindical-CSC,
+    CEMSATSE, the CGT and the other candidacies depending on the year (Idescat only lists the largest each
+    year separately).{% elif lang == 'it' %}«Altri» include l'Intersindical-CSC,
+    CEMSATSE, la CGT e le altre candidature secondo l'anno (l'Idescat dà a parte solo i più grandi di ogni
+    anno).{% else %}«Altres» inclou la Intersindical-CSC,
     CEMSATSE, la CGT i la resta de candidatures segons l'any (l'Idescat només dona a part els més grans de cada
     any).{% endif %}
-    {{ 'Fuente' if es else 'Font' }}: <a href="{{ func.url }}">Idescat, {{ 'Anuario estadístico de Cataluña' if es else "Anuari estadístic de Catalunya" }}</a>
-    ({{ 'con datos del' if es else 'amb dades del' }} Departament d'Empresa i Treball).
-    {% if func.updated %}{{ 'Última actualización' if es else 'Darrera actualització' }}: {{ func.updated }}.{% endif %}
-    {{ 'Consultado el' if es else 'Consultat el' }} {{ fdate(func.retrieved) }}.</p>
+    {{ L(es='Fuente', ca='Font', fr='Source', en='Source', it='Fonte') }}: <a href="{{ func.url }}">Idescat, {{ L(es='Anuario estadístico de Cataluña', ca="Anuari estadístic de Catalunya", fr='Annuaire statistique de la Catalogne', en='Statistical Yearbook of Catalonia', it='Annuario statistico della Catalogna') }}</a>
+    ({{ L(es='con datos del', ca='amb dades del', fr='avec des données de', en='with data from', it='con dati del') }} Departament d'Empresa i Treball).
+    {% if func.updated %}{{ L(es='Última actualización', ca='Darrera actualització', fr='Dernière mise à jour', en='Last updated', it='Ultimo aggiornamento') }}: {{ func.updated }}.{% endif %}
+    {{ L(es='Consultado el', ca='Consultat el', fr='Consulté le', en='Accessed on', it='Consultato il') }} {{ fdate(func.retrieved) }}.</p>
   </section>
 {% endif %}
 
 {# ---------------- Illes Balears, per sectors ---------------- #}
 {% if ib %}
   <section id="balears">
-  <h2>{{ 'Illes Balears: por sectores' if es else 'Illes Balears: per sectors' }}</h2>
+  <h2>{{ L(es='Illes Balears: por sectores', ca='Illes Balears: per sectors', fr='Îles Baléares : par secteurs', en='Balearic Islands: by sector', it='Isole Baleari: per settori') }}</h2>
   <p>{% if es %}{{ ib.total | thousands }} representantes en {{ ib.acts | thousands }} actas electorales de empresas
     de las Illes Balears (procesos {{ ib.processes | join(' y ') }}). {{ ib.lead }} es el primer sindicato. El
     Govern balear da cada acta con la actividad de la empresa (CNAE) y su convenio: aquí se suman por
-    sector y por convenio.{% else %}{{ ib.total | thousands }} representants en {{ ib.acts | thousands }} actes
+    sector y por convenio.{% elif lang == 'fr' %}{{ ib.total | thousands }} représentants dans {{ ib.acts | thousands }} procès-verbaux
+    électoraux d'entreprises des Îles Baléares (processus {{ ib.processes | join(' et ') }}). {{ ib.lead }} est le premier
+    syndicat. Le gouvernement des Baléares donne chaque procès-verbal avec l'activité de l'entreprise (CNAE) et sa convention : ici, on les
+    additionne par secteur et par convention.{% elif lang == 'en' %}{{ ib.total | thousands }} representatives in {{ ib.acts | thousands }} election
+    records from companies in the Balearic Islands (processes {{ ib.processes | join(' and ') }}). {{ ib.lead }} is the leading
+    union. The Balearic government gives each record with the company's activity (CNAE) and its collective agreement: here they are
+    added up by sector and by agreement.{% elif lang == 'it' %}{{ ib.total | thousands }} rappresentanti in {{ ib.acts | thousands }} verbali
+    elettorali di imprese delle Isole Baleari (processi {{ ib.processes | join(' e ') }}). {{ ib.lead }} è il primo
+    sindacato. Il governo delle Baleari dà ogni verbale con l'attività dell'impresa (CNAE) e il suo contratto: qui si
+    sommano per settore e per contratto.{% else %}{{ ib.total | thousands }} representants en {{ ib.acts | thousands }} actes
     electorals d'empreses de les Illes Balears (processos {{ ib.processes | join(' i ') }}). {{ ib.lead }} és el primer
     sindicat. El Govern balear dona cada acta amb l'activitat de l'empresa (CNAE) i el seu conveni: aquí se
     sumen per sector i per conveni.{% endif %}</p>
   {{ summary_table(ib.summary, ib.total) }}
-  <p class="fine">{{ 'Sindicatos con el 1 % o más de los representantes; «Otros», el resto.' if es else 'Sindicats amb l’1 % o més dels representants; «Altres», la resta.' }}</p>
-  <h3>{{ 'Por grandes sectores' if es else 'Per grans sectors' }}</h3>
+  <p class="fine">{{ L(es='Sindicatos con el 1 % o más de los representantes; «Otros», el resto.', ca='Sindicats amb l’1 % o més dels representants; «Altres», la resta.', fr='Syndicats avec 1 % ou plus des représentants ; « Autres », le reste.', en='Unions with 1% or more of the representatives; "Others", the rest.', it="Sindacati con l'1 % o più dei rappresentanti; «Altri», il resto.") }}</p>
+  <h3>{{ L(es='Por grandes sectores', ca='Per grans sectors', fr='Par grands secteurs', en='By broad sector', it='Per grandi settori') }}</h3>
   {{ rows_table(ib.broad, ib.cols, 'Sector', 'lang', True) }}
-  <h3>{{ 'Por actividad (secciones de la CNAE-2009)' if es else 'Per activitat (seccions de la CNAE-2009)' }}</h3>
-  {{ rows_table(ib.sectors, ib.cols, 'Actividad' if es else 'Activitat', 'lang', True) }}
-  <h3>{{ 'Los 15 convenios con más representantes' if es else 'Els 15 convenis amb més representants' }}</h3>
-  {{ rows_table(ib.agreements, ib.cols, 'Convenio' if es else 'Conveni', 'name', True, True) }}
+  <h3>{{ L(es='Por actividad (secciones de la CNAE-2009)', ca='Per activitat (seccions de la CNAE-2009)', fr='Par activité (sections de la CNAE-2009)', en='By activity (CNAE-2009 sections)', it='Per attività (sezioni della CNAE-2009)') }}</h3>
+  {{ rows_table(ib.sectors, ib.cols, L(es='Actividad', ca='Activitat', fr='Activité', en='Activity', it='Attività'), 'lang', True) }}
+  <h3>{{ L(es='Los 15 convenios con más representantes', ca='Els 15 convenis amb més representants', fr='Les 15 conventions collectives avec le plus de représentants', en='The 15 collective agreements with the most representatives', it='I 15 contratti collettivi con più rappresentanti') }}</h3>
+  {{ rows_table(ib.agreements, ib.cols, L(es='Convenio', ca='Conveni', fr='Convention', en='Agreement', it='Contratto'), 'name', True, True) }}
   <p class="fine">{% if es %}«Primero»: el sindicato con más representantes en cada fila, aunque no tenga columna propia.
-    Hay {{ ib.agreements_n | thousands }} convenios en total.{% else %}«Primer»: el sindicat amb més representants a cada
+    Hay {{ ib.agreements_n | thousands }} convenios en total.{% elif lang == 'fr' %}« Premier » : le syndicat avec le plus de représentants sur chaque
+    ligne, même s'il n'a pas de colonne. Il y a {{ ib.agreements_n | thousands }} conventions au total.{% elif lang == 'en' %}"First": the union with the most representatives in each
+    row, even if it has no column. There are {{ ib.agreements_n | thousands }} agreements in total.{% elif lang == 'it' %}«Primo»: il sindacato con più rappresentanti in ogni
+    riga, anche se non ha una colonna. Ci sono {{ ib.agreements_n | thousands }} contratti in totale.{% else %}«Primer»: el sindicat amb més representants a cada
     fila, encara que no hi tingui columna. Hi ha {{ ib.agreements_n | thousands }} convenis en total.{% endif %}
-    {{ 'Fuente' if es else 'Font' }}: <a href="{{ ib.url }}">{{ ib.source }}</a>, {{ ib.license }}
-    ({{ 'fichero del' if es else 'fitxer del' }} {{ fdate(ib.file_updated) }}).
-    {{ 'Suma por sector y convenio: elaboración propia.' if es else 'Suma per sector i conveni: elaboració pròpia.' }}
-    {{ 'Consultado el' if es else 'Consultat el' }} {{ fdate(ib.retrieved) }}.</p>
+    {{ L(es='Fuente', ca='Font', fr='Source', en='Source', it='Fonte') }}: <a href="{{ ib.url }}">{{ ib.source }}</a>, {{ ib.license }}
+    ({{ L(es='fichero del', ca='fitxer del', fr='fichier du', en='file of', it='file del') }} {{ fdate(ib.file_updated) }}).
+    {{ L(es='Suma por sector y convenio: elaboración propia.', ca='Suma per sector i conveni: elaboració pròpia.', fr='Somme par secteur et convention : calcul propre.', en='Totals by sector and agreement: our own calculation.', it='Somma per settore e contratto: elaborazione propria.') }}
+    {{ L(es='Consultado el', ca='Consultat el', fr='Consulté le', en='Accessed on', it='Consultato il') }} {{ fdate(ib.retrieved) }}.</p>
   </section>
 {% endif %}
 
 {# ---------------- Navarra, Administracio foral ---------------- #}
 {% if na %}
   <section id="navarra">
-  <h2>{{ 'Navarra: Administración de la Comunidad Foral' if es else 'Navarra: Administració de la Comunitat Foral' }}, {{ na.last }}</h2>
+  <h2>{{ L(es='Navarra: Administración de la Comunidad Foral', ca='Navarra: Administració de la Comunitat Foral', fr='Navarre : administration de la Communauté forale', en='Navarre: administration of the Chartered Community', it='Navarra: amministrazione della Comunità forale') }}, {{ na.last }}</h2>
   <p>{% if es %}Elecciones del personal del Gobierno de Navarra (funcionarios y laborales) de {{ na.last }}:
     {{ na.total | thousands }} representantes. Votó el {{ fmt(na.turnout) }} % de {{ na.electors | thousands }} electores.
-    {{ na.lead }} es el primer sindicato.{% else %}Eleccions del personal del Govern de Navarra (funcionaris i
+    {{ na.lead }} es el primer sindicato.{% elif lang == 'fr' %}Élections du personnel du gouvernement de Navarre (fonctionnaires et
+    contractuels) de {{ na.last }} : {{ na.total | thousands }} représentants. {{ fmt(na.turnout) }} % des
+    {{ na.electors | thousands }} électeurs ont voté. {{ na.lead }} est le premier syndicat.{% elif lang == 'en' %}Elections for Government of Navarre staff (civil servants and
+    contract staff) in {{ na.last }}: {{ na.total | thousands }} representatives. Turnout was {{ fmt(na.turnout) }}% of
+    {{ na.electors | thousands }} voters. {{ na.lead }} is the leading union.{% elif lang == 'it' %}Elezioni del personale del governo di Navarra (funzionari e
+    personale a contratto) del {{ na.last }}: {{ na.total | thousands }} rappresentanti. Ha votato il {{ fmt(na.turnout) }} % di
+    {{ na.electors | thousands }} elettori. {{ na.lead }} è il primo sindacato.{% else %}Eleccions del personal del Govern de Navarra (funcionaris i
     laborals) del {{ na.last }}: {{ na.total | thousands }} representants. Va votar el {{ fmt(na.turnout) }} % de
     {{ na.electors | thousands }} electors. {{ na.lead }} és el primer sindicat.{% endif %}</p>
   {{ summary_table(na.summary, na.total, na.prev, na.total_prev) }}
-  <h3>{{ 'Por ámbitos' if es else 'Per àmbits' }}, {{ na.last }}</h3>
-  {{ rows_table(na.areas, na.cols, 'Ámbito' if es else 'Àmbit', 'lang', True) }}
-  <h3>{{ 'Elecciones' if es else 'Eleccions' }} {{ na.years | join(', ') }}</h3>
+  <h3>{{ L(es='Por ámbitos', ca='Per àmbits', fr='Par domaines', en='By area', it='Per ambiti') }}, {{ na.last }}</h3>
+  {{ rows_table(na.areas, na.cols, L(es='Ámbito', ca='Àmbit', fr='Domaine', en='Area', it='Ambito'), 'lang', True) }}
+  <h3>{{ L(es='Elecciones', ca='Eleccions', fr='Élections', en='Elections', it='Elezioni') }} {{ na.years | join(', ') }}</h3>
   <div class="tablewrap">
   <table class="results">
-    <thead><tr><th>{{ 'Año' if es else 'Any' }}</th><th class="n">{{ 'Representantes' if es else 'Representants' }}</th>
-      <th class="n">{{ 'Participación' if es else 'Participació' }}</th>
+    <thead><tr><th>{{ L(es='Año', ca='Any', fr='Année', en='Year', it='Anno') }}</th><th class="n">{{ L(es='Representantes', ca='Representants', fr='Représentants', en='Representatives', it='Rappresentanti') }}</th>
+      <th class="n">{{ L(es='Participación', ca='Participació', fr='Participation', en='Turnout', it='Affluenza') }}</th>
       {% for c in na.cols_sum %}<th class="n">{{ c[lang] }}</th>{% endfor %}</tr></thead>
     <tbody>{% for r in na.series %}<tr><td>{{ r.year }}</td><td class="n">{{ r.elected | thousands }}</td>
       <td class="n">{{ fmt(r.turnout) }} %</td>
@@ -190,17 +241,23 @@
   </table></div>
   <p class="fine">{% if es %}El fichero da los ámbitos solo con siglas (pasa el ratón por encima del nombre para verlas):
     los nombres son lectura nuestra. Algunos sindicatos cambian de siglas entre elecciones (SMN y SMN-CESM,
-    STEE-EILAS y STEILAS, CSI-CSIF y CSIF) y aquí se cuentan juntos.{% else %}El fitxer dona els àmbits només amb
+    STEE-EILAS y STEILAS, CSI-CSIF y CSIF) y aquí se cuentan juntos.{% elif lang == 'fr' %}Le fichier ne donne les domaines qu'avec
+    des sigles (passez la souris sur le nom pour les voir) : les noms sont notre lecture. Certains syndicats changent
+    de sigle entre les élections (SMN et SMN-CESM, STEE-EILAS et STEILAS, CSI-CSIF et CSIF) et sont comptés ensemble ici.{% elif lang == 'en' %}The file gives the areas only as
+    acronyms (hover over the name to see them): the names are our reading. Some unions change
+    acronym between elections (SMN and SMN-CESM, STEE-EILAS and STEILAS, CSI-CSIF and CSIF) and are counted together here.{% elif lang == 'it' %}Il file dà gli ambiti solo con
+    sigle (passa il mouse sul nome per vederle): i nomi sono una nostra lettura. Alcuni sindacati cambiano
+    sigla tra un'elezione e l'altra (SMN e SMN-CESM, STEE-EILAS e STEILAS, CSI-CSIF e CSIF) e qui si contano insieme.{% else %}El fitxer dona els àmbits només amb
     sigles (passa el ratolí per sobre del nom per veure-les): els noms són lectura nostra. Alguns sindicats canvien
     de sigles entre eleccions (SMN i SMN-CESM, STEE-EILAS i STEILAS, CSI-CSIF i CSIF) i aquí es compten junts.{% endif %}
-    {{ 'Fuente' if es else 'Font' }}: <a href="{{ na.url }}">{{ na.source }}</a>, {{ na.license }}.
-    {{ 'Suma de funcionarios y laborales por ámbito: elaboración propia.' if es else 'Suma de funcionaris i laborals per àmbit: elaboració pròpia.' }}
-    {{ 'Consultado el' if es else 'Consultat el' }} {{ fdate(na.retrieved) }}.</p>
+    {{ L(es='Fuente', ca='Font', fr='Source', en='Source', it='Fonte') }}: <a href="{{ na.url }}">{{ na.source }}</a>, {{ na.license }}.
+    {{ L(es='Suma de funcionarios y laborales por ámbito: elaboración propia.', ca='Suma de funcionaris i laborals per àmbit: elaboració pròpia.', fr='Somme des fonctionnaires et contractuels par domaine : calcul propre.', en='Civil servants plus contract staff by area: our own calculation.', it='Somma di funzionari e personale a contratto per ambito: elaborazione propria.') }}
+    {{ L(es='Consultado el', ca='Consultat el', fr='Consulté le', en='Accessed on', it='Consultato il') }} {{ fdate(na.retrieved) }}.</p>
   </section>
 {% endif %}
 
   <section id="notes">
-  <h2>{{ 'Cómo leer estos datos' if es else 'Com llegir aquestes dades' }}</h2>
+  <h2>{{ L(es='Cómo leer estos datos', ca='Com llegir aquestes dades', fr='Comment lire ces données', en='How to read these data', it='Come leggere questi dati') }}</h2>
   <ul class="fine">
   {% if es %}
     <li>Cada empresa con seis trabajadores o más vota a sus delegados o a su comité cuando le toca, cada
@@ -213,6 +270,42 @@
     <li>Para toda España no hay una serie oficial abierta sindicato a sindicato: el Ministerio de Trabajo no la publica.
       La Generalitat Valenciana publica sus datos por sectores, pero su aviso legal prohíbe reproducirlos sin permiso;
       el País Vasco, Galicia y Andalucía solo los dan en informes PDF o sin licencia abierta. Por eso no salen aquí.</li>
+  {% elif lang == 'fr' %}
+    <li>Chaque entreprise de six salariés ou plus élit ses délégués ou son comité quand c'est son tour, tous les
+      quatre ans. Les chiffres de la Catalogne sont <b>les représentants en fonction au 31 décembre</b> de chaque année,
+      élus au cours des quatre années précédentes : il n'y a pas de jour d'élection comme pour les législatives.</li>
+    <li>Les fonctionnaires élisent leurs comités du personnel à part ; c'est pourquoi la Catalogne a deux séries.
+      En Navarre, le gouvernement foral vote tout le même jour.</li>
+    <li>Chaque source compte un univers différent (toutes les entreprises, seulement les fonctionnaires, seulement l'administration
+      forale...) : les chiffres ne peuvent pas s'additionner entre sections.</li>
+    <li>Pour toute l'Espagne, il n'existe aucune série officielle ouverte syndicat par syndicat : le ministère du Travail ne la publie pas.
+      La Generalitat valencienne publie ses données par secteurs, mais son avis juridique en interdit la reproduction
+      sans autorisation ; le Pays basque, la Galice et l'Andalousie ne les donnent que dans des rapports PDF ou sans licence ouverte. C'est
+      pourquoi elles n'apparaissent pas ici.</li>
+  {% elif lang == 'en' %}
+    <li>Every company with six or more workers elects its delegates or works council when its turn comes, every
+      four years. The Catalan figures are <b>the representatives in office on 31 December</b> of each year,
+      elected over the previous four years: there is no single election day as in a general election.</li>
+    <li>Civil servants elect their staff boards separately; that is why Catalonia has two series.
+      In Navarre, the regional government votes all on the same day.</li>
+    <li>Each source counts a different universe (all companies, only civil servants, only the regional
+      administration...): the figures cannot be added across sections.</li>
+    <li>For Spain as a whole there is no open official series union by union: the Ministry of Labour does not publish it.
+      The Generalitat Valenciana publishes its data by sector, but its legal notice forbids reproduction
+      without permission; the Basque Country, Galicia and Andalusia only provide them in PDF reports or without an open licence. That
+      is why they are not shown here.</li>
+  {% elif lang == 'it' %}
+    <li>Ogni impresa con sei lavoratori o più elegge i suoi delegati o il suo comitato quando le tocca, ogni
+      quattro anni. Le cifre della Catalogna sono <b>i rappresentanti in carica al 31 dicembre</b> di ogni anno,
+      eletti nei quattro anni precedenti: non c'è un giorno di elezioni come alle politiche.</li>
+    <li>I funzionari eleggono le loro giunte del personale a parte; per questo in Catalogna ci sono due serie.
+      In Navarra, il governo forale vota tutto lo stesso giorno.</li>
+    <li>Ogni fonte conta un universo diverso (tutte le imprese, solo i funzionari, solo l'amministrazione
+      forale...): le cifre non si possono sommare tra sezioni.</li>
+    <li>Per tutta la Spagna non c'è alcuna serie ufficiale aperta sindacato per sindacato: il Ministero del Lavoro non la pubblica.
+      La Generalitat Valenciana pubblica i suoi dati per settori, ma la sua nota legale ne vieta la riproduzione
+      senza permesso; i Paesi Baschi, la Galizia e l'Andalusia li danno solo in rapporti PDF o senza licenza aperta. Per
+      questo non compaiono qui.</li>
   {% else %}
     <li>Cada empresa amb sis treballadors o més vota els seus delegats o el seu comitè quan li toca, cada
       quatre anys. Les xifres de Catalunya són <b>els representants vigents el 31 de desembre</b> de cada any,

@@ -306,7 +306,7 @@ def hemicycle(rows, country="", key="seats", majority=None, total=None, lang="ca
     seated = sum(g["s"] for g in groups)
     n = max(seated, int(total or 0))
     if n > seated:
-        groups.append({"k": "", "n": "Sin asignar" if es else "Sense assignar", "c": "#c9c6bf",
+        groups.append({"k": "", "n": i18n.tr2(es, "Sin asignar", "Sense assignar"), "c": "#c9c6bf",
                        "s": n - seated, "pos": None, "b": "free"})
     pts, dot = hemi_layout(n)
     dots, i = [], 0
@@ -413,7 +413,7 @@ def render_page(env, cfg, template, lang, canonical, alternates, title,
         paths={k: v for k, v in i18n.PATHS.items() if k in i18n.LANGS or k == lang},
         t=lambda key: i18n.t(key, lang),
         page=lambda key: i18n.page_for(key, lang),
-        link=lambda key: i18n.link(key, lang),
+        link=lambda key, lg=None: i18n.link(key, lg or lang),
         # Text curt en cinc idiomes dins d'una plantilla: tr(es="…", ca="…", fr="…").
         # Si en falta un, el castella. Nomes literals escrits a la plantilla.
         tr=lambda **kw: Markup(kw.get(lang) or kw.get("es", "")),

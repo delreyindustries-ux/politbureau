@@ -29,7 +29,7 @@
         <h2>{{ side.title }}</h2>
         {% if side.blocs %}
         <div class="blocs">
-          <h3>{{ 'Por bloques' if lang == 'es' else 'Per blocs' }}</h3>
+          <h3>{{ L(es='Por bloques', ca='Per blocs', fr='Par blocs', en='By bloc', it='Per blocchi') }}</h3>
           <div class="blocbar">{% for r in side.blocs.rows %}<span style="width:{{ '%.2f' | format(100 * r.b / side.blocs.total) }}%;background:{{ r.color }}" title="{{ r.name }}: {{ r.b | thousands }}"></span>{% endfor %}</div>
           <table><thead><tr><th></th>{% for c in side.blocs.cols %}<th style="text-align:right">{{ c }}</th>{% endfor %}</tr></thead>
             <tbody>{% for r in side.blocs.rows %}<tr><td><span class="sw" style="background:{{ r.color }}"></span>{{ r.name }}</td>
@@ -38,28 +38,28 @@
         </div>
         {% endif %}
         {% if side.rows %}
-        <table><thead><tr><th>{{ 'Partido' if lang == 'es' else 'Partit' }}</th>
+        <table><thead><tr><th>{{ L(es='Partido', ca='Partit', fr='Parti', en='Party', it='Partito') }}</th>
           <th style="text-align:right">{{ side.cols[0] }}</th><th style="text-align:right">{{ side.cols[1] }}</th></tr></thead>
           <tbody>{% for r in side.rows %}<tr><td><span class="sw" style="background:{{ r.color }}"></span>{{ r.name }}</td>
             <td class="num">{{ r.a | thousands }}</td><td class="num">{{ r.b | thousands }}</td></tr>{% endfor %}</tbody></table>
         {% endif %}
         {% if side.regions and not side.parliaments %}
-        <table><thead><tr><th>{{ 'Comunidad' if lang == 'es' else 'Comunitat' }}</th>
-          <th style="text-align:right">{{ 'Elección' if lang == 'es' else 'Elecció' }}</th><th>{{ 'Más votado' if lang == 'es' else 'Més votat' }}</th></tr></thead>
+        <table><thead><tr><th>{{ L(es='Comunidad', ca='Comunitat', fr='Communauté', en='Region', it='Comunità') }}</th>
+          <th style="text-align:right">{{ L(es='Elección', ca='Elecció', fr='Élection', en='Election', it='Elezione') }}</th><th>{{ L(es='Más votado', ca='Més votat', fr='En tête', en='Most voted', it='Più votato') }}</th></tr></thead>
           <tbody>{% for r in side.regions %}<tr><td>{% if r.url %}<a href="{{ root }}{{ r.url.lstrip('/') }}">{{ r.name }}</a>{% else %}{{ r.name }}{% endif %}</td>
             <td class="num">{{ r.date }}</td><td><span class="sw" style="background:{{ r.color }}"></span>{{ r.first }}</td></tr>{% endfor %}</tbody></table>
         {% endif %}
         {% if side.parliaments %}
-        <h3>{{ 'Escaños de cada parlamento' if lang == 'es' else 'Escons de cada parlament' }}</h3>
+        <h3>{{ L(es='Escaños de cada parlamento', ca='Escons de cada parlament', fr='Sièges de chaque parlement', en='Seats in each parliament', it='Seggi di ogni parlamento') }}</h3>
         {% for p in side.parliaments %}
         <div class="parl">
           <div class="lbl">{% if p.url %}<a href="{{ root }}{{ p.url.lstrip('/') }}">{{ p.name }}</a>{% else %}<span>{{ p.name }}</span>{% endif %}
-            <em>{{ p.size_est or p.size }} · {{ 'mayoría' if lang == 'es' else 'majoria' }} {{ p.majority_est or p.majority }}</em></div>
+            <em>{{ p.size_est or p.size }} · {{ L(es='mayoría', ca='majoria', fr='majorité', en='majority', it='maggioranza') }} {{ p.majority_est or p.majority }}</em></div>
           <div class="row2"><span>{{ p.date }}</span><div class="parlbar">{% for s in p.real %}<span style="width:{{ '%.2f' | format(100 * s.seats / p.size) }}%;background:{{ s.color }}" title="{{ s.name }}: {{ s.seats }}"></span>{% endfor %}<i style="left:{{ '%.2f' | format(100 * p.majority / p.size) }}%"></i></div></div>
-          {% if p.est %}<div class="row2"><span>{{ 'Hoy' if lang == 'es' else 'Avui' }}</span><div class="parlbar">{% for s in p.est %}<span style="width:{{ '%.2f' | format(100 * s.seats / p.size_est) }}%;background:{{ s.color }}" title="{{ s.name }}: {{ s.seats }}"></span>{% endfor %}<i style="left:{{ '%.2f' | format(100 * p.majority_est / p.size_est) }}%"></i></div></div>{% endif %}
+          {% if p.est %}<div class="row2"><span>{{ L(es='Hoy', ca='Avui', fr="Aujourd'hui", en='Today', it='Oggi') }}</span><div class="parlbar">{% for s in p.est %}<span style="width:{{ '%.2f' | format(100 * s.seats / p.size_est) }}%;background:{{ s.color }}" title="{{ s.name }}: {{ s.seats }}"></span>{% endfor %}<i style="left:{{ '%.2f' | format(100 * p.majority_est / p.size_est) }}%"></i></div></div>{% endif %}
         </div>
         {% endfor %}
-        <p class="fine">{{ ('Cada barra, de izquierda a derecha: izquierda estatal, nacionalistas y regionalistas, derecha estatal. La raya marca la mayoría absoluta. «Hoy»: escaños orientativos con la media de encuestas; sin encuestas, solo la última elección. Pasa el ratón por encima para ver cada partido.') if lang == 'es' else ("Cada barra, d'esquerra a dreta: esquerra estatal, nacionalistes i regionalistes, dreta estatal. La ratlla marca la majoria absoluta. «Avui»: escons orientatius amb la mitjana d'enquestes; sense enquestes, només la darrera elecció. Passa el ratolí per sobre per veure cada partit.") }}</p>
+        <p class="fine">{{ L(es='Cada barra, de izquierda a derecha: izquierda estatal, nacionalistas y regionalistas, derecha estatal. La raya marca la mayoría absoluta. «Hoy»: escaños orientativos con la media de encuestas; sin encuestas, solo la última elección. Pasa el ratón por encima para ver cada partido.', ca='Cada barra, d\'esquerra a dreta: esquerra estatal, nacionalistes i regionalistes, dreta estatal. La ratlla marca la majoria absoluta. «Avui»: escons orientatius amb la mitjana d\'enquestes; sense enquestes, només la darrera elecció. Passa el ratolí per sobre per veure cada partit.', fr='Chaque barre, de gauche à droite : gauche nationale, nationalistes et régionalistes, droite nationale. Le trait marque la majorité absolue. « Aujourd\'hui » : sièges indicatifs avec la moyenne des sondages ; sans sondages, seulement la dernière élection. Survolez pour voir chaque parti.', en='Each bar, from left to right: national left, nationalists and regionalists, national right. The line marks the absolute majority. “Today”: indicative seats from the polling average; with no polls, just the last election. Hover to see each party.', it='Ogni barra, da sinistra a destra: sinistra nazionale, nazionalisti e regionalisti, destra nazionale. La linea segna la maggioranza assoluta. «Oggi»: seggi indicativi con la media dei sondaggi; senza sondaggi, solo l\'ultima elezione. Passa il mouse sopra per vedere ogni partito.') }}</p>
         {% endif %}
         {% if side.link %}<p><a href="{{ root }}{{ side.link.url.lstrip('/') }}">{{ side.link.label }} →</a></p>{% endif %}
         <p class="fine">{{ side.fine }}</p>

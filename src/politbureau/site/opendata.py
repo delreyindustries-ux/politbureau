@@ -202,19 +202,22 @@ def opendata_page(env, cfg, conn, forecast=None):
     n_api = build_api(conn, forecast)
     print(f"     api: {n_api} fitxers JSON a dist/api/v1/")
     today = dt.date.today().isoformat()
-    for lang in i18n.LANGS:
+    for lang in i18n.langs_for("opendata"):
+        i18n.CURRENT.set(lang)
         canonical = i18n.page_url("opendata", lang)
         rows = [{**f, "desc": _DESC[f["key"]][lang],
                  "kb": max(1, round(f["bytes"] / 1024))} for f in files]
         html = render_page(
             env, cfg, "opendata.html.j2", lang, canonical,
-            {lg: i18n.page_url("opendata", lg) for lg in i18n.LANGS},
-            ("Datos abiertos: encuestas, medias y estimaciones" if lang == "es"
-             else "Dades obertes: enquestes, mitjanes i estimacions"),
-            ("Descarga en CSV todas las encuestas, medias y estimaciones de Polit Bureau, "
-             "con licencia CC BY-SA 4.0." if lang == "es" else
-             "Descarrega en CSV totes les enquestes, mitjanes i estimacions de Polit Bureau, "
-             "amb llicència CC BY-SA 4.0."),
+            {lg: i18n.page_url("opendata", lg) for lg in i18n.langs_for("opendata")},
+            (i18n.tr2(lang == "es", "Datos abiertos: encuestas, medias y estimaciones", "Dades obertes: enquestes, mitjanes i estimacions")),
+            (i18n.tr2(lang == "es", "Descarga en CSV todas las encuestas, medias y estimaciones de Polit Bureau, "
+             "con licencia CC BY-SA 4.0.", "Descarrega en CSV totes les enquestes, mitjanes i estimacions de Polit Bureau, "
+             "amb llicència CC BY-SA 4.0.")),
             files=rows, today=today)
         write(DIST / canonical.strip("/") / "index.html", html)
     return len(files)
+
+
+# Fase 4 (26/12/2026): taules de text en frances, angles i italia.
+i18n.fill_constants(globals())

@@ -297,21 +297,23 @@ def sindicats_page(env, cfg) -> int:
     ib = _balears_block(sindicats.load("balears"))
     na = _navarra_block(sindicats.load("navarra"))
     ctx = dict(cat=cat, func=func, ib=ib, na=na, fdate=_fdate, fmt=_fmt)
-    for lang in i18n.LANGS:
+    for lang in i18n.langs_for("unions"):
+        i18n.CURRENT.set(lang)
         canonical = i18n.page_url("unions", lang)
         es = lang == "es"
-        title = ("Elecciones sindicales: resultados por regiones y sectores" if es
-                 else "Eleccions sindicals: resultats per regions i sectors")
-        desc = ("Delegados elegidos en las elecciones sindicales, sindicato a sindicato: Cataluña "
+        title = (i18n.tr2(es, "Elecciones sindicales: resultados por regiones y sectores", "Eleccions sindicals: resultats per regions i sectors"))
+        desc = (i18n.tr2(es, "Delegados elegidos en las elecciones sindicales, sindicato a sindicato: Cataluña "
                 "(empresas y funcionarios, desde 1999, por provincias y comarcas), Illes Balears por "
-                "sector de actividad y Navarra por ámbito de la Administración foral. Datos oficiales abiertos."
-                if es else
-                "Delegats elegits a les eleccions sindicals, sindicat a sindicat: Catalunya (empreses i "
+                "sector de actividad y Navarra por ámbito de la Administración foral. Datos oficiales abiertos.", "Delegats elegits a les eleccions sindicals, sindicat a sindicat: Catalunya (empreses i "
                 "funcionaris, des del 1999, per províncies i comarques), les Illes Balears per sector "
-                "d'activitat i Navarra per àmbit de l'Administració foral. Dades oficials obertes.")
+                "d'activitat i Navarra per àmbit de l'Administració foral. Dades oficials obertes."))
         html = render_page(env, cfg, "unions.html.j2", lang, canonical,
-                           {lg: i18n.page_url("unions", lg) for lg in i18n.LANGS},
+                           {lg: i18n.page_url("unions", lg) for lg in i18n.langs_for("unions")},
                            title, desc, **ctx)
         write(DIST / canonical.strip("/") / "index.html", html)
     cfg.setdefault("_extra_pages", []).append("unions")
     return 1
+
+
+# Fase 4 (26/12/2026): taules de text en frances, angles i italia.
+i18n.fill_constants(globals())

@@ -56,7 +56,7 @@ def _seats(conn):
 def _seatbar(seats, lang="ca") -> str:
     """Hemicicle senzill del Congres (20/12/2026; render.hemi_svg), d'esquerra a
     dreta, amb la majoria absoluta (176 de 350) al centre. Sense JS."""
-    return hemi_svg(hemicycle(seats, "ES", "seats", 176, 350, lang), "Congreso" if lang == "es" else "Congrés")
+    return hemi_svg(hemicycle(seats, "ES", "seats", 176, 350, lang), i18n.tr2(lang == "es", "Congreso", "Congrés"))
 
 
 def embed_pages(env, cfg, conn, fc) -> int:
@@ -73,30 +73,28 @@ def embed_pages(env, cfg, conn, fc) -> int:
         for kind in KINDS:
             canonical = f"/{SLUG[lang]}/{lang}/{kind}/"
             title = {
-                "mitjana": ("Media de encuestas · generales del 29N" if es else "Mitjana d'enquestes · generals del 29N"),
-                "escons": ("Escaños estimados del Congreso · 29N" if es else "Escons estimats del Congrés · 29N"),
-                "previsio": ("Probabilidad de mayoría · 29N" if es else "Probabilitat de majoria · 29N"),
+                "mitjana": (i18n.tr2(es, "Media de encuestas · generales del 29N", "Mitjana d'enquestes · generals del 29N")),
+                "escons": (i18n.tr2(es, "Escaños estimados del Congreso · 29N", "Escons estimats del Congrés · 29N")),
+                "previsio": (i18n.tr2(es, "Probabilidad de mayoría · 29N", "Probabilitat de majoria · 29N")),
             }[kind]
             html = env.get_template("embed.html.j2").render(
                 lang=lang, kind=kind, title=title, canonical=cfg["site"]["base_url"].rstrip("/") + canonical,
                 rows=rows, seats=seats, hemi=_seatbar(seats, lang) if kind == "escons" and seats else "",
                 blocs=blocs, day=day, site=cfg["site"]["base_url"].rstrip("/"),
-                desc=title + (" — Polit Bureau, datos abiertos CC BY-SA 4.0" if es
-                              else " — Polit Bureau, dades obertes CC BY-SA 4.0"))
+                desc=title + (i18n.tr2(es, " — Polit Bureau, datos abiertos CC BY-SA 4.0", " — Polit Bureau, dades obertes CC BY-SA 4.0")))
             write(DIST / canonical.strip("/") / "index.html", html)
             n += 1
     # Pagina per a mitjans i docents
-    for lang in i18n.LANGS:
+    for lang in i18n.langs_for("media"):
+        i18n.CURRENT.set(lang)
         es = lang == "es"
         canonical = i18n.page_url("media", lang)
         page = render_page(
             env, cfg, "media.html.j2", lang, canonical,
-            {lg: i18n.page_url("media", lg) for lg in i18n.LANGS},
-            ("Para medios y docentes: gráficos para insertar y datos abiertos" if es
-             else "Per a mitjans i docents: gràfics per inserir i dades obertes"),
-            ("Gráficos de Polit Bureau para insertar en tu web, cómo citarlos y cómo usar la web en clase." if es
-             else "Gràfics de Polit Bureau per inserir a la teva web, com citar-los i com fer servir la web a classe."),
-            embeds=[{"kind": k, "url": f"/{SLUG[lang]}/{lang}/{k}/"} for k in KINDS],
+            {lg: i18n.page_url("media", lg) for lg in i18n.langs_for("media")},
+            (i18n.tr2(es, "Para medios y docentes: gráficos para insertar y datos abiertos", "Per a mitjans i docents: gràfics per inserir i dades obertes")),
+            (i18n.tr2(es, "Gráficos de Polit Bureau para insertar en tu web, cómo citarlos y cómo usar la web en clase.", "Gràfics de Polit Bureau per inserir a la teva web, com citar-los i com fer servir la web a classe.")),
+            embeds=[{"kind": k, "url": f"/{SLUG[lang]}/{lang}/{k}/" if lang in SLUG else f"/{SLUG['es']}/es/{k}/"} for k in KINDS],
             site_url=cfg["site"]["base_url"].rstrip("/"))
         write(DIST / canonical.strip("/") / "index.html", page)
     return n
@@ -110,3 +108,7 @@ def _has_col(conn) -> bool:
 
 
 _ = _html
+
+
+# Fase 4 (26/12/2026): taules de text en frances, angles i italia.
+i18n.fill_constants(globals())

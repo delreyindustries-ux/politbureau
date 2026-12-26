@@ -6,9 +6,9 @@
   <nav class="crumbs"><a href="{{ root }}{{ link('home') }}">{{ t('world') }}</a> <span>›</span>
     <a href="{{ root }}{{ link('spain') }}">{{ t('nav_spain') }}</a></nav>
 {% if regional and regional.foreign %}
-  <h1>{{ 'Simulador electoral' }}: {{ regional.place }}</h1>
-  <p class="lede">{% if es %}Mueve el voto de cada partido y mira cómo se reparten los {{ regional.seats }} escaños de {{ regional.chamber }}.{% else %}Mou el vot de cada partit i mira com es reparteixen els {{ regional.seats }} escons de {{ regional.chamber }}.{% endif %}</p>
-  <p class="note">{% if es %}<b>No es una previsión.</b> La media de encuestas está en la <a href="{{ root }}{{ regional.url.lstrip('/') }}">página de {{ regional.place }}</a>.{% else %}<b>No és una previsió.</b> La mitjana d'enquestes és a la <a href="{{ root }}{{ regional.url.lstrip('/') }}">pàgina de {{ regional.place }}</a>.{% endif %}</p>
+  <h1>{{ L(es='Simulador electoral', ca='Simulador electoral', fr='Simulateur électoral', en='Election simulator', it='Simulatore elettorale') }}: {{ regional.place }}</h1>
+  <p class="lede">{% if es %}Mueve el voto de cada partido y mira cómo se reparten los {{ regional.seats }} escaños de {{ regional.chamber }}.{% elif lang == 'fr' %}Faites bouger le vote de chaque parti et regardez comment se répartissent les {{ regional.seats }} sièges de {{ regional.chamber }}.{% elif lang == 'en' %}Move each party's vote and see how the {{ regional.seats }} seats of the {{ regional.chamber }} are shared out.{% elif lang == 'it' %}Sposta il voto di ogni partito e guarda come si ripartiscono i {{ regional.seats }} seggi di {{ regional.chamber }}.{% else %}Mou el vot de cada partit i mira com es reparteixen els {{ regional.seats }} escons de {{ regional.chamber }}.{% endif %}</p>
+  <p class="note">{% if es %}<b>No es una previsión.</b> La media de encuestas está en la <a href="{{ root }}{{ regional.url.lstrip('/') }}">página de {{ regional.place }}</a>.{% elif lang == 'fr' %}<b>Ce n'est pas une prévision.</b> La moyenne des sondages se trouve sur la <a href="{{ root }}{{ regional.url.lstrip('/') }}">page de {{ regional.place }}</a>.{% elif lang == 'en' %}<b>This is not a forecast.</b> The polling average is on the <a href="{{ root }}{{ regional.url.lstrip('/') }}">{{ regional.place }} page</a>.{% elif lang == 'it' %}<b>Non è una previsione.</b> La media dei sondaggi è nella <a href="{{ root }}{{ regional.url.lstrip('/') }}">pagina di {{ regional.place }}</a>.{% else %}<b>No és una previsió.</b> La mitjana d'enquestes és a la <a href="{{ root }}{{ regional.url.lstrip('/') }}">pàgina de {{ regional.place }}</a>.{% endif %}</p>
 {% elif regional %}
 {% if es %}
   <h1>Simulador electoral: {{ regional.place }}</h1>
@@ -16,6 +16,24 @@
     del {{ regional.chamber }} circunscripción por circunscripción. Después, haz correr la noche electoral.</p>
   <p class="note"><b>No es una previsión.</b> La media de encuestas y la estimación están en la
     <a href="{{ root }}{{ regional.url.lstrip('/') }}">página de {{ regional.place }}</a>.</p>
+{% elif lang == 'fr' %}
+  <h1>Simulateur électoral : {{ regional.place }}</h1>
+  <p class="lede">Faites bouger le vote de chaque parti et regardez comment se répartissent les {{ regional.seats }} sièges
+    de {{ regional.chamber }} circonscription par circonscription. Ensuite, lancez la soirée électorale.</p>
+  <p class="note"><b>Ce n'est pas une prévision.</b> La moyenne des sondages et l'estimation se trouvent sur la
+    <a href="{{ root }}{{ regional.url.lstrip('/') }}">page de {{ regional.place }}</a>.</p>
+{% elif lang == 'en' %}
+  <h1>Election simulator: {{ regional.place }}</h1>
+  <p class="lede">Move each party's vote and see how the {{ regional.seats }} seats
+    of the {{ regional.chamber }} are shared out constituency by constituency. Then run election night.</p>
+  <p class="note"><b>This is not a forecast.</b> The polling average and the estimate are on the
+    <a href="{{ root }}{{ regional.url.lstrip('/') }}">{{ regional.place }} page</a>.</p>
+{% elif lang == 'it' %}
+  <h1>Simulatore elettorale: {{ regional.place }}</h1>
+  <p class="lede">Sposta il voto di ogni partito e guarda come si ripartiscono i {{ regional.seats }} seggi
+    di {{ regional.chamber }} circoscrizione per circoscrizione. Poi fai scorrere la notte elettorale.</p>
+  <p class="note"><b>Non è una previsione.</b> La media dei sondaggi e la stima sono nella
+    <a href="{{ root }}{{ regional.url.lstrip('/') }}">pagina di {{ regional.place }}</a>.</p>
 {% else %}
   <h1>Simulador electoral: {{ regional.place }}</h1>
   <p class="lede">Mou el vot de cada partit i mira com es reparteixen els {{ regional.seats }} escons
@@ -30,6 +48,29 @@
   <p class="note"><b>No es una previsión.</b> Es una herramienta para entender cómo el sistema convierte
     votos en escaños: lo que pase depende de lo que tú pongas. {% if held %}El resultado del 29N está en la{% else %}La previsión con las encuestas está en la{% endif %}
     <a href="{{ root }}{{ link('spain') }}">página de España</a>.</p>
+{% elif lang == 'fr' %}
+  <h1>Simulateur électoral du Congrès</h1>
+  <p class="lede">Faites bouger le vote de chaque parti, dans toute l'Espagne ou communauté par
+    communauté, et voyez comment se répartissent les 350 sièges province par province. Ensuite,
+    lancez la soirée électorale.</p>
+  <p class="note"><b>Ce n'est pas une prévision.</b> C'est un outil pour comprendre comment le système
+    transforme les voix en sièges : ce qui se passe dépend de ce que vous y mettez. {% if held %}Le résultat du 29N se trouve sur la{% else %}La prévision avec les sondages se trouve sur la{% endif %}
+    <a href="{{ root }}{{ link('spain') }}">page Espagne</a>.</p>
+{% elif lang == 'en' %}
+  <h1>Congress election simulator</h1>
+  <p class="lede">Move each party's vote, across Spain or region by region, and see how the 350
+    seats are shared out province by province. Then run election night.</p>
+  <p class="note"><b>This is not a forecast.</b> It is a tool for understanding how the system turns
+    votes into seats: what happens depends on what you put in. {% if held %}The 29N result is on the{% else %}The poll-based forecast is on the{% endif %}
+    <a href="{{ root }}{{ link('spain') }}">Spain page</a>.</p>
+{% elif lang == 'it' %}
+  <h1>Simulatore elettorale del Congresso</h1>
+  <p class="lede">Sposta il voto di ogni partito, in tutta la Spagna o comunità per comunità, e
+    guarda come si ripartiscono i 350 seggi provincia per provincia. Poi fai partire la notte
+    elettorale.</p>
+  <p class="note"><b>Non è una previsione.</b> È uno strumento per capire come il sistema trasforma
+    i voti in seggi: quello che succede dipende da ciò che ci metti. {% if held %}Il risultato del 29N è nella{% else %}La previsione con i sondaggi è nella{% endif %}
+    <a href="{{ root }}{{ link('spain') }}">pagina della Spagna</a>.</p>
 {% else %}
   <h1>Simulador electoral del Congrés</h1>
   <p class="lede">Mou el vot de cada partit, a tot Espanya o comunitat per comunitat, i mira com es
@@ -40,22 +81,22 @@
 {% endif %}
 
   <div class="sb-controls">
-    <fieldset class="sb-base"><legend>{{ 'Punto de partida' if es else 'Punt de partida' }}</legend>
-      <label><input type="radio" name="sb-base" value="now" checked> {% if held and not regional %}{{ '29N: total estatal, repartido sobre 2023' if es else '29N: total estatal, repartit sobre el 2023' }}{% else %}{{ 'La media de encuestas de hoy' if es else "La mitjana d'enquestes d'avui" }}{% endif %}</label>
-      <label><input type="radio" name="sb-base" value="real"> {{ ('Resultado de ' if es else 'Resultat del ') ~ (regional.year if regional else '2023') }}</label>
-      <label><input type="radio" name="sb-base" value="y2019n"> {{ 'Noviembre de 2019' if es else 'Novembre del 2019' }}</label>
-      <label><input type="radio" name="sb-base" value="y2019a"> {{ 'Abril de 2019' if es else 'Abril del 2019' }}</label>
+    <fieldset class="sb-base"><legend>{{ L(es='Punto de partida', ca='Punt de partida', fr='Point de départ', en='Starting point', it='Punto di partenza') }}</legend>
+      <label><input type="radio" name="sb-base" value="now" checked> {% if held and not regional %}{{ L(es='29N: total estatal, repartido sobre 2023', ca='29N: total estatal, repartit sobre el 2023', fr='29N : total national, réparti sur 2023', en='29N: national total, spread over 2023', it='29N: totale nazionale, ripartito sul 2023') }}{% else %}{{ L(es='La media de encuestas de hoy', ca="La mitjana d'enquestes d'avui", fr='La moyenne des sondages du jour', en="Today's polling average", it='La media dei sondaggi di oggi') }}{% endif %}</label>
+      <label><input type="radio" name="sb-base" value="real"> {{ (L(es='Resultado de ', ca='Resultat del ', fr='Résultat de ', en='Result of ', it='Risultato del ')) ~ (regional.year if regional else '2023') }}</label>
+      <label><input type="radio" name="sb-base" value="y2019n"> {{ L(es='Noviembre de 2019', ca='Novembre del 2019', fr='Novembre 2019', en='November 2019', it='Novembre 2019') }}</label>
+      <label><input type="radio" name="sb-base" value="y2019a"> {{ L(es='Abril de 2019', ca='Abril del 2019', fr='Avril 2019', en='April 2019', it='Aprile 2019') }}</label>
       <label><input type="radio" name="sb-base" value="y2016"> 2016</label>
     </fieldset>
-    {% if held and not regional %}<p class="fine">{{ 'Con el 29N como punto de partida, cada provincia recibe el cambio estatal respecto a 2023: es una estimación y no reproduce los escaños reales (PP 134, PSOE 116, Vox 52).' if es else "Amb el 29N com a punt de partida, cada província rep el canvi estatal respecte del 2023: és una estimació i no reprodueix els escons reals (PP 134, PSOE 116, Vox 52)." }}</p>{% endif %}
-    {% if turnout %}<label id="sb-twrap" class="sb-where sb-twrap">{{ 'Participación' if es else 'Participació' }}
+    {% if held and not regional %}<p class="fine">{{ L(es='Con el 29N como punto de partida, cada provincia recibe el cambio estatal respecto a 2023: es una estimación y no reproduce los escaños reales (PP 134, PSOE 116, Vox 52).', ca="Amb el 29N com a punt de partida, cada província rep el canvi estatal respecte del 2023: és una estimació i no reprodueix els escons reals (PP 134, PSOE 116, Vox 52).", fr="Avec le 29N comme point de départ, chaque province reçoit le changement national par rapport à 2023 : c'est une estimation et elle ne reproduit pas les sièges réels (PP 134, PSOE 116, Vox 52).", en='With 29N as the starting point, each province gets the national change compared with 2023: it is an estimate and does not reproduce the actual seats (PP 134, PSOE 116, Vox 52).', it='Con il 29N come punto di partenza, ogni provincia riceve il cambiamento nazionale rispetto al 2023: è una stima e non riproduce i seggi reali (PP 134, PSOE 116, Vox 52).') }}</p>{% endif %}
+    {% if turnout %}<label id="sb-twrap" class="sb-where sb-twrap">{{ L(es='Participación', ca='Participació', fr='Participation', en='Turnout', it='Affluenza') }}
       <input type="range" id="sb-t" aria-describedby="sb-tnote"> <output id="sb-tout"></output></label>{% endif %}
-    <label class="sb-where">{{ 'Dónde cambias el voto' if es else 'On canvies el vot' }}
+    <label class="sb-where">{{ L(es='Dónde cambias el voto', ca='On canvies el vot', fr='Où vous changez le vote', en='Where you change the vote', it='Dove cambi il voto') }}
       <select id="sb-where"></select></label>
     <div class="sb-buttons">
       <button type="button" id="sb-night"></button>
-      <button type="button" id="sb-reset">{{ 'Volver al punto de partida' if es else 'Torna al punt de partida' }}</button>
-      <button type="button" id="sb-share">{{ 'Copiar el enlace de este escenario' if es else "Copia l'enllaç d'aquest escenari" }}</button>
+      <button type="button" id="sb-reset">{{ L(es='Volver al punto de partida', ca='Torna al punt de partida', fr='Revenir au point de départ', en='Back to the starting point', it='Torna al punto di partenza') }}</button>
+      <button type="button" id="sb-share">{{ L(es='Copiar el enlace de este escenario', ca="Copia l'enllaç d'aquest escenari", fr='Copier le lien de ce scénario', en='Copy the link to this scenario', it='Copia il link di questo scenario') }}</button>
       <span id="sb-count" aria-live="polite"></span>
     </div>
   </div>
@@ -63,57 +104,78 @@
   <div class="sb-grid">
     <div id="sb-sliders" class="sb-sliders"></div>
     <div class="sb-out">
-      <div id="sb-hemi" class="sbhemi" role="img" aria-label="{{ 'Escaños por partido' if es else 'Escons per partit' }}"></div>
+      <div id="sb-hemi" class="sbhemi" role="img" aria-label="{{ L(es='Escaños por partido', ca='Escons per partit', fr='Sièges par parti', en='Seats by party', it='Seggi per partito') }}"></div>
       <p id="sb-blocs" class="facts"></p>
       <div class="tablewrap">
       <table id="sb-table" class="results">
-        <thead><tr><th>{{ 'Partido' if es else 'Partit' }}</th><th class="num">{{ 'Voto' if es else 'Vot' }}</th>
-          <th class="num">{{ 'Escaños' if es else 'Escons' }}</th><th class="num">{{ 'Cambio' if es else 'Canvi' }}</th></tr></thead>
+        <thead><tr><th>{{ L(es='Partido', ca='Partit', fr='Parti', en='Party', it='Partito') }}</th><th class="num">{{ L(es='Voto', ca='Vot', fr='Vote', en='Vote', it='Voto') }}</th>
+          <th class="num">{{ L(es='Escaños', ca='Escons', fr='Sièges', en='Seats', it='Seggi') }}</th><th class="num">{{ L(es='Cambio', ca='Canvi', fr='Variation', en='Change', it='Variazione') }}</th></tr></thead>
         <tbody></tbody>
       </table>
       </div>
     </div>
   </div>
   {% if not regional %}<section class="sb-altbox">
-    <h2>{{ 'El reparto, provincia a provincia, y la lucha por el último escaño' if es else "El repartiment, província a província, i la lluita per l'últim escó" }}</h2>
+    <h2>{{ L(es='El reparto, provincia a provincia, y la lucha por el último escaño', ca="El repartiment, província a província, i la lluita per l'últim escó", fr='La répartition, province par province, et la lutte pour le dernier siège', en='The allocation, province by province, and the fight for the last seat', it="La ripartizione, provincia per provincia, e la lotta per l'ultimo seggio") }}</h2>
     <div id="sb-sg"></div>
-    <h3 class="lp-title">{{ 'Diputado a diputado: el último que tiene cada partido y el primero que se le queda fuera' if es else "Diputat a diputat: l'últim que té cada partit i el primer que se li queda fora" }}</h3>
+    <h3 class="lp-title">{{ L(es='Diputado a diputado: el último que tiene cada partido y el primero que se le queda fuera', ca="Diputat a diputat: l'últim que té cada partit i el primer que se li queda fora", fr='Député par député : le dernier de chaque parti et le premier qui reste dehors', en="Deputy by deputy: each party's last one in and first one out", it="Deputato per deputato: l'ultimo di ogni partito e il primo che resta fuori") }}</h3>
     <div id="sb-lp" class="lp"></div>
   </section>{% endif %}
   <section id="sb-coal" class="sb-altbox">
-    <h2>{{ 'Construye una mayoría' if es else 'Construeix una majoria' }}</h2>
+    <h2>{{ L(es='Construye una mayoría', ca='Construeix una majoria', fr='Construisez une majorité', en='Build a majority', it='Costruisci una maggioranza') }}</h2>
     <div id="sb-chips" class="sb-chips"></div>
     <div id="sb-coalbar" class="sb-coalbar" aria-hidden="true"></div>
     <p id="sb-coalsum" aria-live="polite"></p>
-    <p><button type="button" id="sb-coalclear">{{ 'Vaciar' if es else 'Buida' }}</button></p>
-    <h3>{{ 'Mayorías posibles' if es else 'Majories possibles' }}</h3>
+    <p><button type="button" id="sb-coalclear">{{ L(es='Vaciar', ca='Buida', fr='Vider', en='Clear', it='Svuota') }}</button></p>
+    <h3>{{ L(es='Mayorías posibles', ca='Majories possibles', fr='Majorités possibles', en='Possible majorities', it='Maggioranze possibili') }}</h3>
     <p class="note">{% if es %}Combinaciones de partidos que llegan a la mayoría absoluta y en las que no sobra ninguno: si quitas cualquiera, ya no llegan.
-      <i>Contigua</i>: los partidos son vecinos en el eje izquierda-derecha, sin saltarse ninguno con escaños. Primero las de menos partidos. Es aritmética: no dice quién querría pactar con quién.{% else %}Combinacions de partits que arriben a la majoria absoluta i en què no en sobra cap: si en treus qualsevol, ja no hi arriben.
+      <i>Contigua</i>: los partidos son vecinos en el eje izquierda-derecha, sin saltarse ninguno con escaños. Primero las de menos partidos. Es aritmética: no dice quién querría pactar con quién.{% elif lang == 'fr' %}Combinaisons de partis qui atteignent la majorité absolue et où aucun n'est de trop : si on en retire un, elles n'y arrivent plus.
+      <i>Contiguë</i> : les partis sont voisins sur l'axe gauche-droite, sans en sauter aucun qui ait des sièges. D'abord celles avec le moins de partis. C'est de l'arithmétique : cela ne dit pas qui voudrait s'allier avec qui.{% elif lang == 'en' %}Combinations of parties that reach an absolute majority with none to spare: take any one away and they no longer get there.
+      <i>Contiguous</i>: the parties are neighbours on the left-right axis, without skipping any party with seats. Those with fewest parties first. It is arithmetic: it does not say who would want to make a deal with whom.{% elif lang == 'it' %}Combinazioni di partiti che arrivano alla maggioranza assoluta e in cui nessuno è superfluo: se ne togli uno qualsiasi, non ci arrivano più.
+      <i>Contigua</i>: i partiti sono vicini sull'asse sinistra-destra, senza saltarne nessuno con seggi. Prima quelle con meno partiti. È aritmetica: non dice chi vorrebbe allearsi con chi.{% else %}Combinacions de partits que arriben a la majoria absoluta i en què no en sobra cap: si en treus qualsevol, ja no hi arriben.
       <i>Contigua</i>: els partits són veïns a l'eix esquerra-dreta, sense saltar-se'n cap amb escons. Primer les de menys partits. És aritmètica: no diu qui voldria pactar amb qui.{% endif %}</p>
     <ol id="sb-coallist" class="sb-coallist"></ol>
   </section>
   {% if turnout %}<section id="sb-turnoutbox" class="sb-altbox">
-    <h2>{{ 'Escenarios de participación' if es else 'Escenaris de participació' }}</h2>
+    <h2>{{ L(es='Escenarios de participación', ca='Escenaris de participació', fr='Scénarios de participation', en='Turnout scenarios', it='Scenari di affluenza') }}</h2>
     <p id="sb-tnote">{% if es %}En 2023 votó (voto válido) el {{ n1(turnout.ref) }} % del censo de residentes. Si vota más o menos gente,
       no todos los electorados se mueven igual. Así quedaría el escenario que tienes ahora con cada participación.
-      Toca una fila, o mueve el control «Participación», para verla en el hemiciclo y el mapa.{% else %}El 2023 va votar (vot vàlid) el
+      Toca una fila, o mueve el control «Participación», para verla en el hemiciclo y el mapa.{% elif lang == 'fr' %}En 2023, {{ n1(turnout.ref) }} % des électeurs
+      inscrits résidents ont émis un suffrage valable. Si plus ou moins de gens votent, tous les électorats ne bougent pas de la même façon. Voici ce que donnerait
+      le scénario que vous avez maintenant avec chaque participation. Touchez une ligne, ou bougez le curseur « Participation », pour la voir dans l'hémicycle et sur la carte.{% elif lang == 'en' %}In 2023, {{ n1(turnout.ref) }}% of the resident
+      electorate cast a valid vote. If more or fewer people vote, not every electorate moves the same way. This is how the scenario you
+      have now would look with each turnout. Tap a row, or move the "Turnout" control, to see it in the hemicycle and on the map.{% elif lang == 'it' %}Nel 2023 ha votato (voto valido) il
+      {{ n1(turnout.ref) }} % del corpo elettorale residente. Se vota più o meno gente, non tutti gli elettorati si muovono allo stesso modo. Così risulterebbe
+      lo scenario che hai ora con ogni affluenza. Tocca una riga, o sposta il controllo «Affluenza», per vederla nell'emiciclo e sulla mappa.{% else %}El 2023 va votar (vot vàlid) el
       {{ n1(turnout.ref) }} % del cens de residents. Si vota més o menys gent, no tots els electorats es mouen igual. Així quedaria
       l'escenari que tens ara amb cada participació. Toca una fila, o mou el control «Participació», per veure-la a l'hemicicle i al mapa.{% endif %}</p>
-    <fieldset class="sb-mapmode"><legend>{{ 'Cómo se mueve el voto cuando cambia la participación' if es else 'Com es mou el vot quan canvia la participació' }}</legend>
-      <label><input type="radio" name="sb-tm" value="cis" checked> {{ 'Según quién dice que irá a votar (CIS)' if es else 'Segons qui diu que anirà a votar (CIS)' }}</label>
-      <label><input type="radio" name="sb-tm" value="classic"> {{ 'Hipótesis clásica: más participación, más izquierda' if es else "Hipòtesi clàssica: més participació, més esquerra" }}</label>
+    <fieldset class="sb-mapmode"><legend>{{ L(es='Cómo se mueve el voto cuando cambia la participación', ca='Com es mou el vot quan canvia la participació', fr='Comment le vote bouge quand la participation change', en='How the vote moves when turnout changes', it="Come si muove il voto quando cambia l'affluenza") }}</legend>
+      <label><input type="radio" name="sb-tm" value="cis" checked> {{ L(es='Según quién dice que irá a votar (CIS)', ca='Segons qui diu que anirà a votar (CIS)', fr="Selon qui dit qu'il ira voter (CIS)", en='By who says they will vote (CIS)', it='Secondo chi dice che andrà a votare (CIS)') }}</label>
+      <label><input type="radio" name="sb-tm" value="classic"> {{ L(es='Hipótesis clásica: más participación, más izquierda', ca="Hipòtesi clàssica: més participació, més esquerra", fr='Hypothèse classique : plus de participation, plus de gauche', en='Classic hypothesis: higher turnout, more left', it='Ipotesi classica: più affluenza, più sinistra') }}</label>
     </fieldset>
     <label class="sb-capbox"><input type="checkbox" id="sb-cap"> {% if es %}<b>Techo de la derecha:</b> PP y Vox no pasan de 12 millones de votos
       (hipótesis). En los blocs históricos, el máximo es de 11,3 millones (2023); si las encuestas dan más, los que sobran no votan y el resto de partidos
-      conserva sus votos.{% else %}<b>Sostre de la dreta:</b> PP i Vox no passen de 12 milions de vots (hipòtesi). Als blocs històrics, el màxim és d'11,3
+      conserva sus votos.{% elif lang == 'fr' %}<b>Plafond de la droite :</b> le PP et Vox ne dépassent pas 12 millions de voix (hypothèse). Dans les blocs historiques, le maximum est de 11,3
+      millions (2023) ; si les sondages en donnent plus, ceux en trop ne votent pas et les autres partis gardent leurs voix.{% elif lang == 'en' %}<b>Right-wing ceiling:</b> PP and Vox do not exceed 12 million votes (assumption). In the historical blocs, the maximum is 11.3
+      million (2023); if the polls give more, the excess do not vote and the other parties keep their votes.{% elif lang == 'it' %}<b>Tetto della destra:</b> PP e Vox non superano i 12 milioni di voti (ipotesi). Nei blocchi storici, il massimo è di 11,3
+      milioni (2023); se i sondaggi ne danno di più, quelli in eccesso non votano e gli altri partiti conservano i loro voti.{% else %}<b>Sostre de la dreta:</b> PP i Vox no passen de 12 milions de vots (hipòtesi). Als blocs històrics, el màxim és d'11,3
       milions (2023); si les enquestes en donen més, els que sobren no voten i la resta de partits conserva els seus vots.{% endif %}</label>
     <div class="tablewrap"><table id="sb-turnout" class="results sb-trows"><thead></thead><tbody></tbody></table></div>
     <div id="sb-tcheck" hidden>
-      <h3>{{ 'Comprobación en votos: ¿tiene precedentes?' if es else 'Comprovació en vots: té precedents?' }}</h3>
+      <h3>{{ L(es='Comprobación en votos: ¿tiene precedentes?', ca='Comprovació en vots: té precedents?', fr='Vérification en voix : y a-t-il des précédents ?', en='Checking in votes: is there a precedent?', it='Verifica in voti: ci sono precedenti?') }}</h3>
       <p>{% if es %}Cuántos votos tendría cada bloque con cada participación y qué parte del censo serían, comparado con lo que han votado
         en las generales de 1996 a 2023. En votos la derecha crece desde 1996, pero también el censo (de 32,5 a 37,5 millones): en parte del censo,
         PP, Ciudadanos y Vox han ido siempre del 28,0 % al 30,4 %. Un escenario fuera de ese rango no es imposible (en 2011 la izquierda bajó 11 puntos
-        de golpe), pero no tendría precedentes. No cambia ninguna cifra.{% else %}Quants vots tindria cada bloc amb cada participació i quina part del cens
+        de golpe), pero no tendría precedentes. No cambia ninguna cifra.{% elif lang == 'fr' %}Combien de voix aurait chaque bloc avec chaque participation et quelle part des inscrits
+        cela représenterait, comparé à ce qu'ils ont obtenu aux législatives de 1996 à 2023. En voix, la droite progresse depuis 1996, mais les inscrits aussi (de 32,5 à 37,5
+        millions) : en part des inscrits, le PP, Ciudadanos et Vox sont toujours allés de 28,0 % à 30,4 %. Un scénario hors de cette fourchette n'est pas impossible (en 2011
+        la gauche a perdu 11 points d'un coup), mais il serait sans précédent. Cela ne change aucun chiffre.{% elif lang == 'en' %}How many votes each bloc would get with each turnout and what share of the electorate
+        that would be, compared with what they got at the general elections from 1996 to 2023. In votes the right has grown since 1996, but so has the electorate (from 32.5 to 37.5
+        million): as a share of the electorate, PP, Ciudadanos and Vox have always ranged from 28.0% to 30.4%. A scenario outside that range is not impossible (in 2011
+        the left fell 11 points at once), but it would be unprecedented. It changes no figures.{% elif lang == 'it' %}Quanti voti avrebbe ogni blocco con ogni affluenza e quale parte del corpo elettorale
+        sarebbero, rispetto a quanto hanno preso alle politiche dal 1996 al 2023. In voti la destra cresce dal 1996, ma anche il corpo elettorale (da 32,5 a 37,5
+        milioni): in quota degli iscritti, PP, Ciudadanos e Vox sono sempre andati dal 28,0 % al 30,4 %. Uno scenario fuori da questo intervallo non è impossibile (nel 2011
+        la sinistra è calata di 11 punti di colpo), ma non avrebbe precedenti. Non cambia nessuna cifra.{% else %}Quants vots tindria cada bloc amb cada participació i quina part del cens
         serien, comparat amb el que han votat a les generals de 1996 a 2023. En vots la dreta creix des del 1996, però també el cens (de 32,5 a 37,5
         milions): en part del cens, PP, Ciutadans i Vox han anat sempre del 28,0 % al 30,4 %. Un escenari fora d'aquest rang no és impossible (el 2011
         l'esquerra va baixar 11 punts de cop), però no tindria precedents. No canvia cap xifra.{% endif %}</p>
@@ -121,15 +183,24 @@
       <div class="tablewrap"><table class="results sb-tcheck"><thead></thead><tbody></tbody></table></div>
       <p class="note">{% if es %}Votos: el voto válido de 2023 (con el blanco), multiplicado por la participación del escenario sobre la de 2023. Censo: el de 2023
         con los residentes en el extranjero (CERA), como en la serie histórica; el de 2026 es algo mayor, así que el % real sería un poco más bajo. Bloques
-        históricos: PP (con UPN), Ciudadanos y Vox; PSOE, IU, Podemos/Sumar y Más País. Fuente: resultados oficiales de 1996-2023.{% else %}Vots: el vot vàlid
+        históricos: PP (con UPN), Ciudadanos y Vox; PSOE, IU, Podemos/Sumar y Más País. Fuente: resultados oficiales de 1996-2023.{% elif lang == 'fr' %}Voix : les suffrages valables
+        de 2023 (avec les blancs), multipliés par la participation du scénario sur celle de 2023. Inscrits : ceux de 2023 avec les résidents à l'étranger (CERA),
+        comme dans la série historique ; ceux de 2026 sont un peu plus nombreux, donc le % réel serait un peu plus bas. Blocs historiques : PP (avec UPN), Ciudadanos et
+        Vox ; PSOE, IU, Podemos/Sumar et Más País. Source : résultats officiels 1996-2023.{% elif lang == 'en' %}Votes: the 2023 valid vote
+        (including blank votes), multiplied by the scenario's turnout over the 2023 turnout. Electorate: the 2023 one including residents abroad (CERA),
+        as in the historical series; the 2026 one is a little larger, so the real % would be a little lower. Historical blocs: PP (with UPN), Ciudadanos and
+        Vox; PSOE, IU, Podemos/Sumar and Más País. Source: official results 1996-2023.{% elif lang == 'it' %}Voti: il voto valido
+        del 2023 (con le schede bianche), moltiplicato per l'affluenza dello scenario su quella del 2023. Iscritti: quelli del 2023 con i residenti all'estero (CERA),
+        come nella serie storica; quelli del 2026 sono un po' di più, quindi la % reale sarebbe un po' più bassa. Blocchi storici: PP (con UPN), Ciudadanos e
+        Vox; PSOE, IU, Podemos/Sumar e Más País. Fonte: risultati ufficiali 1996-2023.{% else %}Vots: el vot vàlid
         del 2023 (amb el blanc), multiplicat per la participació de l'escenari sobre la del 2023. Cens: el del 2023 amb els residents a l'estranger (CERA),
         com a la sèrie històrica; el del 2026 és una mica més gran, així que el % real seria una mica més baix. Blocs històrics: PP (amb UPN), Ciutadans i
         Vox; PSOE, IU, Podemos/Sumar i Más País. Font: resultats oficials de 1996-2023.{% endif %}</p>
     </div>
     {% if turnout.classic %}{% set hc = turnout.classic.history %}
-    <details class="minor"><summary>{{ '¿Más participación favorece a la izquierda? Lo que dicen los resultados' if es else "Més participació afavoreix l'esquerra? El que diuen els resultats" }}</summary>
-      <div class="tablewrap"><table class="results"><thead><tr><th>{{ 'Elecciones generales' if es else 'Eleccions generals' }}</th>
-        <th class="num">{{ 'Participación' if es else 'Participació' }}</th><th class="num">{{ 'Izquierda, sobre izquierda + derecha' if es else 'Esquerra, sobre esquerra + dreta' }}</th></tr></thead>
+    <details class="minor"><summary>{{ L(es='¿Más participación favorece a la izquierda? Lo que dicen los resultados', ca="Més participació afavoreix l'esquerra? El que diuen els resultats", fr='Une participation plus forte favorise-t-elle la gauche ? Ce que disent les résultats', en='Does higher turnout favour the left? What the results say', it='Più affluenza favorisce la sinistra? Cosa dicono i risultati') }}</summary>
+      <div class="tablewrap"><table class="results"><thead><tr><th>{{ L(es='Elecciones generales', ca='Eleccions generals', fr='Élections législatives', en='General elections', it='Elezioni politiche') }}</th>
+        <th class="num">{{ L(es='Participación', ca='Participació', fr='Participation', en='Turnout', it='Affluenza') }}</th><th class="num">{{ L(es='Izquierda, sobre izquierda + derecha', ca='Esquerra, sobre esquerra + dreta', fr='Gauche, sur gauche + droite', en='Left, over left + right', it='Sinistra, su sinistra + destra') }}</th></tr></thead>
         <tbody>{% for r in hc.rows %}<tr><td>{{ r.e }}</td><td class="num">{{ n1(r.turnout) }} %</td><td class="num">{{ n1(r.left) }} %</td></tr>{% endfor %}</tbody></table></div>
       {% set r0, r1, r2 = hc.rows[0], hc.rows[1], hc.rows[2] %}
       {% if es %}
@@ -140,6 +211,30 @@
       <p>El modelo clásico del simulador usa la medida de abril de 2019, {{ '%.2f'|format(hc.april2019)|replace('.', ',') }} puntos de izquierda por punto de participación:
         es el caso más favorable a la hipótesis, no la media. Izquierda: PSOE, Sumar, Podemos, ERC, EH Bildu, BNG y CUP. Derecha: PP, Vox, SALF, UPN, Cs y Aliança Catalana.
         Junts, PNV y Coalición Canaria no se mueven.</p>
+      {% elif lang == 'fr' %}
+      <p>En avril 2019, la participation a augmenté de {{ n1(r1.turnout - r0.turnout) }} points et la gauche en a gagné {{ n1(r1.left - r0.left) }} : cela colle avec l'hypothèse.
+        Mais en novembre, la participation a baissé de {{ n1(r1.turnout - r2.turnout) }} points et la gauche n'a presque rien perdu. Province par province,
+        d'une élection à la suivante ({{ hc.n }} cas, sans la Catalogne), chaque point de participation est allé avec {{ '%+.2f'|format(hc.pooled)|replace('.', ',') }} point de gauche
+        (±{{ '%.2f'|format(hc.pooled_se)|replace('.', ',') }}) : pratiquement rien.</p>
+      <p>Le modèle classique du simulateur utilise l'ampleur d'avril 2019, {{ '%.2f'|format(hc.april2019)|replace('.', ',') }} point de gauche par point de participation :
+        c'est le cas le plus favorable à l'hypothèse, pas la moyenne. Gauche : PSOE, Sumar, Podemos, ERC, EH Bildu, BNG et CUP. Droite : PP, Vox, SALF, UPN, Cs et Aliança Catalana.
+        Junts, le PNV et Coalición Canaria ne bougent pas.</p>
+      {% elif lang == 'en' %}
+      <p>In April 2019 turnout rose {{ n1(r1.turnout - r0.turnout) }} points and the left gained {{ n1(r1.left - r0.left) }}: that fits the hypothesis.
+        But in November turnout fell {{ n1(r1.turnout - r2.turnout) }} points and the left lost almost nothing. Province by province,
+        from one election to the next ({{ hc.n }} cases, excluding Catalonia), each point of turnout has gone with {{ '%+.2f'|format(hc.pooled) }} points for the left
+        (±{{ '%.2f'|format(hc.pooled_se) }}): practically nothing.</p>
+      <p>The simulator's classic model uses the April 2019 size, {{ '%.2f'|format(hc.april2019) }} points for the left per point of turnout:
+        that is the case most favourable to the hypothesis, not the average. Left: PSOE, Sumar, Podemos, ERC, EH Bildu, BNG and CUP. Right: PP, Vox, SALF, UPN, Cs and Aliança Catalana.
+        Junts, the PNV and Coalición Canaria do not move.</p>
+      {% elif lang == 'it' %}
+      <p>Ad aprile 2019 l'affluenza è salita di {{ n1(r1.turnout - r0.turnout) }} punti e la sinistra ne ha guadagnati {{ n1(r1.left - r0.left) }}: torna con l'ipotesi.
+        Ma a novembre l'affluenza è scesa di {{ n1(r1.turnout - r2.turnout) }} punti e la sinistra non ha perso quasi nulla. Provincia per provincia,
+        da un'elezione alla successiva ({{ hc.n }} casi, senza la Catalogna), ogni punto di affluenza è andato con {{ '%+.2f'|format(hc.pooled)|replace('.', ',') }} punti di sinistra
+        (±{{ '%.2f'|format(hc.pooled_se)|replace('.', ',') }}): praticamente nulla.</p>
+      <p>Il modello classico del simulatore usa l'ampiezza di aprile 2019, {{ '%.2f'|format(hc.april2019)|replace('.', ',') }} punti di sinistra per punto di affluenza:
+        è il caso più favorevole all'ipotesi, non la media. Sinistra: PSOE, Sumar, Podemos, ERC, EH Bildu, BNG e CUP. Destra: PP, Vox, SALF, UPN, Cs e Aliança Catalana.
+        Junts, il PNV e Coalición Canaria non si muovono.</p>
       {% else %}
       <p>L'abril del 2019 la participació va pujar {{ n1(r1.turnout - r0.turnout) }} punts i l'esquerra en va guanyar {{ n1(r1.left - r0.left) }}: encaixa amb la hipòtesi.
         Però al novembre la participació va baixar {{ n1(r1.turnout - r2.turnout) }} punts i l'esquerra gairebé no va perdre res. Província per província,
@@ -149,9 +244,9 @@
         és el cas més favorable a la hipòtesi, no la mitjana. Esquerra: PSOE, Sumar, Podemos, ERC, EH Bildu, BNG i CUP. Dreta: PP, Vox, SALF, UPN, Cs i Aliança Catalana.
         Junts, el PNB i Coalició Canària no es mouen.</p>
       {% endif %}
-      <p class="note">{{ 'Participación: voto válido sobre el censo de residentes. Fuente: resultados del Ministerio del Interior, 2016-2023.' if es else 'Participació: vot vàlid sobre el cens de residents. Font: resultats del Ministeri de l\'Interior, 2016-2023.' }}</p>
+      <p class="note">{{ L(es='Participación: voto válido sobre el censo de residentes. Fuente: resultados del Ministerio del Interior, 2016-2023.', ca='Participació: vot vàlid sobre el cens de residents. Font: resultats del Ministeri de l\'Interior, 2016-2023.', fr="Participation : suffrages valables sur les électeurs résidents inscrits. Source : résultats du ministère de l'Intérieur, 2016-2023.", en='Turnout: valid votes over the resident electoral roll. Source: Ministry of the Interior results, 2016-2023.', it="Affluenza: voti validi sul corpo elettorale residente. Fonte: risultati del Ministero dell'Interno, 2016-2023.") }}</p>
     </details>{% endif %}
-    <details class="minor"><summary>{{ 'Cómo se calcula' if es else 'Com es calcula' }}</summary>
+    <details class="minor"><summary>{{ L(es='Cómo se calcula', ca='Com es calcula', fr='Le calcul', en='How it is calculated', it='Come si calcola') }}</summary>
     {% if es %}
       <p>Con {{ '{:,}'.format(turnout.n).replace(',', '.') }} entrevistas de los barómetros del CIS ({{ turnout.studies | join(', ') }}).
         <b>1.</b> Cada persona tiene una probabilidad de votar que depende de lo seguro que dice estar de ir a votar (0 a 10) y de su edad.
@@ -161,6 +256,33 @@
         un {{ n1(turnout.q_ref) }} % de la muestra, más que en la realidad). Así nadie está «dentro» o «fuera»: los menos seguros pesan menos.
         <b>3.</b> En {{ turnout.regions }} comunidades el cálculo se repite con sus propias entrevistas y se acerca a la media estatal cuanto menos muestra hay.
         <b>4.</b> Las entrevistas se remuestrean {{ turnout.boot }} veces para el intervalo. Cuánto sube o baja el voto de cada partido respecto a la participación de 2023:</p>
+    {% elif lang == 'fr' %}
+      <p>Avec {{ turnout.n | thousands }} entretiens des baromètres du CIS ({{ turnout.studies | join(', ') }}).
+        <b>1.</b> Chaque personne a une probabilité de voter qui dépend de sa certitude d'aller voter (0 à 10) et de son âge.
+        Le poids de chaque facteur a été mesuré avec une régression logistique sur ceux qui disent avoir voté en 2023 ({{ turnout.logit.n | thousands }} entretiens) :
+        ceux qui disent 10 ont voté {{ '%.0f'|format(100 / (1 + 2.718281828 ** -(turnout.logit.b0 + turnout.logit.prob))) }} % du temps et ceux qui disent 0, {{ '%.0f'|format(100 / (1 + 2.718281828 ** -turnout.logit.b0)) }} %.
+        <b>2.</b> Une participation de T % monte ou baisse toutes les probabilités à la fois jusqu'à ce que la moyenne atteigne T (mis à l'échelle, car au CIS
+        {{ n1(turnout.q_ref) }} % de l'échantillon dit avoir voté, plus qu'en réalité). Ainsi personne n'est « dedans » ou « dehors » : les moins sûrs pèsent moins.
+        <b>3.</b> Dans {{ turnout.regions }} communautés, le calcul est répété avec leurs entretiens et se rapproche de la moyenne nationale d'autant plus que l'échantillon est petit.
+        <b>4.</b> Les entretiens sont rééchantillonnés {{ turnout.boot }} fois pour l'intervalle. De combien monte ou baisse le vote de chaque parti par rapport à la participation de 2023 :</p>
+    {% elif lang == 'en' %}
+      <p>With {{ turnout.n | thousands }} interviews from the CIS barometers ({{ turnout.studies | join(', ') }}).
+        <b>1.</b> Each person has a probability of voting that depends on how sure they say they are to vote (0 to 10) and on their age.
+        How much each factor weighs was measured with a logistic regression on those who say they voted in 2023 ({{ turnout.logit.n | thousands }} interviews):
+        those who say 10 voted {{ '%.0f'|format(100 / (1 + 2.718281828 ** -(turnout.logit.b0 + turnout.logit.prob))) }}% of the time and those who say 0, {{ '%.0f'|format(100 / (1 + 2.718281828 ** -turnout.logit.b0)) }}%.
+        <b>2.</b> A turnout of T% raises or lowers all the probabilities at once until the average reaches T (scaled, because in the CIS
+        {{ n1(turnout.q_ref) }}% of the sample say they voted, more than in reality). So nobody is "in" or "out": the less certain count for less.
+        <b>3.</b> In {{ turnout.regions }} regions the calculation is repeated with their own interviews and moves closer to the national average the smaller the sample.
+        <b>4.</b> The interviews are resampled {{ turnout.boot }} times for the interval. How much each party's vote rises or falls relative to 2023 turnout:</p>
+    {% elif lang == 'it' %}
+      <p>Con {{ turnout.n | thousands }} interviste dei barometri del CIS ({{ turnout.studies | join(', ') }}).
+        <b>1.</b> Ogni persona ha una probabilità di votare che dipende da quanto dice di essere sicura di andare a votare (da 0 a 10) e dall'età.
+        Quanto pesa ogni cosa è stato misurato con una regressione logistica su chi dice di aver votato nel 2023 ({{ turnout.logit.n | thousands }} interviste):
+        chi dice 10 ha votato il {{ '%.0f'|format(100 / (1 + 2.718281828 ** -(turnout.logit.b0 + turnout.logit.prob))) }} % delle volte e chi dice 0, il {{ '%.0f'|format(100 / (1 + 2.718281828 ** -turnout.logit.b0)) }} %.
+        <b>2.</b> Un'affluenza del T % alza o abbassa tutte le probabilità insieme finché la media arriva a T (in scala, perché nel CIS dice di aver votato
+        il {{ n1(turnout.q_ref) }} % del campione, più che nella realtà). Così nessuno è «dentro» o «fuori»: i meno sicuri pesano meno.
+        <b>3.</b> In {{ turnout.regions }} comunità il calcolo si ripete con le loro interviste e si avvicina alla media nazionale quanto meno campione c'è.
+        <b>4.</b> Le interviste si ricampionano {{ turnout.boot }} volte per l'intervallo. Quanto sale o scende il voto di ogni partito rispetto all'affluenza del 2023:</p>
     {% else %}
       <p>Amb {{ '{:,}'.format(turnout.n).replace(',', '.') }} entrevistes dels baròmetres del CIS ({{ turnout.studies | join(', ') }}).
         <b>1.</b> Cada persona té una probabilitat de votar que depèn de com de segura diu que està d'anar a votar (0 a 10) i de l'edat.
@@ -171,13 +293,22 @@
         <b>3.</b> A {{ turnout.regions }} comunitats el càlcul es repeteix amb les seves entrevistes i s'acosta a la mitjana estatal com menys mostra hi ha.
         <b>4.</b> Les entrevistes es remostregen {{ turnout.boot }} vegades per a l'interval. Quant puja o baixa el vot de cada partit respecte a la participació del 2023:</p>
     {% endif %}
-      <div class="tablewrap"><table class="results"><thead><tr><th>{{ 'Partido' if es else 'Partit' }}</th>
-        {% for lv in turnout.show %}<th class="num">{{ lv }} %</th>{% endfor %}<th class="num">{{ 'Entrevistas' if es else 'Entrevistes' }}</th></tr></thead>
+      <div class="tablewrap"><table class="results"><thead><tr><th>{{ L(es='Partido', ca='Partit', fr='Parti', en='Party', it='Partito') }}</th>
+        {% for lv in turnout.show %}<th class="num">{{ lv }} %</th>{% endfor %}<th class="num">{{ L(es='Entrevistas', ca='Entrevistes', fr='Entretiens', en='Interviews', it='Interviste') }}</th></tr></thead>
         <tbody>{% for pr in turnout.parties %}<tr><td><span class="sw" style="background:{{ pr.color }}"></span>{{ pr.name }}</td>
           {% for f in pr.f %}{% set c = pr.ci[loop.index0] %}<td class="num">{{ ('%+.1f'|format(100 * (f - 1))) | replace('.', ',') }} %{% if c %}<br><small>{{ ('%+.1f'|format(100 * (c[0] - 1))) | replace('.', ',') }} a {{ ('%+.1f'|format(100 * (c[1] - 1))) | replace('.', ',') }}</small>{% endif %}</td>{% endfor %}<td class="num">{{ pr.n }}</td></tr>{% endfor %}</tbody>
       </table></div>
       <p class="note">{% if es %}Se lee así: con una participación del {{ turnout.show[0] }} %, el voto de cada partido se multiplica por (1 + la cifra). Debajo, el intervalo del 80 %
         del remuestreo: mide el error de muestra, no si el modelo es el correcto. Los partidos con menos de 300 entrevistas no se mueven: no hay muestra suficiente. Es un modelo: la participación real depende de la campaña.
+        {{ turnout.source }}.{% elif lang == 'fr' %}Cela se lit ainsi : avec une participation de {{ turnout.show[0] }} %, le vote de chaque parti est multiplié par (1 + le chiffre).
+        En dessous, l'intervalle à 80 % du
+        rééchantillonnage : il mesure l'erreur d'échantillonnage, pas si le modèle est le bon. Les partis avec moins de 300 entretiens ne bougent pas : l'échantillon ne suffit pas. C'est un modèle : la participation réelle dépend de la campagne.
+        {{ turnout.source }}.{% elif lang == 'en' %}It reads like this: with a turnout of {{ turnout.show[0] }}%, each party's vote is multiplied by (1 + the figure).
+        Below, the 80% interval from the
+        resampling: it measures sampling error, not whether the model is right. Parties with fewer than 300 interviews do not move: there is not enough sample. It is a model: actual turnout depends on the campaign.
+        {{ turnout.source }}.{% elif lang == 'it' %}Si legge così: con un'affluenza del {{ turnout.show[0] }} %, il voto di ogni partito si moltiplica per (1 + la cifra).
+        Sotto, l'intervallo dell'80 % del
+        ricampionamento: misura l'errore di campionamento, non se il modello è quello giusto. I partiti con meno di 300 interviste non si muovono: il campione non basta. È un modello: l'affluenza reale dipende dalla campagna.
         {{ turnout.source }}.{% else %}Es llegeix així: amb una participació del {{ turnout.show[0] }} %, el vot de cada partit es multiplica per (1 + la xifra).
         A sota, l'interval del 80 % del
         remostreig: mesura l'error de mostra, no si el model és el correcte. Els partits amb menys de 300 entrevistes no es mouen: no hi ha prou mostra. És un model: la participació real depèn de la campanya.
@@ -185,66 +316,99 @@
     </details>
   </section>{% endif %}
   <section class="sb-altbox">
-    <h2>{{ 'El mismo voto con otro sistema' if es else 'El mateix vot amb un altre sistema' }}</h2>
+    <h2>{{ L(es='El mismo voto con otro sistema', ca='El mateix vot amb un altre sistema', fr='Le même vote avec un autre système', en='The same vote under another system', it='Lo stesso voto con un altro sistema') }}</h2>
     <p>{% if es %}La ley electoral decide tanto como el voto. Con el escenario que tienes ahora, así quedarían los escaños con otras reglas.
       Entre paréntesis, la diferencia con la ley actual. <b>Gallagher</b> mide la desproporción entre votos y escaños: 0 es perfectamente
-      proporcional; cuanto más alto, más premia el sistema a los grandes o a los concentrados.{% else %}La llei electoral decideix tant com el vot.
+      proporcional; cuanto más alto, más premia el sistema a los grandes o a los concentrados.{% elif lang == 'fr' %}La loi électorale décide autant que le vote.
+      Avec le scénario que vous avez maintenant, voici les sièges avec d'autres règles. Entre parenthèses, la différence avec la loi actuelle.
+      <b>Gallagher</b> mesure la disproportion entre voix et sièges : 0 est parfaitement proportionnel ; plus il est élevé, plus le système favorise les
+      grands partis ou les partis concentrés.{% elif lang == 'en' %}The electoral law decides as much as the vote.
+      With the scenario you have now, these would be the seats under other rules. In brackets, the difference from the current law.
+      <b>Gallagher</b> measures the disproportion between votes and seats: 0 is perfectly proportional; the higher it is, the more the system rewards
+      large or concentrated parties.{% elif lang == 'it' %}La legge elettorale decide quanto il voto.
+      Con lo scenario che hai ora, così risulterebbero i seggi con altre regole. Tra parentesi, la differenza con la legge attuale.
+      <b>Gallagher</b> misura la sproporzione tra voti e seggi: 0 è perfettamente proporzionale; più è alto, più il sistema premia i
+      partiti grandi o concentrati.{% else %}La llei electoral decideix tant com el vot.
       Amb l'escenari que tens ara, així quedarien els escons amb altres regles. Entre parèntesis, la diferència amb la llei actual.
       <b>Gallagher</b> mesura la desproporció entre vots i escons: 0 és perfectament proporcional; com més alt, més premia el sistema els
       grans o els concentrats.{% endif %}</p>
     <div class="tablewrap"><table id="sb-alt" class="results"><thead></thead><tbody></tbody></table></div>
   </section>
-  {% if not (regional and regional.foreign) %}<fieldset class="sb-mapmode"><legend>{{ 'Color del mapa' if es else 'Color del mapa' }}</legend>
-    <label><input type="radio" name="sb-mapmode" value="win" checked> {{ 'Quién gana más escaños' if es else 'Qui guanya més escons' }}</label>
-    <label><input type="radio" name="sb-mapmode" value="last"> {{ 'Quién se lleva el último escaño (más intenso = más ajustado)' if es else "Qui s'endú l'últim escó (més intens = més ajustat)" }}</label>
+  {% if not (regional and regional.foreign) %}<fieldset class="sb-mapmode"><legend>{{ L(es='Color del mapa', ca='Color del mapa', fr='Couleur de la carte', en='Map colour', it='Colore della mappa') }}</legend>
+    <label><input type="radio" name="sb-mapmode" value="win" checked> {{ L(es='Quién gana más escaños', ca='Qui guanya més escons', fr='Qui gagne le plus de sièges', en='Who wins the most seats', it='Chi vince più seggi') }}</label>
+    <label><input type="radio" name="sb-mapmode" value="last"> {{ L(es='Quién se lleva el último escaño (más intenso = más ajustado)', ca="Qui s'endú l'últim escó (més intens = més ajustat)", fr='Qui emporte le dernier siège (plus intense = plus serré)', en='Who takes the last seat (darker = closer)', it="Chi prende l'ultimo seggio (più intenso = più in bilico)") }}</label>
   </fieldset>{% endif %}
   <div id="sb-mapwrap" class="sb-mapwrap">
-    <svg id="sb-map" viewBox="0 0 900 640" role="img" aria-label="{{ 'Mapa de provincias' if es else 'Mapa de províncies' }}"><g></g></svg>
+    <svg id="sb-map" viewBox="0 0 900 640" role="img" aria-label="{{ L(es='Mapa de provincias', ca='Mapa de províncies', fr='Carte des provinces', en='Map of provinces', it='Mappa delle province') }}"><g></g></svg>
     <aside id="sb-prov" class="sb-prov" aria-live="polite" hidden></aside>
   </div>
-  {% if not regional %}<p class="note sb-hint">{{ 'Toca una provincia del mapa o de la tabla para ver su reparto.' if es else 'Toca una província del mapa o de la taula per veure el seu repartiment.' }}</p>{% endif %}
+  {% if not regional %}<p class="note sb-hint">{{ L(es='Toca una provincia del mapa o de la tabla para ver su reparto.', ca='Toca una província del mapa o de la taula per veure el seu repartiment.', fr='Touchez une province sur la carte ou dans le tableau pour voir sa répartition.', en='Tap a province on the map or in the table to see its allocation.', it='Tocca una provincia sulla mappa o nella tabella per vederne la ripartizione.') }}</p>{% endif %}
   <details id="sb-close" class="sb-bydist" open>
-    <summary>{% if regional and regional.foreign %}{{ 'El último escaño' if es else "L'últim escó" }}{% else %}{{ 'Los últimos escaños más ajustados' if es else 'Els últims escons més ajustats' }}{% endif %}</summary>
-    <p class="note">{% if es %}Margen: puntos de voto que tendrían que pasar del partido que se lleva el último escaño al primero que se queda fuera para que el escaño cambiara de manos.{% if not regional %} Los votos son aproximados, con la participación de 2023.{% endif %}{% else %}Marge: punts de vot que haurien de passar del partit que s'endú l'últim escó al primer que es queda fora perquè l'escó canviés de mans.{% if not regional %} Els vots són aproximats, amb la participació del 2023.{% endif %}{% endif %}</p>
-    <div class="tablewrap"><table class="results"><thead><tr>{% if not (regional and regional.foreign) %}<th data-dist="1">{{ 'Circunscripción' if es else 'Circumscripció' }}</th>{% endif %}
-      <th>{{ 'Último escaño' if es else 'Últim escó' }}</th><th>{{ 'Primero fuera' if es else 'Primer fora' }}</th>
-      <th class="num">{{ 'Margen (puntos)' if es else 'Marge (punts)' }}</th>{% if not regional %}<th class="num">{{ '≈ votos' if es else '≈ vots' }}</th>{% endif %}</tr></thead><tbody></tbody></table></div>
+    <summary>{% if regional and regional.foreign %}{{ L(es='El último escaño', ca="L'últim escó", fr='Le dernier siège', en='The last seat', it="L'ultimo seggio") }}{% else %}{{ L(es='Los últimos escaños más ajustados', ca='Els últims escons més ajustats', fr='Les derniers sièges les plus serrés', en='The tightest last seats', it='Gli ultimi seggi più in bilico') }}{% endif %}</summary>
+    <p class="note">{% if es %}Margen: puntos de voto que tendrían que pasar del partido que se lleva el último escaño al primero que se queda fuera para que el escaño cambiara de manos.{% if not regional %} Los votos son aproximados, con la participación de 2023.{% endif %}{% elif lang == 'fr' %}Marge : points de vote qui devraient passer du parti qui emporte le dernier siège au premier qui reste dehors pour que le siège change de mains.{% if not regional %} Les voix sont approximatives, avec la participation de 2023.{% endif %}{% elif lang == 'en' %}Margin: points of the vote that would have to move from the party taking the last seat to the first one left out for the seat to change hands.{% if not regional %} Votes are approximate, using 2023 turnout.{% endif %}{% elif lang == 'it' %}Margine: punti di voto che dovrebbero passare dal partito che prende l'ultimo seggio al primo che resta fuori perché il seggio cambiasse di mano.{% if not regional %} I voti sono approssimati, con l'affluenza del 2023.{% endif %}{% else %}Marge: punts de vot que haurien de passar del partit que s'endú l'últim escó al primer que es queda fora perquè l'escó canviés de mans.{% if not regional %} Els vots són aproximats, amb la participació del 2023.{% endif %}{% endif %}</p>
+    <div class="tablewrap"><table class="results"><thead><tr>{% if not (regional and regional.foreign) %}<th data-dist="1">{{ L(es='Circunscripción', ca='Circumscripció', fr='Circonscription', en='Constituency', it='Circoscrizione') }}</th>{% endif %}
+      <th>{{ L(es='Último escaño', ca='Últim escó', fr='Dernier siège', en='Last seat', it='Ultimo seggio') }}</th><th>{{ L(es='Primero fuera', ca='Primer fora', fr='Premier dehors', en='First out', it='Primo fuori') }}</th>
+      <th class="num">{{ L(es='Margen (puntos)', ca='Marge (punts)', fr='Marge (points)', en='Margin (points)', it='Margine (punti)') }}</th>{% if not regional %}<th class="num">{{ L(es='≈ votos', ca='≈ vots', fr='≈ voix', en='≈ votes', it='≈ voti') }}</th>{% endif %}</tr></thead><tbody></tbody></table></div>
   </details>
   <details id="sb-bydist" class="sb-bydist" open>
-    <summary>{% if regional %}{{ 'Escaños por circunscripción' if es else 'Escons per circumscripció' }}{% else %}{{ 'Escaños por provincia' if es else 'Escons per província' }}{% endif %}</summary>
+    <summary>{% if regional %}{{ L(es='Escaños por circunscripción', ca='Escons per circumscripció', fr='Sièges par circonscription', en='Seats by constituency', it='Seggi per circoscrizione') }}{% else %}{{ L(es='Escaños por provincia', ca='Escons per província', fr='Sièges par province', en='Seats by province', it='Seggi per provincia') }}{% endif %}</summary>
     <div class="tablewrap"><table class="results"><thead></thead><tbody></tbody></table></div>
   </details>
 
 {% if regional and regional.foreign %}
-  <h2>{{ 'Cómo funciona' if es else 'Com funciona' }}</h2>
+  <h2>{{ L(es='Cómo funciona', ca='Com funciona', fr='Comment ça marche', en='How it works', it='Come funziona') }}</h2>
   <ul>
   {% if es %}
     <li>Los {{ regional.seats }} escaños se reparten en todo el país con {{ regional.method }}{% if regional.first and regional.first != 1 %} (primer divisor {{ regional.first }}){% endif %}{% if regional.thr %} y un umbral del {{ regional.thr }} %{% endif %}{% if regional.bonus == 'gr' %}, más la prima de 20 a 50 escaños para el primer partido{% endif %}.</li>
     <li>Donde la ley reparte por circunscripciones, esto es una aproximación: los partidos pequeños salen favorecidos. La página de {{ regional.place }} lo explica.</li>
     <li>El punto de partida es la media de encuestas de hoy. Si subes un partido, los demás bajan en proporción.</li>
+  {% elif lang == 'fr' %}
+    <li>Les {{ regional.seats }} sièges sont répartis dans tout le pays avec {{ regional.method }}{% if regional.first and regional.first != 1 %} (premier diviseur {{ regional.first }}){% endif %}{% if regional.thr %} et un seuil de {{ regional.thr }} %{% endif %}{% if regional.bonus == 'gr' %}, plus la prime de 20 à 50 sièges pour le premier parti{% endif %}.</li>
+    <li>Là où la loi répartit par circonscriptions, c'est une approximation : les petits partis y sont avantagés. La page de {{ regional.place }} l'explique.</li>
+    <li>Le point de départ est la moyenne des sondages du jour. Si vous montez un parti, les autres baissent en proportion.</li>
+  {% elif lang == 'en' %}
+    <li>The {{ regional.seats }} seats are allocated across the whole country with {{ regional.method }}{% if regional.first and regional.first != 1 %} (first divisor {{ regional.first }}){% endif %}{% if regional.thr %} and a {{ regional.thr }}% threshold{% endif %}{% if regional.bonus == 'gr' %}, plus the bonus of 20 to 50 seats for the largest party{% endif %}.</li>
+    <li>Where the law allocates by constituency, this is an approximation: small parties come out favoured. The {{ regional.place }} page explains it.</li>
+    <li>The starting point is today's polling average. If you raise one party, the others fall in proportion.</li>
+  {% elif lang == 'it' %}
+    <li>I {{ regional.seats }} seggi si ripartiscono in tutto il paese con {{ regional.method }}{% if regional.first and regional.first != 1 %} (primo divisore {{ regional.first }}){% endif %}{% if regional.thr %} e una soglia del {{ regional.thr }} %{% endif %}{% if regional.bonus == 'gr' %}, più il premio da 20 a 50 seggi per il primo partito{% endif %}.</li>
+    <li>Dove la legge ripartisce per circoscrizioni, questa è un'approssimazione: i partiti piccoli ne escono favoriti. La pagina di {{ regional.place }} lo spiega.</li>
+    <li>Il punto di partenza è la media dei sondaggi di oggi. Se alzi un partito, gli altri scendono in proporzione.</li>
   {% else %}
     <li>Els {{ regional.seats }} escons es reparteixen a tot el país amb {{ regional.method }}{% if regional.first and regional.first != 1 %} (primer divisor {{ regional.first }}){% endif %}{% if regional.thr %} i un llindar del {{ regional.thr }} %{% endif %}{% if regional.bonus == 'gr' %}, més la prima de 20 a 50 escons per al primer partit{% endif %}.</li>
     <li>On la llei reparteix per circumscripcions, això és una aproximació: els partits petits hi surten afavorits. La pàgina de {{ regional.place }} ho explica.</li>
     <li>El punt de partida és la mitjana d'enquestes d'avui. Si puges un partit, els altres baixen en proporció.</li>
   {% endif %}
   </ul>
-  <p class="note">{{ 'Fuente' if es else 'Font' }}: {{ 'media de encuestas de Polit Bureau (Wikipedia, CC BY-SA 4.0); sistema electoral: artículo de cada elección en Wikipedia.' if es else "mitjana d'enquestes de Polit Bureau (Viquipèdia, CC BY-SA 4.0); sistema electoral: article de cada elecció a la Viquipèdia." }}</p>
+  <p class="note">{{ L(es='Fuente', ca='Font', fr='Source', en='Source', it='Fonte') }}: {{ L(es='media de encuestas de Polit Bureau (Wikipedia, CC BY-SA 4.0); sistema electoral: artículo de cada elección en Wikipedia.', ca="mitjana d'enquestes de Polit Bureau (Viquipèdia, CC BY-SA 4.0); sistema electoral: article de cada elecció a la Viquipèdia.", fr='moyenne des sondages de Polit Bureau (Wikipédia, CC BY-SA 4.0) ; système électoral : article de chaque élection sur Wikipédia.', en="Polit Bureau polling average (Wikipedia, CC BY-SA 4.0); electoral system: each election's Wikipedia article.", it='media dei sondaggi di Polit Bureau (Wikipedia, CC BY-SA 4.0); sistema elettorale: voce di ogni elezione su Wikipedia.') }}</p>
 {% elif regional %}
-  <h2>{{ 'Cómo funciona' if es else 'Com funciona' }}</h2>
+  <h2>{{ L(es='Cómo funciona', ca='Com funciona', fr='Comment ça marche', en='How it works', it='Come funziona') }}</h2>
   <ul>
   {% if es %}
     <li>Cada circunscripción reparte sus escaños con la ley d'Hondt y el umbral de la ley autonómica.</li>
     <li>El punto de partida es el resultado real de {{ regional.year }} en cada circunscripción (Wikipedia) o ese mismo resultado movido hasta la media de encuestas de hoy.</li>
     <li>Si cambias el voto de un partido, cada circunscripción lo cambia en la misma proporción; los partidos sin barra se ajustan para que cada una sume 100.</li>
+  {% elif lang == 'fr' %}
+    <li>Chaque circonscription répartit ses sièges avec la méthode d'Hondt et le seuil de la loi régionale.</li>
+    <li>Le point de départ est le résultat réel de {{ regional.year }} dans chaque circonscription (Wikipédia) ou ce même résultat déplacé jusqu'à la moyenne des sondages du jour.</li>
+    <li>Si vous changez le vote d'un parti, chaque circonscription le change dans la même proportion ; les partis sans curseur s'ajustent pour que chacune fasse 100.</li>
+  {% elif lang == 'en' %}
+    <li>Each constituency allocates its seats with the D'Hondt method and the regional law's threshold.</li>
+    <li>The starting point is the actual {{ regional.year }} result in each constituency (Wikipedia) or that same result shifted to today's polling average.</li>
+    <li>If you change a party's vote, each constituency changes it in the same proportion; parties without a slider adjust so that each adds up to 100.</li>
+  {% elif lang == 'it' %}
+    <li>Ogni circoscrizione ripartisce i suoi seggi con il metodo d'Hondt e la soglia della legge regionale.</li>
+    <li>Il punto di partenza è il risultato reale del {{ regional.year }} in ogni circoscrizione (Wikipedia) o questo stesso risultato spostato fino alla media dei sondaggi di oggi.</li>
+    <li>Se cambi il voto di un partito, ogni circoscrizione lo cambia nella stessa proporzione; i partiti senza barra si adattano perché ognuna sommi 100.</li>
   {% else %}
     <li>Cada circumscripció reparteix els seus escons amb la llei d'Hondt i el llindar de la llei autonòmica.</li>
     <li>El punt de partida és el resultat real del {{ regional.year }} a cada circumscripció (Viquipèdia) o aquest mateix resultat mogut fins a la mitjana d'enquestes d'avui.</li>
     <li>Si canvies el vot d'un partit, cada circumscripció el canvia en la mateixa proporció; els partits sense barra s'ajusten perquè cadascuna sumi 100.</li>
   {% endif %}
   </ul>
-  <p class="note">{{ 'Fuentes' if es else 'Fonts' }}: Wikipedia (CC BY-SA 4.0), {{ 'resultados por circunscripción' if es else 'resultats per circumscripció' }}; {{ 'censo electoral del INE' if es else "cens electoral de l'INE" }}; {{ 'media de encuestas de Polit Bureau' if es else "mitjana d'enquestes de Polit Bureau" }}.</p>
+  <p class="note">{{ L(es='Fuentes', ca='Fonts', fr='Sources', en='Sources', it='Fonti') }}: Wikipedia (CC BY-SA 4.0), {{ L(es='resultados por circunscripción', ca='resultats per circumscripció', fr='résultats par circonscription', en='results by constituency', it='risultati per circoscrizione') }}; {{ L(es='censo electoral del INE', ca="cens electoral de l'INE", fr="listes électorales de l'INE", en='INE electoral roll', it="corpo elettorale dell'INE") }}; {{ L(es='media de encuestas de Polit Bureau', ca="mitjana d'enquestes de Polit Bureau", fr='moyenne des sondages de Polit Bureau', en='Polit Bureau polling average', it='media dei sondaggi di Polit Bureau') }}.</p>
 {% else %}
-  <h2>{{ 'Cómo funciona' if es else 'Com funciona' }}</h2>
+  <h2>{{ L(es='Cómo funciona', ca='Com funciona', fr='Comment ça marche', en='How it works', it='Come funziona') }}</h2>
   <ul>
   {% if es %}
     <li>Cada provincia elige sus diputados con la ley d'Hondt; un partido necesita el 3 % del voto válido de la provincia.</li>
@@ -252,6 +416,24 @@
     <li>Los partidos sin barra («otros») se ajustan para que cada provincia sume 100.</li>
     <li>«Cambio»: escaños respecto al punto de partida. La mayoría absoluta es de 176. Con los resultados de 2016 y 2019 sin tocar nada salen exactamente los escaños reales de cada provincia.</li>
     <li>La noche electoral hace entrar las provincias por tandas, en un orden fijo, hasta completar el recuento.</li>
+  {% elif lang == 'fr' %}
+    <li>Chaque province élit ses députés avec la méthode d'Hondt ; un parti a besoin de 3 % des suffrages valables de la province.</li>
+    <li>Si vous changez le vote d'un parti dans toute l'Espagne, chaque province le change dans la même proportion (s'il passe de 30 à 33 %, il est multiplié par 1,1 partout). Si vous le changez dans une communauté, seules ses provinces changent.</li>
+    <li>Les partis sans curseur (« autres ») s'ajustent pour que chaque province fasse 100.</li>
+    <li>« Variation » : sièges par rapport au point de départ. La majorité absolue est de 176. Avec les résultats de 2016 et 2019 sans rien toucher, on obtient exactement les sièges réels de chaque province.</li>
+    <li>La soirée électorale fait entrer les provinces par vagues, dans un ordre fixe, jusqu'à la fin du dépouillement.</li>
+  {% elif lang == 'en' %}
+    <li>Each province elects its deputies with the D'Hondt method; a party needs 3% of the province's valid vote.</li>
+    <li>If you change a party's vote across Spain, each province changes it in the same proportion (if it goes from 30 to 33%, it is multiplied by 1.1 everywhere). If you change it in one region, only its provinces change.</li>
+    <li>Parties without a slider ("others") adjust so that each province adds up to 100.</li>
+    <li>"Change": seats compared with the starting point. The absolute majority is 176. With the 2016 and 2019 results untouched, you get exactly the actual seats in each province.</li>
+    <li>Election night brings the provinces in in batches, in a fixed order, until the count is complete.</li>
+  {% elif lang == 'it' %}
+    <li>Ogni provincia elegge i suoi deputati con il metodo d'Hondt; un partito ha bisogno del 3 % del voto valido della provincia.</li>
+    <li>Se cambi il voto di un partito in tutta la Spagna, ogni provincia lo cambia nella stessa proporzione (se passa dal 30 al 33 %, si moltiplica per 1,1 ovunque). Se lo cambi in una comunità, cambiano solo le sue province.</li>
+    <li>I partiti senza barra («altri») si adattano perché ogni provincia sommi 100.</li>
+    <li>«Variazione»: seggi rispetto al punto di partenza. La maggioranza assoluta è di 176. Con i risultati del 2016 e del 2019 senza toccare nulla escono esattamente i seggi reali di ogni provincia.</li>
+    <li>La notte elettorale fa entrare le province a ondate, in un ordine fisso, fino a completare lo scrutinio.</li>
   {% else %}
     <li>Cada província tria els seus diputats amb la llei d'Hondt; un partit necessita el 3 % del vot vàlid de la província.</li>
     <li>Si canvies el vot d'un partit a tot Espanya, cada província el canvia en la mateixa proporció (si passa del 30 al 33 %, es multiplica per 1,1 a totes). Si el canvies en una comunitat, només canvien les seves províncies.</li>
@@ -260,10 +442,10 @@
     <li>La nit electoral fa entrar les províncies per tandes, en un ordre fix, fins a completar el recompte.</li>
   {% endif %}
   </ul>
-  <p class="note">{{ 'Fuentes' if es else 'Fonts' }}: {{ 'resultado de 2023 del Ministerio del Interior y media de encuestas de Polit Bureau; límites provinciales del INE.' if es else "resultat del 2023 del Ministeri de l'Interior i mitjana d'enquestes de Polit Bureau; límits provincials de l'INE." }}</p>
-  <p>{{ 'Parlamentos autonómicos' if es else 'Parlaments autonòmics' }}:
+  <p class="note">{{ L(es='Fuentes', ca='Fonts', fr='Sources', en='Sources', it='Fonti') }}: {{ L(es='resultado de 2023 del Ministerio del Interior y media de encuestas de Polit Bureau; límites provinciales del INE.', ca="resultat del 2023 del Ministeri de l'Interior i mitjana d'enquestes de Polit Bureau; límits provincials de l'INE.", fr="résultat de 2023 du ministère de l'Intérieur et moyenne des sondages de Polit Bureau ; limites provinciales de l'INE.", en='2023 result from the Ministry of the Interior and Polit Bureau polling average; provincial boundaries from the INE.', it="risultato del 2023 del Ministero dell'Interno e media dei sondaggi di Polit Bureau; confini provinciali dell'INE.") }}</p>
+  <p>{{ L(es='Parlamentos autonómicos', ca='Parlaments autonòmics', fr='Parlements régionaux', en='Regional parliaments', it='Parlamenti regionali') }}:
     {% for r in regional_links %}<a href="{{ root }}{{ r.url.lstrip('/') }}">{{ r.name }}</a>{{ ', ' if not loop.last else '.' }}{% endfor %}</p>
-  {% if foreign_links %}<p>{{ 'Otros países' if es else 'Altres països' }}:
+  {% if foreign_links %}<p>{{ L(es='Otros países', ca='Altres països', fr='Autres pays', en='Other countries', it='Altri paesi') }}:
     {% for r in foreign_links %}<a href="{{ root }}{{ r.url.lstrip('/') }}">{{ r.name }}</a>{{ ', ' if not loop.last else '.' }}{% endfor %}</p>{% endif %}
 {% endif %}
   <script type="application/json" id="sandbox-data">{{ payload | safe }}</script>

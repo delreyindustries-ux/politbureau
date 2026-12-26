@@ -39,10 +39,19 @@ SLUG = {"municipal": {"es": "municipales", "ca": "municipals"},
 LABEL = {"general": {"es": "Generales", "ca": "Generals"},
          "municipal": {"es": "Municipales", "ca": "Municipals"},
          "autonomic": {"es": "Autonómicas", "ca": "Autonòmiques"}}
+# Frances, angles i italia (fase 4).
+for _k, _v in {"municipal": ("municipales", "local", "comunali"), "autonomic": ("regionales", "regional", "regionali")}.items():
+    SLUG[_k].update(zip(("fr", "en", "it"), _v))
+for _k, _v in {"general": ("Législatives", "General", "Politiche"), "municipal": ("Municipales", "Local", "Comunali"),
+               "autonomic": ("Régionales", "Regional", "Regionali")}.items():
+    LABEL[_k].update(zip(("fr", "en", "it"), _v))
 TABS = ("map", "strongholds", "participation")
 TAB_LABEL = {"map": {"es": "Mapa", "ca": "Mapa"},
              "strongholds": {"es": "Feudos progresistas", "ca": "Feus progressistes"},
              "participation": {"es": "Participación", "ca": "Participació"}}
+for _k, _v in {"map": ("Carte", "Map", "Mappa"), "strongholds": ("Bastions progressistes", "Progressive strongholds", "Roccaforti progressiste"),
+               "participation": ("Participation", "Turnout", "Affluenza")}.items():
+    TAB_LABEL[_k].update(zip(("fr", "en", "it"), _v))
 
 # Esquerra a les municipals: les families de municipals.family() que son el PSOE
 # o a la seva esquerra (Sumar hi inclou Podemos, IU, Compromis, Mes Madrid...).
@@ -79,7 +88,7 @@ def switcher(tab: str, kind: str, lang: str) -> dict:
     """Les dues files de botons de dalt: quina eleccio i quina pestanya."""
     return {"kinds": [{"label": LABEL[k][lang], "url": url(tab, k, lang), "on": k == kind} for k in KINDS],
             "tabs": [{"label": TAB_LABEL[t][lang], "url": url(t, kind, lang), "on": t == tab} for t in TABS],
-            "aria": "Tipo de elección" if lang == "es" else "Tipus d'elecció"}
+            "aria": i18n.tr2(lang == "es", "Tipo de elección", "Tipus d'elecció")}
 
 
 def _pct(v):
@@ -467,7 +476,7 @@ def auto_strongholds(lang: str) -> list[dict]:
     elections = pages.abroad_elections()
     out = []
     for reg, e in (auto().get("regions") or {}).items():
-        rname = REGION_NAMES[reg][0 if lang == "es" else 1]
+        rname = i18n.pair(REGION_NAMES[reg], lang == "es")
         display = (elections.get(e["eid"]) or {}).get("display")
         display = display if isinstance(display, dict) else {}
         units = [d for d in e.get("districts") or [] if d.get("seats")] or [
@@ -477,7 +486,8 @@ def auto_strongholds(lang: str) -> list[dict]:
             if sum(sh.values()) < 60:
                 continue
             first = max(sh, key=sh.get)
-            name = DISTRICT_NAMES.get(d["name"], (d["name"], d["name"]))[0 if lang == "es" else 1]
+            name = (rname if d["name"] == rname else
+                    i18n.pair(DISTRICT_NAMES.get(d["name"], (d["name"], d["name"])), lang == "es"))
             out.append({"name": name, "region": rname, "seats": d.get("seats"), "date": e.get("date"),
                         "left": round(sum(v for p, v in sh.items() if is_left(p)), 1),
                         "first": display.get(first) or _auto_name(first, {}), "first_share": sh[first],
@@ -492,7 +502,7 @@ def auto_turnout(lang: str) -> list[dict]:
     rows = []
     for reg, e in (auto().get("regions") or {}).items():
         g = gen.get(reg)
-        rows.append({"region": REGION_NAMES[reg][0 if lang == "es" else 1], "date": e.get("date"),
+        rows.append({"region": i18n.pair(REGION_NAMES[reg], lang == "es"), "date": e.get("date"),
                      "turnout": e.get("turnout"), "change": e.get("turnout_change"),
                      "prev": round(e["turnout"] - e["turnout_change"], 1)
                      if e.get("turnout") is not None and e.get("turnout_change") is not None else None,
@@ -531,35 +541,35 @@ def map_pages(env, cfg) -> list[str]:
         for layer, lvls in layers.items():
             for lvl, body in lvls.items():
                 _write_json(f"map-{kind}-{lvl}-{layer}", body)
-        for lang in i18n.LANGS:
+        for lang in i18n.langs_for("map"):
+            i18n.CURRENT.set(lang)
             canonical = url("map", kind, lang)
             es = lang == "es"
             if kind == "municipal":
-                title = ("Mapa de las elecciones municipales: 2023 y estimación 2027" if es
-                         else "Mapa de les eleccions municipals: 2023 i estimació 2027")
-                desc = ("Mapa interactivo de las municipales en los 8.131 municipios: la candidatura más votada "
-                        "en 2023 y la estimación para el 23 de mayo de 2027." if es else
-                        "Mapa interactiu de les municipals als 8.131 municipis: la candidatura més votada el "
-                        "2023 i l'estimació per al 23 de maig del 2027.")
-                labels = (("Resultado 2023", "Estimación 2027") if es else ("Resultat 2023", "Estimació 2027"))
-                fresh = ("municipales del 28/5/2023<br>próximas: 23/5/2027" if es
-                         else "municipals del 28/5/2023<br>properes: 23/5/2027")
+                title = (i18n.tr2(es, "Mapa de las elecciones municipales: 2023 y estimación 2027", "Mapa de les eleccions municipals: 2023 i estimació 2027"))
+                desc = (i18n.tr2(es, "Mapa interactivo de las municipales en los 8.131 municipios: la candidatura más votada "
+                        "en 2023 y la estimación para el 23 de mayo de 2027.", "Mapa interactiu de les municipals als 8.131 municipis: la candidatura més votada el "
+                        "2023 i l'estimació per al 23 de maig del 2027."))
+                labels = (i18n.tr3(es, ("Resultado 2023", "Estimación 2027"), ("Resultat 2023", "Estimació 2027"),
+ fr=("Résultat 2023", "Estimation 2027"),
+ en=("2023 result", "2027 estimate"),
+ it=("Risultato 2023", "Stima 2027")))
+                fresh = (i18n.tr2(es, "municipales del 28/5/2023<br>próximas: 23/5/2027", "municipals del 28/5/2023<br>properes: 23/5/2027"))
                 side = _mun_side(lang)
             else:
-                title = ("Mapa de las elecciones autonómicas en España" if es
-                         else "Mapa de les eleccions autonòmiques a Espanya")
-                desc = ("Mapa interactivo con el resultado de las últimas autonómicas de cada comunidad, por "
-                        "provincia, y la estimación de hoy con las encuestas." if es else
-                        "Mapa interactiu amb el resultat de les darreres autonòmiques de cada comunitat, per "
-                        "província, i l'estimació d'avui amb les enquestes.")
-                labels = (("Últimas autonómicas", "Estimación de hoy") if es
-                          else ("Darreres autonòmiques", "Estimació d'avui"))
-                fresh = ("cada comunidad, su última elección<br>2023–2026" if es
-                         else "cada comunitat, la seva darrera elecció<br>2023–2026")
+                title = (i18n.tr2(es, "Mapa de las elecciones autonómicas en España", "Mapa de les eleccions autonòmiques a Espanya"))
+                desc = (i18n.tr2(es, "Mapa interactivo con el resultado de las últimas autonómicas de cada comunidad, por "
+                        "provincia, y la estimación de hoy con las encuestas.", "Mapa interactiu amb el resultat de les darreres autonòmiques de cada comunitat, per "
+                        "província, i l'estimació d'avui amb les enquestes."))
+                labels = (i18n.tr3(es, ("Últimas autonómicas", "Estimación de hoy"), ("Darreres autonòmiques", "Estimació d'avui"),
+ fr=("Dernières régionales", "Estimation du jour"),
+ en=("Latest regional elections", "Today's estimate"),
+ it=("Ultime regionali", "Stima di oggi")))
+                fresh = (i18n.tr2(es, "cada comunidad, su última elección<br>2023–2026", "cada comunitat, la seva darrera elecció<br>2023–2026"))
                 side = _auto_side(lang)
             html = render_page(
                 env, cfg, "map.html.j2", lang, canonical,
-                {lg: url("map", kind, lg) for lg in i18n.LANGS}, title, desc,
+                {lg: url("map", kind, lg) for lg in i18n.langs_for("map")}, title, desc,
                 map_heading=title, kind=kind, layer_labels=labels, fresh=fresh, side=side,
                 sw=switcher("map", kind, lang))
             write(DIST / canonical.strip("/") / "index.html", html)
@@ -586,18 +596,16 @@ def _mun_side(lang):
     bloc_rows = [{"name": blocs.LABEL[b][lang], "color": blocs.COLOR[b], **acc[b]}
                  for b in blocs.ORDER if b in acc]
     side_blocs = {"rows": bloc_rows, "total": sum(r["b"] for r in bloc_rows),
-                  "cols": ("2023", "Est. 2027", "Mayoría abs." if es else "Majoria abs."),
-                  "note": blocs.NOTE[lang] + (" «Mayoría abs.»: ayuntamientos donde una sola lista del bloque "
-                                              "tendría mayoría absoluta en 2027." if es else
-                                              " «Majoria abs.»: ajuntaments on una sola llista del bloc tindria "
-                                              "majoria absoluta el 2027.")} if bloc_rows else None
-    return {"title": "Concejales" if es else "Regidors", "blocs": side_blocs,
+                  "cols": ("2023", "Est. 2027", i18n.tr2(es, "Mayoría abs.", "Majoria abs.")),
+                  "note": blocs.NOTE[lang] + (i18n.tr2(es, " «Mayoría abs.»: ayuntamientos donde una sola lista del bloque "
+                                              "tendría mayoría absoluta en 2027.", " «Majoria abs.»: ajuntaments on una sola llista del bloc tindria "
+                                              "majoria absoluta el 2027."))} if bloc_rows else None
+    return {"title": i18n.tr2(es, "Concejales", "Regidors"), "blocs": side_blocs,
             "cols": ("2023", "Est. 2027"), "rows": rows, "fmt": "int",
             "link": {"url": i18n.page_url("municipals", lang),
-                     "label": "Estimación completa de las municipales" if es else "Estimació completa de les municipals"}
+                     "label": i18n.tr2(es, "Estimación completa de las municipales", "Estimació completa de les municipals")}
             if ctx else None,
-            "fine": ("Concejales de cada familia de partido. Las listas locales e independientes van juntas."
-                     if es else "Regidors de cada família de partit. Les llistes locals i independents van juntes.")}
+            "fine": (i18n.tr2(es, "Concejales de cada familia de partido. Las listas locales e independientes van juntas.", "Regidors de cada família de partit. Les llistes locals i independents van juntes."))}
 
 
 # Mida del parlament a la darrera eleccio quan ha canviat despres (Madrid: 135
@@ -664,9 +672,9 @@ def _parliaments(lang):
         for k, n in real.items():
             tot_real[blocs.bloc(k)] = tot_real.get(blocs.bloc(k), 0) + n
         maj_real[majority_bloc(real, size_real)] += 1
-        row = {"name": REGION_NAMES[reg][0 if es else 1], "date": _fdate(e.get("date")),
+        row = {"name": i18n.pair(REGION_NAMES[reg], es), "date": _fdate(e.get("date")),
                "size": size_real, "majority": size_real // 2 + 1, "real": segs(real),
-               "url": pages.abroad_url(el, lang) if el.get("pub") and est else None}
+               "url": pages.abroad_url(el, _al(el, lang)) if el.get("pub") and est else None}
         if est:
             for k, n in est.items():
                 tot_est[blocs.bloc(k)] = tot_est.get(blocs.bloc(k), 0) + n
@@ -682,15 +690,17 @@ def _parliaments(lang):
              "b": tot_est.get(b, 0), "maj": maj_est.get(b, 0)}
             for b in ("left", "nat", "right") if tot_real.get(b) or tot_est.get(b)]
     side_blocs = {"rows": rows, "total": sum(r["b"] for r in rows),
-                  "cols": ("Última" if es else "Darrera", "Hoy" if es else "Avui",
-                           "Mayoría abs." if es else "Majoria abs."),
+                  "cols": (i18n.tr2(es, "Última", "Darrera"), i18n.tr2(es, "Hoy", "Avui"),
+                           i18n.tr2(es, "Mayoría abs.", "Majoria abs.")),
                   "note": blocs.NOTE[lang] + (
-                      f" Escaños de los {len(out)} parlamentos sumados. «Hoy»: con la media de encuestas donde la hay "
+                      i18n.tr3(es, f" Escaños de los {len(out)} parlamentos sumados. «Hoy»: con la media de encuestas donde la hay "
                       "y, si no, el resultado de la última elección. «Mayoría abs.»: parlamentos donde el bloque "
-                      "solo suma la mayoría absoluta." if es else
-                      f" Escons dels {len(out)} parlaments sumats. «Avui»: amb la mitjana d'enquestes on n'hi ha i, si "
+                      "solo suma la mayoría absoluta.", f" Escons dels {len(out)} parlaments sumats. «Avui»: amb la mitjana d'enquestes on n'hi ha i, si "
                       "no, el resultat de la darrera elecció. «Majoria abs.»: parlaments on el bloc tot sol suma la "
-                      "majoria absoluta.")}
+                      "majoria absoluta.",
+ fr=f" Sièges des {len(out)} parlements additionnés. « Aujourd'hui » : avec la moyenne des sondages là où il y en a et, sinon, le résultat de la dernière élection. « Majorité abs. » : parlements où le bloc atteint seul la majorité absolue.",
+ en=f" Seats in the {len(out)} parliaments added together. \"Today\": with the polling average where there is one and, if not, the result of the last election. \"Abs. majority\": parliaments where the bloc reaches an absolute majority on its own.",
+ it=f" Seggi dei {len(out)} parlamenti sommati. «Oggi»: con la media dei sondaggi dove c'è e, se no, il risultato dell'ultima elezione. «Magg. ass.»: parlamenti dove il blocco da solo raggiunge la maggioranza assoluta."))}
     return out, side_blocs
 
 
@@ -702,20 +712,19 @@ def _auto_side(lang):
     for reg, e in (auto().get("regions") or {}).items():
         first = max(e["total"], key=e["total"].get)
         el = elections.get(e["eid"])
-        link = pages.abroad_url(el, lang) if el and el.get("pub") and reg in _averages() else None
+        link = pages.abroad_url(el, _al(el, lang)) if el and el.get("pub") and reg in _averages() else None
         display = (el or {}).get("display")
         display = display if isinstance(display, dict) else {}
-        rows.append({"name": REGION_NAMES[reg][0 if es else 1], "date": _fdate(e.get("date")),
+        rows.append({"name": i18n.pair(REGION_NAMES[reg], es), "date": _fdate(e.get("date")),
                      "first": display.get(first) or _auto_name(first, {}), "color": parties.meta(first, "ES").get("color") or "#9e9e9e",
                      "url": link})
     rows.sort(key=lambda r: r["name"])
     parl, bl = _parliaments(lang)
-    return {"title": "Últimas autonómicas" if es else "Darreres autonòmiques", "regions": rows,
+    return {"title": i18n.tr2(es, "Últimas autonómicas", "Darreres autonòmiques"), "regions": rows,
             "parliaments": parl, "blocs": bl,
-            "fine": ("Partido más votado en las últimas elecciones de cada comunidad. El enlace lleva a sus "
-                     "encuestas." if es else
-                     "Partit més votat a les darreres eleccions de cada comunitat. L'enllaç porta a les seves "
-                     "enquestes.")}
+            "fine": (i18n.tr2(es, "Partido más votado en las últimas elecciones de cada comunidad. El enlace lleva a sus "
+                     "encuestas.", "Partit més votat a les darreres eleccions de cada comunitat. L'enllaç porta a les seves "
+                     "enquestes."))}
 
 
 def strongholds_pages(env, cfg, urls) -> int:
@@ -723,7 +732,8 @@ def strongholds_pages(env, cfg, urls) -> int:
     provs = geo.names("ES", "province")
     n = 0
     loc = local_rows()
-    for lang in i18n.LANGS:
+    for lang in i18n.langs_for("strongholds"):
+        i18n.CURRENT.set(lang)
         es = lang == "es"
         if loc:
             canonical = url("strongholds", "municipal", lang)
@@ -731,13 +741,17 @@ def strongholds_pages(env, cfg, urls) -> int:
                      "province_name": provs.get(r["province"], r["province"])} for r in loc]
             html = render_page(
                 env, cfg, "strongholds_kind.html.j2", lang, canonical,
-                {lg: url("strongholds", "municipal", lg) for lg in i18n.LANGS},
-                (f"Los {len(loc)} feudos progresistas en las municipales" if es
-                 else f"Els {len(loc)} feus progressistes a les municipals"),
-                (f"Los {len(loc)} municipios con más voto a la izquierda en las municipales de 2023, comparado "
-                 "con las generales del mismo año." if es else
-                 f"Els {len(loc)} municipis amb més vot a l'esquerra a les municipals del 2023, comparat amb les "
-                 "generals del mateix any."),
+                {lg: url("strongholds", "municipal", lg) for lg in i18n.langs_for("strongholds")},
+                (i18n.tr3(es, f"Los {len(loc)} feudos progresistas en las municipales", f"Els {len(loc)} feus progressistes a les municipals",
+ fr=f"Les {len(loc)} bastions progressistes aux municipales",
+ en=f"The {len(loc)} progressive strongholds in local elections",
+ it=f"Le {len(loc)} roccaforti progressiste alle comunali")),
+                (i18n.tr3(es, f"Los {len(loc)} municipios con más voto a la izquierda en las municipales de 2023, comparado "
+                 "con las generales del mismo año.", f"Els {len(loc)} municipis amb més vot a l'esquerra a les municipals del 2023, comparat amb les "
+                 "generals del mateix any.",
+ fr=f"Les {len(loc)} communes qui votent le plus à gauche aux municipales de 2023, comparées aux législatives de la même année.",
+ en=f"The {len(loc)} municipalities with the highest left-wing vote in the 2023 local elections, compared with that year's general election.",
+ it=f"I {len(loc)} comuni con più voto a sinistra alle comunali del 2023, confrontati con le politiche dello stesso anno.")),
                 kind="municipal", rows=view, pct=_pct, diff=_diff, cut=min(r["left_23"] for r in loc),
                 total_census=sum(int(r["c23"] or 0) for r in loc), sw=switcher("strongholds", "municipal", lang))
             write(DIST / canonical.strip("/") / "index.html", html)
@@ -747,13 +761,11 @@ def strongholds_pages(env, cfg, urls) -> int:
             canonical = url("strongholds", "autonomic", lang)
             html = render_page(
                 env, cfg, "strongholds_kind.html.j2", lang, canonical,
-                {lg: url("strongholds", "autonomic", lg) for lg in i18n.LANGS},
-                ("Feudos progresistas en las autonómicas: las circunscripciones" if es
-                 else "Feus progressistes a les autonòmiques: les circumscripcions"),
-                ("Las circunscripciones de los parlamentos autonómicos ordenadas por su voto a la izquierda en "
-                 "la última elección de cada comunidad." if es else
-                 "Les circumscripcions dels parlaments autonòmics ordenades pel seu vot a l'esquerra a la "
-                 "darrera elecció de cada comunitat."),
+                {lg: url("strongholds", "autonomic", lg) for lg in i18n.langs_for("strongholds")},
+                (i18n.tr2(es, "Feudos progresistas en las autonómicas: las circunscripciones", "Feus progressistes a les autonòmiques: les circumscripcions")),
+                (i18n.tr2(es, "Las circunscripciones de los parlamentos autonómicos ordenadas por su voto a la izquierda en "
+                 "la última elección de cada comunidad.", "Les circumscripcions dels parlaments autonòmics ordenades pel seu vot a l'esquerra a la "
+                 "darrera elecció de cada comunitat.")),
                 kind="autonomic", rows=rows, pct=_pct, fdate=_fdate,
                 n_left=sum(1 for r in rows if r["left"] >= 50), sw=switcher("strongholds", "autonomic", lang))
             write(DIST / canonical.strip("/") / "index.html", html)
@@ -771,7 +783,8 @@ def participation_pages(env, cfg, urls) -> int:
     loc = local_rows()
     ref = json.loads(LOCAL_REF.read_text(encoding="utf-8")) if LOCAL_REF.exists() else {}
     n = 0
-    for lang in i18n.LANGS:
+    for lang in i18n.langs_for("participation"):
+        i18n.CURRENT.set(lang)
         es = lang == "es"
         if loc:
             c23 = sum(r["c23"] or 0 for r in loc)
@@ -780,9 +793,12 @@ def participation_pages(env, cfg, urls) -> int:
                 pairs = [(r[k], r["c23"]) for r in loc if r[k] is not None and r["c23"]]
                 return round(sum(v * w for v, w in pairs) / sum(w for _, w in pairs), 2) if pairs else None
             summary = [
-                {"label": f"Los {len(loc)} municipios" if es else f"Els {len(loc)} municipis",
+                {"label": i18n.tr3(es, f"Los {len(loc)} municipios", f"Els {len(loc)} municipis",
+ fr=f"Les {len(loc)} communes",
+ en=f"The {len(loc)} municipalities",
+ it=f"I {len(loc)} comuni"),
                  "t14": grp("t23_14"), "t18": grp("t23_18"), "final": grp("t23_final"), "g23": grp("g23_final")},
-                {"label": "Toda España" if es else "Tot Espanya",
+                {"label": i18n.tr2(es, "Toda España", "Tot Espanya"),
                  "t14": ref.get("t14"), "t18": ref.get("t18"), "final": ref.get("final"), "g23": None},
             ]
             canonical = url("participation", "municipal", lang)
@@ -790,13 +806,14 @@ def participation_pages(env, cfg, urls) -> int:
                      "province_name": provs.get(r["province"], r["province"])} for r in loc]
             html = render_page(
                 env, cfg, "participation_kind.html.j2", lang, canonical,
-                {lg: url("participation", "municipal", lg) for lg in i18n.LANGS},
-                ("Participación en las municipales: los feudos progresistas" if es
-                 else "Participació a les municipals: els feus progressistes"),
-                (f"Participación de 2023 en los {len(loc)} municipios con más voto a la izquierda en las "
-                 "municipales, hora a hora, y la de las generales del mismo año." if es else
-                 f"Participació del 2023 als {len(loc)} municipis amb més vot a l'esquerra a les municipals, "
-                 "hora a hora, i la de les generals del mateix any."),
+                {lg: url("participation", "municipal", lg) for lg in i18n.langs_for("participation")},
+                (i18n.tr2(es, "Participación en las municipales: los feudos progresistas", "Participació a les municipals: els feus progressistes")),
+                (i18n.tr3(es, f"Participación de 2023 en los {len(loc)} municipios con más voto a la izquierda en las "
+                 "municipales, hora a hora, y la de las generales del mismo año.", f"Participació del 2023 als {len(loc)} municipis amb més vot a l'esquerra a les municipals, "
+                 "hora a hora, i la de les generals del mateix any.",
+ fr=f"Participation de 2023 dans les {len(loc)} communes qui votent le plus à gauche aux municipales, heure par heure, et celle des législatives de la même année.",
+ en=f"2023 turnout in the {len(loc)} municipalities with the highest left-wing vote in local elections, hour by hour, and that of the general election of the same year.",
+ it=f"Affluenza del 2023 nei {len(loc)} comuni con più voto a sinistra alle comunali, ora per ora, e quella delle politiche dello stesso anno.")),
                 kind="municipal", rows=view, summary=summary, pct=_pct, diff=_diff, census=c23,
                 sw=switcher("participation", "municipal", lang))
             write(DIST / canonical.strip("/") / "index.html", html)
@@ -806,13 +823,11 @@ def participation_pages(env, cfg, urls) -> int:
             canonical = url("participation", "autonomic", lang)
             html = render_page(
                 env, cfg, "participation_kind.html.j2", lang, canonical,
-                {lg: url("participation", "autonomic", lg) for lg in i18n.LANGS},
-                ("Participación en las elecciones autonómicas, comunidad a comunidad" if es
-                 else "Participació a les eleccions autonòmiques, comunitat a comunitat"),
-                ("La participación en la última elección autonómica de cada comunidad, el cambio respecto a la "
-                 "anterior y la comparación con las generales de 2023." if es else
-                 "La participació a la darrera elecció autonòmica de cada comunitat, el canvi respecte de "
-                 "l'anterior i la comparació amb les generals del 2023."),
+                {lg: url("participation", "autonomic", lg) for lg in i18n.langs_for("participation")},
+                (i18n.tr2(es, "Participación en las elecciones autonómicas, comunidad a comunidad", "Participació a les eleccions autonòmiques, comunitat a comunitat")),
+                (i18n.tr2(es, "La participación en la última elección autonómica de cada comunidad, el cambio respecto a la "
+                 "anterior y la comparación con las generales de 2023.", "La participació a la darrera elecció autonòmica de cada comunitat, el canvi respecte de "
+                 "l'anterior i la comparació amb les generals del 2023.")),
                 kind="autonomic", rows=rows, pct=_pct, diff=_diff, fdate=_fdate,
                 sw=switcher("participation", "autonomic", lang))
             write(DIST / canonical.strip("/") / "index.html", html)
@@ -822,3 +837,13 @@ def participation_pages(env, cfg, urls) -> int:
     if auto_turnout("ca"):
         _register(cfg, "participation", "autonomic")
     return n
+
+
+# Fase 4 (26/12/2026): taules de text en frances, angles i italia.
+i18n.fill_constants(globals())
+
+
+def _al(el, lang):
+    """Fase 4: les enquestes autonomiques encara son en castella i catala; des de les
+    pagines en frances, angles i italia s'enllaca la versio castellana."""
+    return lang if lang in i18n.abroad_langs(el) else "es"

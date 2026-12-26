@@ -36,6 +36,11 @@ SPECIAL = {"UND": {"name": {"ca": "Indecisos", "es": "Indecisos"}, "color": "#bd
            "ABS": {"name": {"ca": "Abstenció", "es": "Abstención"}, "color": "#e0e0e0"},
            "BLANK": {"name": {"ca": "Blanc o nul", "es": "Blanco o nulo"}, "color": "#eeeeee"},
            "NONE": {"name": {"ca": "Cap", "es": "Ninguno"}, "color": "#e0e0e0"}}
+# Frances, angles i italia (fase 4).
+for _k, _v in {"UND": ("Indécis", "Undecided", "Indecisi"), "OTH": ("Autres partis", "Other parties", "Altri partiti"),
+               "ABS": ("Abstention", "Abstention", "Astensione"), "BLANK": ("Blanc ou nul", "Blank or spoilt", "Bianca o nulla"),
+               "NONE": ("Aucun", "None", "Nessuno")}.items():
+    SPECIAL[_k]["name"].update(zip(("fr", "en", "it"), _v))
 # Fitxes: els partits del CIS (perfils.FOCUS) i CC, que te diputat pero no
 # prou mostra (nomes el model).
 SLUG = {"PP": "pp", "PSOE": "psoe", "VOX": "vox", "SUMAR": "frente-amplio", "PODEMOS": "podemos",
@@ -49,6 +54,32 @@ PROPOSALS = {"viv_desah", "viv_prorroga", "viv_temporada", "viv_fons", "viv_ibi"
              "viv_inquilins", "viv_turistics", "viv_indefinits", "viv_ico", "viv_iva", "viv_dret",
              "vulnerables", "fronteres", "papa_immig", "pacte_clima"}
 LIFT_GAP = 3.0      # punts sobre la mitjana per dir que una proposta "hi destaca"
+
+
+def _in_x(where, lang):
+    """«en Espagne», «in the Basque Country», «nella Comunità di Madrid» (frances, angles i italia)."""
+    if lang == "fr":
+        if where.startswith("Le "):
+            return "au " + where[3:]
+        if where.startswith("Pays"):
+            return "au " + where
+        if where.startswith(("Îles", "Canaries")):
+            return "aux " + where
+        if where.startswith(("Communauté", "Région", "Ville")):
+            return "dans la " + where
+        return "en " + where
+    if lang == "en":
+        the = where.startswith(("Basque", "Balearic", "Canary", "Community", "Region", "Valencian"))
+        return "in " + ("the " if the else "") + where
+    if lang == "it":
+        if where.startswith(("Comunità", "Regione")):
+            return "nella " + where
+        if where.startswith("Paesi"):
+            return "nei " + where
+        if where.startswith(("Isole", "Canarie", "Asturie")):
+            return "nelle " + where
+        return "in " + where
+    return "a " + where
 
 
 def _de(word, es):
@@ -67,7 +98,7 @@ def _meta(codes):
             continue
         m = parties.meta(c, "ES", ELECTION)
         name = "Sumar" if c == "SUMAR" else m["name"]
-        meta[c] = {"name": {"ca": name, "es": name}, "color": m["color"]}
+        meta[c] = {"name": {lg: name for lg in i18n.ALL}, "color": m["color"]}
     return meta
 
 
@@ -145,8 +176,9 @@ def _people(n, es):
     if not n:
         return "0"
     if n >= 1e6:
-        return _fmt(n / 1e6) + (" millones" if es else " milions")
-    return f"{round(n / 1000):,}".replace(",", ".") + " mil"
+        return _fmt(n / 1e6) + (i18n.tr2(es, " millones", " milions"))
+    k = f"{round(n / 1000):,}".replace(",", ".")
+    return k + {"fr": " k", "en": "k", "it": " mila"}.get(i18n.CURRENT.get(), " mil") if not es else k + " mil"
 
 
 def _party_view(p, d, meta, stakes, lang):
@@ -156,23 +188,22 @@ def _party_view(p, d, meta, stakes, lang):
     scope = (d.get("scopes") or {}).get(p)
     base = scope["total"] if scope else d["total"]
     dims = scope["dims"] if scope else [x for x in d["dims"] if x["key"] in d.get("segment_dims", [])]
-    where = scope["label"][L] if scope else ("España" if es else "Espanya")
+    where = i18n.tx(dict(scope["label"]))[L] if scope else (i18n.tr2(es, "España", "Espanya"))
     rec = (base.get("parties") or {}).get(p) or {}
     enough = (rec.get("n_voters") or 0) >= MIN_SUB
     nm = lambda k: (meta.get(k) or {}).get("name", {}).get(L, k)          # noqa: E731
     col = lambda k: (meta.get(k) or {}).get("color", "#999")               # noqa: E731
-    view = {"code": p, "where": where, "de_where": _de(where, es), "scoped": bool(scope), "enough": enough,
+    view = {"code": p, "where": where, "de_where": _de(where, es) if L in ("es", "ca") else _in_x(where, L),
+            "in_where": _in_x(where, L), "scoped": bool(scope), "enough": enough,
             "n_scope": scope["n"] if scope else d["n"], "rec": rec}
 
     # Indicadors
     view["kpis"] = [k for k in [
-        (_fmt(rec.get("share")) + " %", ("del voto declarado en " if es else "del vot declarat a ") + where) if enough else None,
-        (_people(rec.get("reach_people"), es), ("votantes a su alcance" if es else "votants a l'abast") +
+        (_fmt(rec.get("share")) + " %", (i18n.tr2(es, "del voto declarado en ", "del vot declarat a ")) + where) if enough else None,
+        (_people(rec.get("reach_people"), es), (i18n.tr2(es, "votantes a su alcance", "votants a l'abast")) +
          f" ({_fmt(rec.get('reach'))} %)") if rec.get("n_reach") else None,
-        (_fmt(rec.get("loyal")) + " %", "de sus votantes de 2023 lo repetirían" if es else
-         "dels seus votants del 2023 el repetirien") if rec.get("loyal") is not None else None,
-        (_fmt(rec.get("sure_voters")) + " %", "de sus votantes irá seguro a votar" if es else
-         "dels seus votants anirà segur a votar") if rec.get("sure_voters") is not None else None,
+        (_fmt(rec.get("loyal")) + " %", i18n.tr2(es, "de sus votantes de 2023 lo repetirían", "dels seus votants del 2023 el repetirien")) if rec.get("loyal") is not None else None,
+        (_fmt(rec.get("sure_voters")) + " %", i18n.tr2(es, "de sus votantes irá seguro a votar", "dels seus votants anirà segur a votar")) if rec.get("sure_voters") is not None else None,
     ] if k]
 
     # D'on venen i on van
@@ -183,7 +214,7 @@ def _party_view(p, d, meta, stakes, lang):
     who_v, who_r, who_t = rec.get("who_voters") or {}, rec.get("who_reach") or {}, base.get("who") or {}
     view["portrait"] = [{"l": c["l"][L], "v": who_v.get(c["k"]), "r": who_r.get(c["k"]), "t": who_t.get(c["k"])}
                         for c in d["compose"]]
-    view["portrait"] = [{"l": "Edad media" if es else "Edat mitjana", "v": rec.get("age_voters"),
+    view["portrait"] = [{"l": i18n.tr2(es, "Edad media", "Edat mitjana"), "v": rec.get("age_voters"),
                          "r": rec.get("age_reach"), "t": base.get("age"), "unit": ""}] + view["portrait"]
     view["portrait_full"] = [{"title": x["title"][L], "cells": [{"l": c["l"][L], "v": c["v"], "r": c["r"], "t": c["t"]}
                                                                for c in x["cells"]]}
@@ -239,7 +270,7 @@ def _party_view(p, d, meta, stakes, lang):
                          key=lambda t: -(tr[t] / tt[t]) * min(1.0, tr[t] / 15))
             conc = propostes.for_group(p, L, hot[:6], propostes.tags_for(g["id"], d.get("persona_tags")))
             for c in conc:
-                tp = next((t for t in hot if c["topic"] and propostes.TOPICS[t][0 if L == "ca" else 1] == c["topic"]), None)
+                tp = next((t for t in hot if c["topic"] and propostes.topic_label(t, L) == c["topic"]), None)
                 c["p"] = tr.get(tp) if tp else None
                 c["lift"] = round(tr[tp] / tt[tp], 2) if tp and tt.get(tp) else None
             segs.append({
@@ -267,7 +298,7 @@ def _party_view(p, d, meta, stakes, lang):
             ("religion", ("Religión", "Religió"), ("religion",), False),
             ("other", ("Estudios, trabajo, clase, ingresos y municipio", "Estudis, feina, classe, ingressos i municipi"),
              ("age", "studies", "work", "employ", "job", "class", "income", "civil", "town"), False)]
-    view["seg_fams"] = [{"key": k, "title": t[0] if es else t[1], "open": op,
+    view["seg_fams"] = [{"key": k, "title": i18n.pair(t, es), "open": op,
                          "cards": [x for x in segs if x["key"] in keys]} for k, t, keys, op in fams]
     view["seg_fams"] = [f for f in view["seg_fams"] if f["cards"]]
     view["seg_more"] = []
@@ -276,51 +307,65 @@ def _party_view(p, d, meta, stakes, lang):
         hot = [x for x in sgm["issues"] if x["lift"] and x["lift"] >= 1.15] or sgm["issues"][:1]
         bits = []
         if hot:
-            j = " y " if es else " i "
+            j = i18n.tr2(es, " y ", " i ")
             first = hot[0]["l"].lower()
             words = j.join(f"<b>{x['l'].lower()}</b>" for x in hot[:2])
-            bits.append(("Hablarles de " + words) if es else
-                        ("Parlar-los " + ("d'" if _de(first, False).startswith("d'") else "de ") + words))
+            bits.append(i18n.tr3(es, "Hablarles de " + words, "Parlar-los " + ("d'" if _de(first, False).startswith("d'") else "de ") + words,
+ fr=("Leur parler de " + words),
+ en=("Talk to them about " + words),
+ it=("Parlare loro di " + words)))
         if sgm["props"]:
             pr = sgm["props"][0]
-            bits.append((f"la propuesta que más destaca en el grupo: «{pr['l']}» ({_fmt(pr['p'])} %, +{_fmt(pr['gap'])} sobre la media)" if es else
-                         f"la proposta que més hi destaca: «{pr['l']}» ({_fmt(pr['p'])} %, +{_fmt(pr['gap'])} sobre la mitjana)"))
+            bits.append((i18n.tr3(es, f"la propuesta que más destaca en el grupo: «{pr['l']}» ({_fmt(pr['p'])} %, +{_fmt(pr['gap'])} sobre la media)", f"la proposta que més hi destaca: «{pr['l']}» ({_fmt(pr['p'])} %, +{_fmt(pr['gap'])} sobre la mitjana)",
+ fr=f"la proposition qui ressort le plus dans le groupe : « {pr['l']} » ({_fmt(pr['p'])} %, +{_fmt(pr['gap'])} par rapport à la moyenne)",
+ en=f"the proposal that stands out most in the group: \"{pr['l']}\" ({_fmt(pr['p'])}%, +{_fmt(pr['gap'])} over the average)",
+ it=f"la proposta che spicca di più nel gruppo: «{pr['l']}» ({_fmt(pr['p'])} %, +{_fmt(pr['gap'])} sulla media)")))
         sgm["read"] = "; ".join(bits)
 
     # Resum en una frase
     summ = []
     if segs:
         top = (view["seg_main"] or segs)[:3]
-        summ.append(("Donde tiene más votantes a su alcance: " if es else "On té més votants a l'abast: ") +
+        summ.append((i18n.tr2(es, "Donde tiene más votantes a su alcance: ", "On té més votants a l'abast: ")) +
                     ", ".join(f"<b>{x['label'].lower()}</b> ({x['people_s']})" for x in top) + ".")
     if view["from"]:
         f0 = view["from"][0]
-        summ.append((f"Los votantes que puede ganar votan hoy sobre todo a {f0['name']} ({_fmt(f0['p'])} %)." if es else
-                     f"Els votants que pot guanyar voten avui sobretot {f0['name']} ({_fmt(f0['p'])} %).")
+        summ.append((i18n.tr3(es, f"Los votantes que puede ganar votan hoy sobre todo a {f0['name']} ({_fmt(f0['p'])} %).", f"Els votants que pot guanyar voten avui sobretot {f0['name']} ({_fmt(f0['p'])} %).",
+ fr=f"Les électeurs qu'il peut gagner votent aujourd'hui surtout pour {f0['name']} ({_fmt(f0['p'])} %).",
+ en=f"The voters it can win currently vote mostly for {f0['name']} ({_fmt(f0['p'])}%).",
+ it=f"Gli elettori che può conquistare oggi votano soprattutto {f0['name']} ({_fmt(f0['p'])} %)."))
                     if f0["name"] not in ("Indecisos",) else
-                    (f"Los votantes que puede ganar son sobre todo indecisos ({_fmt(f0['p'])} %)." if es else
-                     f"Els votants que pot guanyar són sobretot indecisos ({_fmt(f0['p'])} %)."))
+                    (i18n.tr3(es, f"Los votantes que puede ganar son sobre todo indecisos ({_fmt(f0['p'])} %).", f"Els votants que pot guanyar són sobretot indecisos ({_fmt(f0['p'])} %).",
+ fr=f"Les électeurs qu'il peut gagner sont surtout des indécis ({_fmt(f0['p'])} %).",
+ en=f"The voters it can win are mostly undecided ({_fmt(f0['p'])}%).",
+ it=f"Gli elettori che può conquistare sono soprattutto indecisi ({_fmt(f0['p'])} %).")))
     if view["risk"]:
         r0 = view["risk"][0]
-        summ.append((f"Si pierde votantes, se van sobre todo a {r0['name']} ({_fmt(r0['p'])} % de los que tienen segunda opción)." if es else
-                     f"Si perd votants, se'n van sobretot a {r0['name']} ({_fmt(r0['p'])} % dels qui tenen segona opció)."))
+        summ.append((i18n.tr3(es, f"Si pierde votantes, se van sobre todo a {r0['name']} ({_fmt(r0['p'])} % de los que tienen segunda opción).", f"Si perd votants, se'n van sobretot a {r0['name']} ({_fmt(r0['p'])} % dels qui tenen segona opció).",
+ fr=f"S'il perd des électeurs, ils vont surtout vers {r0['name']} ({_fmt(r0['p'])} % de ceux qui ont un second choix).",
+ en=f"If it loses voters, they go mostly to {r0['name']} ({_fmt(r0['p'])}% of those with a second choice).",
+ it=f"Se perde elettori, vanno soprattutto a {r0['name']} ({_fmt(r0['p'])} % di chi ha una seconda scelta).")))
     gap_iss = sorted([x for x in view["issues"] if x["v"] is not None and x["r"] is not None and abs(x["r"] - x["v"]) >= 3],
                      key=lambda x: -(x["r"] - x["v"]))
     if gap_iss and gap_iss[0]["r"] - gap_iss[0]["v"] >= 3:
         g0 = gap_iss[0]
-        summ.append((f"A los que puede ganar les preocupa más que a los suyos: <b>{g0['l'].lower()}</b> ({_fmt(g0['r'])} % frente a {_fmt(g0['v'])} %)." if es else
-                     f"Als que pot guanyar els preocupa més que als seus: <b>{g0['l'].lower()}</b> ({_fmt(g0['r'])} % davant {_fmt(g0['v'])} %)."))
+        summ.append((i18n.tr3(es, f"A los que puede ganar les preocupa más que a los suyos: <b>{g0['l'].lower()}</b> ({_fmt(g0['r'])} % frente a {_fmt(g0['v'])} %).", f"Als que pot guanyar els preocupa més que als seus: <b>{g0['l'].lower()}</b> ({_fmt(g0['r'])} % davant {_fmt(g0['v'])} %).",
+ fr=f"Ceux qu'il peut gagner s'inquiètent davantage que les siens de : <b>{g0['l'].lower()}</b> ({_fmt(g0['r'])} % contre {_fmt(g0['v'])} %).",
+ en=f"The voters it can win worry more than its own about: <b>{g0['l'].lower()}</b> ({_fmt(g0['r'])}% against {_fmt(g0['v'])}%).",
+ it=f"A quelli che può conquistare preoccupa più che ai suoi: <b>{g0['l'].lower()}</b> ({_fmt(g0['r'])} % contro {_fmt(g0['v'])} %).")))
     if view["bridge"]:
         b0 = view["bridge"][0]
-        summ.append((f"Y apoyan más: «{b0['l']}» (+{_fmt(b0['gap'])} puntos sobre sus votantes)." if es else
-                     f"I donen més suport a: «{b0['l']}» (+{_fmt(b0['gap'])} punts sobre els seus votants)."))
+        summ.append((i18n.tr3(es, f"Y apoyan más: «{b0['l']}» (+{_fmt(b0['gap'])} puntos sobre sus votantes).", f"I donen més suport a: «{b0['l']}» (+{_fmt(b0['gap'])} punts sobre els seus votants).",
+ fr=f"Et ils soutiennent davantage : « {b0['l']} » (+{_fmt(b0['gap'])} points de plus que ses électeurs).",
+ en=f"And they back more: \"{b0['l']}\" (+{_fmt(b0['gap'])} points over its voters).",
+ it=f"E sostengono di più: «{b0['l']}» (+{_fmt(b0['gap'])} punti rispetto ai suoi elettori).")))
     view["summary"] = summ
 
     # Cataleg de propostes per tema (23/11/2026): totes les del partit, amb
     # quant esmenten el tema els seus votants i els que te a l'abast.
     tv, trr, tall = rec.get("topics_v") or {}, rec.get("topics_r") or {}, base.get("topics") or {}
     cat = propostes.catalog(p, L)
-    view["catalog"] = sorted([{"key": t, "l": propostes.TOPICS[t][0 if L == "ca" else 1], "v": tv.get(t), "r": trr.get(t),
+    view["catalog"] = sorted([{"key": t, "l": propostes.topic_label(t, L), "v": tv.get(t), "r": trr.get(t),
                                "t": tall.get(t), "props": props} for t, props in cat.items()],
                              key=lambda x: -((x["r"] or 0) + (x["v"] or 0) + 0.01 * (x["t"] or 0)))
     view["n_catalog"] = sum(len(x["props"]) for x in view["catalog"])
@@ -335,9 +380,10 @@ def _party_view(p, d, meta, stakes, lang):
 def party_pages(env, cfg, d, meta):
     stakes = _seat_stakes()
     pages = [p for p in list(d["focus"]) + ["CC"] if p in SLUG]
-    urls = {lang: [] for lang in i18n.LANGS}
-    links = {lang: [] for lang in i18n.LANGS}
-    for lang in i18n.LANGS:
+    urls = {lang: [] for lang in i18n.langs_for("profiles")}
+    links = {lang: [] for lang in i18n.langs_for("profiles")}
+    for lang in i18n.langs_for("profiles"):
+        i18n.CURRENT.set(lang)
         base = i18n.page_url("profiles", lang)
         for p in pages:
             m = parties.meta(p, "ES", ELECTION)
@@ -346,22 +392,27 @@ def party_pages(env, cfg, d, meta):
     for p in pages:
         if p not in allmeta:
             m = parties.meta(p, "ES", ELECTION)
-            allmeta[p] = {"name": {"ca": m["name"], "es": m["name"]}, "color": m["color"]}
+            allmeta[p] = {"name": {lg: m["name"] for lg in i18n.ALL}, "color": m["color"]}
     for p in pages:
         m = parties.meta(p, "ES", ELECTION)
-        for lang in i18n.LANGS:
+        for lang in i18n.langs_for("profiles"):
+            i18n.CURRENT.set(lang)
             es = lang == "es"
             canonical = i18n.page_url("profiles", lang) + SLUG[p] + "/"
             v = _party_view(p, d, allmeta, stakes, lang)
             name = m["name"]
-            title = (f"{name}: quién le vota, qué le preocupa y cómo hablar a cada grupo" if es else
-                     f"{name}: qui el vota, què el preocupa i com parlar a cada grup")
-            desc = (f"Perfil de los votantes de {name} y de los que tiene a su alcance en {v['where']}: temas, "
-                    f"propuestas que conectan con cada grupo y escaños en juego. Con las entrevistas del CIS." if es else
-                    f"Perfil dels votants de {name} i dels que té a l'abast a {v['where']}: temes, propostes que "
-                    f"connecten amb cada grup i escons en joc. Amb les entrevistes del CIS.")
+            title = (i18n.tr3(es, f"{name}: quién le vota, qué le preocupa y cómo hablar a cada grupo", f"{name}: qui el vota, què el preocupa i com parlar a cada grup",
+ fr=f"{name} : qui vote pour lui, ce qui le préoccupe et comment parler à chaque groupe",
+ en=f"{name}: who votes for it, what worries them and how to talk to each group",
+ it=f"{name}: chi lo vota, cosa preoccupa e come parlare a ogni gruppo"))
+            desc = (i18n.tr3(es, f"Perfil de los votantes de {name} y de los que tiene a su alcance en {v['where']}: temas, "
+                    f"propuestas que conectan con cada grupo y escaños en juego. Con las entrevistas del CIS.", f"Perfil dels votants de {name} i dels que té a l'abast a {v['where']}: temes, propostes que "
+                    f"connecten amb cada grup i escons en joc. Amb les entrevistes del CIS.",
+ fr=f"Profil des électeurs de {name} et de ceux qu'il a à portée {v['in_where']} : thèmes, propositions qui touchent chaque groupe et sièges en jeu. Avec les entretiens du CIS.",
+ en=f"Profile of {name}'s voters and of those within its reach {v['in_where']}: issues, proposals that connect with each group and seats at stake. Using CIS interviews.",
+ it=f"Profilo degli elettori di {name} e di quelli alla sua portata {v['in_where']}: temi, proposte che toccano ogni gruppo e seggi in gioco. Con le interviste del CIS."))
             html = render_page(env, cfg, "perfil-partit.html.j2", lang, canonical,
-                               {lg: i18n.page_url("profiles", lg) + SLUG[p] + "/" for lg in i18n.LANGS},
+                               {lg: i18n.page_url("profiles", lg) + SLUG[p] + "/" for lg in i18n.langs_for("profiles")},
                                title, desc, v=v, name=name, color=m["color"], cis_name=CIS_NAME.get(p, name),
                                d=d, links=links[lang], fmt=_fmt)
             write(DIST / canonical.strip("/") / "index.html", html)
@@ -379,6 +430,8 @@ def perfils_page(env, cfg) -> int:
         return 0
     if not d.get("dims"):
         return 0
+    if i18n.ENABLED.get("profiles"):
+        i18n.fill(d)                      # etiquetes del CIS en frances, angles i italia
     codes = set(d["focus"])
     for g in [d["total"]] + [g for dim in d["dims"] for g in dim["groups"]]:
         codes |= set(g["vote"]) | set(g.get("direct", {})) | set(g.get("recall", {})) | set(g.get("close", {}))
@@ -396,17 +449,24 @@ def perfils_page(env, cfg) -> int:
                                                          for p, r in g["parties"].items()}}
                                        for g in dm["groups"]]} for dm in d["dims"]]
     payload = json.dumps({"d": light, "meta": meta}, ensure_ascii=False, separators=(",", ":")).replace("<", "\\u003c")
-    for lang in i18n.LANGS:
+    for lang in i18n.langs_for("profiles"):
+        i18n.CURRENT.set(lang)
         es = lang == "es"
         canonical = i18n.page_url("profiles", lang)
         html = render_page(
-            env, cfg, "perfils.html.j2", lang, canonical, {lg: i18n.page_url("profiles", lg) for lg in i18n.LANGS},
-            ("Perfiles de votantes: qué preocupa a cada colectivo y dónde hay votos por ganar" if es
-             else "Perfils de votants: què preocupa a cada col·lectiu i on hi ha vots per guanyar"),
-            ("Para cada grupo de la sociedad, sus temas, cuánto se mueve su voto y qué partidos compiten por él; "
-             "para cada partido, los votantes a su alcance y de qué hablan. Con las entrevistas del CIS." if es else
-             "Per a cada grup de la societat, els seus temes, quant es mou el seu vot i quins partits s'hi "
-             "disputen; per a cada partit, els votants a l'abast i de què parlen. Amb les entrevistes del CIS."),
+            env, cfg, "perfils.html.j2", lang, canonical, {lg: i18n.page_url("profiles", lg) for lg in i18n.langs_for("profiles")},
+            (i18n.tr2(es, "Perfiles de votantes: qué preocupa a cada colectivo y dónde hay votos por ganar", "Perfils de votants: què preocupa a cada col·lectiu i on hi ha vots per guanyar")),
+            (i18n.tr2(es, "Para cada grupo de la sociedad, sus temas, cuánto se mueve su voto y qué partidos compiten por él; "
+             "para cada partido, los votantes a su alcance y de qué hablan. Con las entrevistas del CIS.", "Per a cada grup de la societat, els seus temes, quant es mou el seu vot i quins partits s'hi "
+             "disputen; per a cada partit, els votants a l'abast i de què parlen. Amb les entrevistes del CIS.")),
             payload=payload, d=d, links=links[lang])
         write(DIST / canonical.strip("/") / "index.html", html)
     return sum(len(x["groups"]) for x in d["dims"])
+
+
+# Fase 4 (26/12/2026): taules de text en frances, angles i italia.
+i18n.fill_constants(globals())
+# Propostes dels partits (propostes.py): frances, angles i italia des de PYCAT.
+from .. import propostes as _propostes
+for _t in (_propostes.PROPOSALS, _propostes.GROUP_PROPOSALS):
+    i18n.fill(_t)

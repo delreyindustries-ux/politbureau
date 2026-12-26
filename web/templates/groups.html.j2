@@ -11,6 +11,21 @@
   <p class="lede">Mujeres y hombres, jóvenes y mayores, nacidos en España y fuera, cada profesión,
     clase social, nivel de ingresos y religión: a qué partido se inclina cada grupo, según
     {{ d.n | thousands }} entrevistas del CIS.</p>
+{% elif lang == 'fr' %}
+  <h1>Comment vote chaque groupe</h1>
+  <p class="lede">Femmes et hommes, jeunes et âgés, nés en Espagne et à l'étranger, chaque profession, classe
+    sociale, niveau de revenus et religion : vers quel parti penche chaque groupe, selon
+    {{ d.n | thousands }} entretiens du CIS.</p>
+{% elif lang == 'en' %}
+  <h1>How each group votes</h1>
+  <p class="lede">Women and men, young and old, born in Spain and abroad, every occupation, social
+    class, income level and religion: which party each group leans towards, according to
+    {{ d.n | thousands }} CIS interviews.</p>
+{% elif lang == 'it' %}
+  <h1>Come vota ogni gruppo</h1>
+  <p class="lede">Donne e uomini, giovani e anziani, nati in Spagna e all'estero, ogni professione, classe
+    sociale, livello di reddito e religione: verso quale partito si inclina ogni gruppo, secondo
+    {{ d.n | thousands }} interviste del CIS.</p>
 {% else %}
   <h1>Com vota cada col·lectiu</h1>
   <p class="lede">Dones i homes, joves i grans, nascuts a Espanya i fora, cada professió, classe
@@ -24,7 +39,25 @@
     vale es <b>la diferencia entre grupos</b>, no la cifra de cada partido. Los porcentajes son sobre
     quien dice un partido; la columna «sin partido» es quien no sabe, no votaría, vota en blanco o nulo o
     no contesta. «±» es el margen de error al 95 % del partido más votado del grupo. Grupos de menos de
-    100 entrevistas, fuera.{% else %}<b>No és una estimació de vot.</b> És el que diu la gent quan el CIS
+    100 entrevistas, fuera.{% elif lang == 'fr' %}<b>Ce n'est pas une estimation du vote.</b> C'est ce que disent les gens quand le CIS
+    leur demande pour qui ils voteraient ou pour quel parti ils ont le plus de sympathie, sans redressement. Le CIS donne au PSOE plus que
+    les autres sondages ({{ n1(d.total.shares.PSOE) }} % ici), et cela vaut pour tous les groupes : ce qui
+    compte, c'est <b>la différence entre groupes</b>, pas le chiffre de chaque parti. Les pourcentages portent sur ceux qui
+    citent un parti ; la colonne « sans parti » regroupe ceux qui ne savent pas, ne voteraient pas, votent blanc ou nul ou ne répondent pas.
+    « ± » est la marge d'erreur à 95 % du parti en tête dans le groupe. Les groupes de moins de 100 entretiens sont
+    exclus.{% elif lang == 'en' %}<b>This is not a vote estimate.</b> It is what people say when the CIS
+    asks them who they would vote for or which party they feel closest to, with no adjustment. The CIS gives the PSOE more than
+    other polls do ({{ n1(d.total.shares.PSOE) }}% here), and this applies to every group: what
+    matters is <b>the difference between groups</b>, not each party's figure. Percentages are of those who
+    name a party; the "no party" column is those who do not know, would not vote, would vote blank or spoilt, or do not answer.
+    "±" is the 95% margin of error for the group's leading party. Groups with fewer than 100 interviews are
+    left out.{% elif lang == 'it' %}<b>Non è una stima di voto.</b> È ciò che dice la gente quando il CIS
+    le chiede chi voterebbe o per quale partito prova più simpatia, senza correzioni. Il CIS dà al PSOE più delle
+    altre indagini ({{ n1(d.total.shares.PSOE) }} % qui), e questo vale per tutti i gruppi: ciò che
+    conta è <b>la differenza tra gruppi</b>, non la cifra di ogni partito. Le percentuali sono su chi
+    indica un partito; la colonna «senza partito» è chi non sa, non voterebbe, vota scheda bianca o nulla o non risponde.
+    «±» è il margine di errore al 95 % del partito più votato del gruppo. Gruppi con meno di 100 interviste,
+    esclusi.{% else %}<b>No és una estimació de vot.</b> És el que diu la gent quan el CIS
     li pregunta a qui votaria o per quin partit sent més simpatia, sense cuina. El CIS dona al PSOE més que
     les altres enquestes ({{ n1(d.total.shares.PSOE) }} % aquí), i això passa a tots els grups: el que
     compta és <b>la diferència entre grups</b>, no la xifra de cada partit. Els percentatges són sobre qui
@@ -35,7 +68,19 @@
   <p class="note">{% if es %}<b>Origen, no etnia.</b> Ninguna encuesta electoral española pregunta por la
     etnia, y el CIS tampoco. Lo más cercano es dónde nació la persona y desde cuándo tiene la nacionalidad.
     El CIS solo entrevista a personas con nacionalidad española, que son las que votan en las generales:
-    los nacidos fuera son españoles nacidos en el extranjero o nacionalizados.{% else %}<b>Origen, no
+    los nacidos fuera son españoles nacidos en el extranjero o nacionalizados.{% elif lang == 'fr' %}<b>Origine, pas
+    ethnie.</b> Aucun sondage électoral espagnol ne pose de question sur l'ethnie, et le CIS non plus. Le plus proche est
+    le lieu de naissance de la personne et depuis quand elle a la nationalité. Le CIS n'interroge que des personnes de
+    nationalité espagnole, qui sont celles qui votent aux législatives : les personnes nées à l'étranger sont des Espagnols nés
+    à l'étranger ou naturalisés.{% elif lang == 'en' %}<b>Origin, not
+    ethnicity.</b> No Spanish electoral poll asks about ethnicity, and neither does the CIS. The closest is
+    where the person was born and how long they have had Spanish nationality. The CIS only interviews people with
+    Spanish nationality, who are the ones who vote in general elections: those born abroad are Spaniards born
+    abroad or naturalised citizens.{% elif lang == 'it' %}<b>Origine, non
+    etnia.</b> Nessun sondaggio elettorale spagnolo chiede dell'etnia, e nemmeno il CIS. La cosa più vicina è
+    dove è nata la persona e da quando ha la cittadinanza. Il CIS intervista solo persone con
+    cittadinanza spagnola, che sono quelle che votano alle politiche: i nati all'estero sono spagnoli nati
+    all'estero o naturalizzati.{% else %}<b>Origen, no
     ètnia.</b> Cap enquesta electoral espanyola pregunta per l'ètnia, i el CIS tampoc. El més proper és
     on va néixer la persona i des de quan té la nacionalitat. El CIS només entrevista persones amb
     nacionalitat espanyola, que són les que voten a les generals: els nascuts fora són espanyols nascuts
@@ -46,14 +91,14 @@
   <h2>{{ dim.title[lang] }}</h2>
   <div class="tablewrap">
   <table class="results">
-    <thead><tr><th>{{ 'Grupo' if es else 'Grup' }}</th>
+    <thead><tr><th>{{ L(es='Grupo', ca='Grup', fr='Groupe', en='Group', it='Gruppo') }}</th>
       {% for c in cols %}<th class="num"><span class="sw" style="background:{{ c.color }}"></span>{{ c.name[lang] }}</th>{% endfor %}
-      <th class="num">{{ 'Sin partido' if es else 'Sense partit' }}</th>
-      <th class="num">±</th><th class="num">{{ 'Entrevistas' if es else 'Entrevistes' }}</th></tr></thead>
+      <th class="num">{{ L(es='Sin partido', ca='Sense partit', fr='Sans parti', en='No party', it='Senza partito') }}</th>
+      <th class="num">±</th><th class="num">{{ L(es='Entrevistas', ca='Entrevistes', fr='Entretiens', en='Interviews', it='Interviste') }}</th></tr></thead>
     <tbody>
     {%- for r in dim.rows %}
       {%- if r.hidden %}
-      <tr class="muted"><td>{{ r.label[lang] }}</td><td colspan="{{ cols | length + 2 }}">{{ 'Muy pocas entrevistas para dar el dato' if es else 'Massa poques entrevistes per donar la dada' }}</td><td class="num">{{ r.n | thousands }}</td></tr>
+      <tr class="muted"><td>{{ r.label[lang] }}</td><td colspan="{{ cols | length + 2 }}">{{ L(es='Muy pocas entrevistas para dar el dato', ca='Massa poques entrevistes per donar la dada', fr="Trop peu d'entretiens pour donner le chiffre", en='Too few interviews to give the figure', it='Troppo poche interviste per dare il dato') }}</td><td class="num">{{ r.n | thousands }}</td></tr>
       {%- else %}
       <tr><td>{{ r.label[lang] }}</td>
         {%- set top = r.shares.values() | max %}
@@ -61,7 +106,7 @@
         <td class="num">{{ n0(r.none) }}</td><td class="num">{{ n0(r.moe) }}</td><td class="num">{{ r.n | thousands }}</td></tr>
       {%- endif %}
     {%- endfor %}
-      <tr class="total"><td>{{ 'Total' }}</td>{% for c in cols %}<td class="num">{{ n0(d.total.shares[c.code]) }}</td>{% endfor %}<td class="num">{{ n0(d.total.none) }}</td><td class="num">{{ n0(d.total.moe) }}</td><td class="num">{{ d.total.n | thousands }}</td></tr>
+      <tr class="total"><td>{{ L(es='Total', ca='Total', fr='Total', en='Total', it='Totale') }}</td>{% for c in cols %}<td class="num">{{ n0(d.total.shares[c.code]) }}</td>{% endfor %}<td class="num">{{ n0(d.total.none) }}</td><td class="num">{{ n0(d.total.moe) }}</td><td class="num">{{ d.total.n | thousands }}</td></tr>
     </tbody>
   </table>
   </div>
@@ -70,9 +115,12 @@
 
   <p class="note">{% if es %}Pregunta: «voto + simpatía» en unas supuestas elecciones generales (VOTOSIMG),
     ponderado con el peso del CIS, que corrige que en la muestra haya más universitarios de los que hay.
-    Barómetros{% else %}Pregunta: «vot + simpatia» en unes suposades eleccions generals (VOTOSIMG), ponderat
+    Barómetros{% elif lang == 'fr' %}Question : « vote + sympathie » à d'hypothétiques élections législatives (VOTOSIMG), pondéré
+    avec le poids du CIS, qui corrige le fait que l'échantillon compte plus de diplômés du supérieur qu'il n'y en a. Baromètres{% elif lang == 'en' %}Question: "vote + sympathy" in a hypothetical general election (VOTOSIMG), weighted
+    with the CIS weight, which corrects for the sample having more university graduates than there really are. Barometers{% elif lang == 'it' %}Domanda: «voto + simpatia» in ipotetiche elezioni politiche (VOTOSIMG), ponderato
+    con il peso del CIS, che corregge il fatto che nel campione ci siano più laureati di quanti ce ne siano. Barometri{% else %}Pregunta: «vot + simpatia» en unes suposades eleccions generals (VOTOSIMG), ponderat
     amb el pes del CIS, que corregeix que a la mostra hi hagi més universitaris dels que hi ha. Baròmetres{% endif %}
     {% for s in d.studies %}{{ s.id }}{% if s.month %} ({{ s.month[5:] }}/{{ s.month[:4] }}){% endif %}{{ ', ' if not loop.last else '.' }}{% endfor %}
-    {{ 'Origen de los datos: Centro de Investigaciones Sociológicas' }}{% if d.studies %} ({{ 'última actualización' if es else 'darrera actualització' }} {{ fdate(d.studies | map(attribute='updated') | max) }}){% endif %}.</p>
+    {{ 'Origen de los datos: Centro de Investigaciones Sociológicas' }}{% if d.studies %} ({{ L(es='última actualización', ca='darrera actualització', fr='dernière mise à jour', en='last updated', it='ultimo aggiornamento') }} {{ fdate(d.studies | map(attribute='updated') | max) }}){% endif %}.</p>
 </article>
 {% endblock %}

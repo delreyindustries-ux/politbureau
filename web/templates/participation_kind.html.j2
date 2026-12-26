@@ -10,19 +10,34 @@
   <p class="lede">Los {{ rows | length }} municipios con más voto a la izquierda en las municipales de
   2023, con su participación de aquel 28 de mayo hora a hora y la de las generales del 23 de julio.
   El 23 de mayo de 2027 esta tabla se comparará con la nueva noche electoral.</p>
+{% elif lang == 'fr' %}
+  <h1>Participation aux municipales : les bastions progressistes</h1>
+  <p class="lede">Les {{ rows | length }} communes avec le plus de vote à gauche aux municipales de 2023,
+  avec leur participation de ce 28 mai heure par heure et celle des législatives du 23 juillet.
+  Le 23 mai 2027, ce tableau sera comparé à la nouvelle soirée électorale.</p>
+{% elif lang == 'en' %}
+  <h1>Turnout in local elections: the progressive strongholds</h1>
+  <p class="lede">The {{ rows | length }} municipalities with the highest left-wing vote in the 2023 local elections,
+  with their turnout hour by hour on that 28 May and at the general election of 23 July.
+  On 23 May 2027 this table will be compared with the new election night.</p>
+{% elif lang == 'it' %}
+  <h1>Affluenza alle comunali: le roccaforti progressiste</h1>
+  <p class="lede">I {{ rows | length }} comuni con più voto a sinistra alle comunali del 2023,
+  con la loro affluenza di quel 28 maggio ora per ora e quella delle politiche del 23 luglio.
+  Il 23 maggio 2027 questa tabella si confronterà con la nuova notte elettorale.</p>
 {% else %}
   <h1>Participació a les municipals: els feus progressistes</h1>
   <p class="lede">Els {{ rows | length }} municipis amb més vot a l'esquerra a les municipals del 2023,
   amb la seva participació d'aquell 28 de maig hora a hora i la de les generals del 23 de juliol.
   El 23 de maig del 2027 aquesta taula es compararà amb la nova nit electoral.</p>
 {% endif %}
-  <h2>{{ 'Resumen' if lang == 'es' else 'Resum' }}</h2>
+  <h2>{{ L(es='Resumen', ca='Resum', fr='Résumé', en='Summary', it='Riepilogo') }}</h2>
   <div class="tablewrap">
   <table class="results part">
     <thead><tr>
       <th></th>
       <th class="n">14:00 · 2023</th><th class="n">18:00 · 2023</th><th class="n">Final · 2023</th>
-      <th class="n">{{ 'Generales 2023' if lang == 'es' else 'Generals 2023' }}</th>
+      <th class="n">{{ L(es='Generales 2023', ca='Generals 2023', fr='Législatives 2023', en='General election 2023', it='Politiche 2023') }}</th>
     </tr></thead>
     <tbody>
     {% for s in summary %}
@@ -35,18 +50,18 @@
     </tbody>
   </table>
   </div>
-  <h2>{{ 'Los ' ~ rows|length ~ ' municipios' if lang == 'es' else 'Els ' ~ rows|length ~ ' municipis' }}</h2>
+  <h2>{{ L(es='Los ', ca='Els ', fr='Les ', en='The ', it='I ') ~ rows|length ~ L(es=' municipios', ca=' municipis', fr=' communes', en=' municipalities', it=' comuni') }}</h2>
   <div class="tablewrap">
   <table class="results part">
     <thead><tr>
       <th class="n">#</th>
-      <th>{{ 'Municipio' if lang == 'es' else 'Municipi' }}</th>
-      <th>{{ 'Provincia' if lang == 'es' else 'Província' }}</th>
-      <th class="n">{{ 'Electores 2023' if lang == 'es' else 'Electors 2023' }}</th>
-      <th class="n">{{ 'Voto izq.' if lang == 'es' else 'Vot esq.' }}</th>
+      <th>{{ L(es='Municipio', ca='Municipi', fr='Commune', en='Municipality', it='Comune') }}</th>
+      <th>{{ L(es='Provincia', ca='Província', fr='Province', en='Province', it='Provincia') }}</th>
+      <th class="n">{{ L(es='Electores 2023', ca='Electors 2023', fr='Électeurs 2023', en='Voters 2023', it='Elettori 2023') }}</th>
+      <th class="n">{{ L(es='Voto izq.', ca='Vot esq.', fr='Vote gauche', en='Left vote', it='Voto sin.') }}</th>
       <th class="n">14:00</th><th class="n">18:00</th><th class="n">Final</th>
-      <th class="n">{{ 'Generales' if lang == 'es' else 'Generals' }}</th>
-      <th class="n">{{ 'Dif.' }}</th>
+      <th class="n">{{ L(es='Generales', ca='Generals', fr='Législatives', en='General', it='Politiche') }}</th>
+      <th class="n">{{ L(es='Dif.', ca='Dif.', fr='Diff.', en='Diff.', it='Diff.') }}</th>
     </tr></thead>
     <tbody>
     {% for r in rows %}
@@ -72,6 +87,30 @@
       feudos de la izquierda, la abstención de las municipales es la que decide alcaldías.</li>
     <li>La lista y los criterios están en <a href="{{ root }}{{ sw.tabs[1].url.lstrip('/') }}">Feudos progresistas</a>.</li>
   </ul>
+{% elif lang == 'fr' %}
+  <ul>
+    <li><b>Participation</b> : votants sur les électeurs inscrits résidant en Espagne dans chaque commune. Celles de
+      14 h et 18 h sont les estimations officielles de ce jour-là.</li>
+    <li><b>Diff.</b> : points de participation aux municipales moins ceux des législatives de 2023. Dans les bastions
+      de la gauche, c'est l'abstention aux municipales qui décide des mairies.</li>
+    <li>La liste et les critères se trouvent dans <a href="{{ root }}{{ sw.tabs[1].url.lstrip('/') }}">Bastions progressistes</a>.</li>
+  </ul>
+{% elif lang == 'en' %}
+  <ul>
+    <li><b>Turnout</b>: voters over each municipality's roll of residents in Spain. The 2 pm and
+      6 pm figures are the official updates from that day.</li>
+    <li><b>Diff.</b>: turnout points at the local elections minus those at the 2023 general election. In the left's
+      strongholds, local-election abstention is what decides mayoralties.</li>
+    <li>The list and the criteria are in <a href="{{ root }}{{ sw.tabs[1].url.lstrip('/') }}">Progressive strongholds</a>.</li>
+  </ul>
+{% elif lang == 'it' %}
+  <ul>
+    <li><b>Affluenza</b>: votanti sul corpo elettorale residente in Spagna di ogni comune. Quelle delle
+      14:00 e delle 18:00 sono i dati ufficiali di quel giorno.</li>
+    <li><b>Diff.</b>: punti di affluenza delle comunali meno quelli delle politiche del 2023. Nelle roccaforti
+      della sinistra, è l'astensione alle comunali a decidere i sindaci.</li>
+    <li>L'elenco e i criteri sono in <a href="{{ root }}{{ sw.tabs[1].url.lstrip('/') }}">Roccaforti progressiste</a>.</li>
+  </ul>
 {% else %}
   <ul>
     <li><b>Participació</b>: votants sobre el cens de residents a Espanya de cada municipi. Les de les
@@ -81,14 +120,26 @@
     <li>La llista i els criteris són a <a href="{{ root }}{{ sw.tabs[1].url.lstrip('/') }}">Feus progressistes</a>.</li>
   </ul>
 {% endif %}
-  <p class="fine">{{ 'Fuente' if lang == 'es' else 'Font' }}: Ministerio del Interior
+  <p class="fine">{{ L(es='Fuente', ca='Font', fr='Source', en='Source', it='Fonte') }}: Ministerio del Interior
     (<a href="https://infoelectoral.interior.gob.es/" rel="noopener" target="_blank">Infoelectoral</a>),
-    {{ 'municipales y generales de 2023.' if lang == 'es' else 'municipals i generals del 2023.' }}</p>
+    {{ L(es='municipales y generales de 2023.', ca='municipals i generals del 2023.', fr='municipales et législatives de 2023.', en='local and general elections of 2023.', it='comunali e politiche del 2023.') }}</p>
 {% else %}
 {% if lang == 'es' %}
   <h1>Participación en las autonómicas, comunidad a comunidad</h1>
   <p class="lede">La participación en la última elección de cada parlamento autonómico, cuánto cambió
   respecto a la anterior y cómo queda al lado de las generales de 2023 en la misma comunidad.</p>
+{% elif lang == 'fr' %}
+  <h1>Participation aux régionales, communauté par communauté</h1>
+  <p class="lede">La participation à la dernière élection de chaque parlement régional, son évolution
+  par rapport à la précédente et sa comparaison avec les législatives de 2023 dans la même communauté.</p>
+{% elif lang == 'en' %}
+  <h1>Turnout in regional elections, region by region</h1>
+  <p class="lede">Turnout at the latest election to each regional parliament, how much it changed
+  from the previous one and how it compares with the 2023 general election in the same region.</p>
+{% elif lang == 'it' %}
+  <h1>Affluenza alle regionali, comunità per comunità</h1>
+  <p class="lede">L'affluenza all'ultima elezione di ogni parlamento regionale, quanto è cambiata
+  rispetto alla precedente e come si colloca accanto alle politiche del 2023 nella stessa comunità.</p>
 {% else %}
   <h1>Participació a les autonòmiques, comunitat a comunitat</h1>
   <p class="lede">La participació a la darrera elecció de cada parlament autonòmic, quant va canviar
@@ -97,13 +148,13 @@
   <div class="tablewrap">
   <table class="results part">
     <thead><tr>
-      <th>{{ 'Comunidad' if lang == 'es' else 'Comunitat' }}</th>
-      <th class="n">{{ 'Elección' if lang == 'es' else 'Elecció' }}</th>
-      <th class="n">{{ 'Participación' if lang == 'es' else 'Participació' }}</th>
-      <th class="n">{{ 'Anterior' }}</th>
-      <th class="n">{{ 'Cambio' if lang == 'es' else 'Canvi' }}</th>
-      <th class="n">{{ 'Generales 2023' if lang == 'es' else 'Generals 2023' }}</th>
-      <th class="n">{{ 'Dif.' }}</th>
+      <th>{{ L(es='Comunidad', ca='Comunitat', fr='Communauté', en='Region', it='Comunità') }}</th>
+      <th class="n">{{ L(es='Elección', ca='Elecció', fr='Élection', en='Election', it='Elezione') }}</th>
+      <th class="n">{{ L(es='Participación', ca='Participació', fr='Participation', en='Turnout', it='Affluenza') }}</th>
+      <th class="n">{{ L(es='Anterior', ca='Anterior', fr='Précédente', en='Previous', it='Precedente') }}</th>
+      <th class="n">{{ L(es='Cambio', ca='Canvi', fr='Variation', en='Change', it='Variazione') }}</th>
+      <th class="n">{{ L(es='Generales 2023', ca='Generals 2023', fr='Législatives 2023', en='General election 2023', it='Politiche 2023') }}</th>
+      <th class="n">{{ L(es='Dif.', ca='Dif.', fr='Diff.', en='Diff.', it='Diff.') }}</th>
     </tr></thead>
     <tbody>
     {% for r in rows %}
@@ -131,6 +182,39 @@
       Asturias, Castilla y León, Canarias).</li>
     <li>Las generales del 29N todavía no tienen la participación por comunidad en esta web.</li>
   </ul>
+{% elif lang == 'fr' %}
+  <ul>
+    <li><b>Participation régionale</b> : celle que donne Wikipédia dans chaque article, sur le total des inscrits (avec les
+      résidents à l'étranger). Aux Canaries, celle de la liste régionale.</li>
+    <li><b>Législatives 2023</b> : uniquement les résidents en Espagne, car les données par commune du ministère de
+      l'Intérieur n'incluent pas le vote de l'étranger. Comme les résidents à l'étranger votent très peu, cette
+      colonne est plus élevée qu'avec le total des inscrits et la différence exagère l'écart entre
+      les deux élections, surtout là où il y a beaucoup d'électeurs à l'étranger (Galice, Asturies, Castille-et-León,
+      Canaries).</li>
+    <li>Les législatives du 29N n'ont pas encore la participation par communauté sur ce site.</li>
+  </ul>
+{% elif lang == 'en' %}
+  <ul>
+    <li><b>Regional turnout</b>: the figure Wikipedia gives in each article, over the whole electorate (including
+      residents abroad). In the Canary Islands, that of the regional list.</li>
+    <li><b>General 2023</b>: residents in Spain only, because the Ministry of the Interior's municipal data do not
+      include the overseas vote. As residents abroad vote very little, this
+      column comes out higher than it would with the whole electorate, and the difference exaggerates the gap between
+      the two elections, especially where there are many voters abroad (Galicia, Asturias, Castile and León,
+      Canary Islands).</li>
+    <li>The 29N general election does not yet have turnout by region on this site.</li>
+  </ul>
+{% elif lang == 'it' %}
+  <ul>
+    <li><b>Affluenza regionale</b>: quella che dà Wikipedia in ogni voce, sul totale degli iscritti (con i
+      residenti all'estero). Nelle Canarie, quella della lista regionale.</li>
+    <li><b>Politiche 2023</b>: solo i residenti in Spagna, perché i dati per comune del Ministero
+      dell'Interno non includono il voto estero. Poiché i residenti all'estero votano pochissimo, questa
+      colonna risulta più alta di quanto sarebbe con il totale degli iscritti e la differenza esagera la distanza tra
+      le due elezioni, soprattutto dove ci sono molti elettori all'estero (Galizia, Asturie, Castiglia e León,
+      Canarie).</li>
+    <li>Le politiche del 29N non hanno ancora l'affluenza per comunità in questo sito.</li>
+  </ul>
 {% else %}
   <ul>
     <li><b>Participació autonòmica</b>: la que dona Wikipedia a cada article, sobre el cens total (amb els
@@ -143,8 +227,8 @@
     <li>Les generals del 29N encara no tenen la participació per comunitat en aquesta web.</li>
   </ul>
 {% endif %}
-  <p class="fine">{{ 'Fuentes' if lang == 'es' else 'Fonts' }}: Wikipedia (CC BY-SA 4.0), {{ 'artículo de cada elección (enlace en la fecha)' if lang == 'es' else "article de cada elecció (enllaç a la data)" }};
-    Ministerio del Interior (<a href="https://infoelectoral.interior.gob.es/" rel="noopener" target="_blank">Infoelectoral</a>), {{ 'generales de 2023.' if lang == 'es' else 'generals del 2023.' }}</p>
+  <p class="fine">{{ L(es='Fuentes', ca='Fonts', fr='Sources', en='Sources', it='Fonti') }}: Wikipedia (CC BY-SA 4.0), {{ L(es='artículo de cada elección (enlace en la fecha)', ca="article de cada elecció (enllaç a la data)", fr='article de chaque élection (lien sur la date)', en='article for each election (link on the date)', it='voce di ogni elezione (link sulla data)') }};
+    Ministerio del Interior (<a href="https://infoelectoral.interior.gob.es/" rel="noopener" target="_blank">Infoelectoral</a>), {{ L(es='generales de 2023.', ca='generals del 2023.', fr='législatives de 2023.', en='general election of 2023.', it='politiche del 2023.') }}</p>
 {% endif %}
 </article>
 {% endblock %}

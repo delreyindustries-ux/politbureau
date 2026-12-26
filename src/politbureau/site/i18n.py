@@ -430,6 +430,12 @@ LOCALES = {"es": "es_ES", "ca": "ca_ES", "fr": "fr_FR", "en": "en_GB", "it": "it
 # Fase 3 (26/12/2026): les pagines legals (traduccio informativa; val la castellana).
 ENABLED: dict[str, tuple] = {"home": EXTRA, "countries": EXTRA, "abroad": EXTRA, "method": EXTRA,
                              "legal": EXTRA, "privacy": EXTRA, "cookies": EXTRA}
+# Fase 4 (26/12/2026): les pagines d'Espanya. Les fitxes de cada territori, les guies
+# de cada parlament i els simuladors autonomics continuen en castella i catala.
+for _k in ("spain", "map", "participation", "strongholds", "senate", "society", "opendata",
+           "pollsters", "history", "conversation", "groups", "profiles", "sandbox", "governs",
+           "unions", "media", "guide", "accuracy", "municipals", "comunali_it"):
+    ENABLED[_k] = EXTRA
 
 for _k, _v in _x.PATHS.items():
     PATHS[_k] = _v
@@ -442,6 +448,8 @@ for _k, _v in _x.T.items():
 # dates, que es criden des de les plantilles sense saber-ne l'idioma.
 CURRENT: _CV = _CV("pb_lang", default="es")
 MISSING: set = set()
+# El text sencer de cada MISSING (catala -> castella), per fer-ne la traduccio.
+MISSING_FULL: dict = {}
 # Adreces generades en cada idioma nou, per al seu sitemap (render_page les apunta).
 RENDERED: dict = {code: set() for code in EXTRA}
 
@@ -471,8 +479,48 @@ def tx(d):
                 d[lg] = tr[i]
             else:
                 MISSING.add((d["ca"][:70], lg))
+                MISSING_FULL[d["ca"]] = d.get("es") or ""
                 d[lg] = d.get("es") or d["ca"]
     return d
+
+
+def tr2(es: bool, es_text, ca_text):
+    """Substitut de `es_text if es else ca_text` a les pagines d'Espanya: en fr, en i
+    it busca el text catala a PYCAT (si no hi es, queda a MISSING i surt en castella)."""
+    if es:
+        return es_text
+    lang = CURRENT.get()
+    if lang not in EXTRA or not isinstance(ca_text, str):
+        return ca_text
+    return tx({"es": es_text, "ca": ca_text})[lang]
+
+
+def tr3(es: bool, es_text, ca_text, **extra):
+    """Com tr2, per a textos amb variables: les traduccions van com a fr=, en=, it=."""
+    if es:
+        return es_text
+    lang = CURRENT.get()
+    if lang in EXTRA:
+        if lang in extra:
+            return extra[lang]
+        MISSING.add((str(ca_text)[:70], lang))
+        MISSING_FULL[str(ca_text)] = str(es_text)
+        return es_text
+    return ca_text
+
+
+def pair(t, es: bool):
+    """Substitut de `t[0 if es else 1]` per a una parella (castella, catala)."""
+    return tr2(es, t[0], t[1])
+
+
+def fill_constants(ns: dict) -> None:
+    """Fase 4: completa amb fr, en i it (PYCAT) els textos {es, ca} de les taules en
+    majuscules d'un modul (`i18n.fill_constants(globals())` al final del modul).
+    Les taules d'adreces (SLUG, URL, PAGES, PATHS) no es toquen."""
+    for k, v in list(ns.items()):
+        if k.isupper() and isinstance(v, (dict, list)) and not re.search(r"SLUG|URL|PAGE|PATH", k):
+            fill(v)
 
 
 def fill(obj, _seen=None):
@@ -569,6 +617,7 @@ def pick(**kw) -> str:
         return kw[lang]
     if lang in EXTRA:
         MISSING.add((kw.get("ca", "")[:60], lang))
+        MISSING_FULL[kw.get("ca", "")] = kw.get("es", "")
     return kw.get("es", "")
 
 

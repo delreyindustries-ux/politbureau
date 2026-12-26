@@ -95,17 +95,16 @@ def historic_page(env, cfg):
     ctx = context()
     if not ctx:
         return 0
-    for lang in i18n.LANGS:
+    for lang in i18n.langs_for("history"):
+        i18n.CURRENT.set(lang)
         canonical = i18n.page_url("history", lang)
         html = render_page(
             env, cfg, "historic.html.j2", lang, canonical,
-            {lg: i18n.page_url("history", lg) for lg in i18n.LANGS},
-            ("Resultados de las elecciones generales en España, 1977-2023" if lang == "es"
-             else "Resultats de les eleccions generals a Espanya, 1977-2023"),
-            ("Votos, porcentajes, escaños y participación de las 16 elecciones generales desde 1977, "
-             "con la evolución de cada partido." if lang == "es" else
-             "Vots, percentatges, escons i participació de les 16 eleccions generals des del 1977, "
-             "amb l'evolució de cada partit."),
+            {lg: i18n.page_url("history", lg) for lg in i18n.langs_for("history")},
+            (i18n.tr2(lang == "es", "Resultados de las elecciones generales en España, 1977-2023", "Resultats de les eleccions generals a Espanya, 1977-2023")),
+            (i18n.tr2(lang == "es", "Votos, porcentajes, escaños y participación de las 16 elecciones generales desde 1977, "
+             "con la evolución de cada partido.", "Vots, percentatges, escons i participació de les 16 eleccions generals des del 1977, "
+             "amb l'evolució de cada partit.")),
             **ctx)
         write(DIST / canonical.strip("/") / "index.html", html)
     # El mateix, a l'API de dades obertes.
@@ -118,3 +117,7 @@ def historic_page(env, cfg):
          "computed": data["computed"], "elections": data["elections"]},
         ensure_ascii=False, separators=(",", ":")).encode("utf-8"))
     return len(ctx["elections"])
+
+
+# Fase 4 (26/12/2026): taules de text en frances, angles i italia.
+i18n.fill_constants(globals())

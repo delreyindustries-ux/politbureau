@@ -270,18 +270,22 @@ def participation_page(env, cfg, urls):
     cut = min(r["left_avg"] for r in rows)
     n = 0
     for lang in i18n.langs_for("participation"):
+        i18n.CURRENT.set(lang)
         canonical = i18n.page_url("participation", lang)
         view = [{**r, "url": (urls.get(("municipality", r["code"])) or {}).get(lang),
                  "province_name": provs.get(r["province"], r["province"]),
                  "now": munis.get(r["code"]) or {}} for r in rows]
         summary = [
-            {"label": (f"Los {len(rows)} municipios" if lang == "es" else f"Els {len(rows)} municipis"),
+            {"label": (i18n.tr3(lang == "es", f"Los {len(rows)} municipios", f"Els {len(rows)} municipis",
+ fr=f"Les {len(rows)} communes",
+ en=f"The {len(rows)} municipalities",
+ it=f"I {len(rows)} comuni")),
              "before": before500, "now": {k: group_now(k) for k in ("t14", "t18", "final")}},
-            {"label": "Toda España" if lang == "es" else "Tot Espanya",
+            {"label": i18n.tr2(lang == "es", "Toda España", "Tot Espanya"),
              "before": {k: ref.get(k) for k in ("t14", "t18", "final")},
              "now": {k: (live.get("national") or {}).get(k) for k in ("t14", "t18", "final")}},
         ]
-        stage = stages.get(live.get("stage"), ("", ""))[0 if lang == "es" else 1]
+        stage = i18n.pair(stages.get(live.get("stage"), ("", "")), lang == "es")
         # L'hora de la darrera dada, llegible (al fitxer va en ISO 8601).
         upd = live.get("updated")
         try:
@@ -292,12 +296,13 @@ def participation_page(env, cfg, urls):
         html = render_page(
             env, cfg, "participation.html.j2", lang, canonical,
             {lg: i18n.page_url("participation", lg) for lg in i18n.langs_for("participation")},
-            ("Participación en los feudos progresistas · 29N" if lang == "es"
-             else "Participació als feus progressistes · 29N"),
-            (f"Participación en los {len(rows)} municipios con más voto de izquierda de "
-             "las últimas generales, hora a hora el 29N y comparada con 2023." if lang == "es" else
-             f"Participació als {len(rows)} municipis amb més vot d'esquerres de les darreres "
-             "generals, hora a hora el 29N i comparada amb el 2023."),
+            (i18n.tr2(lang == "es", "Participación en los feudos progresistas · 29N", "Participació als feus progressistes · 29N")),
+            (i18n.tr3(lang == "es", f"Participación en los {len(rows)} municipios con más voto de izquierda de "
+             "las últimas generales, hora a hora el 29N y comparada con 2023.", f"Participació als {len(rows)} municipis amb més vot d'esquerres de les darreres "
+             "generals, hora a hora el 29N i comparada amb el 2023.",
+ fr=f"Participation dans les {len(rows)} communes qui votent le plus à gauche aux dernières législatives, heure par heure le 29N et comparée à 2023.",
+ en=f"Turnout in the {len(rows)} municipalities with the highest left-wing vote at the last general election, hour by hour on 29N and compared with 2023.",
+ it=f"Affluenza nei {len(rows)} comuni con più voto a sinistra alle ultime politiche, ora per ora il 29N e confrontata con il 2023.")),
             rows=view, summary=summary, cut=cut, pct=fmt_pct, diff=fmt_diff,
             sw=_switcher("participation", lang),
             live={**live, "stage_label": stage, "updated": upd,
@@ -319,18 +324,23 @@ def strongholds_page(env, cfg, urls):
         return "—" if v is None else f"{v:.1f}".replace(".", ",") + " %"
 
     for lang in i18n.langs_for("strongholds"):
+        i18n.CURRENT.set(lang)
         canonical = i18n.page_url("strongholds", lang)
         view = [{**r, "url": (urls.get(("municipality", r["code"])) or {}).get(lang),
                  "province_name": provs.get(r["province"], r["province"])} for r in rows]
         html = render_page(
             env, cfg, "strongholds.html.j2", lang, canonical,
             {lg: i18n.page_url("strongholds", lg) for lg in i18n.langs_for("strongholds")},
-            (f"Los {len(rows)} feudos progresistas de España" if lang == "es"
-             else f"Els {len(rows)} feus progressistes d'Espanya"),
-            (f"Los {len(rows)} municipios con más voto a la izquierda en las generales de 2016, "
-             "2019 y 2023, con su porcentaje en cada elección." if lang == "es" else
-             f"Els {len(rows)} municipis amb més vot a l'esquerra a les generals del 2016, "
-             "2019 i 2023, amb el seu percentatge a cada elecció."),
+            (i18n.tr3(lang == "es", f"Los {len(rows)} feudos progresistas de España", f"Els {len(rows)} feus progressistes d'Espanya",
+ fr=f"Les {len(rows)} bastions progressistes d'Espagne",
+ en=f"Spain's {len(rows)} progressive strongholds",
+ it=f"Le {len(rows)} roccaforti progressiste della Spagna")),
+            (i18n.tr3(lang == "es", f"Los {len(rows)} municipios con más voto a la izquierda en las generales de 2016, "
+             "2019 y 2023, con su porcentaje en cada elección.", f"Els {len(rows)} municipis amb més vot a l'esquerra a les generals del 2016, "
+             "2019 i 2023, amb el seu percentatge a cada elecció.",
+ fr=f"Les {len(rows)} communes qui votent le plus à gauche aux législatives de 2016, 2019 et 2023, avec leur pourcentage à chaque élection.",
+ en=f"The {len(rows)} municipalities with the highest left-wing vote at the 2016, 2019 and 2023 general elections, with their share at each election.",
+ it=f"I {len(rows)} comuni con più voto a sinistra alle politiche del 2016, del 2019 e del 2023, con la loro percentuale a ogni elezione.")),
             rows=view, pct=fmt_pct, cut=min(r["left_avg"] for r in rows), sw=_switcher("strongholds", lang),
             total_census=sum(int(r["census_2026"] or 0) for r in rows))
         write(DIST / canonical.strip("/") / "index.html", html)
@@ -352,6 +362,7 @@ def senate_page(env, cfg, urls, view):
         print(f"      avis: fitxes dels senadors no generades ({type(exc).__name__}: {exc})")
         people_url = {}
     for lang in i18n.langs_for("senate"):
+        i18n.CURRENT.set(lang)
         canonical = i18n.page_url("senate", lang)
         consts = [{**c, "url": (urls.get(("province", c["province"])) or {}).get(lang)}
                   for c in view["constituencies"]]
@@ -359,17 +370,20 @@ def senate_page(env, cfg, urls, view):
         html = render_page(
             env, cfg, "senate.html.j2", lang, canonical,
             {lg: i18n.page_url("senate", lg) for lg in i18n.langs_for("senate")},
-            (("El Senado el 29N: resultado" if lang == "es" else "El Senat el 29N: resultat") if off else
-             ("El Senado el 29N: quién ganaría cada escaño" if lang == "es"
-              else "El Senat el 29N: qui guanyaria cada escó")),
-            ((f"Resultado provisional de los {view['elected']} senadores elegidos el 29 de noviembre, "
-              f"circunscripción a circunscripción: {lead['name']} {lead['now']}." if lang == "es" else
-              f"Resultat provisional dels {view['elected']} senadors escollits el 29 de novembre, "
-              f"circumscripció a circumscripció: {lead['name']} {lead['now']}.") if off else
-             (f"Estimación de los {view['elected']} senadores que se eligen el 29 de noviembre, "
-              f"provincia a provincia y con nombres: {lead['name']} {lead['now']}." if lang == "es" else
-              f"Estimació dels {view['elected']} senadors que s'escullen el 29 de novembre, "
-              f"província a província i amb noms: {lead['name']} {lead['now']}.")),
+            ((i18n.tr2(lang == "es", "El Senado el 29N: resultado", "El Senat el 29N: resultat")) if off else
+             (i18n.tr2(lang == "es", "El Senado el 29N: quién ganaría cada escaño", "El Senat el 29N: qui guanyaria cada escó"))),
+            ((i18n.tr3(lang == "es", f"Resultado provisional de los {view['elected']} senadores elegidos el 29 de noviembre, "
+              f"circunscripción a circunscripción: {lead['name']} {lead['now']}.", f"Resultat provisional dels {view['elected']} senadors escollits el 29 de novembre, "
+              f"circumscripció a circumscripció: {lead['name']} {lead['now']}.",
+ fr=f"Résultat provisoire des {view['elected']} sénateurs élus le 29 novembre, circonscription par circonscription : {lead['name']} {lead['now']}.",
+ en=f"Provisional result for the {view['elected']} senators elected on 29 November, constituency by constituency: {lead['name']} {lead['now']}.",
+ it=f"Risultato provvisorio dei {view['elected']} senatori eletti il 29 novembre, circoscrizione per circoscrizione: {lead['name']} {lead['now']}.")) if off else
+             (i18n.tr3(lang == "es", f"Estimación de los {view['elected']} senadores que se eligen el 29 de noviembre, "
+              f"provincia a provincia y con nombres: {lead['name']} {lead['now']}.", f"Estimació dels {view['elected']} senadors que s'escullen el 29 de novembre, "
+              f"província a província i amb noms: {lead['name']} {lead['now']}.",
+ fr=f"Estimation des {view['elected']} sénateurs élus le 29 novembre, province par province et avec les noms : {lead['name']} {lead['now']}.",
+ en=f"Estimate of the {view['elected']} senators elected on 29 November, province by province and with names: {lead['name']} {lead['now']}.",
+ it=f"Stima dei {view['elected']} senatori che si eleggono il 29 novembre, provincia per provincia e con i nomi: {lead['name']} {lead['now']}."))),
             v=view, consts=consts, people_url=people_url.get(lang, ""))
         write(DIST / canonical.strip("/") / "index.html", html)
     return len(view["constituencies"])
@@ -404,16 +418,15 @@ def conversation_page(env, cfg, conn):
             n = len(s["spark"][r["code"]]) - 1 or 1
             r["path"] = "M" + " L".join(f"{120 * i / n:.1f},{26 - 24 * v / top:.1f}" for i, v in pts)
     for lang in i18n.langs_for("conversation"):
+        i18n.CURRENT.set(lang)
         canonical = i18n.page_url("conversation", lang)
         html = render_page(
             env, cfg, "conversa.html.j2", lang, canonical,
             {lg: i18n.page_url("conversation", lg) for lg in i18n.langs_for("conversation")},
-            ("Termómetro de conversación: quién ocupa la conversación y quién tiene los votos" if lang == "es"
-             else "Termòmetre de conversa: qui ocupa la conversa i qui té els vots"),
-            ("Cuánto se habla de cada partido y de su líder en Bluesky, en la prensa y en Wikipedia, "
-             "comparado con su voto en las encuestas." if lang == "es" else
-             "Quant es parla de cada partit i del seu líder a Bluesky, a la premsa i a la Viquipèdia, "
-             "comparat amb el seu vot a les enquestes."),
+            (i18n.tr2(lang == "es", "Termómetro de conversación: quién ocupa la conversación y quién tiene los votos", "Termòmetre de conversa: qui ocupa la conversa i qui té els vots")),
+            (i18n.tr2(lang == "es", "Cuánto se habla de cada partido y de su líder en Bluesky, en la prensa y en Wikipedia, "
+             "comparado con su voto en las encuestas.", "Quant es parla de cada partit i del seu líder a Bluesky, a la premsa i a la Viquipèdia, "
+             "comparat amb el seu vot a les enquestes.")),
             s=s, fdate=_fdate)
         write(DIST / canonical.strip("/") / "index.html", html)
     return len(s["rows"])
@@ -435,16 +448,15 @@ def groups_page(env, cfg):
             cols.append({"code": p["code"], "name": {"ca": name, "es": name}, "color": meta["color"]})
     months = sorted(s["month"] for s in d["studies"] if s.get("month"))
     for lang in i18n.langs_for("groups"):
+        i18n.CURRENT.set(lang)
         canonical = i18n.page_url("groups", lang)
         html = render_page(
             env, cfg, "groups.html.j2", lang, canonical,
             {lg: i18n.page_url("groups", lg) for lg in i18n.langs_for("groups")},
-            ("Cómo vota cada colectivo: sexo, edad, origen, profesión, clase y religión" if lang == "es"
-             else "Com vota cada col·lectiu: sexe, edat, origen, professió, classe i religió"),
-            ("El voto de cada grupo de la sociedad según las entrevistas del CIS: mujeres y hombres, "
-             "jóvenes y mayores, nacidos fuera, profesiones, clase social, ingresos y religión." if lang == "es"
-             else "El vot de cada grup de la societat segons les entrevistes del CIS: dones i homes, "
-             "joves i grans, nascuts fora, professions, classe social, ingressos i religió."),
+            (i18n.tr2(lang == "es", "Cómo vota cada colectivo: sexo, edad, origen, profesión, clase y religión", "Com vota cada col·lectiu: sexe, edat, origen, professió, classe i religió")),
+            (i18n.tr2(lang == "es", "El voto de cada grupo de la sociedad según las entrevistas del CIS: mujeres y hombres, "
+             "jóvenes y mayores, nacidos fuera, profesiones, clase social, ingresos y religión.", "El vot de cada grup de la societat segons les entrevistes del CIS: dones i homes, "
+             "joves i grans, nascuts fora, professions, classe social, ingressos i religió.")),
             d=d, cols=cols, months=months, fdate=_fdate)
         write(DIST / canonical.strip("/") / "index.html", html)
     return len(d["dims"])
@@ -469,17 +481,18 @@ def society_page(env, cfg, conn):
     def label(dim, b, lang):
         if dim == "size":
             if b["hi"] >= 10 ** 9:
-                return ("más de " if lang == "es" else "més de ") + th(b["lo"])
+                return (i18n.tr2(lang == "es", "más de ", "més de ")) + th(b["lo"])
             if b["lo"] == 0:
-                return ("menos de " if lang == "es" else "menys de ") + th(b["hi"])
+                return (i18n.tr2(lang == "es", "menos de ", "menys de ")) + th(b["hi"])
             return f"{th(b['lo'])}–{th(b['hi'])}"
         if dim == "renda":
             return f"{th(b['lo'])}–{th(b['hi'])} €"
         if dim == "edat":
-            return f"{b['lo']:.1f}–{b['hi']:.1f}".replace(".", ",") + (" años" if lang == "es" else " anys")
+            return f"{b['lo']:.1f}–{b['hi']:.1f}".replace(".", ",") + (i18n.tr2(lang == "es", " años", " anys"))
         return f"{b['lo']:.1f}–{b['hi']:.1f} %".replace(".", ",")
 
     for lang in i18n.langs_for("society"):
+        i18n.CURRENT.set(lang)
         canonical = i18n.page_url("society", lang)
         dims = []
         for dim, bins in g["dims"].items():
@@ -496,11 +509,10 @@ def society_page(env, cfg, conn):
         html = render_page(
             env, cfg, "society.html.j2", lang, canonical,
             {lg: i18n.page_url("society", lg) for lg in i18n.langs_for("society")},
-            ("Cómo vota cada tipo de municipio" if lang == "es" else "Com vota cada tipus de municipi"),
-            ("Estimación de voto para el 29N y voto real de 2023 según el tamaño, la renta, la edad, "
-             "la población extranjera y el paro de cada municipio." if lang == "es" else
-             "Estimació de vot per al 29N i vot real del 2023 segons la mida, la renda, l'edat, "
-             "la població estrangera i l'atur de cada municipi."),
+            (i18n.tr2(lang == "es", "Cómo vota cada tipo de municipio", "Com vota cada tipus de municipi")),
+            (i18n.tr2(lang == "es", "Estimación de voto para el 29N y voto real de 2023 según el tamaño, la renta, la edad, "
+             "la población extranjera y el paro de cada municipio.", "Estimació de vot per al 29N i vot real del 2023 segons la mida, la renda, l'edat, "
+             "la població estrangera i l'atur de cada municipi.")),
             dims=dims, parties=[meta[p] for p in g["parties"]],
             month=sociallib.month_label(month, lang), year=year)
         write(DIST / canonical.strip("/") / "index.html", html)
@@ -543,6 +555,8 @@ METHOD_LOG = [
      "Previsió: l'error de cada partit ja no és una hipòtesi (0,59 × √%, mesurat amb l'error de les mitjanes a l'última elecció de 26 països); s'hi afegeix un error comú per comunitat autònoma (0,50) i el provincial baixa a 0,27, mesurats amb 2016-2023; els partits regionals fan servir el seu % al seu territori; i cada simulació sorteja la participació. Escenaris de participació: probabilitat de votar logística calibrada amb el vot declarat del 2023, factors per comunitat i interval per remostreig."),
     ("2026-11-21", "Perfiles de votantes: para cada colectivo, sus temas, cuánto se mueve su voto y qué partidos compiten por él; para cada partido, los votantes a su alcance (segunda opción o indecisos que lo sienten cercano) y de qué hablan. Microdatos del CIS.",
      "Perfils de votants: per a cada col·lectiu, els seus temes, quant es mou el seu vot i quins partits s'hi disputen; per a cada partit, els votants a l'abast (segona opció o indecisos que el senten proper) i de què parlen. Microdades del CIS."),
+    ("2026-12-26", "Las páginas de España, también en francés, inglés e italiano: la página de España, el mapa, la participación, el Senado, los bastiones, el simulador, los perfiles de votantes, los institutos, la guía del sistema electoral, los datos abiertos, las elecciones sindicales, las municipales de 2027 y el resto de secciones estatales. Las cifras y el cálculo son los mismos en los cinco idiomas. Las fichas de cada municipio y provincia, las guías de cada parlamento autonómico, los simuladores autonómicos y las encuestas autonómicas siguen, de momento, en castellano y catalán.",
+     "Les pàgines d'Espanya, també en francès, anglès i italià: la pàgina d'Espanya, el mapa, la participació, el Senat, els bastions, el simulador, els perfils de votants, els instituts, la guia del sistema electoral, les dades obertes, les eleccions sindicals, les municipals del 2027 i la resta de seccions estatals. Les xifres i el càlcul són els mateixos en els cinc idiomes. Les fitxes de cada municipi i província, les guies de cada parlament autonòmic, els simuladors autonòmics i les enquestes autonòmiques continuen, de moment, en castellà i català."),
     ("2026-12-26", "Aviso legal, política de privacidad y política de cookies, también en francés, inglés e italiano. Son traducciones informativas del texto en castellano, sin cambios de contenido; si no coinciden, vale la versión en castellano.",
      "Avís legal, política de privadesa i política de galetes, també en francès, anglès i italià. Són traduccions informatives del text en castellà, sense canvis de contingut; si no coincideixen, val la versió en castellà."),
     ("2026-12-26", "La web, también en francés, inglés e italiano: el mapamundi, la lista de países, las páginas de encuestas de cada país (con sus territorios) y esta metodología. Las cifras y el cálculo son los mismos en los cinco idiomas; los nombres de países, partidos, ideologías y diputados en francés, inglés e italiano son las etiquetas de Wikidata (CC0). Las páginas de España, las regionales españolas y las páginas legales siguen, por ahora, en castellano y catalán. Arreglado también el orden de los partidos empatados en los escaños de fuera del mapa (Noruega, Islandia, Portugal), que cambiaba de una vez a otra.",
@@ -730,32 +744,26 @@ def method_page(env, cfg, stats):
 def map_page(env, cfg):
     held = result_anchor() is not None      # 29N fet i encara sense enquestes noves
     for lang in i18n.langs_for("map"):
+        i18n.CURRENT.set(lang)
         canonical = i18n.page_url("map", lang)
         if held:
-            desc = ("Mapa interactivo con el resultado real de 2023 y el del 29N (oficial en el "
+            desc = (i18n.tr2(lang == "es", "Mapa interactivo con el resultado real de 2023 y el del 29N (oficial en el "
                     "total estatal, estimado por territorio) en cada municipio, provincia y "
-                    "comunidad de España, con los escaños oficiales."
-                    if lang == "es" else
-                    "Mapa interactiu amb el resultat real del 2023 i el del 29N (oficial en el "
+                    "comunidad de España, con los escaños oficiales.", "Mapa interactiu amb el resultat real del 2023 i el del 29N (oficial en el "
                     "total estatal, estimat per territori) a cada municipi, província i "
-                    "comunitat d'Espanya, amb els escons oficials.")
+                    "comunitat d'Espanya, amb els escons oficials."))
         else:
-            desc = ("Mapa interactivo con el resultado real de 2023 y la estimación de voto "
+            desc = (i18n.tr2(lang == "es", "Mapa interactivo con el resultado real de 2023 y la estimación de voto "
                     "de hoy en cada municipio, provincia y comunidad de España. Pasa el "
-                    "cursor para ver el reparto completo."
-                    if lang == "es" else
-                    "Mapa interactiu amb el resultat real del 2023 i l'estimació de vot "
+                    "cursor para ver el reparto completo.", "Mapa interactiu amb el resultat real del 2023 i l'estimació de vot "
                     "d'avui a cada municipi, província i comunitat d'Espanya. Passa-hi el "
-                    "cursor per veure el repartiment sencer.")
+                    "cursor per veure el repartiment sencer."))
         html = render_page(
             env, cfg, "map.html.j2", lang, canonical,
             {lg: i18n.page_url("map", lg) for lg in i18n.langs_for("map")},
-            ("Mapa electoral interactivo de España: 8.131 municipios"
-             if lang == "es" else
-             "Mapa electoral interactiu d'Espanya: 8.131 municipis"),
+            (i18n.tr2(lang == "es", "Mapa electoral interactivo de España: 8.131 municipios", "Mapa electoral interactiu d'Espanya: 8.131 municipis")),
             desc,
-            map_heading=("Mapa electoral de España" if lang == "es"
-                         else "Mapa electoral d'Espanya"),
+            map_heading=(i18n.tr2(lang == "es", "Mapa electoral de España", "Mapa electoral d'Espanya")),
             kind="general", sw=_switcher("map", lang))
         write(DIST / canonical.strip("/") / "index.html", html)
 
@@ -943,7 +951,7 @@ def home_page(env, cfg, data, urls, highlights):
         for k in nitlib.STAGES:
             if k in nit_raw["stages"]:
                 v, ref = nit_raw["stages"][k]["value"], nitlib.HISTORY["2023"][k]
-                stages.append({"label": lab[k][0 if es else 1], "value_s": c(v), "ref_s": c(ref), "diff": v - ref,
+                stages.append({"label": i18n.pair(lab[k], es), "value_s": c(v), "ref_s": c(ref), "diff": v - ref,
                                "diff_s": ("+" if v >= ref else "−") + c(abs(v - ref))})
         pr = nit_raw.get("projection") or {}
         names = {("cis", False): ("Según quién dice que irá a votar (CIS)", "Segons qui diu que anirà a votar (CIS)"),
@@ -956,7 +964,7 @@ def home_page(env, cfg, data, urls, highlights):
             lo = ((nit_raw["scenarios"].get("lo") or [None] * 4)[i] or {}).get("right")
             hi = ((nit_raw["scenarios"].get("hi") or [None] * 4)[i] or {}).get("right")
             rng = sorted(x for x in (lo, hi) if x is not None)
-            sc.append({"label": names[(s["model"], s["cap"])][0 if es else 1], "pp": st.get("PP", 0),
+            sc.append({"label": i18n.pair(names[(s["model"], s["cap"])], es), "pp": st.get("PP", 0),
                        "psoe": st.get("PSOE", 0), "vox": st.get("VOX", 0), "right": s["right"], "invest": s["invest"],
                        "range": f"{rng[0]}-{rng[-1]}" if rng else "–"})
         upd = nit_raw.get("updated", "")
@@ -967,6 +975,7 @@ def home_page(env, cfg, data, urls, highlights):
                 "scenarios": sc, "updated_s": (upd[8:10] + "/" + upd[5:7] + " " + upd[11:16]) if len(upd) >= 16 else ""}
 
     for lang in i18n.langs_for("spain"):
+        i18n.CURRENT.set(lang)
         canonical = i18n.page_url("spain", lang)
         html = render_page(
             env, cfg, "home.html.j2", lang, canonical,
@@ -985,7 +994,7 @@ def home_page(env, cfg, data, urls, highlights):
                 if ("region", c) in urls])
         write(DIST / canonical.strip("/") / "index.html", html)
         # L'antiga adreca del mapamundi (/ca/enquestes/) envia a la nova portada.
-        old = "encuestas" if lang == "es" else "enquestes"
+        old = i18n.tr2(lang == "es", "encuestas", "enquestes")
         write(DIST / lang / old / "index.html", _redirect(f"/{lang}/", cfg))
 
     # L'arrel envia a l'idioma per defecte. Es una redireccio de client perque un
@@ -2478,9 +2487,9 @@ def _titles(data, lang):
         return t.format(of=of, kind=kind), desc.format(of=of, kind=kind, what=what, the=the)
     if data.get("sub"):
         kind = data["kind"][lang]
-        what = (("candidato a candidato" if lang == "es" else "candidat a candidat")
+        what = ((i18n.tr2(lang == "es", "candidato a candidato", "candidat a candidat"))
                 if data["presidential"] else
-                ("partido a partido" if lang == "es" else "partit a partit"))
+                (i18n.tr2(lang == "es", "partido a partido", "partit a partit")))
         if lang == "es":
             return (f"Encuestas {of} · {kind}",
                     f"Media de las encuestas de las próximas {kind} {of}, {what}, "
@@ -2534,10 +2543,14 @@ def _unit_titles(data, g, lang):
 
 def sub_card(d):
     """El resum d'una eleccio regional o municipal per a les llistes."""
-    return {"kind": d["kind"], "first": d["avg"][0] if d["avg"] else None,
+    # Fase 4: des de les pagines en frances, angles i italia, les eleccions que encara
+    # no hi tenen pagina enllacen a la castellana; noms i tipus, traduits si es pot.
+    tr = lambda x: i18n.tx(dict(x)) if isinstance(x, dict) and "ca" in x else x      # noqa: E731
+    return {"kind": tr(d["kind"]), "first": d["avg"][0] if d["avg"] else None,
             "second": d["avg"][1] if len(d["avg"]) > 1 else None,
             "n": len(d["polls"]), "last": d["polls"][0]["end"] if d["polls"] else None,
-            "urls": d["urls"], "names": d["name"]}
+            "urls": {lg: d["urls"].get(lg) or d["urls"]["es"] for lg in i18n.ALL},
+            "names": {lg: tr(d["name"]).get(lg) or d["name"]["es"] for lg in i18n.ALL}}
 
 
 def link_subs(done):
@@ -2886,3 +2899,7 @@ def abroad_pages(env, cfg, conn):
                 bare=True, **ctx)
             write(DIST / canonical.strip("/") / "index.html", html)
     return [eid for eid, _ in done_all]
+
+
+# Fase 4 (26/12/2026): taules de text en frances, angles i italia.
+i18n.fill_constants(globals())

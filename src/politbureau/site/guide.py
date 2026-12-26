@@ -92,17 +92,37 @@ def guide_page(env, cfg, data, conn=None) -> int:
             foreign = guide_foreign.pages(env, cfg, conn)
         except Exception as exc:                          # noqa: BLE001
             print(f"     avis: guies estrangeres no generades ({type(exc).__name__}: {exc})")
-    for lang in i18n.LANGS:
+    for lang in i18n.langs_for("guide"):
+        i18n.CURRENT.set(lang)
         es = lang == "es"
         canonical = i18n.page_url("guide", lang)
         html = render_page(
-            env, cfg, "guide.html.j2", lang, canonical, {lg: i18n.page_url("guide", lg) for lg in i18n.LANGS},
-            ("Cómo se vota al Congreso: provincias, d'Hondt y el umbral del 3 %" if es
-             else "Com es vota al Congrés: províncies, d'Hondt i el llindar del 3 %"),
-            ("Guía del sistema electoral del Congreso con los números de 2023: cuántos votos cuesta un escaño en "
-             "cada provincia y un reparto d'Hondt paso a paso." if es else
-             "Guia del sistema electoral del Congrés amb els números del 2023: quants vots costa un escó a cada "
-             "província i un repartiment d'Hondt pas a pas."),
-            rows=rows, cheapest=cheapest, dearest=dearest, example=example, big=big, regional=regional, foreign=foreign)
+            env, cfg, "guide.html.j2", lang, canonical, {lg: i18n.page_url("guide", lg) for lg in i18n.langs_for("guide")},
+            (i18n.tr2(es, "Cómo se vota al Congreso: provincias, d'Hondt y el umbral del 3 %", "Com es vota al Congrés: províncies, d'Hondt i el llindar del 3 %")),
+            (i18n.tr2(es, "Guía del sistema electoral del Congreso con los números de 2023: cuántos votos cuesta un escaño en "
+             "cada provincia y un reparto d'Hondt paso a paso.", "Guia del sistema electoral del Congrés amb els números del 2023: quants vots costa un escó a cada "
+             "província i un repartiment d'Hondt pas a pas.")),
+            rows=rows, cheapest=cheapest, dearest=dearest, example=example, big=big, regional=_x(regional), foreign=_x(foreign))
         write(DIST / canonical.strip("/") / "index.html", html)
     return len(rows)
+
+
+# Fase 4 (26/12/2026): taules de text en frances, angles i italia.
+i18n.fill_constants(globals())
+
+
+def _x(items):
+    """Fase 4: les guies de cada parlament encara son en castella i catala; des de
+    les pagines en frances, angles i italia s'hi enllaca la castellana."""
+    out = []
+    for it in items or []:
+        it = dict(it)
+        for k in ("url", "urls", "name"):
+            v = it.get(k)
+            if isinstance(v, dict) and "es" in v:
+                v = dict(i18n.tx(dict(v))) if k == "name" else dict(v)
+                for lg in i18n.EXTRA:
+                    v.setdefault(lg, v["es"])
+                it[k] = v
+        out.append(it)
+    return out

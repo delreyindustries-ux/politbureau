@@ -5,27 +5,30 @@
 {% macro n2(x) %}{{ ('%.2f'|format(x))|replace('.', ',')|replace(',00', '') }}{% endmacro %}
 <article class="doc wide">
   <nav class="crumbs"><a href="{{ root }}{{ link('home') }}">{{ t('world') }}</a> <span>›</span>
-    <a href="{{ root }}{{ link('guide') }}">{{ 'Cómo se vota' if es else 'Com es vota' }}</a></nav>
-  <h1>{{ 'Cómo se vota en el mundo' if es else 'Com es vota al món' }}</h1>
+    <a href="{{ root }}{{ link('guide') }}">{{ L(es='Cómo se vota', ca='Com es vota', fr='Comment on vote', en='How voting works', it='Come si vota') }}</a></nav>
+  <h1>{{ L(es='Cómo se vota en el mundo', ca='Com es vota al món', fr='Comment on vote dans le monde', en='How the world votes', it='Come si vota nel mondo') }}</h1>
   <p class="lede">{% if es %}Cada país reparte los escaños con su propia regla. Estos son los parlamentos proporcionales que la web simula, con una guía cada uno,
-    y cómo se vota en los que no se pueden simular con la media de encuestas.{% else %}Cada país reparteix els escons amb la seva pròpia regla. Aquests són els parlaments
+    y cómo se vota en los que no se pueden simular con la media de encuestas.{% elif lang == 'fr' %}Chaque pays répartit les sièges avec sa propre règle. Voici les parlements
+    proportionnels que le site simule, avec un guide pour chacun, et comment on vote dans ceux qu'on ne peut pas simuler avec la moyenne des sondages.{% elif lang == 'en' %}Each country allocates seats with its own rule. These are the proportional
+    parliaments the site simulates, with a guide for each, and how voting works in those that cannot be simulated with the polling average.{% elif lang == 'it' %}Ogni paese ripartisce i seggi con la propria regola. Questi sono i parlamenti
+    proporzionali che il sito simula, con una guida per ciascuno, e come si vota in quelli che non si possono simulare con la media dei sondaggi.{% else %}Cada país reparteix els escons amb la seva pròpia regla. Aquests són els parlaments
     proporcionals que la web simula, amb una guia cadascun, i com es vota als que no es poden simular amb la mitjana d'enquestes.{% endif %}</p>
 
-  <h2>{{ 'Parlamentos proporcionales' if es else 'Parlaments proporcionals' }} ({{ guides | length }})</h2>
+  <h2>{{ L(es='Parlamentos proporcionales', ca='Parlaments proporcionals', fr='Parlements proportionnels', en='Proportional parliaments', it='Parlamenti proporzionali') }} ({{ guides | length }})</h2>
   <div class="tablewrap"><table class="results">
-    <thead><tr><th>{{ 'País' if es else 'País' }}</th><th>{{ 'Cámara' if es else 'Cambra' }}</th><th class="num">{{ 'Escaños' if es else 'Escons' }}</th>
-      <th>{{ 'Método' if es else 'Mètode' }}</th><th class="num">{{ 'Umbral' if es else 'Llindar' }}</th></tr></thead>
+    <thead><tr><th>{{ L(es='País', ca='País', fr='Pays', en='Country', it='Paese') }}</th><th>{{ L(es='Cámara', ca='Cambra', fr='Chambre', en='Chamber', it='Camera') }}</th><th class="num">{{ L(es='Escaños', ca='Escons', fr='Sièges', en='Seats', it='Seggi') }}</th>
+      <th>{{ L(es='Método', ca='Mètode', fr='Méthode', en='Method', it='Metodo') }}</th><th class="num">{{ L(es='Umbral', ca='Llindar', fr='Seuil', en='Threshold', it='Soglia') }}</th></tr></thead>
     <tbody>{% for g in guides %}<tr><td><a href="{{ root }}{{ g.url[lang].lstrip('/') }}">{{ g.name[lang] }}</a></td><td>{{ g.chamber }}</td>
       <td class="num">{{ g.seats }}</td><td>{{ label[g.method][ix] }}</td><td class="num">{% if g.thr %}{{ n2(g.thr) }} %{% else %}–{% endif %}</td></tr>{% endfor %}</tbody>
   </table></div>
 
   {% if notes %}
-  <h2>{{ 'Donde los escaños no se pueden simular' if es else 'On els escons no es poden simular' }} ({{ notes | length }})</h2>
+  <h2>{{ L(es='Donde los escaños no se pueden simular', ca='On els escons no es poden simular', fr='Où les sièges ne peuvent pas être simulés', en='Where seats cannot be simulated', it='Dove i seggi non si possono simulare') }} ({{ notes | length }})</h2>
   <dl class="gw">{% for n in notes %}<dt>{{ n.name[lang] }}</dt><dd>{{ n.note[lang] }}</dd>{% endfor %}</dl>
   {% endif %}
 
-  <p><a href="{{ root }}{{ link('guide') }}">{{ 'Cómo se vota al Congreso y en cada comunidad' if es else 'Com es vota al Congrés i a cada comunitat' }} →</a></p>
-  <p class="note">{{ 'Reglas: sección «Electoral system» del artículo de Wikipedia de la última elección de cada país.' if es else "Regles: secció «Electoral system» de l'article de Wikipedia de l'última elecció de cada país." }}</p>
+  <p><a href="{{ root }}{{ link('guide') }}">{{ L(es='Cómo se vota al Congreso y en cada comunidad', ca='Com es vota al Congrés i a cada comunitat', fr='Comment on vote au Congrès et dans chaque communauté', en='How voting works for the Congress and in each region', it='Come si vota al Congresso e in ogni comunità') }} →</a></p>
+  <p class="note">{{ L(es='Reglas: sección «Electoral system» del artículo de Wikipedia de la última elección de cada país.', ca="Regles: secció «Electoral system» de l'article de Wikipedia de l'última elecció de cada país.", fr="Règles : section « Electoral system » de l'article Wikipédia de la dernière élection de chaque pays.", en="Rules: \"Electoral system\" section of the Wikipedia article on each country's latest election.", it="Regole: sezione «Electoral system» della voce di Wikipedia dell'ultima elezione di ogni paese.") }}</p>
 </article>
 <style>.gw dt{font-weight:700;margin-top:10px}.gw dd{margin:2px 0 0 0}</style>
 {% endblock %}

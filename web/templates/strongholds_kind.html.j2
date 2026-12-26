@@ -10,6 +10,21 @@
   <p class="lede">Los municipios que más votaron a la izquierda en las elecciones municipales del
   28 de mayo de 2023, ordenados de más a menos electores. Al lado, el voto a la izquierda de los
   mismos municipios en las generales de dos meses después: en muchos, el alcalde tira más que su partido.</p>
+{% elif lang == 'fr' %}
+  <h1>Les {{ rows | length }} bastions progressistes aux municipales</h1>
+  <p class="lede">Les communes qui ont le plus voté à gauche aux élections municipales du 28
+  mai 2023, classées du plus grand au plus petit nombre d'électeurs. À côté, le vote à gauche des mêmes
+  communes aux législatives deux mois plus tard : dans beaucoup d'entre elles, le maire attire plus que son parti.</p>
+{% elif lang == 'en' %}
+  <h1>The {{ rows | length }} progressive strongholds in local elections</h1>
+  <p class="lede">The municipalities that voted most for the left at the local elections of 28
+  May 2023, ordered from most to fewest voters. Alongside, the left-wing vote in the same
+  municipalities at the general election two months later: in many, the mayor draws more votes than the party.</p>
+{% elif lang == 'it' %}
+  <h1>Le {{ rows | length }} roccaforti progressiste alle comunali</h1>
+  <p class="lede">I comuni che hanno votato di più a sinistra alle elezioni comunali del 28
+  maggio 2023, ordinati da quelli con più elettori a quelli con meno. Accanto, il voto a sinistra degli stessi
+  comuni alle politiche di due mesi dopo: in molti, il sindaco tira più del suo partito.</p>
 {% else %}
   <h1>Els {{ rows | length }} feus progressistes a les municipals</h1>
   <p class="lede">Els municipis que més van votar l'esquerra a les eleccions municipals del 28 de
@@ -17,21 +32,21 @@
   municipis a les generals de dos mesos després: en molts, l'alcalde tira més que el seu partit.</p>
 {% endif %}
   <div class="facts">
-    <span><b>{{ rows | length }}</b> {{ 'municipios' if lang == 'es' else 'municipis' }}</span>
-    <span><b>{{ total_census | thousands }}</b> {{ 'electores en 2023' if lang == 'es' else 'electors el 2023' }}</span>
-    <span><b>{{ pct(cut) }}</b> {{ 'de voto a la izquierda, como mínimo' if lang == 'es' else "de vot a l'esquerra, com a mínim" }}</span>
+    <span><b>{{ rows | length }}</b> {{ L(es='municipios', ca='municipis', fr='communes', en='municipalities', it='comuni') }}</span>
+    <span><b>{{ total_census | thousands }}</b> {{ L(es='electores en 2023', ca='electors el 2023', fr='électeurs en 2023', en='voters in 2023', it='elettori nel 2023') }}</span>
+    <span><b>{{ pct(cut) }}</b> {{ L(es='de voto a la izquierda, como mínimo', ca="de vot a l'esquerra, com a mínim", fr='de vote à gauche, au minimum', en='left-wing vote, at least', it='di voto a sinistra, come minimo') }}</span>
   </div>
   <div class="tablewrap">
   <table class="results part">
     <thead><tr>
       <th class="n">#</th>
-      <th>{{ 'Municipio' if lang == 'es' else 'Municipi' }}</th>
-      <th>{{ 'Provincia' if lang == 'es' else 'Província' }}</th>
-      <th class="n">{{ 'Electores 2023' if lang == 'es' else 'Electors 2023' }}</th>
-      <th class="n">{{ 'Listas' if lang == 'es' else 'Llistes' }}</th>
-      <th class="n">{{ 'Municipales 2023' if lang == 'es' else 'Municipals 2023' }}</th>
-      <th class="n">{{ 'Generales 2023' if lang == 'es' else 'Generals 2023' }}</th>
-      <th class="n">{{ 'Diferencia' if lang == 'es' else 'Diferència' }}</th>
+      <th>{{ L(es='Municipio', ca='Municipi', fr='Commune', en='Municipality', it='Comune') }}</th>
+      <th>{{ L(es='Provincia', ca='Província', fr='Province', en='Province', it='Provincia') }}</th>
+      <th class="n">{{ L(es='Electores 2023', ca='Electors 2023', fr='Électeurs 2023', en='Voters 2023', it='Elettori 2023') }}</th>
+      <th class="n">{{ L(es='Listas', ca='Llistes', fr='Listes', en='Lists', it='Liste') }}</th>
+      <th class="n">{{ L(es='Municipales 2023', ca='Municipals 2023', fr='Municipales 2023', en='Local elections 2023', it='Comunali 2023') }}</th>
+      <th class="n">{{ L(es='Generales 2023', ca='Generals 2023', fr='Législatives 2023', en='General election 2023', it='Politiche 2023') }}</th>
+      <th class="n">{{ L(es='Diferencia', ca='Diferència', fr='Différence', en='Difference', it='Differenza') }}</th>
     </tr></thead>
     <tbody>
     {% for r in rows %}
@@ -62,6 +77,45 @@
     <li>Las municipales de 2019 no están en los datos de esta web: la lista sale de una sola elección,
       no de una media como la de las generales.</li>
   </ul>
+{% elif lang == 'fr' %}
+  <h2>Comment la liste a été établie</h2>
+  <ul>
+    <li><b>Vote à gauche</b> : les candidatures du PSOE et de ce qui se trouve à sa gauche (Sumar,
+      Podemos, IU, Compromís, Más Madrid, ERC, EH Bildu, BNG, CUP…), sur les voix aux candidatures.
+      Les listes locales et indépendantes ne comptent pas comme gauche même si elles le sont : il n'y a pas
+      de moyen fiable de classer des milliers de listes de village.</li>
+    <li>Seulement les communes de plus de 250 habitants (dans les petites, les listes sont ouvertes et il n'y a pas de vote
+      par parti) et où se sont présentées <b>deux listes ou plus</b> : s'il n'y en avait qu'une, le
+      pourcentage ne dit rien.</li>
+    <li>Les municipales de 2019 ne figurent pas dans les données de ce site : la liste repose sur une seule élection,
+      et non sur une moyenne comme celle des législatives.</li>
+  </ul>
+{% elif lang == 'en' %}
+  <h2>How the list was made</h2>
+  <ul>
+    <li><b>Left-wing vote</b>: the candidacies of the PSOE and those to its left (Sumar,
+      Podemos, IU, Compromís, Más Madrid, ERC, EH Bildu, BNG, CUP…), over the votes for candidacies.
+      Local and independent lists do not count as left even if they are: there is no
+      reliable way to classify thousands of village lists.</li>
+    <li>Only municipalities of more than 250 inhabitants (in the small ones, lists are open and there is no vote
+      by party) and where <b>two or more lists</b> stood: if there was only one, the
+      percentage says nothing.</li>
+    <li>The 2019 local elections are not in this site's data: the list comes from a single election,
+      not from an average like the general-election one.</li>
+  </ul>
+{% elif lang == 'it' %}
+  <h2>Come è stato fatto l'elenco</h2>
+  <ul>
+    <li><b>Voto a sinistra</b>: le candidature del PSOE e di ciò che sta alla sua sinistra (Sumar,
+      Podemos, IU, Compromís, Más Madrid, ERC, EH Bildu, BNG, CUP…), sui voti alle candidature.
+      Le liste locali e indipendenti non contano come sinistra anche se lo sono: non c'è un
+      modo affidabile di classificare migliaia di liste di paese.</li>
+    <li>Solo comuni con più di 250 abitanti (nei piccoli, le liste sono aperte e non c'è voto
+      per partito) e dove si sono presentate <b>due liste o più</b>: se ce n'era una sola, la
+      percentuale non dice nulla.</li>
+    <li>Le comunali del 2019 non sono nei dati di questo sito: l'elenco viene da una sola elezione,
+      non da una media come quella delle politiche.</li>
+  </ul>
 {% else %}
   <h2>Com s'ha fet la llista</h2>
   <ul>
@@ -76,15 +130,30 @@
       no d'una mitjana com la de les generals.</li>
   </ul>
 {% endif %}
-  <p class="fine">{{ 'Fuente' if lang == 'es' else 'Font' }}: Ministerio del Interior
+  <p class="fine">{{ L(es='Fuente', ca='Font', fr='Source', en='Source', it='Fonte') }}: Ministerio del Interior
     (<a href="https://infoelectoral.interior.gob.es/" rel="noopener" target="_blank">Infoelectoral</a>),
-    {{ 'municipales de 2023 y generales de 2023.' if lang == 'es' else 'municipals del 2023 i generals del 2023.' }}</p>
+    {{ L(es='municipales de 2023 y generales de 2023.', ca='municipals del 2023 i generals del 2023.', fr='municipales de 2023 et législatives de 2023.', en='local elections of 2023 and general election of 2023.', it='comunali del 2023 e politiche del 2023.') }}</p>
 {% else %}
 {% if lang == 'es' %}
   <h1>Feudos progresistas en las autonómicas</h1>
   <p class="lede">Las {{ rows | length }} circunscripciones de los parlamentos autonómicos, de más a
   menos voto a la izquierda en la última elección de cada comunidad. En {{ n_left }} la izquierda
   pasó del 50 %. Cada comunidad vota en una fecha distinta, de 2023 a 2026.</p>
+{% elif lang == 'fr' %}
+  <h1>Bastions progressistes aux régionales</h1>
+  <p class="lede">Les {{ rows | length }} circonscriptions des parlements régionaux, du plus au moins
+  de vote à gauche lors de la dernière élection de chaque communauté. Dans {{ n_left }}, la gauche a dépassé
+  50 %. Chaque communauté vote à une date différente, de 2023 à 2026.</p>
+{% elif lang == 'en' %}
+  <h1>Progressive strongholds in regional elections</h1>
+  <p class="lede">The {{ rows | length }} constituencies of the regional parliaments, from most to least
+  left-wing vote at each region's latest election. In {{ n_left }} the left passed
+  50%. Each region votes on a different date, from 2023 to 2026.</p>
+{% elif lang == 'it' %}
+  <h1>Roccaforti progressiste alle regionali</h1>
+  <p class="lede">Le {{ rows | length }} circoscrizioni dei parlamenti regionali, da quella con più a quella con meno
+  voto a sinistra all'ultima elezione di ogni comunità. In {{ n_left }} la sinistra ha superato il
+  50 %. Ogni comunità vota in una data diversa, dal 2023 al 2026.</p>
 {% else %}
   <h1>Feus progressistes a les autonòmiques</h1>
   <p class="lede">Les {{ rows | length }} circumscripcions dels parlaments autonòmics, de més a menys
@@ -95,12 +164,12 @@
   <table class="results part">
     <thead><tr>
       <th class="n">#</th>
-      <th>{{ 'Circunscripción' if lang == 'es' else 'Circumscripció' }}</th>
-      <th>{{ 'Comunidad' if lang == 'es' else 'Comunitat' }}</th>
-      <th class="n">{{ 'Escaños' if lang == 'es' else 'Escons' }}</th>
-      <th class="n">{{ 'Elección' if lang == 'es' else 'Elecció' }}</th>
-      <th>{{ 'Más votado' if lang == 'es' else 'Més votat' }}</th>
-      <th class="n">{{ 'Voto izquierda' if lang == 'es' else "Vot a l'esquerra" }}</th>
+      <th>{{ L(es='Circunscripción', ca='Circumscripció', fr='Circonscription', en='Constituency', it='Circoscrizione') }}</th>
+      <th>{{ L(es='Comunidad', ca='Comunitat', fr='Communauté', en='Region', it='Comunità') }}</th>
+      <th class="n">{{ L(es='Escaños', ca='Escons', fr='Sièges', en='Seats', it='Seggi') }}</th>
+      <th class="n">{{ L(es='Elección', ca='Elecció', fr='Élection', en='Election', it='Elezione') }}</th>
+      <th>{{ L(es='Más votado', ca='Més votat', fr='En tête', en='Most voted', it='Più votato') }}</th>
+      <th class="n">{{ L(es='Voto izquierda', ca="Vot a l'esquerra", fr='Vote à gauche', en='Left-wing vote', it='Voto a sinistra') }}</th>
     </tr></thead>
     <tbody>
     {% for r in rows %}
@@ -129,6 +198,42 @@
       con escaño en alguna de ellas: ahí la izquierda extraparlamentaria no suma. Formentera no está en la
       lista porque su tabla deja fuera a casi la mitad de los votos.</li>
   </ul>
+{% elif lang == 'fr' %}
+  <h2>Comment la liste a été établie</h2>
+  <ul>
+    <li><b>Vote à gauche</b> : le PSOE et les partis à sa gauche selon le catalogue de ce site
+      (Podemos, Sumar, IU, Más Madrid, Comuns, ERC, CUP, EH Bildu, BNG, Geroa Bai, Chunta, Nueva Canarias,
+      Adelante Andalucía, Por Andalucía, Més…). Les régionalistes du centre (PRC, Partido Riojano, UPL,
+      Teruel Existe…) n'y comptent pas.</li>
+    <li>Les communautés uniprovinciales avec une seule circonscription apparaissent sur une seule ligne, sans sièges.</li>
+    <li>Dans les communautés à plusieurs circonscriptions, Wikipédia ne donne que le pourcentage des partis
+      ayant un siège dans l'une d'elles : la gauche extraparlementaire n'y est donc pas comptée. Formentera n'est pas dans la
+      liste parce que son tableau laisse de côté presque la moitié des voix.</li>
+  </ul>
+{% elif lang == 'en' %}
+  <h2>How the list was made</h2>
+  <ul>
+    <li><b>Left-wing vote</b>: the PSOE and the parties to its left according to this site's catalogue
+      (Podemos, Sumar, IU, Más Madrid, Comuns, ERC, CUP, EH Bildu, BNG, Geroa Bai, Chunta, Nueva Canarias,
+      Adelante Andalucía, Por Andalucía, Més…). Centrist regionalists (PRC, Partido Riojano, UPL,
+      Teruel Existe…) do not count.</li>
+    <li>Single-province regions with one constituency appear as a single row, without seats.</li>
+    <li>In regions with several constituencies, Wikipedia only gives the share of parties
+      with a seat in one of them: there, the extra-parliamentary left is not added. Formentera is not on the
+      list because its table leaves out almost half the votes.</li>
+  </ul>
+{% elif lang == 'it' %}
+  <h2>Come è stato fatto l'elenco</h2>
+  <ul>
+    <li><b>Voto a sinistra</b>: il PSOE e i partiti alla sua sinistra secondo il catalogo di questo sito
+      (Podemos, Sumar, IU, Más Madrid, Comuns, ERC, CUP, EH Bildu, BNG, Geroa Bai, Chunta, Nueva Canarias,
+      Adelante Andalucía, Por Andalucía, Més…). I regionalisti di centro (PRC, Partido Riojano, UPL,
+      Teruel Existe…) non contano.</li>
+    <li>Le comunità uniprovinciali con una sola circoscrizione compaiono come una sola riga, senza seggi.</li>
+    <li>Nelle comunità con più circoscrizioni, Wikipedia dà solo la percentuale dei partiti
+      con un seggio in una di esse: lì la sinistra extraparlamentare non si somma. Formentera non è
+      nell'elenco perché la sua tabella lascia fuori quasi metà dei voti.</li>
+  </ul>
 {% else %}
   <h2>Com s'ha fet la llista</h2>
   <ul>
@@ -142,7 +247,7 @@
       llista perquè la seva taula deixa fora gairebé la meitat dels vots.</li>
   </ul>
 {% endif %}
-  <p class="fine">{{ 'Fuente' if lang == 'es' else 'Font' }}: Wikipedia (CC BY-SA 4.0), {{ 'artículo de cada elección (enlace en la fecha).' if lang == 'es' else "article de cada elecció (enllaç a la data)." }}</p>
+  <p class="fine">{{ L(es='Fuente', ca='Font', fr='Source', en='Source', it='Fonte') }}: Wikipedia (CC BY-SA 4.0), {{ L(es='artículo de cada elección (enlace en la fecha).', ca="article de cada elecció (enllaç a la data).", fr='article de chaque élection (lien sur la date).', en='article for each election (link on the date).', it='voce di ogni elezione (link sulla data).') }}</p>
 {% endif %}
 </article>
 {% endblock %}

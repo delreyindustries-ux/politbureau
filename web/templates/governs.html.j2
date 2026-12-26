@@ -8,19 +8,34 @@
   <p class="lede">El jefe de gobierno de {{ n }} países, coloreado por la posición de su partido, y qué
     parte de la población y de la economía del mundo gobierna cada familia política. Haz clic en un país
     para cambiar quién lo gobierna y mira cómo se mueven los totales.</p>
+{% elif lang == 'fr' %}
+  <h1>Qui gouverne le monde</h1>
+  <p class="lede">Le chef du gouvernement de {{ n }} pays, coloré selon la position de son parti, et quelle
+    part de la population et de l'économie mondiales gouverne chaque famille politique. Cliquez sur un pays
+    pour changer qui le gouverne et regardez bouger les totaux.</p>
+{% elif lang == 'en' %}
+  <h1>Who governs the world</h1>
+  <p class="lede">The head of government of {{ n }} countries, coloured by their party's position, and what
+    share of the world's population and economy each political family governs. Click a country
+    to change who governs it and watch the totals move.</p>
+{% elif lang == 'it' %}
+  <h1>Chi governa il mondo</h1>
+  <p class="lede">Il capo del governo di {{ n }} paesi, colorato secondo la posizione del suo partito, e quale
+    parte della popolazione e dell'economia del mondo governa ogni famiglia politica. Clicca su un paese
+    per cambiare chi lo governa e guarda come si muovono i totali.</p>
 {% else %}
   <h1>Qui governa el món</h1>
   <p class="lede">El cap de govern de {{ n }} països, pintat per la posició del seu partit, i quina
     part de la població i de l'economia del món governa cada família política. Fes clic en un país
     per canviar qui el governa i mira com es mouen els totals.</p>
 {% endif %}
-  <svg id="gv-map" viewBox="0 0 900 360" role="img" aria-label="{{ 'Mapa del mundo' if es else 'Mapa del món' }}"><g></g></svg>
-  <p id="gv-tip" class="note" aria-live="polite">{{ 'Pasa por encima de un país o tócalo.' if es else 'Passa per sobre d\'un país o toca\'l.' }}</p>
-  <p><button type="button" id="gv-reset">{{ 'Volver a los datos reales' if es else 'Torna a les dades reals' }}</button></p>
+  <svg id="gv-map" viewBox="0 0 900 360" role="img" aria-label="{{ L(es='Mapa del mundo', ca='Mapa del món', fr='Carte du monde', en='World map', it='Mappa del mondo') }}"><g></g></svg>
+  <p id="gv-tip" class="note" aria-live="polite">{{ L(es='Pasa por encima de un país o tócalo.', ca='Passa per sobre d\'un país o toca\'l.', fr='Survolez un pays ou touchez-le.', en='Hover over a country or tap it.', it='Passa sopra un paese o toccalo.') }}</p>
+  <p><button type="button" id="gv-reset">{{ L(es='Volver a los datos reales', ca='Torna a les dades reals', fr='Revenir aux données réelles', en='Back to the actual data', it='Torna ai dati reali') }}</button></p>
   <div class="tablewrap">
   <table class="results" id="gv-table">
-    <thead><tr><th>{{ 'Familia' if es else 'Família' }}</th><th class="num">{{ 'Países' if es else 'Països' }}</th>
-      <th class="num">{{ 'Población mundial' if es else 'Població mundial' }}</th><th class="num">{{ 'PIB mundial' if es else 'PIB mundial' }}</th></tr></thead>
+    <thead><tr><th>{{ L(es='Familia', ca='Família', fr='Famille', en='Family', it='Famiglia') }}</th><th class="num">{{ L(es='Países', ca='Països', fr='Pays', en='Countries', it='Paesi') }}</th>
+      <th class="num">{{ L(es='Población mundial', ca='Població mundial', fr='Population mondiale', en='World population', it='Popolazione mondiale') }}</th><th class="num">{{ L(es='PIB mundial', ca='PIB mundial', fr='PIB mondial', en='World GDP', it='PIL mondiale') }}</th></tr></thead>
     <tbody></tbody>
   </table>
   </div>
@@ -28,12 +43,24 @@
     Wikidata da como vigente (si hay varios, el más reciente); la familia es la «posición política» que Wikidata
     asigna a su partido (si tiene varias, la mediana). Muchos partidos no tienen ninguna posición asignada y salen
     en gris oscuro. Los países con dudas sobre quién gobierna salen con borde discontinuo. Población y PIB nominal:
-    Wikidata. Datos del {{ fdate(computed) }}.{% else %}<b>La classificació és de Wikidata, no nostra.</b> El cap de
+    Wikidata. Datos del {{ fdate(computed) }}.{% elif lang == 'fr' %}<b>La classification est celle de Wikidata, pas la nôtre.</b> Le chef du
+    gouvernement est celui que Wikidata donne comme en fonction (s'il y en a plusieurs, le plus récent) ; la famille est la « position
+    politique » que Wikidata attribue à son parti (s'il en a plusieurs, la médiane). Beaucoup de partis n'en ont aucune
+    d'attribuée et apparaissent en gris foncé. Les pays où l'on doute de qui gouverne apparaissent avec une bordure en pointillés.
+    Population et PIB nominal : Wikidata. Données du {{ fdate(computed) }}.{% elif lang == 'en' %}<b>The classification is Wikidata's, not ours.</b> The head of
+    government is the one Wikidata lists as current (if there are several, the most recent); the family is the "political
+    position" Wikidata assigns to their party (if it has several, the median). Many parties have none
+    assigned and appear in dark grey. Countries where who governs is in doubt have a dashed border.
+    Population and nominal GDP: Wikidata. Data as of {{ fdate(computed) }}.{% elif lang == 'it' %}<b>La classificazione è di Wikidata, non nostra.</b> Il capo del
+    governo è quello che Wikidata dà come in carica (se ce ne sono diversi, il più recente); la famiglia è la «posizione
+    politica» che Wikidata assegna al suo partito (se ne ha diverse, la mediana). Molti partiti non ne hanno nessuna
+    assegnata e compaiono in grigio scuro. I paesi con dubbi su chi governa compaiono con il bordo tratteggiato.
+    Popolazione e PIL nominale: Wikidata. Dati del {{ fdate(computed) }}.{% else %}<b>La classificació és de Wikidata, no nostra.</b> El cap de
     govern és el que Wikidata dona com a vigent (si n'hi ha diversos, el més recent); la família és la «posició
     política» que Wikidata assigna al seu partit (si en té diverses, la mediana). Molts partits no en tenen cap
     d'assignada i surten en gris fosc. Els països amb dubtes sobre qui governa surten amb la vora discontínua.
     Població i PIB nominal: Wikidata. Dades del {{ fdate(computed) }}.{% endif %}</p>
-  <p class="note">{{ 'Fuente' if es else 'Font' }}: Wikidata (CC0); {{ 'fronteras' if es else 'fronteres' }}: Natural Earth.</p>
+  <p class="note">{{ L(es='Fuente', ca='Font', fr='Source', en='Source', it='Fonte') }}: Wikidata (CC0); {{ L(es='fronteras', ca='fronteres', fr='frontières', en='borders', it='confini') }}: Natural Earth.</p>
   <script type="application/json" id="gv-data">{{ payload | safe }}</script>
 </article>
 <style>

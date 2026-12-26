@@ -83,6 +83,16 @@ TOPICS = {
     "borders": ("Marroc, Ceuta i Melilla", "Marruecos, Ceuta y Melilla"), "values": ("Família i valors", "Familia y valores"),
 }
 
+
+
+def topic_label(tp, lang):
+    """Nom d'un tema en l'idioma de la pagina (frances, angles i italia des de PYCAT)."""
+    ca, es = TOPICS[tp]
+    if lang in ("ca", "es"):
+        return ca if lang == "ca" else es
+    from .site import i18n
+    return i18n.tx({"ca": ca, "es": es}).get(lang) or es
+
 # (tema, orientacio, ca, es, etiquetes)
 _P = [
     # ------------------------------------------------------------ habitatge
@@ -605,7 +615,7 @@ def for_group(party, lang, topics, tags, n_topic=3, n_group=2):
         cands.sort(key=lambda p: (-len(p["tags"] & tags), bool(p["tags"]) and not (p["tags"] & tags), fam.index(p["o"])))
         p = cands[0]
         seen.add(p[lang])
-        out.append({"topic": TOPICS[tp][0 if lang == "ca" else 1], "l": p[lang], "kind": "topic"})
+        out.append({"topic": topic_label(tp, lang), "l": p[lang], "kind": "topic"})
         if len([x for x in out if x["kind"] == "topic"]) >= n_topic:
             break
     g = [p for p in GROUP_PROPOSALS if p["tag"] in tags and p["o"] in fam and p[lang] not in seen]

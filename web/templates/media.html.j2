@@ -7,26 +7,50 @@
   <h1>Para medios y docentes</h1>
   <p class="lede">Gráficos que puedes insertar en tu web tal como están, cómo citar los datos y cómo usar
     Polit Bureau en clase. Todo es gratuito.</p>
+{% elif lang == 'fr' %}
+  <h1>Pour les médias et les enseignants</h1>
+  <p class="lede">Des graphiques que vous pouvez intégrer tels quels à votre site, comment citer les données et comment utiliser
+    Polit Bureau en classe. Tout est gratuit.</p>
+{% elif lang == 'en' %}
+  <h1>For media and teachers</h1>
+  <p class="lede">Charts you can embed on your website as they are, how to cite the data and how to use
+    Polit Bureau in the classroom. It is all free.</p>
+{% elif lang == 'it' %}
+  <h1>Per i media e i docenti</h1>
+  <p class="lede">Grafici che puoi incorporare nel tuo sito così come sono, come citare i dati e come usare
+    Polit Bureau in classe. È tutto gratuito.</p>
 {% else %}
   <h1>Per a mitjans i docents</h1>
   <p class="lede">Gràfics que pots inserir a la teva web tal com són, com citar les dades i com fer servir
     Polit Bureau a classe. Tot és gratuït.</p>
 {% endif %}
 
-  <h2>{{ 'Gráficos para insertar' if es else 'Gràfics per inserir' }}</h2>
-  <p>{{ 'Copia el código y pégalo en tu web. El gráfico se actualiza solo cada vez que se publica la web.' if es else "Copia el codi i enganxa'l a la teva web. El gràfic s'actualitza sol cada cop que es publica la web." }}</p>
+  <h2>{{ L(es='Gráficos para insertar', ca='Gràfics per inserir', fr='Graphiques à intégrer', en='Embeddable charts', it='Grafici da incorporare') }}</h2>
+  <p>{{ L(es='Copia el código y pégalo en tu web. El gráfico se actualiza solo cada vez que se publica la web.', ca="Copia el codi i enganxa'l a la teva web. El gràfic s'actualitza sol cada cop que es publica la web.", fr='Copiez le code et collez-le sur votre site. Le graphique se met à jour tout seul à chaque publication du site.', en='Copy the code and paste it into your website. The chart updates itself every time the site is published.', it='Copia il codice e incollalo nel tuo sito. Il grafico si aggiorna da solo ogni volta che si pubblica il sito.') }}</p>
   {% for e in embeds %}
-  <h3>{{ {'mitjana': ('Media de encuestas' if es else "Mitjana d'enquestes"), 'escons': ('Escaños del Congreso' if es else 'Escons del Congrés'), 'previsio': ('Probabilidad de mayoría' if es else 'Probabilitat de majoria')}[e.kind] }}</h3>
+  <h3>{{ {'mitjana': (L(es='Media de encuestas', ca="Mitjana d'enquestes", fr='Moyenne des sondages', en='Polling average', it='Media dei sondaggi')), 'escons': (L(es='Escaños del Congreso', ca='Escons del Congrés', fr='Sièges au Congrès', en='Congress seats', it='Seggi al Congresso')), 'previsio': (L(es='Probabilidad de mayoría', ca='Probabilitat de majoria', fr='Probabilité de majorité', en='Probability of a majority', it='Probabilità di maggioranza'))}[e.kind] }}</h3>
   <iframe src="{{ root }}{{ e.url.lstrip('/') }}" title="{{ e.kind }}" loading="lazy" style="width:100%;max-width:640px;height:{{ 380 if e.kind == 'escons' else 330 if e.kind == 'mitjana' else 200 }}px;border:1px solid var(--line,#ddd);border-radius:6px"></iframe>
   <pre class="code"><code>&lt;iframe src="{{ site_url }}{{ e.url }}" width="640" height="{{ 380 if e.kind == 'escons' else 330 if e.kind == 'mitjana' else 200 }}" style="border:0;max-width:100%" loading="lazy" title="Polit Bureau"&gt;&lt;/iframe&gt;</code></pre>
   {% endfor %}
 
-  <h2>{{ 'Cómo citarlo' if es else 'Com citar-ho' }}</h2>
+  <h2>{{ L(es='Cómo citarlo', ca='Com citar-ho', fr='Comment citer', en='How to cite', it='Come citare') }}</h2>
   <ul>
   {% if es %}
     <li>Los datos y los gráficos tienen licencia <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.es">CC BY-SA 4.0</a>: puedes usarlos, también en un medio comercial, citando «Polit Bureau (politbureau.es)».</li>
     <li>Di siempre que es una <b>media de encuestas</b>, no una encuesta propia, y la fecha.</li>
     <li>Los datos en bruto están en <a href="{{ root }}{{ link('opendata') }}">datos abiertos</a> (CSV y API).</li>
+  {% elif lang == 'fr' %}
+    <li>Les données et les graphiques sont sous licence <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.fr">CC BY-SA 4.0</a> : vous pouvez les utiliser, y compris dans un média commercial, en citant « Polit Bureau (politbureau.es) ».</li>
+    <li>Dites toujours que c'est une <b>moyenne de sondages</b>, pas un sondage propre, et donnez la date.</li>
+    <li>Les données brutes sont dans <a href="{{ root }}{{ link('opendata') }}">données ouvertes</a> (CSV et API).</li>
+  {% elif lang == 'en' %}
+    <li>The data and charts are licensed <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.en">CC BY-SA 4.0</a>: you can use them, in a commercial outlet too, crediting "Polit Bureau (politbureau.es)".</li>
+    <li>Always say it is a <b>polling average</b>, not our own poll, and give the date.</li>
+    <li>The raw data are in <a href="{{ root }}{{ link('opendata') }}">open data</a> (CSV and API).</li>
+  {% elif lang == 'it' %}
+    <li>I dati e i grafici hanno licenza <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.it">CC BY-SA 4.0</a>: puoi usarli, anche in un media commerciale, citando «Polit Bureau (politbureau.es)».</li>
+    <li>Di' sempre che è una <b>media dei sondaggi</b>, non un sondaggio proprio, e la data.</li>
+    <li>I dati grezzi sono in <a href="{{ root }}{{ link('opendata') }}">dati aperti</a> (CSV e API).</li>
   {% else %}
     <li>Les dades i els gràfics tenen llicència <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.ca">CC BY-SA 4.0</a>: els pots fer servir, també en un mitjà comercial, citant «Polit Bureau (politbureau.es)».</li>
     <li>Digues sempre que és una <b>mitjana d'enquestes</b>, no una enquesta pròpia, i la data.</li>
@@ -34,12 +58,24 @@
   {% endif %}
   </ul>
 
-  <h2>{{ 'En clase' if es else 'A classe' }}</h2>
+  <h2>{{ L(es='En clase', ca='A classe', fr='En classe', en='In the classroom', it='In classe') }}</h2>
   <ul>
   {% if es %}
     <li><a href="{{ root }}{{ link('sandbox') }}">Simulador electoral</a>: con el resultado de 2016 o 2019, pide a los alumnos cuántos votos necesitaba un partido para ganar un escaño más en su provincia. El simulador da exactamente los escaños reales.</li>
     <li>Compara el Congreso con un parlamento que reparte en todo el país (Países Bajos, Israel): el mismo voto da escaños muy distintos.</li>
     <li><a href="{{ root }}{{ link('history') }}">Generales 1977-2023</a> y <a href="{{ root }}{{ link('groups') }}">voto por colectivos</a> para hablar de cambio electoral y de quién vota a quién.</li>
+  {% elif lang == 'fr' %}
+    <li><a href="{{ root }}{{ link('sandbox') }}">Simulateur électoral</a> : avec le résultat de 2016 ou de 2019, demandez aux élèves combien de voix il fallait à un parti pour gagner un siège de plus dans leur province. Le simulateur donne exactement les sièges réels.</li>
+    <li>Comparez le Congrès avec un parlement qui répartit dans tout le pays (Pays-Bas, Israël) : le même vote donne des sièges très différents.</li>
+    <li><a href="{{ root }}{{ link('history') }}">Législatives 1977-2023</a> et <a href="{{ root }}{{ link('groups') }}">vote par groupes</a> pour parler de changement électoral et de qui vote pour qui.</li>
+  {% elif lang == 'en' %}
+    <li><a href="{{ root }}{{ link('sandbox') }}">Election simulator</a>: with the 2016 or 2019 result, ask students how many votes a party needed to win one more seat in their province. The simulator gives exactly the actual seats.</li>
+    <li>Compare the Congress with a parliament that allocates across the whole country (Netherlands, Israel): the same vote gives very different seats.</li>
+    <li><a href="{{ root }}{{ link('history') }}">General elections 1977-2023</a> and <a href="{{ root }}{{ link('groups') }}">vote by group</a> to talk about electoral change and who votes for whom.</li>
+  {% elif lang == 'it' %}
+    <li><a href="{{ root }}{{ link('sandbox') }}">Simulatore elettorale</a>: con il risultato del 2016 o del 2019, chiedi agli studenti quanti voti serviva a un partito per vincere un seggio in più nella loro provincia. Il simulatore dà esattamente i seggi reali.</li>
+    <li>Confronta il Congresso con un parlamento che ripartisce in tutto il paese (Paesi Bassi, Israele): lo stesso voto dà seggi molto diversi.</li>
+    <li><a href="{{ root }}{{ link('history') }}">Politiche 1977-2023</a> e <a href="{{ root }}{{ link('groups') }}">voto per gruppi</a> per parlare di cambiamento elettorale e di chi vota chi.</li>
   {% else %}
     <li><a href="{{ root }}{{ link('sandbox') }}">Simulador electoral</a>: amb el resultat del 2016 o del 2019, demana als alumnes quants vots necessitava un partit per guanyar un escó més a la seva província. El simulador dona exactament els escons reals.</li>
     <li>Compara el Congrés amb un parlament que reparteix a tot el país (Països Baixos, Israel): el mateix vot dona escons molt diferents.</li>

@@ -23,11 +23,23 @@ LABEL = {"left": {"es": "Izquierda estatal", "ca": "Esquerra estatal"},
          "right": {"es": "Derecha estatal", "ca": "Dreta estatal"},
          "nat": {"es": "Nacionalistas y regionalistas", "ca": "Nacionalistes i regionalistes"},
          "local": {"es": "Listas locales", "ca": "Llistes locals"}}
+# Frances, angles i italia (fase 4 de la traduccio, 26/12/2026).
+for _k, _v in {"left": ("Gauche nationale", "Nationwide left", "Sinistra nazionale"),
+               "right": ("Droite nationale", "Nationwide right", "Destra nazionale"),
+               "nat": ("Nationalistes et régionalistes", "Nationalists and regionalists", "Nazionalisti e regionalisti"),
+               "local": ("Listes locales", "Local lists", "Liste locali")}.items():
+    LABEL[_k].update(zip(("fr", "en", "it"), _v))
 COLOR = {"left": "#d8443a", "right": "#2f6fd0", "nat": "#d9a227", "local": "#8a8f9c"}
 NOTE = {"es": "Bloques por ámbito, no por ideología: ERC, EH Bildu o BNG son de izquierda, pero "
               "cuentan con los nacionalistas y regionalistas, como Junts o el PNV.",
         "ca": "Blocs per àmbit, no per ideologia: ERC, EH Bildu o el BNG són d'esquerra, però "
               "compten amb els nacionalistes i regionalistes, com Junts o el PNV."}
+NOTE.update({"fr": "Blocs par champ d'action, non par idéologie : ERC, EH Bildu ou le BNG sont de gauche, mais "
+                   "comptent avec les nationalistes et régionalistes, comme Junts ou le PNV.",
+             "en": "Blocs by scope, not by ideology: ERC, EH Bildu and the BNG are left-wing, but "
+                   "count with the nationalists and regionalists, like Junts or the PNV.",
+             "it": "Blocchi per ambito, non per ideologia: ERC, EH Bildu o il BNG sono di sinistra, ma "
+                   "contano con i nazionalisti e regionalisti, come Junts o il PNV."})
 
 
 def bloc(code: str | None) -> str:

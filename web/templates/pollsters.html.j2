@@ -3,16 +3,16 @@
 {% set es = lang == 'es' %}
 <article class="doc wide">
   <nav class="crumbs"><a href="{{ root }}{{ link('home') }}">{{ t('world') }}</a></nav>
-  <h1>{{ 'Valoración de los institutos de encuestas' if es else "Valoració dels instituts d'enquestes" }}</h1>
-  <p class="lede">{% if es %}¿Quién acierta más? Hemos comparado la última encuesta de cada instituto antes de las {{ elections | length }} últimas elecciones generales con el resultado oficial.{% else %}Qui l'encerta més? Hem comparat l'última enquesta de cada institut abans de les {{ elections | length }} últimes eleccions generals amb el resultat oficial.{% endif %}</p>
+  <h1>{{ L(es='Valoración de los institutos de encuestas', ca="Valoració dels instituts d'enquestes", fr='Évaluation des instituts de sondage', en='Pollster ratings', it='Valutazione degli istituti di sondaggio') }}</h1>
+  <p class="lede">{% if es %}¿Quién acierta más? Hemos comparado la última encuesta de cada instituto antes de las {{ elections | length }} últimas elecciones generales con el resultado oficial.{% elif lang == 'fr' %}Qui voit le plus juste ? Nous avons comparé le dernier sondage de chaque institut avant les {{ elections | length }} dernières élections législatives au résultat officiel.{% elif lang == 'en' %}Who gets it most right? We compared each pollster's last poll before the {{ elections | length }} most recent general elections with the official result.{% elif lang == 'it' %}Chi ci azzecca di più? Abbiamo confrontato l'ultimo sondaggio di ogni istituto prima delle {{ elections | length }} ultime elezioni politiche con il risultato ufficiale.{% else %}Qui l'encerta més? Hem comparat l'última enquesta de cada institut abans de les {{ elections | length }} últimes eleccions generals amb el resultat oficial.{% endif %}</p>
 
   <div class="tablewrap">
   <table class="results">
     <thead><tr>
-      <th>{{ 'Elección' if es else 'Elecció' }}</th>
-      <th class="n">{{ 'Institutos' if es else 'Instituts' }}</th>
-      <th class="n">{{ 'Error del instituto medio' if es else "Error de l'institut mitjà" }}</th>
-      <th class="n">{{ 'Error de la media de encuestas' if es else "Error de la mitjana d'enquestes" }}</th>
+      <th>{{ L(es='Elección', ca='Elecció', fr='Élection', en='Election', it='Elezione') }}</th>
+      <th class="n">{{ L(es='Institutos', ca='Instituts', fr='Instituts', en='Pollsters', it='Istituti') }}</th>
+      <th class="n">{{ L(es='Error del instituto medio', ca="Error de l'institut mitjà", fr="Erreur de l'institut moyen", en='Error of the average pollster', it="Errore dell'istituto medio") }}</th>
+      <th class="n">{{ L(es='Error de la media de encuestas', ca="Error de la mitjana d'enquestes", fr='Erreur de la moyenne des sondages', en='Error of the polling average', it='Errore della media dei sondaggi') }}</th>
     </tr></thead>
     <tbody>
     {% for e in elections %}
@@ -26,19 +26,19 @@
     </tbody>
   </table>
   </div>
-  <p class="note">{% if es %}Puntos de error medio por partido. En {{ beat }} de las {{ elections | length }} elecciones la media simple de las encuestas se equivocó menos que el instituto típico: por eso Polit Bureau publica medias y no encuestas sueltas.{% else %}Punts d'error mitjà per partit. A {{ beat }} de les {{ elections | length }} eleccions la mitjana simple de les enquestes es va equivocar menys que l'institut típic: per això Polit Bureau publica mitjanes i no enquestes soltes.{% endif %}</p>
+  <p class="note">{% if es %}Puntos de error medio por partido. En {{ beat }} de las {{ elections | length }} elecciones la media simple de las encuestas se equivocó menos que el instituto típico: por eso Polit Bureau publica medias y no encuestas sueltas.{% elif lang == 'fr' %}Points d'erreur moyenne par parti. Dans {{ beat }} des {{ elections | length }} élections, la moyenne simple des sondages s'est moins trompée que l'institut typique : c'est pourquoi Polit Bureau publie des moyennes et non des sondages isolés.{% elif lang == 'en' %}Points of average error per party. In {{ beat }} of the {{ elections | length }} elections the simple average of the polls was less wrong than the typical pollster: that is why Polit Bureau publishes averages rather than single polls.{% elif lang == 'it' %}Punti di errore medio per partito. In {{ beat }} delle {{ elections | length }} elezioni la media semplice dei sondaggi ha sbagliato meno dell'istituto tipico: per questo Polit Bureau pubblica medie e non sondaggi singoli.{% else %}Punts d'error mitjà per partit. A {{ beat }} de les {{ elections | length }} eleccions la mitjana simple de les enquestes es va equivocar menys que l'institut típic: per això Polit Bureau publica mitjanes i no enquestes soltes.{% endif %}</p>
 
-  <h2>{{ 'Clasificación' if es else 'Classificació' }}</h2>
-  <p>{% if es %}Institutos con encuesta en al menos {{ min_elections }} de las {{ elections | length }} elecciones, ordenados por el «más-menos»: cuántos puntos se equivocan más (+) o menos (−) que el resto de institutos en la misma elección, de media.{% else %}Instituts amb enquesta en almenys {{ min_elections }} de les {{ elections | length }} eleccions, ordenats pel «més-menys»: quants punts s'equivoquen més (+) o menys (−) que la resta d'instituts a la mateixa elecció, de mitjana.{% endif %}</p>
+  <h2>{{ L(es='Clasificación', ca='Classificació', fr='Classement', en='Ranking', it='Classifica') }}</h2>
+  <p>{% if es %}Institutos con encuesta en al menos {{ min_elections }} de las {{ elections | length }} elecciones, ordenados por el «más-menos»: cuántos puntos se equivocan más (+) o menos (−) que el resto de institutos en la misma elección, de media.{% elif lang == 'fr' %}Instituts ayant un sondage dans au moins {{ min_elections }} des {{ elections | length }} élections, classés par le « plus-moins » : de combien de points ils se trompent plus (+) ou moins (−) que les autres instituts à la même élection, en moyenne.{% elif lang == 'en' %}Pollsters with a poll in at least {{ min_elections }} of the {{ elections | length }} elections, ranked by "plus-minus": how many points more (+) or less (−) wrong they are than the other pollsters at the same election, on average.{% elif lang == 'it' %}Istituti con un sondaggio in almeno {{ min_elections }} delle {{ elections | length }} elezioni, ordinati per il «più-meno»: di quanti punti sbagliano più (+) o meno (−) degli altri istituti alla stessa elezione, in media.{% else %}Instituts amb enquesta en almenys {{ min_elections }} de les {{ elections | length }} eleccions, ordenats pel «més-menys»: quants punts s'equivoquen més (+) o menys (−) que la resta d'instituts a la mateixa elecció, de mitjana.{% endif %}</p>
   <div class="tablewrap">
   <table class="results">
     <thead><tr>
       <th class="n">#</th>
-      <th>{{ 'Instituto' if es else 'Institut' }}</th>
-      <th>{{ 'Elecciones' if es else 'Eleccions' }}</th>
-      <th class="n">{{ 'Más-menos' if es else 'Més-menys' }}</th>
-      <th class="n">{{ 'Error medio' if es else 'Error mitjà' }}</th>
-      <th class="n">{{ 'Error en la distancia 1.º–2.º' if es else 'Error en la distància 1r–2n' }}</th>
+      <th>{{ L(es='Instituto', ca='Institut', fr='Institut', en='Pollster', it='Istituto') }}</th>
+      <th>{{ L(es='Elecciones', ca='Eleccions', fr='Élections', en='Elections', it='Elezioni') }}</th>
+      <th class="n">{{ L(es='Más-menos', ca='Més-menys', fr='Plus-moins', en='Plus-minus', it='Più-meno') }}</th>
+      <th class="n">{{ L(es='Error medio', ca='Error mitjà', fr='Erreur moyenne', en='Average error', it='Errore medio') }}</th>
+      <th class="n">{{ L(es='Error en la distancia 1.º–2.º', ca='Error en la distància 1r–2n', fr="Erreur sur l'écart 1er–2e", en='Error in the 1st–2nd gap', it='Errore nella distanza 1°–2°') }}</th>
     </tr></thead>
     <tbody>
     {% for r in rated %}
@@ -54,29 +54,29 @@
     </tbody>
   </table>
   </div>
-  <p class="fine">{% if es %}Todas las cifras en puntos porcentuales. «Distancia 1.º–2.º»: cuánto falló la ventaja del primer partido sobre el segundo (PP–PSOE en 2016 y 2023; PSOE–PP en 2019). Las diferencias pequeñas, de unas décimas, no son significativas: con cuatro elecciones, la suerte pesa.{% else %}Totes les xifres en punts percentuals. «Distància 1r–2n»: quant va fallar l'avantatge del primer partit sobre el segon (PP–PSOE el 2016 i el 2023; PSOE–PP el 2019). Les diferències petites, d'unes dècimes, no són significatives: amb quatre eleccions, la sort hi pesa.{% endif %}</p>
+  <p class="fine">{% if es %}Todas las cifras en puntos porcentuales. «Distancia 1.º–2.º»: cuánto falló la ventaja del primer partido sobre el segundo (PP–PSOE en 2016 y 2023; PSOE–PP en 2019). Las diferencias pequeñas, de unas décimas, no son significativas: con cuatro elecciones, la suerte pesa.{% elif lang == 'fr' %}Tous les chiffres en points de pourcentage. « Écart 1er–2e » : de combien s'est trompée l'avance du premier parti sur le deuxième (PP–PSOE en 2016 et 2023 ; PSOE–PP en 2019). Les petites différences, de quelques dixièmes, ne sont pas significatives : avec quatre élections, la chance compte.{% elif lang == 'en' %}All figures in percentage points. "1st–2nd gap": how far off the lead of the first party over the second was (PP–PSOE in 2016 and 2023; PSOE–PP in 2019). Small differences, of a few tenths, are not significant: with four elections, luck plays a part.{% elif lang == 'it' %}Tutte le cifre in punti percentuali. «Distanza 1°–2°»: di quanto si è sbagliato il vantaggio del primo partito sul secondo (PP–PSOE nel 2016 e nel 2023; PSOE–PP nel 2019). Le piccole differenze, di qualche decimo, non sono significative: con quattro elezioni, la fortuna conta.{% else %}Totes les xifres en punts percentuals. «Distància 1r–2n»: quant va fallar l'avantatge del primer partit sobre el segon (PP–PSOE el 2016 i el 2023; PSOE–PP el 2019). Les diferències petites, d'unes dècimes, no són significatives: amb quatre eleccions, la sort hi pesa.{% endif %}</p>
 
-  <h2>{{ 'Elección a elección' if es else 'Elecció a elecció' }}</h2>
+  <h2>{{ L(es='Elección a elección', ca='Elecció a elecció', fr='Élection par élection', en='Election by election', it='Elezione per elezione') }}</h2>
   {% for e in elections %}
   <details id="{{ e.id }}"{% if loop.last %} open{% endif %}>
-    <summary><b>{{ e.label }}</b> · {{ e.polls | length }} {{ 'institutos' if es else 'instituts' }}</summary>
+    <summary><b>{{ e.label }}</b> · {{ e.polls | length }} {{ L(es='institutos', ca='instituts', fr='instituts', en='pollsters', it='istituti') }}</summary>
     <div class="tablewrap">
     <table class="results">
       <thead><tr>
-        <th>{{ 'Instituto' if es else 'Institut' }}</th>
-        <th class="n">{{ 'Fin del campo' if es else 'Fi del camp' }}</th>
+        <th>{{ L(es='Instituto', ca='Institut', fr='Institut', en='Pollster', it='Istituto') }}</th>
+        <th class="n">{{ L(es='Fin del campo', ca='Fi del camp', fr='Fin du terrain', en='Fieldwork end', it='Fine rilevazione') }}</th>
         {% for p in e.parties %}<th class="n"><span class="sw" style="background:{{ p.color }}"></span>{{ p.name }}</th>{% endfor %}
         <th class="n">Error</th>
       </tr></thead>
       <tbody>
       <tr>
-        <td><b>{{ 'Resultado oficial' if es else 'Resultat oficial' }}</b></td>
+        <td><b>{{ L(es='Resultado oficial', ca='Resultat oficial', fr='Résultat officiel', en='Official result', it='Risultato ufficiale') }}</b></td>
         <td class="n">{{ fdate(e.date) }}</td>
         {% for p in e.parties %}<td class="n"><b>{{ fmt(e.result[p.code]) }}</b></td>{% endfor %}
         <td class="n">—</td>
       </tr>
       <tr>
-        <td><i>{{ 'Media simple de las encuestas' if es else 'Mitjana simple de les enquestes' }}</i></td>
+        <td><i>{{ L(es='Media simple de las encuestas', ca='Mitjana simple de les enquestes', fr='Moyenne simple des sondages', en='Simple average of the polls', it='Media semplice dei sondaggi') }}</i></td>
         <td class="n"></td>
         {% for p in e.parties %}<td class="n"><i>{{ fmt(e.average[p.code]) }}</i></td>{% endfor %}
         <td class="n"><i>{{ fmt(e.average_mae) }}</i></td>
@@ -92,20 +92,20 @@
       </tbody>
     </table>
     </div>
-    <p class="fine">{{ 'Encuestas:' if es else 'Enquestes:' }} <a href="{{ e.source }}" rel="noopener">Wikipedia</a> (CC BY-SA 4.0). {{ 'Resultado: Ministerio del Interior, con el voto CERA.' if es else 'Resultat: Ministeri de l’Interior, amb el vot CERA.' }}</p>
+    <p class="fine">{{ L(es='Encuestas:', ca='Enquestes:', fr='Sondages :', en='Polls:', it='Sondaggi:') }} <a href="{{ e.source }}" rel="noopener">Wikipedia</a> (CC BY-SA 4.0). {{ L(es='Resultado: Ministerio del Interior, con el voto CERA.', ca='Resultat: Ministeri de l’Interior, amb el vot CERA.', fr="Résultat : ministère de l'Intérieur, avec le vote CERA.", en='Result: Ministry of the Interior, including the CERA vote.', it="Risultato: Ministero dell'Interno, con il voto CERA.") }}</p>
   </details>
   {% endfor %}
 
   {% if others %}
-  <h2>{{ 'Institutos con una sola elección' if es else 'Instituts amb una sola elecció' }}</h2>
-  <p>{{ 'Con un solo examen no hay bastante para clasificarlos.' if es else 'Amb un sol examen no n’hi ha prou per classificar-los.' }}</p>
+  <h2>{{ L(es='Institutos con una sola elección', ca='Instituts amb una sola elecció', fr='Instituts avec une seule élection', en='Pollsters with a single election', it='Istituti con una sola elezione') }}</h2>
+  <p>{{ L(es='Con un solo examen no hay bastante para clasificarlos.', ca='Amb un sol examen no n’hi ha prou per classificar-los.', fr='Un seul examen ne suffit pas pour les classer.', en='One test is not enough to rank them.', it='Con un solo esame non basta per classificarli.') }}</p>
   <div class="tablewrap">
   <table class="results">
     <thead><tr>
-      <th>{{ 'Instituto' if es else 'Institut' }}</th>
-      <th>{{ 'Elección' if es else 'Elecció' }}</th>
-      <th class="n">{{ 'Más-menos' if es else 'Més-menys' }}</th>
-      <th class="n">{{ 'Error medio' if es else 'Error mitjà' }}</th>
+      <th>{{ L(es='Instituto', ca='Institut', fr='Institut', en='Pollster', it='Istituto') }}</th>
+      <th>{{ L(es='Elección', ca='Elecció', fr='Élection', en='Election', it='Elezione') }}</th>
+      <th class="n">{{ L(es='Más-menos', ca='Més-menys', fr='Plus-moins', en='Plus-minus', it='Più-meno') }}</th>
+      <th class="n">{{ L(es='Error medio', ca='Error mitjà', fr='Erreur moyenne', en='Average error', it='Errore medio') }}</th>
     </tr></thead>
     <tbody>
     {% for r in others %}
@@ -116,7 +116,7 @@
   </div>
   {% endif %}
 
-  <h2>{{ 'Cómo se calcula' if es else 'Com es calcula' }}</h2>
+  <h2>{{ L(es='Cómo se calcula', ca='Com es calcula', fr='Le calcul', en='How it is calculated', it='Come si calcola') }}</h2>
   <ul>
   {% if es %}
     <li>De cada instituto se toma su <b>última encuesta</b> con el trabajo de campo terminado en los {{ window }} días anteriores a la elección. Los sondeos a pie de urna del mismo día no cuentan, ni las encuestas internas de los partidos.</li>
@@ -124,6 +124,24 @@
     <li>El <b>más-menos</b> resta al error de cada instituto el error medio de todos los institutos en la misma elección, para que una elección difícil no castigue a quien solo se presentó a esa.</li>
     <li>Unidas Podemos incluye En Comú Podem, como en las tablas de Wikipedia. Las reestimaciones de datos del CIS hechas por otro instituto cuentan para ese instituto.</li>
     <li>La macroencuesta preelectoral del CIS suele terminar el campo más de tres semanas antes: por eso el CIS solo entra en 2023.</li>
+  {% elif lang == 'fr' %}
+    <li>Pour chaque institut, on prend son <b>dernier sondage</b> dont le terrain s'est terminé dans les {{ window }} jours précédant l'élection. Les sondages de sortie des urnes du jour même ne comptent pas, ni les sondages internes des partis.</li>
+    <li>L'<b>erreur</b> d'un sondage est la moyenne de l'erreur absolue, en points, des partis ayant obtenu au moins {{ main_share | int }} % des suffrages valables. Un sondage doit en donner au moins quatre.</li>
+    <li>Le <b>plus-moins</b> soustrait à l'erreur de chaque institut l'erreur moyenne de tous les instituts à la même élection, pour qu'une élection difficile ne pénalise pas celui qui ne s'est présenté qu'à celle-là.</li>
+    <li>Unidas Podemos inclut En Comú Podem, comme dans les tableaux de Wikipédia. Les réestimations des données du CIS faites par un autre institut comptent pour cet institut.</li>
+    <li>La macroenquête préélectorale du CIS termine généralement son terrain plus de trois semaines avant : c'est pourquoi le CIS n'y entre qu'en 2023.</li>
+  {% elif lang == 'en' %}
+    <li>For each pollster we take its <b>last poll</b> with fieldwork finished in the {{ window }} days before the election. Same-day exit polls do not count, nor do parties' internal polls.</li>
+    <li>A poll's <b>error</b> is the mean absolute error, in points, for the parties that got at least {{ main_share | int }}% of the valid vote. A poll must give at least four of them.</li>
+    <li><b>Plus-minus</b> subtracts from each pollster's error the average error of all pollsters at the same election, so that a hard election does not penalise a pollster that only took part in that one.</li>
+    <li>Unidas Podemos includes En Comú Podem, as in the Wikipedia tables. Re-estimates of CIS data made by another pollster count for that pollster.</li>
+    <li>The CIS pre-election macro-survey usually finishes fieldwork more than three weeks before: that is why the CIS only enters in 2023.</li>
+  {% elif lang == 'it' %}
+    <li>Di ogni istituto si prende l'<b>ultimo sondaggio</b> con la rilevazione conclusa nei {{ window }} giorni prima dell'elezione. Gli exit poll dello stesso giorno non contano, né i sondaggi interni dei partiti.</li>
+    <li>L'<b>errore</b> di un sondaggio è la media dell'errore assoluto, in punti, dei partiti che hanno ottenuto almeno il {{ main_share | int }} % del voto valido. Un sondaggio deve darne almeno quattro.</li>
+    <li>Il <b>più-meno</b> sottrae all'errore di ogni istituto l'errore medio di tutti gli istituti alla stessa elezione, perché un'elezione difficile non penalizzi chi si è presentato solo a quella.</li>
+    <li>Unidas Podemos include En Comú Podem, come nelle tabelle di Wikipedia. Le rielaborazioni dei dati del CIS fatte da un altro istituto contano per quell'istituto.</li>
+    <li>La macroindagine preelettorale del CIS di solito chiude la rilevazione più di tre settimane prima: per questo il CIS entra solo nel 2023.</li>
   {% else %}
     <li>De cada institut es pren la seva <b>última enquesta</b> amb el treball de camp acabat els {{ window }} dies abans de l'elecció. Els sondejos a peu d'urna del mateix dia no compten, ni les enquestes internes dels partits.</li>
     <li>L'<b>error</b> d'una enquesta és la mitjana de l'error absolut, en punts, dels partits que van treure almenys el {{ main_share | int }} % del vot vàlid. Una enquesta n'ha de donar almenys quatre.</li>
@@ -132,24 +150,27 @@
     <li>La macroenquesta preelectoral del CIS sol acabar el camp més de tres setmanes abans: per això el CIS només hi entra el 2023.</li>
   {% endif %}
   </ul>
-  <p class="note">{% if es %}Encuestas: tablas de Wikipedia en inglés (CC BY-SA 4.0). Resultados: <a href="https://infoelectoral.interior.gob.es/" rel="noopener">Ministerio del Interior</a>. Calculado el {{ fdate(computed) }}; tras el 29N se añadirá la elección de 2026. Los datos, en <a href="{{ root }}{{ link('opendata') }}">datos abiertos</a>.{% else %}Enquestes: taules de la Viquipèdia en anglès (CC BY-SA 4.0). Resultats: <a href="https://infoelectoral.interior.gob.es/" rel="noopener">Ministeri de l'Interior</a>. Calculat el {{ fdate(computed) }}; després del 29N s'hi afegirà l'elecció del 2026. Les dades, a <a href="{{ root }}{{ link('opendata') }}">dades obertes</a>.{% endif %}</p>
+  <p class="note">{% if es %}Encuestas: tablas de Wikipedia en inglés (CC BY-SA 4.0). Resultados: <a href="https://infoelectoral.interior.gob.es/" rel="noopener">Ministerio del Interior</a>. Calculado el {{ fdate(computed) }}; tras el 29N se añadirá la elección de 2026. Los datos, en <a href="{{ root }}{{ link('opendata') }}">datos abiertos</a>.{% elif lang == 'fr' %}Sondages : tableaux de Wikipédia en anglais (CC BY-SA 4.0). Résultats : <a href="https://infoelectoral.interior.gob.es/" rel="noopener">ministère de l'Intérieur</a>. Calculé le {{ fdate(computed) }} ; après le 29N, l'élection de 2026 y sera ajoutée. Les données, dans <a href="{{ root }}{{ link('opendata') }}">données ouvertes</a>.{% elif lang == 'en' %}Polls: English Wikipedia tables (CC BY-SA 4.0). Results: <a href="https://infoelectoral.interior.gob.es/" rel="noopener">Ministry of the Interior</a>. Calculated on {{ fdate(computed) }}; after 29N the 2026 election will be added. The data are in <a href="{{ root }}{{ link('opendata') }}">open data</a>.{% elif lang == 'it' %}Sondaggi: tabelle di Wikipedia in inglese (CC BY-SA 4.0). Risultati: <a href="https://infoelectoral.interior.gob.es/" rel="noopener">Ministero dell'Interno</a>. Calcolato il {{ fdate(computed) }}; dopo il 29N si aggiungerà l'elezione del 2026. I dati, in <a href="{{ root }}{{ link('opendata') }}">dati aperti</a>.{% else %}Enquestes: taules de la Viquipèdia en anglès (CC BY-SA 4.0). Resultats: <a href="https://infoelectoral.interior.gob.es/" rel="noopener">Ministeri de l'Interior</a>. Calculat el {{ fdate(computed) }}; després del 29N s'hi afegirà l'elecció del 2026. Les dades, a <a href="{{ root }}{{ link('opendata') }}">dades obertes</a>.{% endif %}</p>
   {% if world %}
-  <h2 id="mon">{{ 'En el resto del mundo' if lang == 'es' else 'A la resta del món' }}</h2>
+  <h2 id="mon">{{ L(es='En el resto del mundo', ca='A la resta del món', fr='Dans le reste du monde', en='In the rest of the world', it='Nel resto del mondo') }}</h2>
   {% set nbeat = world | selectattr('beat') | list | length %}
   <p>{% if lang == 'es' %}El mismo cálculo con la última elección de {{ world | length }} países: la última encuesta de cada instituto del mes anterior, comparada con el resultado.
     La media de la web, con sus reglas y las encuestas hasta la víspera, acertó más que el instituto medio en {{ nbeat }} de los {{ world | length }}.
-    {% else %}El mateix càlcul amb l'última elecció de {{ world | length }} països: l'última enquesta de cada institut del mes d'abans, comparada amb el resultat.
+    {% elif lang == 'fr' %}Le même calcul avec la dernière élection de {{ world | length }} pays : le dernier sondage de chaque institut du mois précédent, comparé au résultat.
+    La moyenne du site, avec ses règles et les sondages jusqu'à la veille, a vu plus juste que l'institut moyen dans {{ nbeat }} des {{ world | length }}.{% elif lang == 'en' %}The same calculation with the latest election in {{ world | length }} countries: each pollster's last poll from the month before, compared with the result.
+    The site's average, with its rules and the polls up to the eve of the vote, did better than the average pollster in {{ nbeat }} of the {{ world | length }}.{% elif lang == 'it' %}Lo stesso calcolo con l'ultima elezione di {{ world | length }} paesi: l'ultimo sondaggio di ogni istituto del mese precedente, confrontato con il risultato.
+    La media del sito, con le sue regole e i sondaggi fino alla vigilia, ci ha azzeccato più dell'istituto medio in {{ nbeat }} dei {{ world | length }}.{% else %}El mateix càlcul amb l'última elecció de {{ world | length }} països: l'última enquesta de cada institut del mes d'abans, comparada amb el resultat.
     La mitjana de la web, amb les seves regles i les enquestes fins a la vigília, la va encertar més que l'institut mitjà en {{ nbeat }} dels {{ world | length }}.{% endif %}</p>
   <div class="tablewrap"><table class="results">
-    <thead><tr><th>{{ 'País' }}</th><th class="n">{{ 'Elección' if lang == 'es' else 'Elecció' }}</th><th class="n">{{ 'Institutos' if lang == 'es' else 'Instituts' }}</th>
-      <th>{{ 'El que más acertó' if lang == 'es' else 'El que més la va encertar' }}</th><th class="n">{{ 'Su error' if lang == 'es' else 'El seu error' }}</th>
-      <th class="n">{{ 'Instituto medio' if lang == 'es' else 'Institut mitjà' }}</th><th class="n">{{ 'Media de la web' if lang == 'es' else 'Mitjana de la web' }}</th></tr></thead>
+    <thead><tr><th>{{ L(es='País', ca='País', fr='Pays', en='Country', it='Paese') }}</th><th class="n">{{ L(es='Elección', ca='Elecció', fr='Élection', en='Election', it='Elezione') }}</th><th class="n">{{ L(es='Institutos', ca='Instituts', fr='Instituts', en='Pollsters', it='Istituti') }}</th>
+      <th>{{ L(es='El que más acertó', ca='El que més la va encertar', fr='Le plus proche du résultat', en='The closest to the result', it='Il più vicino al risultato') }}</th><th class="n">{{ L(es='Su error', ca='El seu error', fr='Son erreur', en='Its error', it='Il suo errore') }}</th>
+      <th class="n">{{ L(es='Instituto medio', ca='Institut mitjà', fr='Institut moyen', en='Average pollster', it='Istituto medio') }}</th><th class="n">{{ L(es='Media de la web', ca='Mitjana de la web', fr='Moyenne du site', en='Site average', it='Media del sito') }}</th></tr></thead>
     <tbody>{% for w in world %}<tr><td><a href="{{ root }}{{ w.url[lang].lstrip('/') }}">{{ w.name[lang] }}</a></td><td class="n">{{ w.year }}</td><td class="n">{{ w.n }}</td>
       <td>{{ w.best.pollster }}</td><td class="n"><b>{{ fmt(w.best.mae) }}</b></td><td class="n">{{ fmt(w.mean_mae) }}</td>
       <td class="n {{ 'up' if w.avg_mae < w.mean_mae else '' }}">{{ fmt(w.avg_mae) }}</td></tr>{% endfor %}</tbody>
   </table></div>
   <p class="fine">{% if lang == 'es' %}Error medio por partido, en puntos (partidos con al menos el 3 %). Encuestas y resultados: Wikipedia (CC BY-SA 4.0). Detalle de cada instituto en la página de cada país.
-    {% else %}Error mitjà per partit, en punts (partits amb almenys el 3 %). Enquestes i resultats: Wikipedia (CC BY-SA 4.0). Detall de cada institut a la pàgina de cada país.{% endif %}</p>
+    {% elif lang == 'fr' %}Erreur moyenne par parti, en points (partis avec au moins 3 %). Sondages et résultats : Wikipédia (CC BY-SA 4.0). Détail de chaque institut sur la page de chaque pays.{% elif lang == 'en' %}Average error per party, in points (parties with at least 3%). Polls and results: Wikipedia (CC BY-SA 4.0). Each pollster's detail is on each country's page.{% elif lang == 'it' %}Errore medio per partito, in punti (partiti con almeno il 3 %). Sondaggi e risultati: Wikipedia (CC BY-SA 4.0). Il dettaglio di ogni istituto è nella pagina di ogni paese.{% else %}Error mitjà per partit, en punts (partits amb almenys el 3 %). Enquestes i resultats: Wikipedia (CC BY-SA 4.0). Detall de cada institut a la pàgina de cada país.{% endif %}</p>
   {% endif %}
 </article>
 {% endblock %}
