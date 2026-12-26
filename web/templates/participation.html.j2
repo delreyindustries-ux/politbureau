@@ -2,8 +2,8 @@
 {% block content %}
 <article class="doc wide">
 {% if lang == 'es' %}
-  <nav class="crumbs"><a href="{{ root }}{{ lang }}/">{{ t('world') }}</a> <span>›</span>
-    <a href="{{ root }}{{ lang }}/{{ page('spain') }}/">{{ t('nav_spain') }}</a></nav>
+  <nav class="crumbs"><a href="{{ root }}{{ link('home') }}">{{ t('world') }}</a> <span>›</span>
+    <a href="{{ root }}{{ link('spain') }}">{{ t('nav_spain') }}</a></nav>
   {% include "_elecsw.html.j2" %}
   <h1>Participación en los feudos progresistas</h1>
   <p class="lede">Los {{ rows | length }} municipios que más han votado a la izquierda en las
@@ -11,8 +11,8 @@
   esta tabla se actualiza con cada dato de participación del Ministerio del Interior
   (14:00, 18:00 y escrutinio) y se compara con la misma hora de 2023.</p>
 {% else %}
-  <nav class="crumbs"><a href="{{ root }}{{ lang }}/">{{ t('world') }}</a> <span>›</span>
-    <a href="{{ root }}{{ lang }}/{{ page('spain') }}/">{{ t('nav_spain') }}</a></nav>
+  <nav class="crumbs"><a href="{{ root }}{{ link('home') }}">{{ t('world') }}</a> <span>›</span>
+    <a href="{{ root }}{{ link('spain') }}">{{ t('nav_spain') }}</a></nav>
   {% include "_elecsw.html.j2" %}
   <h1>Participació als feus progressistes</h1>
   <p class="lede">Els {{ rows | length }} municipis que més han votat l'esquerra a les darreres
@@ -22,7 +22,7 @@
 {% endif %}
 
   <p>{{ 'Lista completa, con el voto a la izquierda en cada elección:' if lang == 'es' else "Llista completa, amb el vot a l'esquerra a cada elecció:" }}
-    <a href="{{ root }}{{ lang }}/{{ page('strongholds') }}/">{{ t('nav_strongholds') }}</a>.</p>
+    <a href="{{ root }}{{ link('strongholds') }}">{{ t('nav_strongholds') }}</a>.</p>
 
   {% if live.updated %}
   <p class="note">{{ 'Última actualización' if lang == 'es' else 'Darrera actualització' }}:

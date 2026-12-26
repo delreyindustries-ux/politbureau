@@ -4,8 +4,8 @@
 {% macro n1(x) %}{{ ('%.1f'|format(x))|replace('.', ',') }}{% endmacro %}
 {% macro dd(x) %}{% if x is none %}—{% elif x >= 0.05 %}+{{ n1(x) }}{% elif x <= -0.05 %}−{{ n1(-x) }}{% else %}={% endif %}{% endmacro %}
 <article class="doc wide">
-  <nav class="crumbs"><a href="{{ root }}{{ lang }}/">{{ t('world') }}</a> <span>›</span>
-    <a href="{{ root }}{{ lang }}/{{ page('spain') }}/">{{ t('nav_spain') }}</a></nav>
+  <nav class="crumbs"><a href="{{ root }}{{ link('home') }}">{{ t('world') }}</a> <span>›</span>
+    <a href="{{ root }}{{ link('spain') }}">{{ t('nav_spain') }}</a></nav>
 {% if es %}
   <h1>Termómetro de conversación</h1>
   <p class="lede">Quién ocupa la conversación y quién tiene los votos. Cuánto se habla de cada partido

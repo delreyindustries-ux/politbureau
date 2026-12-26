@@ -145,3 +145,47 @@ def build(sim: dict, meta, order, threshold: float = 3.0):
             "first": close[0]["code"] if close else None}
     return {"tiles": tiles, "cols": COLS, "rows": ROWS, "close": close[:8], "data": data,
             "max_m": max((t["m"] for t in tiles), default=1)}
+
+
+def divisor(kind: str = "dh", first: float = 1.0):
+    """Divisors del repartiment: d'Hondt (1, 2, 3...) o Sainte-Laguë (1, 3, 5...,
+    amb el primer canviat: 1,4 a Noruega)."""
+    if kind == "sl":
+        return lambda n: first if n == 0 else 2 * n + 1
+    return lambda n: n + 1
+
+
+def district_last(shares: dict, seats: int, ok, thr, div):
+    """L'ultim esco d'una circumscripcio i el primer que es queda fora, en punts
+    del vot de la circumscripcio (26/12/2026, mapes d'escons d'arreu).
+
+    `ok`: partits que entren al repartiment; `thr`: llindar de la circumscripcio en
+    % (None si es de tot el territori: llavors qui no hi entra no pot guanyar
+    l'esco amb vots d'aqui). Mateix calcul que compute() de web/lastseat.js.
+    Retorna (ultim, rival, punts) o None."""
+    v = {k: x for k, x in shares.items() if x and x > 0}
+    run = [k for k in v if k in ok]
+    quot = sorted(((v[k] / div(i), v[k], k) for k in run for i in range(seats)), reverse=True)
+    if len(quot) < seats or not seats:
+        return None
+    won = {}
+    for _q, _v, k in quot[:seats]:
+        won[k] = won.get(k, 0) + 1
+    last = quot[seats - 1][2]
+    best = None
+    for k in v:
+        if k == last or v[k] < 0.5:
+            continue
+        if k not in run and thr is None:
+            continue
+        s = won.get(k, 0)
+        others = [q for q in quot if q[2] != k]
+        if seats - s < 1 or len(others) < seats - s:
+            continue
+        need = others[seats - s - 1][0] * div(s) - v[k]
+        if k not in run and thr:
+            need = max(need, (thr - v[k]) / (1 - thr / 100))
+        need = max(0.01, need)
+        if best is None or need < best[1]:
+            best = (k, need)
+    return (last, best[0], best[1]) if best else None

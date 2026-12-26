@@ -4,8 +4,8 @@
 {% set ix = 1 if es else 0 %}
 {% macro n2(x) %}{{ ('%.2f'|format(x))|replace('.', ',')|replace(',00', '') }}{% endmacro %}
 <article class="doc wide">
-  <nav class="crumbs"><a href="{{ root }}{{ lang }}/">{{ t('world') }}</a> <span>›</span>
-    <a href="{{ root }}{{ lang }}/{{ page('guide') }}/">{{ 'Cómo se vota' if es else 'Com es vota' }}</a></nav>
+  <nav class="crumbs"><a href="{{ root }}{{ link('home') }}">{{ t('world') }}</a> <span>›</span>
+    <a href="{{ root }}{{ link('guide') }}">{{ 'Cómo se vota' if es else 'Com es vota' }}</a></nav>
   <h1>{{ 'Cómo se vota en el mundo' if es else 'Com es vota al món' }}</h1>
   <p class="lede">{% if es %}Cada país reparte los escaños con su propia regla. Estos son los parlamentos proporcionales que la web simula, con una guía cada uno,
     y cómo se vota en los que no se pueden simular con la media de encuestas.{% else %}Cada país reparteix els escons amb la seva pròpia regla. Aquests són els parlaments
@@ -24,7 +24,7 @@
   <dl class="gw">{% for n in notes %}<dt>{{ n.name[lang] }}</dt><dd>{{ n.note[lang] }}</dd>{% endfor %}</dl>
   {% endif %}
 
-  <p><a href="{{ root }}{{ lang }}/{{ page('guide') }}/">{{ 'Cómo se vota al Congreso y en cada comunidad' if es else 'Com es vota al Congrés i a cada comunitat' }} →</a></p>
+  <p><a href="{{ root }}{{ link('guide') }}">{{ 'Cómo se vota al Congreso y en cada comunidad' if es else 'Com es vota al Congrés i a cada comunitat' }} →</a></p>
   <p class="note">{{ 'Reglas: sección «Electoral system» del artículo de Wikipedia de la última elección de cada país.' if es else "Regles: secció «Electoral system» de l'article de Wikipedia de l'última elecció de cada país." }}</p>
 </article>
 <style>.gw dt{font-weight:700;margin-top:10px}.gw dd{margin:2px 0 0 0}</style>

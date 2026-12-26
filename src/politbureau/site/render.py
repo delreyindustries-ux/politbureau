@@ -103,12 +103,39 @@ def _social(code, lang):
     return {**d, "month": sociallib.month_label(d.get("mes_atur"), lang)}
 
 
+from jinja2 import Undefined as _Undefined
+from jinja2.exceptions import UndefinedError as _UndefinedError
+from jinja2.utils import missing as _missing
+
+
+class _LangUndefined(_Undefined):
+    """Com l'Undefined de sempre, pero apunta a i18n.MISSING les claus fr/en/it
+    (o name_fr, note_en...) que falten en una pagina d'un idioma nou (fase 2)."""
+    __slots__ = ()
+
+    def __init__(self, hint=None, obj=_missing, name=None, exc=_UndefinedError):
+        super().__init__(hint=hint, obj=obj, name=name, exc=exc)
+        lang = i18n.CURRENT.get()
+        if lang in i18n.EXTRA and isinstance(name, str) and (name == lang or name.endswith("_" + lang)):
+            ca = name[:-len(lang)] + "ca"
+            if isinstance(obj, dict) and ca in obj:     # hi ha text en catala i no en aquest idioma
+                i18n.MISSING.add((f"{name}: {str(obj[ca])[:60]}", lang))
+
+
 def make_env():
     env = Environment(loader=FileSystemLoader(str(WEB / "templates")),
+                      undefined=_LangUndefined,
                       autoescape=select_autoescape(["html", "xml"]),
                       trim_blocks=True, lstrip_blocks=True)
     env.filters["thousands"] = thousands
     env.filters["vis"] = visible
+    from .build import url_slug
+    env.filters["urlslug"] = url_slug
+    # Text curt en cinc idiomes, tambe dins de macros importades sense context
+    # (fase 2, 26/12/2026): L(es="…", ca="…", fr="…", en="…", it="…"). Torna text pla,
+    # que l'autoescapat tracta igual que els literals d'abans.
+    env.globals["L"] = i18n.pick
+    env.filters["contract"] = i18n.contract
     env.filters["pct"] = pct
     env.filters["title_name"] = title_name
     env.filters["chamber_json"] = chamber_json
@@ -170,6 +197,11 @@ def chamber_json(rows, country="", key="seats"):
 _BLOCS = {"left": ("#d8443a", "Esquerra", "Izquierda"), "centre": ("#d9a227", "Centre", "Centro"),
           "right": ("#2f6fd0", "Dreta", "Derecha"), "none": ("#8a8f9c", "Sense posició", "Sin posición"),
           "other": ("#8a8f9c", "Altres", "Otros")}
+
+
+def _bloc_name(b, lang):
+    """Nom d'un bloc de l'hemicicle en l'idioma de la pagina."""
+    return i18n.tx({"es": _BLOCS[b][2], "ca": _BLOCS[b][1]}).get(lang, _BLOCS[b][1])
 
 
 @lru_cache(maxsize=1)
@@ -244,7 +276,7 @@ def hemicycle(rows, country="", key="seats", majority=None, total=None, lang="ca
             bloc = in_co[code]["id"] if code in in_co else "other"
         else:
             bloc = "none" if pos is None else "left" if pos < 0 else "right" if pos > 0 else "centre"
-        groups.append({"k": code, "n": r.get("person") or r.get("name") or ("Otros" if es else "Altres"),
+        groups.append({"k": code, "n": r.get("person") or r.get("name") or _bloc_name("other", lang),
                        "c": r.get("color") or "#9E9E9E", "s": s, "pos": pos, "b": bloc})
     if not groups:
         return None
@@ -287,11 +319,11 @@ def hemicycle(rows, country="", key="seats", majority=None, total=None, lang="ca
         defs = []
     elif co:
         defs = [(c["id"], "#d8443a" if c["id"] == "csx" else "#2f6fd0" if c["id"] == "cdx" else "#d9a227",
-                 c["name_es"] if es else c["name_ca"]) for c in co]
+                 i18n.tx({"es": c["name_es"], "ca": c["name_ca"]}).get(lang, c["name_ca"])) for c in co]
         defs.sort(key=lambda d: cmean.get(d[0], 0))
-        defs.append(("other", _BLOCS["other"][0], _BLOCS["other"][2 if es else 1]))
+        defs.append(("other", _BLOCS["other"][0], _bloc_name("other", lang)))
     else:
-        defs = [(b, _BLOCS[b][0], _BLOCS[b][2 if es else 1]) for b in ("left", "centre", "right", "none", "other")]
+        defs = [(b, _BLOCS[b][0], _bloc_name(b, lang)) for b in ("left", "centre", "right", "none", "other")]
     for bid, color, name in defs:
         s = sum(g["s"] for g in groups if g["b"] == bid)
         if s:
@@ -352,8 +384,20 @@ def render_page(env, cfg, template, lang, canonical, alternates, title,
                 description, structured=None, **ctx):
     site = cfg["site"]
     depth = len([p for p in canonical.strip("/").split("/") if p])
+    # Les xifres i les dates de la pagina, amb el format del seu idioma (25/12/2026).
+    i18n.CURRENT.set(lang)
+    if lang in i18n.EXTRA:
+        # Fase 2: cada {es, ca} de les dades, completat amb el frances, l'angles i l'italia.
+        i18n.fill(ctx)
+    if lang in i18n.RENDERED and not ctx.get("noindex"):
+        i18n.RENDERED[lang].add(canonical)
+    # Selector d'idioma: els idiomes en que existeix aquesta pagina, en ordre fix.
+    langs = [(code, i18n.NAMES[code], alternates[code]) for code in i18n.ALL if code in alternates]
     return env.get_template(template).render(
         lang=lang,
+        fr=lang == "fr", en=lang == "en", it=lang == "it",
+        langs=langs,
+        locale=i18n.LOCALES.get(lang, "es_ES"),
         root="../" * depth,
         base_url=site["base_url"].rstrip("/"),
         site_name=site["name"],
@@ -366,9 +410,13 @@ def render_page(env, cfg, template, lang, canonical, alternates, title,
         built_on=dt.date.today().strftime("%d/%m/%Y"),
         adsense_client=(cfg.get("publicidad") or {}).get("adsense_client") or "",
         ga_id=(cfg.get("analitica") or {}).get("ga_measurement_id") or "",
-        paths=i18n.PATHS,
+        paths={k: v for k, v in i18n.PATHS.items() if k in i18n.LANGS or k == lang},
         t=lambda key: i18n.t(key, lang),
         page=lambda key: i18n.page_for(key, lang),
+        link=lambda key: i18n.link(key, lang),
+        # Text curt en cinc idiomes dins d'una plantilla: tr(es="…", ca="…", fr="…").
+        # Si en falta un, el castella. Nomes literals escrits a la plantilla.
+        tr=lambda **kw: Markup(kw.get(lang) or kw.get("es", "")),
         ad=lambda name: Markup(ad_block(cfg, name, lang)),
         abroad=cfg.get("_abroad") or [],
         **ctx)

@@ -1,19 +1,28 @@
 {# Error de la mitjana a l'ultima eleccio (pla de ruta, 14/11/2026). `le`: pages._lasterror(). #}
 {% if le %}
 {% set es = lang == 'es' %}
-  <h2 id="error-anterior">{{ ('Cómo acertó esta media en ' if es else 'Com va encertar aquesta mitjana el ') ~ le.year }}</h2>
+  <h2 id="error-anterior">{{ (L(es='Cómo acertó esta media en ', ca='Com va encertar aquesta mitjana el ', fr='La précision de cette moyenne en ', en='How accurate this average was in ', it='Quanto ha azzeccato questa media nel ')) ~ le.year }}</h2>
   <p class="note">{% if es %}La misma media, con las mismas reglas, calculada con las encuestas
     publicadas hasta la víspera de las elecciones del {{ fdate(le.date) }} y comparada con el
-    resultado. Error medio: <b>{{ fmt(le.mae) }} puntos</b> por partido ({{ le.n_polls }} institutos).{% else %}La
+    resultado. Error medio: <b>{{ fmt(le.mae) }} puntos</b> por partido ({{ le.n_polls }} institutos).{% elif lang == 'fr' %}La
+    même moyenne, avec les mêmes règles, calculée avec les sondages publiés jusqu'à la
+    veille des élections du {{ fdate(le.date) }} et comparée au résultat. Erreur moyenne :
+    <b>{{ fmt(le.mae) }} points</b> par parti ({{ le.n_polls }} instituts).{% elif lang == 'en' %}The
+    same average, with the same rules, calculated with the polls published up to the
+    eve of the election of {{ fdate(le.date) }} and compared with the result. Average error:
+    <b>{{ fmt(le.mae) }} points</b> per party ({{ le.n_polls }} pollsters).{% elif lang == 'it' %}La
+    stessa media, con le stesse regole, calcolata con i sondaggi pubblicati fino alla
+    vigilia delle elezioni del {{ fdate(le.date) }} e confrontata con il risultato. Errore medio:
+    <b>{{ fmt(le.mae) }} punti</b> per partito ({{ le.n_polls }} istituti).{% else %}La
     mateixa mitjana, amb les mateixes regles, calculada amb les enquestes publicades fins a la
     vigília de les eleccions del {{ fdate(le.date) }} i comparada amb el resultat. Error mitjà:
     <b>{{ fmt(le.mae) }} punts</b> per partit ({{ le.n_polls }} instituts).{% endif %}</p>
   <div class="tablewrap">
   <table class="results part">
     <thead><tr>
-      <th>{{ ('Candidato' if es else 'Candidat') if d.presidential else ('Partido' if es else 'Partit') }}</th>
-      <th class="n">{{ 'Media' if es else 'Mitjana' }}</th>
-      <th class="n">{{ 'Resultado' if es else 'Resultat' }}</th>
+      <th>{{ (L(es='Candidato', ca='Candidat', fr='Candidat', en='Candidate', it='Candidato')) if d.presidential else (L(es='Partido', ca='Partit', fr='Parti', en='Party', it='Partito')) }}</th>
+      <th class="n">{{ L(es='Media', ca='Mitjana', fr='Moyenne', en='Average', it='Media') }}</th>
+      <th class="n">{{ L(es='Resultado', ca='Resultat', fr='Résultat', en='Result', it='Risultato') }}</th>
       <th class="n">Error</th>
     </tr></thead>
     <tbody>
@@ -28,18 +37,24 @@
   </table>
   </div>
   <p class="fine">{% if es %}Error = media − resultado, en puntos. Cuentan los {{ 'candidatos' if d.presidential else 'partidos' }}
-    que sacaron al menos el 3 %. Encuestas y resultado: <a href="{{ le.page }}" rel="noopener">Wikipedia</a> (CC BY-SA 4.0).{% else %}Error
+    que sacaron al menos el 3 %. Encuestas y resultado: <a href="{{ le.page }}" rel="noopener">Wikipedia</a> (CC BY-SA 4.0).{% elif lang == 'fr' %}Erreur
+    = moyenne − résultat, en points. Comptent les {{ 'candidats' if d.presidential else 'partis' }} qui ont obtenu au moins
+    3 %. Sondages et résultat : <a href="{{ le.page }}" rel="noopener">Wikipédia</a> (CC BY-SA 4.0).{% elif lang == 'en' %}Error
+    = average − result, in points. {{ 'Candidates' if d.presidential else 'Parties' }} with at least
+    3% count. Polls and result: <a href="{{ le.page }}" rel="noopener">Wikipedia</a> (CC BY-SA 4.0).{% elif lang == 'it' %}Errore
+    = media − risultato, in punti. Contano i {{ 'candidati' if d.presidential else 'partiti' }} che hanno preso almeno
+    il 3%. Sondaggi e risultato: <a href="{{ le.page }}" rel="noopener">Wikipedia</a> (CC BY-SA 4.0).{% else %}Error
     = mitjana − resultat, en punts. Compten els {{ 'candidats' if d.presidential else 'partits' }} que van treure almenys
     el 3 %. Enquestes i resultat: <a href="{{ le.page }}" rel="noopener">Wikipedia</a> (CC BY-SA 4.0).{% endif %}</p>
   {% if le.pollsters and le.pollsters | length >= 2 %}
-  <h3 id="valoracio-instituts">{{ ('Qué instituto acertó más en ' if es else 'Quin institut ho va encertar més el ') ~ le.year }}</h3>
+  <h3 id="valoracio-instituts">{{ (L(es='Qué instituto acertó más en ', ca='Quin institut ho va encertar més el ', fr='Quel institut a été le plus précis en ', en='Which pollster was most accurate in ', it='Quale istituto ci ha preso di più nel ')) ~ le.year }}</h3>
   <p class="note">{% if es %}La última encuesta de cada instituto del mes anterior a las elecciones, comparada con el resultado: error medio por partido y error en la distancia entre los dos primeros.
-    {% else %}L'última enquesta de cada institut del mes d'abans de les eleccions, comparada amb el resultat: error mitjà per partit i error en la distància entre els dos primers.{% endif %}</p>
+    {% elif lang == 'fr' %}Le dernier sondage de chaque institut dans le mois précédant les élections, comparé au résultat : erreur moyenne par parti et erreur sur l'écart entre les deux premiers.{% elif lang == 'en' %}Each pollster's last poll in the month before the election, compared with the result: average error per party and error on the gap between the top two.{% elif lang == 'it' %}L'ultimo sondaggio di ogni istituto nel mese prima delle elezioni, confrontato con il risultato: errore medio per partito ed errore sul distacco tra i primi due.{% else %}L'última enquesta de cada institut del mes d'abans de les eleccions, comparada amb el resultat: error mitjà per partit i error en la distància entre els dos primers.{% endif %}</p>
   <div class="tablewrap">
   <table class="results part">
-    <thead><tr><th>{{ 'Instituto' if es else 'Institut' }}</th><th class="n">{{ 'Trabajo de campo' if es else 'Treball de camp' }}</th>
-      <th class="n">{{ 'Muestra' if es else 'Mostra' }}</th><th class="n">{{ 'Error medio' if es else 'Error mitjà' }}</th>
-      <th class="n">{{ 'Error en la distancia 1.º-2.º' if es else 'Error en la distància 1r-2n' }}</th></tr></thead>
+    <thead><tr><th>{{ L(es='Instituto', ca='Institut', fr='Institut', en='Pollster', it='Istituto') }}</th><th class="n">{{ L(es='Trabajo de campo', ca='Treball de camp', fr='Terrain', en='Fieldwork', it='Rilevazione') }}</th>
+      <th class="n">{{ L(es='Muestra', ca='Mostra', fr='Échantillon', en='Sample', it='Campione') }}</th><th class="n">{{ L(es='Error medio', ca='Error mitjà', fr='Erreur moyenne', en='Average error', it='Errore medio') }}</th>
+      <th class="n">{{ L(es='Error en la distancia 1.º-2.º', ca='Error en la distància 1r-2n', fr="Erreur sur l'écart 1er-2e", en='Error on the 1st-2nd gap', it='Errore sul distacco 1°-2°') }}</th></tr></thead>
     <tbody>
     {% for p in le.pollsters %}
     <tr><td>{{ p.pollster }}</td><td class="n">{{ fdate(p.end) }}</td><td class="n">{{ (p.sample | thousands) if p.sample else '–' }}</td>
@@ -49,6 +64,6 @@
   </table>
   </div>
   <p class="fine">{% if es %}En puntos. «Error en la distancia»: positivo si la encuesta daba más ventaja al primero que la que tuvo. Error medio de la media de la web: {{ fmt(le.mae) }}.
-    {% else %}En punts. «Error en la distància»: positiu si l'enquesta donava més avantatge al primer del que va tenir. Error mitjà de la mitjana de la web: {{ fmt(le.mae) }}.{% endif %}</p>
+    {% elif lang == 'fr' %}En points. « Erreur sur l'écart » : positive si le sondage donnait plus d'avance au premier qu'il n'en a eu. Erreur moyenne de la moyenne du site : {{ fmt(le.mae) }}.{% elif lang == 'en' %}In points. "Error on the gap": positive if the poll gave the leader a bigger lead than it got. Average error of the site's average: {{ fmt(le.mae) }}.{% elif lang == 'it' %}In punti. «Errore sul distacco»: positivo se il sondaggio dava al primo più vantaggio di quello che ha avuto. Errore medio della media del sito: {{ fmt(le.mae) }}.{% else %}En punts. «Error en la distància»: positiu si l'enquesta donava més avantatge al primer del que va tenir. Error mitjà de la mitjana de la web: {{ fmt(le.mae) }}.{% endif %}</p>
   {% endif %}
 {% endif %}

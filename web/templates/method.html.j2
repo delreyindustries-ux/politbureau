@@ -96,7 +96,7 @@
   del CIS ayudó en 2023 y en abril de 2019 y empeoró la media en 2016 y, sobre todo, en noviembre
   de 2019: lo publicamos para que se pueda juzgar.{% endif %} Encuestas de Wikipedia (CC BY-SA 4.0);
   resultados del Ministerio del Interior. Detalle instituto a instituto en la
-  <a href="{{ root }}{{ lang }}/{{ page('pollsters') }}/">valoración de los institutos</a>.</p>
+  <a href="{{ root }}{{ link('pollsters') }}">valoración de los institutos</a>.</p>
 
   <h2 id="veda">Veda electoral</h2>
   <p>La ley electoral (LOREG, art. 69.7) prohíbe publicar encuestas los cinco días anteriores a
@@ -129,7 +129,7 @@
   {% for e in log %}<li><b>{{ e.date }}</b> · {{ e.text }}</li>
   {% endfor %}
   </ul>
-  <p>Todos los datos, en CSV y en JSON: <a href="{{ root }}{{ lang }}/{{ page('opendata') }}/">datos abiertos</a>.</p>
+  <p>Todos los datos, en CSV y en JSON: <a href="{{ root }}{{ link('opendata') }}">datos abiertos</a>.</p>
 
   <h2>Fuentes</h2>
   <ul>
@@ -152,6 +152,8 @@
     <li>Wikipedia (CC BY-SA 4.0) y Wikidata (CC0): composición del Senado, resultados de las
       elecciones recientes de otros países y composición de sus parlamentos.</li>
   </ul>
+{% elif lang in ('fr', 'en', 'it') %}
+{% include "_method_x.html.j2" %}
 {% else %}
   <h1>Metodologia</h1>
   <p class="lede">Tot el que hi ha aquí es pot comprovar. Aquestes són les fonts, el
@@ -246,7 +248,7 @@
   va ajudar el 2023 i l'abril del 2019 i va empitjorar la mitjana el 2016 i, sobretot, el novembre
   del 2019: ho publiquem perquè es pugui jutjar.{% endif %} Enquestes de la Viquipèdia (CC BY-SA 4.0);
   resultats del Ministeri de l'Interior. Detall institut per institut a la
-  <a href="{{ root }}{{ lang }}/{{ page('pollsters') }}/">valoració dels instituts</a>.</p>
+  <a href="{{ root }}{{ link('pollsters') }}">valoració dels instituts</a>.</p>
 
   <h2 id="veda">Veda electoral</h2>
   <p>La llei electoral (LOREG, art. 69.7) prohibeix publicar enquestes els cinc dies anteriors a
@@ -278,7 +280,7 @@
   {% for e in log %}<li><b>{{ e.date }}</b> · {{ e.text }}</li>
   {% endfor %}
   </ul>
-  <p>Totes les dades, en CSV i en JSON: <a href="{{ root }}{{ lang }}/{{ page('opendata') }}/">dades obertes</a>.</p>
+  <p>Totes les dades, en CSV i en JSON: <a href="{{ root }}{{ link('opendata') }}">dades obertes</a>.</p>
 
   <h2>Fonts</h2>
   <ul>

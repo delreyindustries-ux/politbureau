@@ -58,6 +58,17 @@ SELECT ?num ?iso ?ca ?es ?pop ?gdp WHERE {
 }"""
 
 
+# Forma de govern (P122), vigent (26/12/2026): la base del sistema que surt al
+# mapamundi per als paisos sense enquestes (regims.py hi aplica les correccions).
+Q_FORMS = """
+SELECT ?num ?fEn WHERE {
+  ?c wdt:P31 wd:Q3624078 ; wdt:P299 ?num .
+  FILTER NOT EXISTS { ?c wdt:P576 [] }
+  ?c p:P122 ?st . ?st ps:P122 ?f . FILTER NOT EXISTS { ?st pq:P582 [] }
+  ?f rdfs:label ?fEn FILTER(LANG(?fEn) = "en")
+}"""
+
+
 def _sparql(q):
     from .results import _sparql as run
     return run(q)
@@ -91,6 +102,10 @@ def run() -> dict:
         lab = ((b.get("posEn") or {}).get("value") or "").lower()
         if lab in POSITION and POSITION[lab] not in h["pos"]:
             h["pos"].append(POSITION[lab])
+    for b in _sparql(Q_FORMS):
+        c = countries.get(b["num"]["value"].zfill(3))
+        if c is not None and b["fEn"]["value"] not in c.setdefault("forms", []):
+            c["forms"].append(b["fEn"]["value"])
     today = dt.date.today()
     for num, hs in heads.items():
         c = countries.get(num)

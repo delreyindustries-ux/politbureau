@@ -14,7 +14,7 @@
 <meta property="og:title" content="{{ title }}">
 <meta property="og:description" content="{{ description }}">
 <meta property="og:url" content="{{ base_url }}{{ canonical }}">
-<meta property="og:locale" content="{{ 'es_ES' if lang == 'es' else 'ca_ES' }}">
+<meta property="og:locale" content="{{ locale }}">
 <meta name="robots" content="index,follow,max-snippet:-1,max-image-preview:large">
 {%- if adsense_client %}
 <meta name="google-adsense-account" content="{{ adsense_client }}">
@@ -30,24 +30,32 @@
 {%- if not bare %}
 
 <header class="top">
-  <a class="brand" href="{{ root }}{{ lang }}/">
+  <a class="brand" href="{{ root }}{{ link('home') }}">
     {% include "_mark.html.j2" %}<strong>{{ site_name }}</strong>
   </a>
   <nav>
-    <a href="{{ root }}{{ lang }}/">{{ t('nav_polls') }}</a>
-    <a href="{{ root }}{{ lang }}/{{ page('spain') }}/">{{ t('nav_spain') }}</a>
-    <a href="{{ root }}{{ lang }}/{{ page('map') }}/">{{ t('nav_map') }}</a>
-    <a href="{{ root }}{{ lang }}/{{ page('participation') }}/">{{ t('nav_participation') }}</a>
-    <a href="{{ root }}{{ lang }}/{{ page('senate') }}/">{{ t('nav_senate') }}</a>
-    <a href="{{ root }}{{ lang }}/{{ page('strongholds') }}/">{{ t('nav_strongholds') }}</a>
-    <a href="{{ root }}{{ lang }}/{{ page('method') }}/">{{ t('nav_method') }}</a>
+    <a href="{{ root }}{{ link('home') }}">{{ t('nav_polls') }}</a>
+    <a href="{{ root }}{{ link('spain') }}">{{ t('nav_spain') }}</a>
+    <a href="{{ root }}{{ link('map') }}">{{ t('nav_map') }}</a>
+    <a href="{{ root }}{{ link('participation') }}">{{ t('nav_participation') }}</a>
+    <a href="{{ root }}{{ link('senate') }}">{{ t('nav_senate') }}</a>
+    <a href="{{ root }}{{ link('strongholds') }}">{{ t('nav_strongholds') }}</a>
+    <a href="{{ root }}{{ link('method') }}">{{ t('nav_method') }}</a>
   </nav>
   <form class="find" role="search" onsubmit="return pbSearch(event)">
-    <input id="pbq" type="search" placeholder="{{ t('search_placeholder') }}"
-           autocomplete="off" aria-label="{{ t('search_placeholder') }}">
+    <input id="pbq" type="search" placeholder="{% block find_ph %}{{ t('search_placeholder') }}{% endblock %}"
+           autocomplete="off" aria-label="{{ self.find_ph() }}">
     <div id="pbhits" hidden></div>
+    {% block find_scope %}{% endblock %}
   </form>
+  {% if langs | length <= 2 %}{# selector d'idioma, 25/12/2026 #}
   <a class="lang" href="{{ root }}{{ other_lang_url.lstrip('/') }}">{{ t('other_lang') }}</a>
+  {% else %}
+  <details class="lang langmenu">
+    <summary aria-label="{{ t('lang_menu') }}">{{ lang | upper }}</summary>
+    <ul>{% for code, name, url in langs %}<li><a href="{{ root }}{{ url.lstrip('/') }}" hreflang="{{ code }}" lang="{{ code }}"{% if code == lang %} aria-current="true"{% endif %}>{{ name }}</a></li>{% endfor %}</ul>
+  </details>
+  {% endif %}
 </header>
 {%- endif %}
 
@@ -63,21 +71,21 @@
       <p>{{ t('site_tagline') }}</p>
     </div>
     <div>
-      <a href="{{ root }}{{ lang }}/{{ page('method') }}/">{{ t('nav_method') }}</a>
-      <a href="{{ root }}{{ lang }}/{{ page('opendata') }}/">{{ t('nav_opendata') }}</a>
-      <a href="{{ root }}{{ lang }}/{{ page('pollsters') }}/">{{ t('nav_pollsters') }}</a>
-      <a href="{{ root }}{{ lang }}/{{ page('history') }}/">{{ t('nav_history') }}</a>
-      <a href="{{ root }}{{ lang }}/{{ page('conversation') }}/">{{ t('nav_conversation') }}</a>
-      <a href="{{ root }}{{ lang }}/{{ page('groups') }}/">{{ t('nav_groups') }}</a>
-      <a href="{{ root }}{{ lang }}/{{ page('profiles') }}/">{{ t('nav_profiles') }}</a>
-      <a href="{{ root }}{{ lang }}/{{ page('sandbox') }}/">{{ t('nav_sandbox') }}</a>
-      <a href="{{ root }}{{ lang }}/{{ page('governs') }}/">{{ t('nav_governs') }}</a>
-      <a href="{{ root }}{{ lang }}/{{ page('unions') }}/">{{ t('nav_unions') }}</a>
-      <a href="{{ root }}{{ lang }}/{{ page('media') }}/">{{ t('nav_media') }}</a>
-      <a href="{{ root }}{{ lang }}/{{ page('guide') }}/">{{ t('nav_guide') }}</a>
-      <a href="{{ root }}{{ lang }}/{{ page('legal') }}/">{{ t('nav_legal') }}</a>
-      <a href="{{ root }}{{ lang }}/{{ page('privacy') }}/">{{ t('nav_privacy') }}</a>
-      <a href="{{ root }}{{ lang }}/{{ page('cookies') }}/">{{ t('nav_cookies') }}</a>
+      <a href="{{ root }}{{ link('method') }}">{{ t('nav_method') }}</a>
+      <a href="{{ root }}{{ link('opendata') }}">{{ t('nav_opendata') }}</a>
+      <a href="{{ root }}{{ link('pollsters') }}">{{ t('nav_pollsters') }}</a>
+      <a href="{{ root }}{{ link('history') }}">{{ t('nav_history') }}</a>
+      <a href="{{ root }}{{ link('conversation') }}">{{ t('nav_conversation') }}</a>
+      <a href="{{ root }}{{ link('groups') }}">{{ t('nav_groups') }}</a>
+      <a href="{{ root }}{{ link('profiles') }}">{{ t('nav_profiles') }}</a>
+      <a href="{{ root }}{{ link('sandbox') }}">{{ t('nav_sandbox') }}</a>
+      <a href="{{ root }}{{ link('governs') }}">{{ t('nav_governs') }}</a>
+      <a href="{{ root }}{{ link('unions') }}">{{ t('nav_unions') }}</a>
+      <a href="{{ root }}{{ link('media') }}">{{ t('nav_media') }}</a>
+      <a href="{{ root }}{{ link('guide') }}">{{ t('nav_guide') }}</a>
+      <a href="{{ root }}{{ link('legal') }}">{{ t('nav_legal') }}</a>
+      <a href="{{ root }}{{ link('privacy') }}">{{ t('nav_privacy') }}</a>
+      <a href="{{ root }}{{ link('cookies') }}">{{ t('nav_cookies') }}</a>
     </div>
     <div>
       <strong>{{ t('sources') }}</strong>
@@ -92,7 +100,7 @@
   <div>
     <strong>{{ t('cookie_title') }}</strong>
     <p>{{ t('cookie_text') }}
-       <a href="{{ root }}{{ lang }}/{{ page('cookies') }}/">{{ t('cookie_more') }}</a></p>
+       <a href="{{ root }}{{ link('cookies') }}">{{ t('cookie_more') }}</a></p>
   </div>
   <div class="btns">
     <button id="pbreject" type="button">{{ t('cookie_reject') }}</button>

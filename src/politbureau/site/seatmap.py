@@ -156,7 +156,7 @@ def _relax(centres: dict, counts: dict, r: float, w: float, h: float, rounds: in
 def build(units: list[dict], by_unit: dict, meta: dict, order: list, w: float, h: float,
           offmap: dict | None = None, names: dict | None = None,
           rings: dict | None = None, scale: float = 1.0, fills: dict | None = None,
-          square: bool = False, leaders: bool = False) -> dict | None:
+          square: bool = False, leaders: bool = False, notes: dict | None = None) -> dict | None:
     """Dades del mapa per a la plantilla.
 
     `units`: [{code, name, d}] (la geometria); `by_unit`: {code: {partit: escons}};
@@ -221,6 +221,8 @@ def build(units: list[dict], by_unit: dict, meta: dict, order: list, w: float, h
         rows = sorted(got.items(), key=lambda kv: (-kv[1], rank.get(kv[0], 999)))
         title = (names or {}).get(u["code"], u["name"]) + " · " + str(len(seq)) + "\n" + "\n".join(
             f"{(meta.get(p) or {}).get('name', p)}: {n}" for p, n in rows)
+        if (notes or {}).get(u["code"]):
+            title += "\n" + notes[u["code"]]
         h0, lead = home.get(u["code"]), None
         if leaders and h0 and math.dist(h0, c) > 2.25 * r * (math.sqrt(len(seq)) + 1):
             # La ratlla surt del lloc real i s'atura a la vora del grup.
@@ -239,7 +241,7 @@ def build(units: list[dict], by_unit: dict, meta: dict, order: list, w: float, h
                           "dots": [visible((meta.get(p) or {}).get("color", "#9e9e9e")) for p in seq],
                           "title": label + "\n" + "\n".join(
                               f"{(meta.get(p) or {}).get('name', p)}: {n}"
-                              for p, n in sorted(got.items(), key=lambda kv: -kv[1]) if n)})
+                              for p, n in sorted(got.items(), key=lambda kv: (-kv[1], rank.get(kv[0], 999), kv[0])) if n)})
     # Totals a partir del que s'ha dibuixat (les unitats sense dibuix ja son a `offmap`).
     drawn = [by_unit[u["code"]] for u in out if u["n"]]
     totals: dict = {}

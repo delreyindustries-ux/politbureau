@@ -122,7 +122,11 @@ def fptp_gb(national: dict, regional: dict | None = None):
     seats: dict[str, int] = defaultdict(int)
     by_region: dict[str, dict] = defaultdict(lambda: defaultdict(int))
     changed = 0
+    # Circumscripcio a circumscripcio (26/12/2026): qui guanya, el segon i per
+    # quants punts, com el marge de l'ultim esco a la pagina d'Espanya.
+    rows = []
     for c in data["seats"]:
+        now = None
         if c["r"] == "NI" or c["w"] == "SPK":
             # Irlanda del Nord es queda com el 2024; el Speaker no es disputa.
             winner = c["w"]
@@ -152,10 +156,16 @@ def fptp_gb(national: dict, regional: dict | None = None):
         if c.get("g"):
             by_region[c["g"]][winner] += 1
         changed += winner != c["w"]
+        row = {"n": c["n"], "g": c.get("g") or "", "w": winner, "w0": c["w"]}
+        if now:
+            top = sorted(now.items(), key=lambda kv: -kv[1])
+            if len(top) > 1:
+                row.update(s=round(top[0][1], 1), r=top[1][0], m=round(top[0][1] - top[1][1], 2))
+        rows.append(row)
     extra = {code: GB_EXTRA.get(code, (code, "#9E9E9E")) for code in seats
              if not code.startswith("?") and code != "OTHER"}
     return dict(seats), extra, {"changed": changed, "source": data["source"], "date": data["date"],
-                                "regions": {k: dict(v) for k, v in by_region.items()}}
+                                "regions": {k: dict(v) for k, v in by_region.items()}, "rows": rows}
 
 
 # ------------------------------------------------------------ presidencials

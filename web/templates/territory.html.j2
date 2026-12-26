@@ -4,8 +4,8 @@
 <article class="territory">
 
   <nav class="crumbs">
-    <a href="{{ root }}{{ lang }}/">{{ t('world') }}</a> <span>›</span>
-    <a href="{{ root }}{{ lang }}/{{ page('spain') }}/">{{ t('nav_spain') }}</a>
+    <a href="{{ root }}{{ link('home') }}">{{ t('world') }}</a> <span>›</span>
+    <a href="{{ root }}{{ link('spain') }}">{{ t('nav_spain') }}</a>
     {%- for c in crumbs %} <span>›</span> <a href="{{ c.url }}">{{ c.name }}</a>{% endfor %}
   </nav>
 
@@ -25,7 +25,7 @@
     {%- if social.pct65 is not none %}<span><b>{{ ('%.1f'|format(social.pct65))|replace('.', ',') }} %</b> {{ t('soc_65') }}</span>{% endif %}
     {%- if social.pct_estr is not none %}<span><b>{{ ('%.1f'|format(social.pct_estr))|replace('.', ',') }} %</b> {{ t('soc_foreign') }}</span>{% endif %}
     {%- if social.atur is not none %}<span><b>{{ social.atur | int | thousands }}</b> {{ t('soc_unemp') }} ({{ social.month }}){% if social.pct_atur is not none %}<small class="cera">{{ ('%.1f'|format(social.pct_atur))|replace('.', ',') }} % {{ t('soc_unemp_pct') }}</small>{% endif %}</span>{% endif %}
-    <a class="more" href="{{ root }}{{ lang }}/{{ page('society') }}/">{{ t('soc_link') }}</a>
+    <a class="more" href="{{ root }}{{ link('society') }}">{{ t('soc_link') }}</a>
   </div>
   {%- endif %}
 
@@ -246,7 +246,7 @@
       {% if municipal.polled %} <a href="{{ root }}{{ municipal.polled[lang].lstrip('/') }}">{{ 'Todas las encuestas' if es else 'Totes les enquestes' }}</a>.{% endif %}</p>
     {%- elif est %}
     <p>{% if es %}Con la estimación, {% if est.maj %}<b>{{ est.maj }}</b> tendría mayoría absoluta ({{ est.half }} de {{ municipal.s27 }} concejales).{% else %}nadie llega a la mayoría absoluta ({{ est.half }} concejales); la lista más votada sería <b>{{ est.first }}</b>, que se queda la alcaldía si ningún otro candidato reúne la mayoría absoluta en el pleno.{% endif %}{% else %}Amb l'estimació, {% if est.maj %}<b>{{ est.maj }}</b> tindria majoria absoluta ({{ est.half }} de {{ municipal.s27 }} regidors).{% else %}ningú no arriba a la majoria absoluta ({{ est.half }} regidors); la llista més votada seria <b>{{ est.first }}</b>, que es queda l'alcaldia si cap altre candidat no reuneix la majoria absoluta al ple.{% endif %}{% endif %}</p>
-    <p class="note">{% if es %}<b>Es una estimación, no una encuesta.</b> Nadie encuesta este municipio. Se parte del resultado de 2023 y cada candidatura se mueve como su partido en la provincia entre las generales del 23J y las del 29N (resultado real). Las listas locales se quedan como estaban, y se supone que vuelven a presentarse las mismas candidaturas: un cabeza de lista que se retira o un partido nuevo no se pueden ver. <a href="{{ root }}{{ lang }}/{{ page('municipals') }}/">Cómo se calcula</a>.{% else %}<b>És una estimació, no una enquesta.</b> Ningú no enquesta aquest municipi. Es parteix del resultat del 2023 i cada candidatura es mou com el seu partit a la província entre les generals del 23J i les del 29N (resultat real). Les llistes locals es queden com estaven, i se suposa que es tornen a presentar les mateixes candidatures: un cap de llista que plega o un partit nou no es poden veure. <a href="{{ root }}{{ lang }}/{{ page('municipals') }}/">Com es calcula</a>.{% endif %}</p>
+    <p class="note">{% if es %}<b>Es una estimación, no una encuesta.</b> Nadie encuesta este municipio. Se parte del resultado de 2023 y cada candidatura se mueve como su partido en la provincia entre las generales del 23J y las del 29N (resultado real). Las listas locales se quedan como estaban, y se supone que vuelven a presentarse las mismas candidaturas: un cabeza de lista que se retira o un partido nuevo no se pueden ver. <a href="{{ root }}{{ link('municipals') }}">Cómo se calcula</a>.{% else %}<b>És una estimació, no una enquesta.</b> Ningú no enquesta aquest municipi. Es parteix del resultat del 2023 i cada candidatura es mou com el seu partit a la província entre les generals del 23J i les del 29N (resultat real). Les llistes locals es queden com estaven, i se suposa que es tornen a presentar les mateixes candidatures: un cap de llista que plega o un partit nou no es poden veure. <a href="{{ root }}{{ link('municipals') }}">Com es calcula</a>.{% endif %}</p>
     {%- endif %}
     <p class="note">{% if es %}Fuentes: Ministerio del Interior (resultados de 2023), INE (padrón a 1/1/{{ municipal.pop_year }}) y LOREG, art. 179.{% else %}Fonts: Ministeri de l'Interior (resultats del 2023), INE (padró a 1/1/{{ municipal.pop_year }}) i LOREG, art. 179.{% endif %}</p>
   </section>
@@ -306,7 +306,7 @@
     </div>
     <div id="secmap-legend" class="secmap-legend"></div>
     <p class="note">{{ t('secmap_note') }} {{ t('secmap_city_note') }}
-      <a href="{{ root }}{{ lang }}/{{ page('privacy') }}/">{{ t('nav_privacy') }}</a>.</p>
+      <a href="{{ root }}{{ link('privacy') }}">{{ t('nav_privacy') }}</a>.</p>
     <script src="{{ root }}assets/seccions.js" defer></script>
   </section>
   {%- endif %}
@@ -377,7 +377,7 @@
   {{ ad('territory_bottom') }}
 
   <p class="tiny">
-    <a href="{{ root }}{{ lang }}/{{ page('map') }}/?{{ level }}={{ area.code }}">{{ t('see_map') }}</a>
+    <a href="{{ root }}{{ link('map') }}?{{ level }}={{ area.code }}">{{ t('see_map') }}</a>
   </p>
 </article>
 {% endblock %}

@@ -2,7 +2,7 @@
 {% block content %}
 {% set es = lang == 'es' %}
 <article class="doc wide">
-  <nav class="crumbs"><a href="{{ root }}{{ lang }}/">{{ t('world') }}</a> › <a href="{{ root }}{{ lang }}/{{ page('spain') }}/">{{ 'España' if es else 'Espanya' }}</a></nav>
+  <nav class="crumbs"><a href="{{ root }}{{ link('home') }}">{{ t('world') }}</a> › <a href="{{ root }}{{ link('spain') }}">{{ 'España' if es else 'Espanya' }}</a></nav>
   <h1>{{ 'Elecciones municipales del 23 de mayo de 2027' if es else 'Eleccions municipals del 23 de maig del 2027' }}</h1>
   <p class="lede">{% if es %}Estimación de los concejales de cada partido en los {{ n_est | thousands }} municipios que votan con
     listas cerradas, a partir del resultado de 2023 y de cómo ha cambiado el voto de cada partido entre las generales del 23J

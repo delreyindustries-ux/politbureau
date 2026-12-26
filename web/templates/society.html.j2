@@ -4,8 +4,8 @@
 {% macro n1(x) %}{{ ('%.1f'|format(x))|replace('.', ',') }}{% endmacro %}
 {% macro dd(x) %}{% if x >= 0.05 %}+{{ n1(x) }}{% elif x <= -0.05 %}−{{ n1(-x) }}{% else %}={% endif %}{% endmacro %}
 <article class="doc wide">
-  <nav class="crumbs"><a href="{{ root }}{{ lang }}/">{{ t('world') }}</a> <span>›</span>
-    <a href="{{ root }}{{ lang }}/{{ page('spain') }}/">{{ t('nav_spain') }}</a></nav>
+  <nav class="crumbs"><a href="{{ root }}{{ link('home') }}">{{ t('world') }}</a> <span>›</span>
+    <a href="{{ root }}{{ link('spain') }}">{{ t('nav_spain') }}</a></nav>
 {% if es %}
   <h1>Cómo vota cada tipo de municipio</h1>
   <p class="lede">La estimación de voto para el 29 de noviembre, y el cambio respecto al voto real
@@ -54,7 +54,7 @@
   <ul class="plain fine">
     <li>INE, {{ 'Atlas de Distribución de Renta de los Hogares' if es else 'Atles de Distribució de Renda de les Llars' }}: {{ 'indicadores demográficos' if es else 'indicadors demogràfics' }} {{ year }} ({{ 'población, edad media y población extranjera' if es else 'població, edat mitjana i població estrangera' }}) {{ 'y renta neta por persona' if es else 'i renda neta per persona' }} 2023.</li>
     <li>SEPE, {{ 'paro registrado por municipios' if es else 'atur registrat per municipis' }}, {{ month }} ({{ 'datos abiertos' if es else 'dades obertes' }}). {{ 'El porcentaje es sobre la población de 18 a 64 años: no es la tasa de paro de la EPA, que no existe por municipio.' if es else "El percentatge és sobre la població de 18 a 64 anys: no és la taxa d'atur de l'EPA, que no existeix per municipi." }}</li>
-    <li>{{ 'Ministerio del Interior, resultados de las generales de 2023; y la estimación de voto de esta web' if es else "Ministeri de l'Interior, resultats de les generals del 2023; i l'estimació de vot d'aquesta web" }} (<a href="{{ root }}{{ lang }}/{{ page('method') }}/">{{ t('nav_method') }}</a>).</li>
+    <li>{{ 'Ministerio del Interior, resultados de las generales de 2023; y la estimación de voto de esta web' if es else "Ministeri de l'Interior, resultats de les generals del 2023; i l'estimació de vot d'aquesta web" }} (<a href="{{ root }}{{ link('method') }}">{{ t('nav_method') }}</a>).</li>
   </ul>
 </article>
 {% endblock %}

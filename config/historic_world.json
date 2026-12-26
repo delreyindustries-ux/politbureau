@@ -13630,70 +13630,100 @@
     "ca": "Aliança 90/Els Verds",
     "es": "Alianza 90/Los Verdes",
     "short": null,
-    "color": "#409A3C"
+    "color": "#409A3C",
+    "fr": "Alliance 90 / Les Verts",
+    "en": "Alliance '90/The Greens",
+    "it": "Alleanza '90 - I Verdi"
    },
    "Alternative for Germany": {
     "qid": "Q6721203",
     "ca": "Alternativa per Alemanya",
     "es": "Alternativa para Alemania",
     "short": null,
-    "color": "#009EE0"
+    "color": "#009EE0",
+    "fr": "Alternative pour l'Allemagne",
+    "en": "Alternative for Germany",
+    "it": "Alternative für Deutschland"
    },
    "CDU/CSU": {
     "qid": "Q708725",
     "ca": "CDU/CSU",
     "es": "CDU/CSU",
     "short": null,
-    "color": "#000000"
+    "color": "#000000",
+    "fr": "CDU/CSU",
+    "en": "CDU/CSU",
+    "it": "Unione CDU/CSU"
    },
    "Die Linke": {
     "qid": "Q49764",
     "ca": "L'Esquerra",
     "es": "La Izquierda",
     "short": null,
-    "color": "#BE3075"
+    "color": "#BE3075",
+    "fr": "La Gauche",
+    "en": "Die Linke",
+    "it": "Die Linke"
    },
    "Free Democratic Party": {
     "qid": "Q13124",
     "ca": "Partit Democràtic Lliure",
     "es": "Partido Democrático Libre",
     "short": null,
-    "color": "#FFED00"
+    "color": "#FFED00",
+    "fr": "Parti démocrate libre",
+    "en": "Free Democratic Party",
+    "it": "Partito Liberale Democratico"
    },
    "Party of Democratic Socialism": {
     "qid": "Q152554",
     "ca": "Die Linkspartei",
     "es": "Die Linkspartei",
     "short": null,
-    "color": "#FF0000"
+    "color": "#FF0000",
+    "fr": "Parti du socialisme démocratique",
+    "en": "Party of Democratic Socialism",
+    "it": "Partito del Socialismo Democratico"
    },
    "Sahra Wagenknecht Alliance": {
     "qid": "Q123121346",
     "ca": "Aliança Sahra Wagenknecht - Per la Raó i la Justícia",
     "es": "BSW - Por la Razón y la Justicia",
     "short": null,
-    "color": "#792351"
+    "color": "#792351",
+    "fr": "Alliance Sahra Wagenknecht - Pour la raison et la justice",
+    "en": "Sahra Wagenknecht Alliance",
+    "it": "Bündnis Sahra Wagenknecht"
    },
    "Social Democratic Party of Germany": {
     "qid": "Q49768",
     "ca": "Partit Socialdemòcrata d'Alemanya",
     "es": "Partido Socialdemócrata de Alemania",
     "short": null,
-    "color": "#E3000F"
+    "color": "#E3000F",
+    "fr": "Parti social-démocrate d'Allemagne",
+    "en": "Social Democratic Party of Germany",
+    "it": "Partito Socialdemocratico di Germania"
    },
    "South Schleswig Voters' Association": {
     "qid": "Q161545",
     "ca": "Associació de Votants de Schleswig Meridional",
     "es": "Asociación de Votantes del Schleswig Meridional",
     "short": null,
-    "color": "#003C8F"
+    "color": "#003C8F",
+    "fr": "Fédération des électeurs du Schleswig du Sud",
+    "en": "South Schleswig Voter Federation",
+    "it": "Associazione degli elettori del Sud Schleswig"
    },
    "The Left": {
     "qid": "Q49764",
     "ca": "L'Esquerra",
     "es": "La Izquierda",
     "short": null,
-    "color": "#BE3075"
+    "color": "#BE3075",
+    "fr": "La Gauche",
+    "en": "Die Linke",
+    "it": "Die Linke"
    }
   },
   "GB": {
@@ -13702,42 +13732,60 @@
     "ca": "Partit Conservador",
     "es": "Partido Conservador",
     "short": "Con",
-    "color": "#0087DC"
+    "color": "#0087DC",
+    "fr": "Parti conservateur",
+    "en": "Conservative Party",
+    "it": "Partito Conservatore"
    },
    "Labour Party (UK)": {
     "qid": "Q9630",
     "ca": "Partit Laborista",
     "es": "Partido Laborista",
     "short": null,
-    "color": "#DC241F"
+    "color": "#DC241F",
+    "fr": "Parti travailliste",
+    "en": "Labour Party",
+    "it": "Partito Laburista"
    },
    "Liberal Democrats (UK)": {
     "qid": "Q9624",
     "ca": "Liberal Demòcrates",
     "es": "Partido Liberal Demócrata",
     "short": "Lib Dem",
-    "color": "#FAA61A"
+    "color": "#FAA61A",
+    "fr": "Libéraux-démocrates",
+    "en": "Liberal Democrats",
+    "it": "Liberal Democratici"
    },
    "Scottish National Party": {
     "qid": "Q10658",
     "ca": "Partit Nacional Escocès",
     "es": "Partido Nacional Escocés",
     "short": "SNP",
-    "color": "#FFF95D"
+    "color": "#FFF95D",
+    "fr": "Parti national écossais",
+    "en": "Scottish National Party",
+    "it": "Partito Nazionale Scozzese"
    },
    "Sinn Féin": {
     "qid": "Q76382",
     "ca": "Sinn Féin",
     "es": "Sinn Féin",
     "short": "SF",
-    "color": "#326760"
+    "color": "#326760",
+    "fr": "Sinn Féin",
+    "en": "Sinn Féin",
+    "it": "Sinn Féin"
    },
    "DUP": {
     "qid": "Q215519",
     "ca": "Partit Unionista Democràtic",
     "es": "Partido Unionista Democrático",
     "short": "DUP",
-    "color": "#D46A4C"
+    "color": "#D46A4C",
+    "fr": "Parti unioniste démocrate",
+    "en": "Democratic Unionist Party",
+    "it": "Partito Unionista Democratico"
    }
   },
   "IE": {
@@ -13746,119 +13794,165 @@
     "ca": "Aontú",
     "es": "Aontú",
     "short": "Aon",
-    "color": "#44532A"
+    "color": "#44532A",
+    "fr": "Aontú",
+    "en": "Aontú",
+    "it": "Aontú"
    },
    "Fianna Fáil": {
     "qid": "Q216517",
     "ca": "Fianna Fáil",
     "es": "Fianna Fáil",
     "short": "FF",
-    "color": "#66BB66"
+    "color": "#66BB66",
+    "fr": "Fianna Fáil",
+    "en": "Fianna Fáil",
+    "it": "Fianna Fáil"
    },
    "Fine Gael": {
     "qid": "Q247135",
     "ca": "Fine Gael",
     "es": "Fine Gael",
     "short": "FG",
-    "color": "#6699FF"
+    "color": "#6699FF",
+    "fr": "Fine Gael",
+    "en": "Fine Gael",
+    "it": "Fine Gael"
    },
    "Green Party": {
     "qid": "Q831015",
     "ca": "Partit Verd",
     "es": "Partido Verde",
     "short": "GP",
-    "color": "#22AC6F"
+    "color": "#22AC6F",
+    "fr": "Parti vert",
+    "en": "Green Party",
+    "it": "Partito Verde"
    },
    "Independent Ireland": {
     "qid": "Q124516371",
     "ca": "Irlanda Independent",
     "es": "Irlanda Independiente",
     "short": null,
-    "color": "#3BEE56"
+    "color": "#3BEE56",
+    "fr": "Independent Ireland",
+    "en": "Independent Ireland"
    },
    "Independents 4 Change": {
     "qid": "Q17100320",
     "ca": "Independents 4 Change",
     "es": "Independents 4 Change",
     "short": "I4C",
-    "color": "#FFC0CB"
+    "color": "#FFC0CB",
+    "fr": "Independents 4 Change",
+    "en": "Independents 4 Change",
+    "it": "Independents 4 Change"
    },
    "Labour Party": {
     "qid": "Q503614",
     "ca": "Partit Laborista",
     "es": "Partido Laborista",
     "short": "Lab",
-    "color": "#CC0000"
+    "color": "#CC0000",
+    "fr": "Parti travailliste",
+    "en": "Labour Party",
+    "it": "Partito Laburista"
    },
    "People Before Profit": {
     "qid": "Q3545406",
     "ca": "El Poble Abans del Benefici",
     "es": "El Pueblo Antes que el Lucro",
     "short": "PBP",
-    "color": "#E91D50"
+    "color": "#E91D50",
+    "fr": "Le Peuple avant le profit",
+    "en": "People Before Profit",
+    "it": "Alleanza Popolo Prima del Profitto"
    },
    "Progressive Democrats": {
     "qid": "Q661973",
     "ca": "Progressive Democrats",
     "es": "Demócratas Progresistas",
     "short": "PD",
-    "color": "#3333CC"
+    "color": "#3333CC",
+    "fr": "Démocrates progressistes",
+    "en": "Progressive Democrats",
+    "it": "Democratici Progressisti"
    },
    "Renua Ireland": {
     "qid": "Q18720460",
     "ca": "Renua Ireland",
     "es": null,
     "short": "Ren",
-    "color": "#FFA500"
+    "color": "#FFA500",
+    "fr": "Renua Ireland",
+    "en": "Centre Party of Ireland"
    },
    "Sinn Féin": {
     "qid": "Q76382",
     "ca": "Sinn Féin",
     "es": "Sinn Féin",
     "short": "SF",
-    "color": "#326760"
+    "color": "#326760",
+    "fr": "Sinn Féin",
+    "en": "Sinn Féin",
+    "it": "Sinn Féin"
    },
    "Social Democrats": {
     "qid": "Q20682633",
     "ca": "Socialdemòcrates",
     "es": "Socialdemócratas",
     "short": "SD",
-    "color": "#752F8B"
+    "color": "#752F8B",
+    "fr": "Sociaux-démocrates",
+    "en": "Social Democrats"
    },
    "Socialist Party": {
     "qid": "Q16000050",
     "ca": "Solidaritat (Irlanda)",
     "es": "Solidaridad (Irlanda)",
     "short": "Sol",
-    "color": "#BF2D2E"
+    "color": "#BF2D2E",
+    "fr": "Alliance anti-austérité",
+    "en": "Solidarity"
    },
    "Solidarity–People Before Profit": {
     "qid": "Q21218940",
     "ca": "Solidaritat-People Before Profit",
     "es": "Solidaridad–El Pueblo Antes que el Lucro",
     "short": null,
-    "color": "#FF0090"
+    "color": "#FF0090",
+    "fr": "Solidarité-Le Peuple avant le profit",
+    "en": "People Before Profit–Solidarity",
+    "it": "Alleanza Anti-austerità - Alleanza Popolo Prima del Profitto"
    },
    "Workers and Unemployed Action": {
     "qid": "Q4118799",
     "ca": null,
     "es": null,
     "short": "WUA",
-    "color": "#FA8072"
+    "color": "#FA8072",
+    "fr": "Workers and Unemployed Action Group",
+    "en": "Workers and Unemployed Action Group"
    },
    "Anti-Austerity Alliance–People Before Profit": {
     "qid": "Q21218940",
     "ca": "Solidaritat-People Before Profit",
     "es": "Solidaridad–El Pueblo Antes que el Lucro",
     "short": null,
-    "color": "#FF0090"
+    "color": "#FF0090",
+    "fr": "Solidarité-Le Peuple avant le profit",
+    "en": "People Before Profit–Solidarity",
+    "it": "Alleanza Anti-austerità - Alleanza Popolo Prima del Profitto"
    },
    "People Before Profit–Solidarity": {
     "qid": "Q21218940",
     "ca": "Solidaritat-People Before Profit",
     "es": "Solidaridad–El Pueblo Antes que el Lucro",
     "short": null,
-    "color": "#FF0090"
+    "color": "#FF0090",
+    "fr": "Solidarité-Le Peuple avant le profit",
+    "en": "People Before Profit–Solidarity",
+    "it": "Alleanza Anti-austerità - Alleanza Popolo Prima del Profitto"
    }
   },
   "AR": {
@@ -13867,63 +13961,77 @@
     "ca": "Aliança per al Treball, la Justícia i l'Educació",
     "es": "Alianza para el Trabajo, la Justicia y la Educación",
     "short": null,
-    "color": "#0AABDB"
+    "color": "#0AABDB",
+    "fr": "Alianza para el Trabajo, la Justicia y la Educación",
+    "en": "Alianza para el Trabajo, la Justicia y la Educación"
    },
    "Democratic Party": {
     "qid": "Q832976",
     "ca": "Partit Demòcrata (Argentina)",
     "es": "Partido Demócrata (Argentina)",
     "short": null,
-    "color": "#005C9E"
+    "color": "#005C9E",
+    "fr": "Parti démocratique",
+    "en": "Democratic Party (Argentina)"
    },
    "Democratic Progressive Party": {
     "qid": "Q287777",
     "ca": "Partit Demòcrata Progressista",
     "es": "Partido Demócrata Progresista",
     "short": null,
-    "color": null
+    "color": null,
+    "fr": "Parti démocrate progressiste",
+    "en": "Democratic Progressive Party"
    },
    "Federalist Unity Party": {
     "qid": "Q4994345",
     "ca": null,
     "es": "Partido Unidad Federalista",
     "short": null,
-    "color": null
+    "color": null,
+    "en": "Federalist Unity Party"
    },
    "Justicialist Party": {
     "qid": "Q1053668",
     "ca": "Partit Justicialista",
     "es": "Partido Justicialista",
     "short": null,
-    "color": "#104E8B"
+    "color": "#104E8B",
+    "fr": "Parti justicialiste",
+    "en": "Justicialist Party",
+    "it": "Partito Giustizialista"
    },
    "Neuquén People's Movement": {
     "qid": "Q7002024",
     "ca": null,
     "es": "Movimiento Popular Neuquino",
     "short": null,
-    "color": null
+    "color": null,
+    "en": "Neuquén People's Movement"
    },
    "Republican Force": {
     "qid": "Q7314589",
     "ca": null,
     "es": "Fuerza Republicana",
     "short": null,
-    "color": null
+    "color": null,
+    "en": "Fuerza Republicana"
    },
    "Salta Renewal Party": {
     "qid": "Q7406023",
     "ca": null,
     "es": "Partido Renovador de Salta",
     "short": null,
-    "color": null
+    "color": null,
+    "en": "Salta Renewal Party"
    },
    "Self-determination and Freedom": {
     "qid": "Q8209698",
     "ca": null,
     "es": "Autodeterminación y Libertad",
     "short": null,
-    "color": null
+    "color": null,
+    "en": "Self-determination and Freedom"
    }
   },
   "AT": {
@@ -13932,56 +14040,80 @@
     "ca": "Aliança per al Futur d'Àustria",
     "es": "Unión por el Futuro",
     "short": null,
-    "color": "#F29400"
+    "color": "#F29400",
+    "fr": "Alliance pour l'avenir de l'Autriche",
+    "en": "Alliance for the Future of Austria",
+    "it": "Alleanza per il Futuro dell'Austria"
    },
    "Austrian People's Party": {
     "qid": "Q186867",
     "ca": "Partit Popular d'Àustria",
     "es": "Partido Popular Austríaco",
     "short": null,
-    "color": "#63C3D0"
+    "color": "#63C3D0",
+    "fr": "Parti populaire autrichien",
+    "en": "Austrian People's Party",
+    "it": "Partito Popolare Austriaco"
    },
    "Freedom Party of Austria": {
     "qid": "Q131692",
     "ca": "Partit de la Llibertat d'Àustria",
     "es": "Partido de la Libertad de Austria",
     "short": null,
-    "color": "#0056A2"
+    "color": "#0056A2",
+    "fr": "Parti de la liberté",
+    "en": "Austrian Freedom Party",
+    "it": "Partito della Libertà Austriaco"
    },
    "NEOS": {
     "qid": "Q13564543",
     "ca": "NEOS – La Nova Àustria i Fòrum Liberal",
     "es": "NEOS – La nueva Austria",
     "short": "NEOS",
-    "color": "#CB1667"
+    "color": "#CB1667",
+    "fr": "NEOS - La nouvelle Autriche et le Forum libéral",
+    "en": "NEOS – The New Austria",
+    "it": "NEOS"
    },
    "Social Democratic Party of Austria": {
     "qid": "Q179111",
     "ca": "Partit Socialdemòcrata d'Àustria",
     "es": "Partido Socialdemócrata de Austria",
     "short": null,
-    "color": "#CE000C"
+    "color": "#CE000C",
+    "fr": "Parti social-démocrate d'Autriche",
+    "en": "Social Democratic Party of Austria",
+    "it": "Partito Socialdemocratico Austriaco"
    },
    "Team Stronach": {
     "qid": "Q103748",
     "ca": "Team Stronach",
     "es": "Team Stronach",
     "short": null,
-    "color": "#E5CC00"
+    "color": "#E5CC00",
+    "fr": "Team Stronach",
+    "en": "Team Stronach",
+    "it": "Team Stronach"
    },
    "The Greens": {
     "qid": "Q193178",
     "ca": "Els Verds – L'Alternativa Verda",
     "es": "Los Verdes-La Alternativa Verde",
     "short": null,
-    "color": "#88B626"
+    "color": "#88B626",
+    "fr": "Les Verts - L'Alternative verte",
+    "en": "The Greens – The Green Alternative",
+    "it": "I Verdi"
    },
    "The Greens – The Green Alternative": {
     "qid": "Q193178",
     "ca": "Els Verds – L'Alternativa Verda",
     "es": "Los Verdes-La Alternativa Verde",
     "short": null,
-    "color": "#88B626"
+    "color": "#88B626",
+    "fr": "Les Verts - L'Alternative verte",
+    "en": "The Greens – The Green Alternative",
+    "it": "I Verdi"
    }
   },
   "AU": {
@@ -13990,49 +14122,66 @@
     "ca": "Partit Laborista Australià",
     "es": "Partido Laborista Australiano",
     "short": "ALP",
-    "color": "#F00011"
+    "color": "#F00011",
+    "fr": "Parti travailliste australien",
+    "en": "Australian Labor Party",
+    "it": "Partito Laburista Australiano"
    },
    "Katter's Australian Party": {
     "qid": "Q6378340",
     "ca": null,
     "es": "Partido Australiano de Katter",
     "short": null,
-    "color": "#B50204"
+    "color": "#B50204",
+    "fr": "Parti australien de Katter",
+    "en": "Katter's Australian Party"
    },
    "Liberal-National Coalition": {
     "qid": "Q1065320",
     "ca": "Coalició (Austràlia)",
     "es": "Coalición",
     "short": "LNP",
-    "color": "#00557C"
+    "color": "#00557C",
+    "fr": "Coalition",
+    "en": "Liberal-National Coalition",
+    "it": "Coalizione Liberale-Nazionale"
    },
    "Nick Xenophon Team": {
     "qid": "Q19876280",
     "ca": "Aliança de Centre",
     "es": "Alianza del Centro (Australia)",
     "short": null,
-    "color": "#FF6300"
+    "color": "#FF6300",
+    "fr": "Alliance du centre",
+    "en": "Centre Alliance"
    },
    "Palmer United Party": {
     "qid": "Q15130081",
     "ca": "Partit Unit d'Austràlia",
     "es": null,
     "short": null,
-    "color": null
+    "color": null,
+    "fr": "Parti unifié de Palmer",
+    "en": "United Australia Party",
+    "it": "Palmer United Party"
    },
    "WA Nationals": {
     "qid": "Q6974821",
     "ca": null,
     "es": null,
     "short": null,
-    "color": "#006644"
+    "color": "#006644",
+    "fr": "Parti national d'Australie-Occidentale",
+    "en": "National Party of Australia (WA)"
    },
    "Centre Alliance": {
     "qid": "Q19876280",
     "ca": "Aliança de Centre",
     "es": "Alianza del Centro (Australia)",
     "short": null,
-    "color": "#FF6300"
+    "color": "#FF6300",
+    "fr": "Alliance du centre",
+    "en": "Centre Alliance"
    }
   },
   "BE": {
@@ -14041,140 +14190,200 @@
     "ca": "Christen-Democratisch en Vlaams",
     "es": "Cristiano Demócrata y Flamenco",
     "short": null,
-    "color": "#FF6200"
+    "color": "#FF6200",
+    "fr": "Christen-Democratisch en Vlaams",
+    "en": "Christian Democratic and Flemish",
+    "it": "Cristiani Democratici e Fiamminghi"
    },
    "DéFI": {
     "qid": "Q1470087",
     "ca": "Demòcrates Federalistes Independents",
     "es": "DéFI",
     "short": null,
-    "color": "#DE007B"
+    "color": "#DE007B",
+    "fr": "DéFI",
+    "en": "DéFI",
+    "it": "Fronte Democratico dei Francofoni"
    },
    "Ecolo": {
     "qid": "Q655611",
     "ca": "Ecolo",
     "es": "Ecolo",
     "short": null,
-    "color": "#5AAD39"
+    "color": "#5AAD39",
+    "fr": "Ecolo",
+    "en": "Ecolo",
+    "it": "Ecolo"
    },
    "Les Engagés": {
     "qid": "Q840814",
     "ca": "Els Compromesos",
     "es": "Los Comprometidos",
     "short": null,
-    "color": "#02E5D2"
+    "color": "#02E5D2",
+    "fr": "Les Engagés",
+    "en": "Les Engagés",
+    "it": "Centro Democratico Umanista"
    },
    "Mouvement Réformateur": {
     "qid": "Q533384",
     "ca": "Moviment Reformador",
     "es": "Movimiento Reformador",
     "short": null,
-    "color": "#002EFF"
+    "color": "#002EFF",
+    "fr": "Mouvement réformateur",
+    "en": "Reformist Movement",
+    "it": "Movimento Riformatore"
    },
    "New Flemish Alliance": {
     "qid": "Q28982",
     "ca": "Nieuw-Vlaamse Alliantie",
     "es": "Nueva Alianza Flamenca",
     "short": null,
-    "color": "#F9CE19"
+    "color": "#F9CE19",
+    "fr": "Nieuw-Vlaamse Alliantie",
+    "en": "New Flemish Alliance",
+    "it": "Nuova Alleanza Fiamminga"
    },
    "Open Flemish Liberals and Democrats": {
     "qid": "Q1160192",
     "ca": "Anders",
     "es": "Anders",
     "short": null,
-    "color": "#3D35FF"
+    "color": "#3D35FF",
+    "fr": "Anders",
+    "en": "Anders",
+    "it": "Anders"
    },
    "Parti Socialiste": {
     "qid": "Q645787",
     "ca": "Partit Socialista",
     "es": "Partido Socialista",
     "short": null,
-    "color": "#FF0000"
+    "color": "#FF0000",
+    "fr": "Parti socialiste",
+    "en": "Socialist Party",
+    "it": "Partito Socialista"
    },
    "People's Party": {
     "qid": "Q929882",
     "ca": "Partit Popular",
     "es": null,
     "short": null,
-    "color": "#842973"
+    "color": "#842973",
+    "fr": "Parti populaire",
+    "en": "People's Party",
+    "it": "Partito Popolare"
    },
    "Reformist Movement": {
     "qid": "Q533384",
     "ca": "Moviment Reformador",
     "es": "Movimiento Reformador",
     "short": null,
-    "color": "#002EFF"
+    "color": "#002EFF",
+    "fr": "Mouvement réformateur",
+    "en": "Reformist Movement",
+    "it": "Movimento Riformatore"
    },
    "Socialistische Partij Anders": {
     "qid": "Q939354",
     "ca": "Endavant (Vooruit)",
     "es": "Adelante",
     "short": null,
-    "color": "#FF2900"
+    "color": "#FF2900",
+    "fr": "Vooruit",
+    "en": "Vooruit",
+    "it": "Avanti"
    },
    "Vlaams Belang": {
     "qid": "Q682990",
     "ca": "Vlaams Belang",
     "es": "Vlaams Belang",
     "short": null,
-    "color": "#FFE500"
+    "color": "#FFE500",
+    "fr": "Vlaams Belang",
+    "en": "Flemish Interest",
+    "it": "Vlaams Belang"
    },
    "Vlaams Blok": {
     "qid": "Q597900",
     "ca": "Vlaams Blok",
     "es": "Bloque Flamenco",
     "short": null,
-    "color": null
+    "color": null,
+    "fr": "Vlaams Blok",
+    "en": "Vlaams Blok",
+    "it": "Blocco Fiammingo"
    },
    "Workers' Party of Belgium": {
     "qid": "Q925616",
     "ca": "Partit del Treball de Bèlgica",
     "es": "Partido del Trabajo de Bélgica",
     "short": "PVDA-PTB",
-    "color": "#8B0000"
+    "color": "#8B0000",
+    "fr": "Parti du travail de Belgique",
+    "en": "Workers' Party of Belgium",
+    "it": "Partito del Lavoro del Belgio"
    },
    "Christian Democratic and Flemish": {
     "qid": "Q750673",
     "ca": "Christen-Democratisch en Vlaams",
     "es": "Cristiano Demócrata y Flamenco",
     "short": null,
-    "color": "#FF6200"
+    "color": "#FF6200",
+    "fr": "Christen-Democratisch en Vlaams",
+    "en": "Christian Democratic and Flemish",
+    "it": "Cristiani Democratici e Fiamminghi"
    },
    "VLD": {
     "qid": "Q1160192",
     "ca": "Anders",
     "es": "Anders",
     "short": null,
-    "color": "#3D35FF"
+    "color": "#3D35FF",
+    "fr": "Anders",
+    "en": "Anders",
+    "it": "Anders"
    },
    "FDF": {
     "qid": "Q1470087",
     "ca": "Demòcrates Federalistes Independents",
     "es": "DéFI",
     "short": null,
-    "color": "#DE007B"
+    "color": "#DE007B",
+    "fr": "DéFI",
+    "en": "DéFI",
+    "it": "Fronte Democratico dei Francofoni"
    },
    "Vooruit": {
     "qid": "Q939354",
     "ca": "Endavant (Vooruit)",
     "es": "Adelante",
     "short": null,
-    "color": "#FF2900"
+    "color": "#FF2900",
+    "fr": "Vooruit",
+    "en": "Vooruit",
+    "it": "Avanti"
    },
    "Centre démocrate humaniste": {
     "qid": "Q113903993",
     "ca": "Centre Demòcrata Humanista",
     "es": "Centro Democrático Humanista",
     "short": null,
-    "color": "#F4761A"
+    "color": "#F4761A",
+    "fr": "Centre démocrate humaniste",
+    "en": "Humanist Democratic Centre",
+    "it": "Centro Democratico Umanista"
    },
    "Groen": {
     "qid": "Q513521",
     "ca": "Groen",
     "es": "Groen",
     "short": null,
-    "color": "#01796F"
+    "color": "#01796F",
+    "fr": "Groen",
+    "en": "Groen",
+    "it": "Groen"
    }
   },
   "BG": {
@@ -14183,91 +14392,127 @@
     "ca": "Coalició per Bulgària",
     "es": "Coalición por Bulgaria",
     "short": null,
-    "color": "#D8121E"
+    "color": "#D8121E",
+    "fr": "Coalition pour la Bulgarie",
+    "en": "BSP – United Left"
    },
    "Democratic Bulgaria": {
     "qid": "Q62808154",
     "ca": "Bulgària Democràtica",
     "es": "Bulgaria Democrática",
     "short": null,
-    "color": "#004A80"
+    "color": "#004A80",
+    "fr": "Bulgarie démocratique",
+    "en": "Democratic Bulgaria",
+    "it": "Bulgaria Democratica"
    },
    "GERB": {
     "qid": "Q133968",
     "ca": "Ciutadans pel Desenvolupament Europeu de Bulgària",
     "es": "Ciudadanos por el Desarrollo Europeo de Bulgaria",
     "short": "GERB",
-    "color": "#0054A6"
+    "color": "#0054A6",
+    "fr": "Citoyens pour le développement européen de la Bulgarie",
+    "en": "Citizens for European Development of Bulgaria",
+    "it": "Cittadini per lo Sviluppo Europeo della Bulgaria"
    },
    "GERB—SDS": {
     "qid": "Q115817806",
     "ca": "GERB-SDS",
     "es": "GERB–SDS",
     "short": null,
-    "color": "#226ABA"
+    "color": "#226ABA",
+    "fr": "GERB-SDS",
+    "en": "GERB–SDS"
    },
    "Movement for Rights and Freedoms": {
     "qid": "Q164242",
     "ca": "Moviment pels Drets i les Llibertats",
     "es": "Movimiento por los Derechos y Libertades",
     "short": null,
-    "color": "#0065B7"
+    "color": "#0065B7",
+    "fr": "Mouvement des droits et des libertés",
+    "en": "Movement for Rights and Freedoms",
+    "it": "Movimento per i Diritti e le Libertà"
    },
    "PP–DB": {
     "qid": "Q116769868",
     "ca": "Continuem el Canvi-Bulgària Democràtica",
     "es": null,
     "short": null,
-    "color": "#4200FF"
+    "color": "#4200FF",
+    "fr": "Nous continuons le changement - Bulgarie démocratique",
+    "en": "PP–DB",
+    "it": "Continuiamo il cambiamento – Bulgaria Democratica"
    },
    "Revival": {
     "qid": "Q28943121",
     "ca": "Renaixement (Bulgària)",
     "es": "Renacimiento (partido político)",
     "short": null,
-    "color": "#C09F62"
+    "color": "#C09F62",
+    "fr": "Renaissance",
+    "en": "Revival",
+    "it": "Rinascita (partito bulgaro)"
    },
    "Stand Up! Mafia, Get Out!": {
     "qid": "Q107600303",
     "ca": null,
     "es": null,
     "short": null,
-    "color": "#50BE5B"
+    "color": "#50BE5B",
+    "fr": "Debout.BG ! Nous arrivons !",
+    "en": "Stand Up.BG! We are coming!",
+    "it": "Alzati BG! Stiamo Arrivando!"
    },
    "There Is Such a People": {
     "qid": "Q98098908",
     "ca": null,
     "es": "Existe Tal Pueblo",
     "short": null,
-    "color": "#4BB9DE"
+    "color": "#4BB9DE",
+    "fr": "Il y a un tel peuple",
+    "en": "There Are Such People",
+    "it": "C'è un popolo come questo"
    },
    "United Patriots": {
     "qid": "Q27499882",
     "ca": null,
     "es": "Patriotas Unidos",
     "short": null,
-    "color": "#009E60"
+    "color": "#009E60",
+    "fr": "Patriotes unis",
+    "en": "United Patriots",
+    "it": "Patrioti Uniti"
    },
    "Volya Movement": {
     "qid": "Q25485773",
     "ca": null,
     "es": "Volya",
     "short": null,
-    "color": "#005F70"
+    "color": "#005F70",
+    "fr": "Volya",
+    "en": "Volya",
+    "it": "Volontà"
    },
    "We Continue the Change": {
     "qid": "Q108601789",
     "ca": "Continuem el Canvi",
     "es": "Continuamos el Cambio",
     "short": null,
-    "color": "#FFC300"
+    "color": "#FFC300",
+    "fr": "Nous continuons le changement",
+    "en": "We Continue the Change",
+    "it": "Noi continuiamo il cambiamento"
    },
    "GERB–SDS": {
     "qid": "Q115817806",
     "ca": "GERB-SDS",
     "es": "GERB–SDS",
     "short": null,
-    "color": "#226ABA"
+    "color": "#226ABA",
+    "fr": "GERB-SDS",
+    "en": "GERB–SDS"
    }
   },
   "CH": {
@@ -14276,112 +14521,158 @@
     "ca": "Partit Popular Democristià de Suïssa",
     "es": "Partido Demócrata Cristiano",
     "short": "CVP/PDC/PPD",
-    "color": "#EF7D00"
+    "color": "#EF7D00",
+    "fr": "Parti démocrate-chrétien",
+    "en": "Christian Democratic People's Party",
+    "it": "Partito Popolare Democratico"
    },
    "Christian Social Party": {
     "qid": "Q667725",
     "ca": "Partit Socialcristià",
     "es": null,
     "short": null,
-    "color": "#0F95A7"
+    "color": "#0F95A7",
+    "fr": "Parti chrétien-social",
+    "en": "Christian Social Party",
+    "it": "Partito Cristiano Sociale"
    },
    "Christian Social Party of Obwalden": {
     "qid": "Q1084149",
     "ca": null,
     "es": null,
     "short": null,
-    "color": "#BF3235"
+    "color": "#BF3235",
+    "fr": "Parti chrétien-social d'Obwald",
+    "en": "Christian Social Party of Obwalden"
    },
    "Conservative Democratic Party of Switzerland": {
     "qid": "Q151768",
     "ca": null,
     "es": "Partido Burgués Democrático",
     "short": "BDP/PBD",
-    "color": "#FFDD00"
+    "color": "#FFDD00",
+    "fr": "Parti bourgeois démocratique",
+    "en": "Conservative Democratic Party of Switzerland",
+    "it": "Partito Borghese Democratico"
    },
    "Evangelical People's Party of Switzerland": {
     "qid": "Q667718",
     "ca": "Partit Evangèlic Suís",
     "es": "Partido Evangélico Suizo",
     "short": "EVP/PEV",
-    "color": "#EFDA18"
+    "color": "#EFDA18",
+    "fr": "Parti évangélique suisse",
+    "en": "Evangelical People's Party of Switzerland",
+    "it": "Partito Evangelico Svizzero"
    },
    "FDP.The Liberals": {
     "qid": "Q202638",
     "ca": "Partit Radical Democràtic de Suïssa",
     "es": "Partido Liberal Radical Suizo",
     "short": "FDP/PLR",
-    "color": "#0E52A0"
+    "color": "#0E52A0",
+    "fr": "Parti libéral-radical",
+    "en": "FDP.The Liberals",
+    "it": "PLR.I Liberali Radicali"
    },
    "Federal Democratic Union of Switzerland": {
     "qid": "Q667836",
     "ca": "Unió Democràtica Federal de Suïssa",
     "es": "Unión Democrática Federal de Suiza",
     "short": "EDU/UDF",
-    "color": "#C71585"
+    "color": "#C71585",
+    "fr": "Union démocratique fédérale",
+    "en": "Federal Democratic Union of Switzerland",
+    "it": "Unione Democratica Federale"
    },
    "Free Democratic Party of Switzerland": {
     "qid": "Q13850128",
     "ca": "Partit Radical Democràtic",
     "es": "Partido Radical Democrático Suizo",
     "short": "FDP/PRD",
-    "color": "#007AD2"
+    "color": "#007AD2",
+    "fr": "Parti radical-démocratique",
+    "en": "Free Democratic Party of Switzerland",
+    "it": "Partito Liberale Radicale"
    },
    "Geneva Citizens' Movement": {
     "qid": "Q663580",
     "ca": null,
     "es": "Movimiento Ciudadano de Ginebra",
     "short": null,
-    "color": "#FEE801"
+    "color": "#FEE801",
+    "fr": "Mouvement citoyens genevois",
+    "en": "Geneva Citizens' Movement",
+    "it": "Movimento dei Cittadini Ginevrini"
    },
    "Liberal Party of Switzerland": {
     "qid": "Q667785",
     "ca": "Partit Liberal de Suïssa",
     "es": "Partido Liberal de Suiza",
     "short": null,
-    "color": "#134B94"
+    "color": "#134B94",
+    "fr": "Parti libéral suisse",
+    "en": "Liberal Party of Switzerland",
+    "it": "Partito Liberale Svizzero"
    },
    "Social Democratic Party of Switzerland": {
     "qid": "Q303745",
     "ca": "Partit Socialdemòcrata de Suïssa",
     "es": "Partido Socialista Suizo",
     "short": "SP/PS",
-    "color": "#E53136"
+    "color": "#E53136",
+    "fr": "Parti socialiste suisse",
+    "en": "Social Democratic Party of Switzerland",
+    "it": "Partito Socialista Svizzero"
    },
    "Swiss Democrats": {
     "qid": "Q660046",
     "ca": "Demòcrates Suïssos",
     "es": "Demócratas Suizos",
     "short": "SD/DS",
-    "color": "#CD5B45"
+    "color": "#CD5B45",
+    "fr": "Démocrates suisses",
+    "en": "Swiss Democrats",
+    "it": "Democratici Svizzeri"
    },
    "Swiss Party of Labour": {
     "qid": "Q661771",
     "ca": "Partit del Treball Suís",
     "es": "Partido Suizo del Trabajo",
     "short": null,
-    "color": "#E93C1A"
+    "color": "#E93C1A",
+    "fr": "Parti suisse du travail",
+    "en": "Swiss Party of Labour",
+    "it": "Partito Svizzero del Lavoro"
    },
    "Swiss People's Party": {
     "qid": "Q385258",
     "ca": "Partit Popular Suís",
     "es": "Unión Democrática del Centro",
     "short": "SVP/UDC",
-    "color": "#009F4F"
+    "color": "#009F4F",
+    "fr": "Union démocratique du centre",
+    "en": "Swiss People's Party",
+    "it": "Unione Democratica di Centro"
    },
    "Ticino League": {
     "qid": "Q668101",
     "ca": "Lliga de Ticino",
     "es": "Liga de Tesino",
     "short": null,
-    "color": "#6495ED"
+    "color": "#6495ED",
+    "fr": "Ligue des Tessinois",
+    "en": "Ticino League",
+    "it": "Lega dei Ticinesi"
    },
    "solidaritéS": {
     "qid": "Q286683",
     "ca": "SolidaritéS",
     "es": "Solidaridad",
     "short": null,
-    "color": null
+    "color": null,
+    "fr": "SolidaritéS",
+    "en": "SolidaritéS"
    }
   },
   "CZ": {
@@ -14390,84 +14681,119 @@
     "ca": "Partit Democràtic Cívic",
     "es": "Partido Democrático Cívico",
     "short": null,
-    "color": "#034EA2"
+    "color": "#034EA2",
+    "fr": "Parti démocratique civique",
+    "en": "Civic Democratic Party",
+    "it": "Partito Democratico Civico"
    },
    "Communist Party of Bohemia and Moravia": {
     "qid": "Q913567",
     "ca": "Partit Comunista de Bohèmia i Moràvia",
     "es": "Partido Comunista de Bohemia y Moravia",
     "short": null,
-    "color": "#BF0202"
+    "color": "#BF0202",
+    "fr": "Parti communiste de Bohême et Moravie",
+    "en": "Communist Party of Bohemia and Moravia",
+    "it": "Partito Comunista di Boemia e Moravia"
    },
    "Czech Pirate Party": {
     "qid": "Q341085",
     "ca": "Partit Pirata Txec",
     "es": "Partido Pirata Checo",
     "short": null,
-    "color": "#000000"
+    "color": "#000000",
+    "fr": "Parti pirate tchèque",
+    "en": "Czech Pirate Party",
+    "it": "Partito Pirata Ceco"
    },
    "Czech Social Democratic Party": {
     "qid": "Q341148",
     "ca": "Socialdemocràcia",
     "es": "Socialdemocracia",
     "short": null,
-    "color": "#FF5F61"
+    "color": "#FF5F61",
+    "fr": "Parti social-démocrate tchèque",
+    "en": "Czechoslovak Social Democratic Workers’ Party",
+    "it": "Partito Social Democratico Ceco"
    },
    "Freedom and Direct Democracy": {
     "qid": "Q20058756",
     "ca": "Llibertat i Democràcia Directa",
     "es": "Libertad y Democracia Directa",
     "short": null,
-    "color": "#004C82"
+    "color": "#004C82",
+    "fr": "Liberté et démocratie directe",
+    "en": "Freedom and Direct Democracy",
+    "it": "Libertà e Democrazia Diretta"
    },
    "KDU-ČSL": {
     "qid": "Q1142687",
     "ca": "Unió Democristiana–Partit Popular Txecoslovac",
     "es": "Unión Cristiana y Demócrata-Partido Popular Checoslovaco",
     "short": null,
-    "color": "#FFD700"
+    "color": "#FFD700",
+    "fr": "Union chrétienne démocrate - Parti populaire tchécoslovaque",
+    "en": "KDU-ČSL",
+    "it": "Unione Democratica e Cristiana - Partito Popolare Cecoslovacco"
    },
    "Mayors and Independents": {
     "qid": "Q1586610",
     "ca": "Alcaldes i Independents",
     "es": "Alcaldes e independientes",
     "short": null,
-    "color": "#CD0F69"
+    "color": "#CD0F69",
+    "fr": "Maires et Indépendants",
+    "en": "Mayors and Independents",
+    "it": "Sindaci e Indipendenti"
    },
    "TOP 09": {
     "qid": "Q651129",
     "ca": "TOP 09",
     "es": "TOP 09",
     "short": null,
-    "color": "#993366"
+    "color": "#993366",
+    "fr": "TOP 09",
+    "en": "TOP 09",
+    "it": "Tradizione Responsabilità Prosperità 09"
    },
    "AUTO": {
     "qid": "Q29789623",
     "ca": null,
     "es": "Automovilistas por sí mismos",
     "short": null,
-    "color": "#1C9CD9"
+    "color": "#1C9CD9",
+    "fr": "Les Automobilistes",
+    "en": "Motoristé sobě"
    },
    "Pirates": {
     "qid": "Q341085",
     "ca": "Partit Pirata Txec",
     "es": "Partido Pirata Checo",
     "short": null,
-    "color": "#000000"
+    "color": "#000000",
+    "fr": "Parti pirate tchèque",
+    "en": "Czech Pirate Party",
+    "it": "Partito Pirata Ceco"
    },
    "STAN": {
     "qid": "Q1586610",
     "ca": "Alcaldes i Independents",
     "es": "Alcaldes e independientes",
     "short": null,
-    "color": "#CD0F69"
+    "color": "#CD0F69",
+    "fr": "Maires et Indépendants",
+    "en": "Mayors and Independents",
+    "it": "Sindaci e Indipendenti"
    },
    "ANO": {
     "qid": "Q10728124",
     "ca": "ANO 2011",
     "es": "ANO 2011",
     "short": null,
-    "color": "#261060"
+    "color": "#261060",
+    "fr": "ANO 2011",
+    "en": "ANO 2011",
+    "it": "ANO 2011"
    }
   },
   "EE": {
@@ -14476,91 +14802,130 @@
     "ca": "Partit Popular Conservador d'Estònia",
     "es": "Partido Popular Conservador",
     "short": null,
-    "color": "#0063AF"
+    "color": "#0063AF",
+    "fr": "Parti populaire conservateur d'Estonie",
+    "en": "EKRE - Conservative People's Party of Estonia",
+    "it": "Partito Popolare Conservatore d'Estonia"
    },
    "Estonia 200": {
     "qid": "Q56249403",
     "ca": "Estònia 200",
     "es": "Estonia 200",
     "short": null,
-    "color": "#2F2A95"
+    "color": "#2F2A95",
+    "fr": "Estonie 200",
+    "en": "Estonia 200",
+    "it": "Estonia 200"
    },
    "Estonian Centre Party": {
     "qid": "Q928652",
     "ca": "Partit del Centre",
     "es": "Partido del Centro",
     "short": null,
-    "color": "#007557"
+    "color": "#007557",
+    "fr": "Parti du centre d'Estonie",
+    "en": "Estonian Centre Party",
+    "it": "Partito di Centro Estone"
    },
    "Estonian Free Party": {
     "qid": "Q19276353",
     "ca": "Partit Lliure Estonià",
     "es": "Partido Libre Estonio",
     "short": null,
-    "color": "#0086CF"
+    "color": "#0086CF",
+    "fr": "Parti libre d'Estonie",
+    "en": "Estonian Free Party",
+    "it": "Partito Libero Estone"
    },
    "Estonian Greens": {
     "qid": "Q1295694",
     "ca": "Partit Verd Estonià",
     "es": "Verdes Estonios",
     "short": null,
-    "color": "#80BB3D"
+    "color": "#80BB3D",
+    "fr": "Les Verts",
+    "en": "Estonian Greens",
+    "it": "Verdi Estoni"
    },
    "Estonian Reform Party": {
     "qid": "Q738947",
     "ca": "Partit Reformista Estonià",
     "es": "Partido Reformista Estonio",
     "short": null,
-    "color": "#FBCF05"
+    "color": "#FBCF05",
+    "fr": "Parti de la réforme",
+    "en": "Estonian Reform Party",
+    "it": "Partito Riformatore Estone"
    },
    "Moderate People's Party": {
     "qid": "Q913551",
     "ca": "Partit Socialdemòcrata",
     "es": "Partido Socialdemócrata",
     "short": null,
-    "color": "#E10600"
+    "color": "#E10600",
+    "fr": "parti social-démocrate",
+    "en": "Social Democratic Party",
+    "it": "Partito Socialdemocratico"
    },
    "People's Union of Estonia": {
     "qid": "Q774470",
     "ca": "Unió Popular d'Estònia",
     "es": "Unión Popular de Estonia",
     "short": null,
-    "color": "#F5B453"
+    "color": "#F5B453",
+    "fr": "Union populaire d'Estonie",
+    "en": "People's Union of Estonia",
+    "it": "Unione Popolare Estone"
    },
    "Pro Patria Union": {
     "qid": "Q1428217",
     "ca": "Unió Pro Pàtria",
     "es": "Unión Pro Patria",
     "short": null,
-    "color": "#014F9A"
+    "color": "#014F9A",
+    "fr": "Union de la patrie",
+    "en": "Pro Patria Union",
+    "it": "Unione Patriottica"
    },
    "Pro Patria and Res Publica Union": {
     "qid": "Q163347",
     "ca": "Pro Pàtria",
     "es": "Isamaa",
     "short": null,
-    "color": "#009CE2"
+    "color": "#009CE2",
+    "fr": "La patrie",
+    "en": "Isamaa",
+    "it": "Patria"
    },
    "Res Publica Party": {
     "qid": "Q1471814",
     "ca": "Partit Res Pública",
     "es": "Partido Res Publica",
     "short": null,
-    "color": "#04427C"
+    "color": "#04427C",
+    "fr": "Res Publica",
+    "en": "Res Publica Party",
+    "it": "Res Publica"
    },
    "Social Democratic Party": {
     "qid": "Q913551",
     "ca": "Partit Socialdemòcrata",
     "es": "Partido Socialdemócrata",
     "short": null,
-    "color": "#E10600"
+    "color": "#E10600",
+    "fr": "parti social-démocrate",
+    "en": "Social Democratic Party",
+    "it": "Partito Socialdemocratico"
    },
    "Isamaa": {
     "qid": "Q163347",
     "ca": "Pro Pàtria",
     "es": "Isamaa",
     "short": null,
-    "color": "#009CE2"
+    "color": "#009CE2",
+    "fr": "La patrie",
+    "en": "Isamaa",
+    "it": "Patria"
    }
   },
   "FI": {
@@ -14569,84 +14934,120 @@
     "ca": "Partit del Centre",
     "es": "Partido del Centro",
     "short": null,
-    "color": "#3AAD2E"
+    "color": "#3AAD2E",
+    "fr": "Parti du centre",
+    "en": "Centre Party",
+    "it": "Centro Finlandese"
    },
    "Christian Democrats": {
     "qid": "Q1138982",
     "ca": "Democristians",
     "es": "Demócrata Cristianos",
     "short": null,
-    "color": "#2B67C9"
+    "color": "#2B67C9",
+    "fr": "Chrétiens-démocrates",
+    "en": "Christian Democrats",
+    "it": "Democratici Cristiani Finlandesi"
    },
    "Green League": {
     "qid": "Q196695",
     "ca": "Lliga Verda",
     "es": "Liga Verde",
     "short": null,
-    "color": "#006845"
+    "color": "#006845",
+    "fr": "Ligue verte",
+    "en": "Green League",
+    "it": "Lega Verde"
    },
    "Left Alliance": {
     "qid": "Q385927",
     "ca": "Aliança d'Esquerra",
     "es": "Alianza de la Izquierda",
     "short": null,
-    "color": "#F00A64"
+    "color": "#F00A64",
+    "fr": "Alliance de gauche",
+    "en": "Left Alliance",
+    "it": "Alleanza di Sinistra"
    },
    "Movement Now": {
     "qid": "Q52157683",
     "ca": "Moviment Ara",
     "es": "Movimiento Ahora",
     "short": null,
-    "color": "#AE2375"
+    "color": "#AE2375",
+    "fr": "Mouvement maintenant",
+    "en": "Movement Now",
+    "it": "Movimento Ora"
    },
    "National Coalition Party": {
     "qid": "Q304191",
     "ca": "Partit de la Coalició Nacional",
     "es": "Coalición Nacional",
     "short": "NCP",
-    "color": "#136389"
+    "color": "#136389",
+    "fr": "Parti de la coalition nationale",
+    "en": "National Coalition Party",
+    "it": "Partito della Coalizione Nazionale"
    },
    "Social Democratic Party of Finland": {
     "qid": "Q499029",
     "ca": "Partit Socialdemòcrata de Finlàndia",
     "es": "Partido Socialdemócrata de Finlandia",
     "short": null,
-    "color": "#F54B4B"
+    "color": "#F54B4B",
+    "fr": "Parti social-démocrate de Finlande",
+    "en": "Social Democratic Party of Finland",
+    "it": "Partito Socialdemocratico Finlandese"
    },
    "Swedish People's Party": {
     "qid": "Q845537",
     "ca": "Partit Popular Suec",
     "es": "Partido Popular Sueco",
     "short": null,
-    "color": "#FFDD93"
+    "color": "#FFDD93",
+    "fr": "Parti populaire suédois de Finlande",
+    "en": "Swedish People's Party of Finland",
+    "it": "Partito Popolare Svedese di Finlandia"
    },
    "True Finns": {
     "qid": "Q634277",
     "ca": "Partit dels Finlandesos",
     "es": "Partido de los finlandeses",
     "short": null,
-    "color": "#FFDE55"
+    "color": "#FFDE55",
+    "fr": "Parti des Finlandais",
+    "en": "Finns Party",
+    "it": "Veri Finlandesi"
    },
    "Åland Coalition": {
     "qid": "Q11903314",
     "ca": "Coalició d'Åland",
     "es": "Coalición Åland",
     "short": null,
-    "color": null
+    "color": null,
+    "fr": "Coalition ålandaise",
+    "en": "Åland Coalition",
+    "it": "Coalizione delle Åland"
    },
    "Swedish People's Party of Finland": {
     "qid": "Q845537",
     "ca": "Partit Popular Suec",
     "es": "Partido Popular Sueco",
     "short": null,
-    "color": "#FFDD93"
+    "color": "#FFDD93",
+    "fr": "Parti populaire suédois de Finlande",
+    "en": "Swedish People's Party of Finland",
+    "it": "Partito Popolare Svedese di Finlandia"
    },
    "Finns Party": {
     "qid": "Q634277",
     "ca": "Partit dels Finlandesos",
     "es": "Partido de los finlandeses",
     "short": null,
-    "color": "#FFDE55"
+    "color": "#FFDE55",
+    "fr": "Parti des Finlandais",
+    "en": "Finns Party",
+    "it": "Veri Finlandesi"
    }
   },
   "GE": {
@@ -14655,49 +15056,66 @@
     "ca": "Unió Democràtica pel Reviscolament",
     "es": null,
     "short": null,
-    "color": null
+    "color": null,
+    "en": "Democratic Union for Revival"
    },
    "Georgian Labour Party": {
     "qid": "Q1509468",
     "ca": "Partit Laborista Georgià",
     "es": "Partido Laborista Georgiano",
     "short": null,
-    "color": "#FF0000"
+    "color": "#FF0000",
+    "fr": "Parti travailliste",
+    "en": "Georgian Labour Party"
    },
    "Industry Will Save Georgia": {
     "qid": "Q13612721",
     "ca": null,
     "es": "La Industria Salvará Georgia",
     "short": null,
-    "color": "#9E1A1A"
+    "color": "#9E1A1A",
+    "fr": "L'industrie sauvera la Géorgie",
+    "en": "Industry Will Save Georgia",
+    "it": "L'industria salverà la Georgia"
    },
    "New Rights Party": {
     "qid": "Q3103162",
     "ca": "Nova Dreta",
     "es": "Partido Nuevas Derechas",
     "short": null,
-    "color": "#7FFF00"
+    "color": "#7FFF00",
+    "fr": "Parti de la nouvelle droite",
+    "en": "New Rights"
    },
    "Republican Party of Georgia": {
     "qid": "Q1429418",
     "ca": "Partit Republicà de Geòrgia",
     "es": "Partido Republicano de Georgia",
     "short": null,
-    "color": "#0067A5"
+    "color": "#0067A5",
+    "fr": "Parti républicain de la Géorgie",
+    "en": "Republican Party of Georgia",
+    "it": "Partito Repubblicano di Georgia"
    },
    "United National Movement": {
     "qid": "Q1057495",
     "ca": "Moviment Nacional Unit",
     "es": "Movimiento Nacional Unido",
     "short": null,
-    "color": "#B22222"
+    "color": "#B22222",
+    "fr": "Mouvement national uni",
+    "en": "United National Movement",
+    "it": "Movimento Nazionale Unito"
    },
    "Christian-Democratic Movement": {
     "qid": "Q3651346",
     "ca": "Moviment Democristià",
     "es": "Movimento Cristiano-Democrático (Georgia)",
     "short": null,
-    "color": "#A52A2A"
+    "color": "#A52A2A",
+    "fr": "Mouvement chrétien-démocrate",
+    "en": "Christian-Democratic Movement",
+    "it": "Movimento Cristiano-Democratico (Georgia)"
    }
   },
   "GM": {
@@ -14706,35 +15124,49 @@
     "ca": "Aliança per la Reorientació i la Construcció Patriòtica",
     "es": "Alianza patriótica para la reorientación y la construcción",
     "short": "APRC",
-    "color": "#008000"
+    "color": "#008000",
+    "fr": "Alliance patriotique pour la réorientation et la construction",
+    "en": "Alliance for Patriotic Reorientation and Construction",
+    "it": "Alleanza Patriottica per la Costruzione e l'Orientamento"
    },
    "National People's Party": {
     "qid": "Q97180861",
     "ca": null,
     "es": "Partido Nacional del Pueblo (Gambia)",
     "short": null,
-    "color": null
+    "color": null,
+    "fr": "Parti national du peuple",
+    "en": "National People's Party",
+    "it": "Partito Nazionale del Popolo"
    },
    "National Reconciliation Party": {
     "qid": "Q1786600",
     "ca": null,
     "es": "Partido de Reconciliación Nacional",
     "short": null,
-    "color": "#0073CF"
+    "color": "#0073CF",
+    "fr": "Parti de la réconciliation nationale",
+    "en": "National Reconciliation Party"
    },
    "People's Democratic Organisation for Independence and Socialism": {
     "qid": "Q2069620",
     "ca": null,
     "es": "Organización Democrática Popular para la Independencia y el Socialismo",
     "short": null,
-    "color": "#CA3403"
+    "color": "#CA3403",
+    "fr": "Organisation démocratique du peuple pour l'indépendance et le socialisme",
+    "en": "People's Democratic Organisation for Independence and Socialism",
+    "it": "Organizzazione Democratica del Popolo per l'Indipendenza e il Socialismo"
    },
    "United Democratic Party": {
     "qid": "Q2495179",
     "ca": null,
     "es": "Partido Democrático Unificado",
     "short": null,
-    "color": "#FBFA60"
+    "color": "#FBFA60",
+    "fr": "Parti démocratique unifié",
+    "en": "United Democratic Party",
+    "it": "Partito Democratico Unito"
    }
   },
   "GR": {
@@ -14743,126 +15175,180 @@
     "ca": "Partit Comunista de Grècia",
     "es": "Partido Comunista de Grecia",
     "short": null,
-    "color": "#E20002"
+    "color": "#E20002",
+    "fr": "Parti communiste de Grèce",
+    "en": "Communist Party of Greece",
+    "it": "Partito Comunista Greco"
    },
    "Course of Freedom": {
     "qid": "Q24204945",
     "ca": "Curs de Llibertat",
     "es": "Curso de la Libertad",
     "short": null,
-    "color": "#9F1897"
+    "color": "#9F1897",
+    "fr": "Trajet de liberté",
+    "en": "Course of Freedom",
+    "it": "Rotta di Libertà"
    },
    "Democratic Left": {
     "qid": "Q1128823",
     "ca": "Esquerra Democràtica",
     "es": "Izquierda Democrática",
     "short": null,
-    "color": "#E34234"
+    "color": "#E34234",
+    "fr": "Gauche démocrate",
+    "en": "Democratic Left",
+    "it": "Sinistra Democratica"
    },
    "Golden Dawn": {
     "qid": "Q82256",
     "ca": "Alba Daurada",
     "es": "Amanecer Dorado",
     "short": null,
-    "color": "#000000"
+    "color": "#000000",
+    "fr": "Aube dorée",
+    "en": "Golden Dawn",
+    "it": "Alba Dorata"
    },
    "Greek Solution": {
     "qid": "Q50736163",
     "ca": "Solució Grega",
     "es": "Solución Griega",
     "short": null,
-    "color": "#6BB6E6"
+    "color": "#6BB6E6",
+    "fr": "Solution grecque",
+    "en": "Greek Solution",
+    "it": "Soluzione Greca"
    },
    "Independent Greeks": {
     "qid": "Q529666",
     "ca": "Grecs Independents",
     "es": "Griegos Independientes",
     "short": null,
-    "color": "#00FFFF"
+    "color": "#00FFFF",
+    "fr": "Grecs indépendants",
+    "en": "Independent Greeks",
+    "it": "Greci Indipendenti"
    },
    "KINAL": {
     "qid": "Q46505372",
     "ca": "PASOK - Moviment pel Canvi",
     "es": "Movimiento para el Cambio",
     "short": null,
-    "color": "#179045"
+    "color": "#179045",
+    "fr": "Mouvement pour le changement",
+    "en": "PASOK – Movement for Change",
+    "it": "PASOK - Movimento per il cambiamento"
    },
    "MeRA25": {
     "qid": "Q61046702",
     "ca": "Front Europeu de la Desobediència Realista",
     "es": "MeRA25",
     "short": "MeRA25",
-    "color": "#EF3F1E"
+    "color": "#EF3F1E",
+    "fr": "Front de désobéissance réaliste européen",
+    "en": "MeRA25",
+    "it": "Fronte della Disobbedienza Realistica Europea"
    },
    "New Democracy": {
     "qid": "Q223153",
     "ca": "Nova Democràcia",
     "es": "Nueva Democracia",
     "short": null,
-    "color": "#185CCB"
+    "color": "#185CCB",
+    "fr": "Nouvelle Démocratie",
+    "en": "New Democracy",
+    "it": "Nuova Democrazia"
    },
    "PASOK": {
     "qid": "Q203934",
     "ca": "Moviment Socialista Panhel·lènic",
     "es": "Movimiento Socialista Panhelénico",
     "short": null,
-    "color": "#005329"
+    "color": "#005329",
+    "fr": "Mouvement socialiste panhellénique",
+    "en": "Panhellenic Socialist Movement",
+    "it": "Movimento Socialista Panellenico"
    },
    "Popular Orthodox Rally": {
     "qid": "Q226085",
     "ca": "Reagrupament Popular Ortodox",
     "es": "Concentración Popular Ortodoxa",
     "short": null,
-    "color": "#00008B"
+    "color": "#00008B",
+    "fr": "Alerte populaire orthodoxe",
+    "en": "Popular Orthodox Rally",
+    "it": "Raggruppamento Popolare Ortodosso"
    },
    "Synaspismos": {
     "qid": "Q219573",
     "ca": "Sinaspismós",
     "es": "Synaspismós",
     "short": null,
-    "color": null
+    "color": null,
+    "fr": "Synaspismós",
+    "en": "Synaspismós",
+    "it": "Synaspismós"
    },
    "Syriza": {
     "qid": "Q222897",
     "ca": "Coalició de l'Esquerra Radical",
     "es": "Coalición de la Izquierda Radical",
     "short": null,
-    "color": "#EE808F"
+    "color": "#EE808F",
+    "fr": "SYRIZA",
+    "en": "SYRIZA",
+    "it": "SYRIZA"
    },
    "The River": {
     "qid": "Q15920068",
     "ca": "To Potami",
     "es": "El Río",
     "short": null,
-    "color": "#3195C9"
+    "color": "#3195C9",
+    "fr": "La Rivière",
+    "en": "The River",
+    "it": "To Potami"
    },
    "Union of Centrists": {
     "qid": "Q3567209",
     "ca": "Unió de Centristes",
     "es": "Unión de Centristas",
     "short": null,
-    "color": "#FF7F50"
+    "color": "#FF7F50",
+    "fr": "Union des centristes",
+    "en": "Union of Centrists",
+    "it": "Unione dei Centristi"
    },
    "Victory": {
     "qid": "Q118559247",
     "ca": "Victòria",
     "es": "Movimiento Patriótico Democrático - Victoria",
     "short": null,
-    "color": "#910048"
+    "color": "#910048",
+    "fr": "Mouvement démocrate patriote - Victoire",
+    "en": "Victory",
+    "it": "Vittoria"
    },
    "Spartans": {
     "qid": "Q119458066",
     "ca": "Espartans",
     "es": "Espartanos",
     "short": null,
-    "color": "#E9B460"
+    "color": "#E9B460",
+    "fr": "Spartiates",
+    "en": "Spartans",
+    "it": "Spartani"
    },
    "PASOK – Movement for Change": {
     "qid": "Q46505372",
     "ca": "PASOK - Moviment pel Canvi",
     "es": "Movimiento para el Cambio",
     "short": null,
-    "color": "#179045"
+    "color": "#179045",
+    "fr": "Mouvement pour le changement",
+    "en": "PASOK – Movement for Change",
+    "it": "PASOK - Movimento per il cambiamento"
    }
   },
   "HR": {
@@ -14871,42 +15357,60 @@
     "ca": "Unió Democràtica Croata",
     "es": "Unión Democrática Croata",
     "short": null,
-    "color": "#025EB1"
+    "color": "#025EB1",
+    "fr": "Union démocratique croate",
+    "en": "Croatian Democratic Union",
+    "it": "Unione Democratica Croata"
    },
    "Croatian Party of Pensioners": {
     "qid": "Q1244748",
     "ca": "Partit Croat dels Pensionistes",
     "es": null,
     "short": null,
-    "color": "#004B88"
+    "color": "#004B88",
+    "fr": "Parti croate des retraités",
+    "en": "Croatian Party of Pensioners",
+    "it": "Partito Croato dei Pensionati"
    },
    "Croatian Peasant Party": {
     "qid": "Q638194",
     "ca": "Partit Camperol Croat",
     "es": "Partido Campesino Croata",
     "short": null,
-    "color": "#04B431"
+    "color": "#04B431",
+    "fr": "Parti paysan croate",
+    "en": "Croatian Peasant Party",
+    "it": "Partito Rurale Croato"
    },
    "Croatian People's Party – Liberal Democrats": {
     "qid": "Q1255803",
     "ca": "Partit Popular Croat – Demòcrates Liberals",
     "es": null,
     "short": null,
-    "color": "#FF931E"
+    "color": "#FF931E",
+    "fr": "Parti populaire croate - Démocrates libéraux",
+    "en": "Croatian People's Party – Liberal Democrats",
+    "it": "Partito Popolare Croato - Liberal Democratici"
    },
    "The Bridge": {
     "qid": "Q16116415",
     "ca": null,
     "es": "Puente de Listas Independientes",
     "short": null,
-    "color": "#E85726"
+    "color": "#E85726",
+    "fr": "Le Pont",
+    "en": "The Bridge (Croatia)",
+    "it": "Most (partito politico)"
    },
    "HSS": {
     "qid": "Q638194",
     "ca": "Partit Camperol Croat",
     "es": "Partido Campesino Croata",
     "short": null,
-    "color": "#04B431"
+    "color": "#04B431",
+    "fr": "Parti paysan croate",
+    "en": "Croatian Peasant Party",
+    "it": "Partito Rurale Croato"
    }
   },
   "ID": {
@@ -14915,77 +15419,102 @@
     "ca": "Partit Democràtic",
     "es": "Partido Democrático",
     "short": null,
-    "color": "#2643A3"
+    "color": "#2643A3",
+    "fr": "Parti démocrate",
+    "en": "Democratic Party",
+    "it": "Partai Demokrat"
    },
    "Gerindra Party": {
     "qid": "Q4261459",
     "ca": "Partit Moviment Gran Indonèsia",
     "es": "Partido Movimiento Gran Indonesia",
     "short": null,
-    "color": "#B79164"
+    "color": "#B79164",
+    "fr": "Parti de la Grande Mouvement Indonésie",
+    "en": "Great Indonesia Movement Party",
+    "it": "Partito del Movimento della Grande Indonesia"
    },
    "Golkar": {
     "qid": "Q1536552",
     "ca": "Golkar",
     "es": "Golkar",
     "short": null,
-    "color": "#FFFF00"
+    "color": "#FFFF00",
+    "fr": "Golkar",
+    "en": "Golkar",
+    "it": "Partito dei Gruppi Funzionali"
    },
    "Indonesian Democratic Party of Struggle": {
     "qid": "Q1186306",
     "ca": "Partit Democràtica Indonesi - Lluita",
     "es": "Partido Democrático Indonesio-Lucha",
     "short": null,
-    "color": "#DB2016"
+    "color": "#DB2016",
+    "fr": "Parti démocratique indonésien de lutte",
+    "en": "Indonesian Democratic Party – Struggle",
+    "it": "Partito Democratico Indonesiano di Lotta"
    },
    "NasDem Party": {
     "qid": "Q4207219",
     "ca": "Partit Nasdem",
     "es": "Partido Nasdem",
     "short": null,
-    "color": "#27408B"
+    "color": "#27408B",
+    "fr": "Parti national démocrate",
+    "en": "NasDem Party"
    },
    "National Awakening Party": {
     "qid": "Q1257317",
     "ca": "Partit del Despertar Nacional",
     "es": "Partido del Despertar Nacional",
     "short": null,
-    "color": "#00FF00"
+    "color": "#00FF00",
+    "fr": "Parti du réveil national",
+    "en": "Partai Kebangkitan Bangsa",
+    "it": "Partito del Risveglio Nazionale"
    },
    "National Mandate Party": {
     "qid": "Q2434365",
     "ca": "Partit del Mandat Nacional",
     "es": "Partido Mandato Nacional",
     "short": null,
-    "color": "#0000FF"
+    "color": "#0000FF",
+    "fr": "Parti du mandat national",
+    "en": "Partai Amanat Nasional"
    },
    "People's Conscience Party": {
     "qid": "Q4262041",
     "ca": "Partit de la Consciència Popular",
     "es": null,
     "short": null,
-    "color": "#FF7F00"
+    "color": "#FF7F00",
+    "en": "People's Conscience Party"
    },
    "Prosperous Justice Party": {
     "qid": "Q1511101",
     "ca": "Partit Justícia Pròspera",
     "es": "Partido Justicia Próspera",
     "short": null,
-    "color": "#FFA500"
+    "color": "#FFA500",
+    "fr": "Parti de la justice et de la prospérité",
+    "en": "Prosperous Justice Party"
    },
    "United Development Party": {
     "qid": "Q2669302",
     "ca": "Partit del Desenvolupament Unit",
     "es": null,
     "short": null,
-    "color": "#00A100"
+    "color": "#00A100",
+    "fr": "Parti pour l'unité et le développement",
+    "en": "United Development Party"
    },
    "PBB": {
     "qid": "Q2915024",
     "ca": "Partit de l'Estrella Creixent",
     "es": null,
     "short": null,
-    "color": "#005019"
+    "color": "#005019",
+    "en": "Partai Bulan Bintang"
    }
   },
   "IN": {
@@ -14994,28 +15523,40 @@
     "ca": "Partit de la Societat Majoritària",
     "es": "Partido de la Sociedad Mayoritaria",
     "short": null,
-    "color": "#0000FF"
+    "color": "#0000FF",
+    "fr": "Bahujan Samaj Party",
+    "en": "Bahujan Samaj Party",
+    "it": "Partito della Società Maggioritaria"
    },
    "Bharatiya Janata Party": {
     "qid": "Q10230",
     "ca": "Partit del Poble Indi",
     "es": "Partido Popular Indio",
     "short": "BJP",
-    "color": "#F4C430"
+    "color": "#F4C430",
+    "fr": "Bharatiya Janata Party",
+    "en": "Bharatiya Janata Party",
+    "it": "Partito Popolare Indiano"
    },
    "Communist Party of India": {
     "qid": "Q837159",
     "ca": "Partit Comunista de l'Índia",
     "es": "Partido Comunista de la India",
     "short": "CPI",
-    "color": "#FF0000"
+    "color": "#FF0000",
+    "fr": "Parti communiste d'Inde",
+    "en": "Communist Party of India",
+    "it": "Partito Comunista dell'India"
    },
    "Indian National Congress": {
     "qid": "Q10225",
     "ca": "Congrés Nacional Indi",
     "es": "Congreso Nacional Indio",
     "short": "INC",
-    "color": "#00BFFF"
+    "color": "#00BFFF",
+    "fr": "Congrès national indien",
+    "en": "Indian National Congress",
+    "it": "Congresso Nazionale Indiano"
    }
   },
   "IS": {
@@ -15024,56 +15565,79 @@
     "ca": "Futur Brillant",
     "es": "Futuro Brillante",
     "short": null,
-    "color": "#92278F"
+    "color": "#92278F",
+    "fr": "Avenir radieux",
+    "en": "Bright Future",
+    "it": "Futuro Luminoso"
    },
    "Centre Party": {
     "qid": "Q41280154",
     "ca": "Partit de Centre",
     "es": "Partido de Centro (Islandia)",
     "short": null,
-    "color": "#002169"
+    "color": "#002169",
+    "fr": "Parti du centre",
+    "en": "Centre Party",
+    "it": "Partito di Centro (Islanda)"
    },
    "Citizens'&nbsp;Movement": {
     "qid": "Q747640",
     "ca": "Moviment dels Ciutadans",
     "es": null,
     "short": null,
-    "color": "#FF8C00"
+    "color": "#FF8C00",
+    "fr": "Mouvement des citoyens",
+    "en": "Citizens' Movement"
    },
    "Independence Party": {
     "qid": "Q218303",
     "ca": "Partit de la Independència",
     "es": "Partido de la Independencia",
     "short": null,
-    "color": "#00ADEF"
+    "color": "#00ADEF",
+    "fr": "Parti de l'indépendance",
+    "en": "Independence Party",
+    "it": "Partito dell'Indipendenza"
    },
    "People's Party": {
     "qid": "Q27273216",
     "ca": "Partit del Poble",
     "es": "Partido del Pueblo",
     "short": null,
-    "color": "#D40000"
+    "color": "#D40000",
+    "fr": "Parti du peuple",
+    "en": "People's Party",
+    "it": "Partito del popolo"
    },
    "Pirate Party": {
     "qid": "Q198403",
     "ca": "Partit Pirata (Islàndia)",
     "es": "Partido Pirata",
     "short": null,
-    "color": "#522C7F"
+    "color": "#522C7F",
+    "fr": "Parti pirate",
+    "en": "Pirate Party",
+    "it": "Partito Pirata"
    },
    "Social Democratic Alliance": {
     "qid": "Q1141127",
     "ca": "Aliança Socialdemòcrata",
     "es": "Alianza Socialdemócrata",
     "short": null,
-    "color": "#FA3B45"
+    "color": "#FA3B45",
+    "fr": "Alliance",
+    "en": "Social Democratic Alliance",
+    "it": "Alleanza"
    },
    "Viðreisn": {
     "qid": "Q23789296",
     "ca": "Viðreisn",
     "es": "Viðreisn",
     "short": null,
-    "color": "#FF7D14"
+    "color": "#FF7D14",
+    "fr": "Viðreisn",
+    "en": "Liberal Reform Party",
+    "it": "Rinascita"
    }
   },
   "KR": {
@@ -15082,49 +15646,64 @@
     "ca": "Partit de la Llibertat de Corea",
     "es": "Partido Saenuri",
     "short": null,
-    "color": "#C9151E"
+    "color": "#C9151E",
+    "fr": "Parti Saenuri",
+    "en": "Liberty Korea Party",
+    "it": "Partito Saenuri"
    },
    "Justice Party": {
     "qid": "Q487520",
     "ca": "Partit de la Justícia",
     "es": "Partido de la Justicia",
     "short": null,
-    "color": "#FFCC00"
+    "color": "#FFCC00",
+    "fr": "Parti de la justice",
+    "en": "Justice Party",
+    "it": "Partito della Giustizia"
    },
    "Millennium Democratic Party": {
     "qid": "Q488952",
     "ca": "Partit Democràtic",
     "es": null,
     "short": null,
-    "color": "#00A594"
+    "color": "#00A594",
+    "fr": "Parti démocrate",
+    "en": "Democratic Party"
    },
    "People Party (South Korea, 2020)": {
     "qid": "Q86021688",
     "ca": "Partit Popular",
     "es": "Partido Popular (Corea del Sur)",
     "short": null,
-    "color": null
+    "color": null,
+    "en": "The People's Party"
    },
    "Rebuilding Korea Party": {
     "qid": "Q124657368",
     "ca": "Partit de la Reconstrucció de Corea",
     "es": null,
     "short": null,
-    "color": "#2773BA"
+    "color": "#2773BA",
+    "fr": "Reconstruire la Corée",
+    "en": "Rebuilding Korea Party"
    },
    "Reform Party": {
     "qid": "Q124335482",
     "ca": "Partit Nova Reforma",
     "es": "Nuevo Partido Reformista",
     "short": null,
-    "color": "#ED6C00"
+    "color": "#ED6C00",
+    "en": "New Reform Party"
    },
    "United Liberal Democrats": {
     "qid": "Q482723",
     "ca": null,
     "es": null,
     "short": "ULD",
-    "color": "#339900"
+    "color": "#339900",
+    "fr": "Union démocrate libérale",
+    "en": "United Liberal Democrats",
+    "it": "Democratici Liberali Uniti"
    }
   },
   "LT": {
@@ -15133,182 +15712,251 @@
     "ca": "Unió Democristiana",
     "es": null,
     "short": null,
-    "color": null
+    "color": null,
+    "en": "Christian Democratic Union",
+    "it": "Unione Democratica Cristiana"
    },
    "Dawn of Nemunas": {
     "qid": "Q124472979",
     "ca": "Alba de Nemunas",
     "es": "Amanecer de Nemunas",
     "short": null,
-    "color": "#F25D23"
+    "color": "#F25D23",
+    "fr": "Aube du Niémen",
+    "en": "Dawn of Nemunas"
    },
    "Electoral Action of Poles in Lithuania": {
     "qid": "Q1357218",
     "ca": "Acció Electoral dels Polonesos a Lituània",
     "es": "Acción Electoral de Polacos en Lituania - Alianza de Familias Cristianas",
     "short": null,
-    "color": "#781323"
+    "color": "#781323",
+    "fr": "Action électorale polonaise de Lituanie",
+    "en": "Electoral Action of Poles in Lithuania",
+    "it": "Azione degli Elettori Polacchi di Lituania"
    },
    "Freedom Party": {
     "qid": "Q64252730",
     "ca": "Partit de la Llibertat (Lituània)",
     "es": "Partido de la Libertad",
     "short": null,
-    "color": "#E852CC"
+    "color": "#E852CC",
+    "fr": "Parti de la liberté",
+    "en": "Freedom Party",
+    "it": "Partito della Libertà (Lituania)"
    },
    "Freedom and Justice": {
     "qid": "Q17457805",
     "ca": "Unió de Centredreta",
     "es": "Unión de Centro-Derecha",
     "short": null,
-    "color": "#294696"
+    "color": "#294696",
+    "fr": "Liberté et justice",
+    "en": "Center-Right Union",
+    "it": "Libertà e Giustizia (Lituania)"
    },
    "Homeland Union – Lithuanian Christian Democrats": {
     "qid": "Q81556",
     "ca": "Unió Patriòtica - Democristians Lituans",
     "es": "Unión Patriótica – Demócrata-Cristianos Lituanos",
     "short": null,
-    "color": "#00A59B"
+    "color": "#00A59B",
+    "fr": "Union patriotique - Chrétiens-démocrates lituaniens",
+    "en": "Homeland Union – Lithuanian Christian Democrats",
+    "it": "Unione della Patria - Democratici Cristiani Lituani"
    },
    "LVLS": {
     "qid": "Q285817",
     "ca": "Unió Lituana d'Agricultors i Verds",
     "es": "Unión de los Campesinos y Verdes Lituanos",
     "short": null,
-    "color": "#00A54F"
+    "color": "#00A54F",
+    "fr": "Union populaire agraire lituanienne",
+    "en": "Lithuanian Farmers and Greens Union",
+    "it": "Unione Agrari e Verdi Lituani"
    },
    "Labour Party": {
     "qid": "Q1142007",
     "ca": "Partit del Treball",
     "es": "Partido del Trabajo",
     "short": null,
-    "color": "#12147B"
+    "color": "#12147B",
+    "fr": "Parti du travail",
+    "en": "Labour Party",
+    "it": "Partito Laburista"
    },
    "Liberal Movement": {
     "qid": "Q1466907",
     "ca": "Moviment Liberal",
     "es": "Movimiento Liberal",
     "short": null,
-    "color": "#F29402"
+    "color": "#F29402",
+    "fr": "Mouvement libéral de la République de Lituanie",
+    "en": "Liberal Movement",
+    "it": "Movimento dei Liberali della Repubblica di Lituania"
    },
    "Liberal and Centre Union": {
     "qid": "Q1357261",
     "ca": "Unió Centrista i Liberal",
     "es": null,
     "short": null,
-    "color": "#FFD126"
+    "color": "#FFD126",
+    "fr": "Union centriste et libérale",
+    "en": "Liberal and Centre Union",
+    "it": "Unione Liberale e di Centro"
    },
    "Lithuanian Centre Union": {
     "qid": "Q1824385",
     "ca": "Unió del Centre de Lituània",
     "es": null,
     "short": null,
-    "color": null
+    "color": null,
+    "en": "Centre Union of Lithuania",
+    "it": "Unione di Centro di Lituania"
    },
    "Lithuanian Christian Democratic Party": {
     "qid": "Q3896751",
     "ca": "Partit Democristià Lituà",
     "es": "Partido Demócrata Cristiano Lituano",
     "short": null,
-    "color": null
+    "color": null,
+    "fr": "Parti chrétien-démocrate lituanien",
+    "en": "Lithuanian Christian Democratic Party",
+    "it": "Partito Democratico Cristiano Lituano"
    },
    "Lithuanian Liberty Union": {
     "qid": "Q3825677",
     "ca": "Unió per la Llibertat de Lituània",
     "es": null,
     "short": null,
-    "color": null
+    "color": null,
+    "en": "Lithuanian Liberty Union",
+    "it": "Unione della Libertà Lituana"
    },
    "Lithuanian List": {
     "qid": "Q28225050",
     "ca": null,
     "es": null,
     "short": null,
-    "color": "#9C0000"
+    "color": "#9C0000",
+    "fr": "Liste lituanienne",
+    "en": "Lithuanian List"
    },
    "Lithuanian Peasants Party": {
     "qid": "Q2741559",
     "ca": "Partit Camperol Lituà",
     "es": null,
     "short": null,
-    "color": null
+    "color": null,
+    "en": "Lithuanian Peasants' Party",
+    "it": "Partito dei Contadini Lituano"
    },
    "Modern Christian-Democratic Union": {
     "qid": "Q5240377",
     "ca": null,
     "es": null,
     "short": null,
-    "color": null
+    "color": null,
+    "en": "Modern Christian-Democratic Union"
    },
    "National Alliance": {
     "qid": "Q97216079",
     "ca": "Aliança Nacional (Lituània)",
     "es": "Alianza Nacional",
     "short": null,
-    "color": "#B81E23"
+    "color": "#B81E23",
+    "fr": "Alliance nationale",
+    "en": "National Alliance",
+    "it": "Alleanza Nazionale"
    },
    "National Resurrection Party": {
     "qid": "Q1465363",
     "ca": "Partit de la Resurrecció Nacional",
     "es": null,
     "short": null,
-    "color": null
+    "color": null,
+    "fr": "Parti de la résurrection nationale",
+    "en": "National Resurrection Party",
+    "it": "Partito di Rinascita Nazionale"
    },
    "Order and Justice": {
     "qid": "Q81517",
     "ca": "Ordre i Justícia",
     "es": "Orden y Justicia",
     "short": null,
-    "color": "#FFF500"
+    "color": "#FFF500",
+    "fr": "Ordre et justice",
+    "en": "Order and Justice",
+    "it": "Ordine e Giustizia"
    },
    "Social Democratic Labour Party of Lithuania": {
     "qid": "Q51077566",
     "ca": "Partit de les Regions de Lituània",
     "es": "Partido Laborista Socialdemócrata Lituano",
     "short": null,
-    "color": "#F2B705"
+    "color": "#F2B705",
+    "fr": "Parti travailliste social-démocrate lituanien",
+    "en": "Lithuanian Regions Party",
+    "it": "Partito Laburista Socialdemocratico di Lituania"
    },
    "Social Democratic Party of Lithuania": {
     "qid": "Q4362",
     "ca": "Partit Socialdemòcrata de Lituània",
     "es": "Partido Socialdemócrata Lituano",
     "short": null,
-    "color": "#E10514"
+    "color": "#E10514",
+    "fr": "Parti social-démocrate lituanien",
+    "en": "Social Democratic Party of Lithuania",
+    "it": "Partito Socialdemocratico di Lituania"
    },
    "The Way of Courage": {
     "qid": "Q1261824",
     "ca": "Camí del Coratge",
     "es": null,
     "short": null,
-    "color": "#A020F0"
+    "color": "#A020F0",
+    "fr": "La Voie du courage",
+    "en": "The Way of Courage",
+    "it": "Via del Coraggio"
    },
    "Union of Democrats \"For Lithuania\"": {
     "qid": "Q110966457",
     "ca": "Unió de Demòcrates «Per Lituània»",
     "es": "Unión de Demócratas 'Por Lituania'",
     "short": null,
-    "color": "#0A1172"
+    "color": "#0A1172",
+    "fr": "Union des Démocrates « Pour la Lituanie »",
+    "en": "Union of Democrats \"For Lithuania\"",
+    "it": "Unione dei Democratici \"Per la Lituania\""
    },
    "Young Lithuania": {
     "qid": "Q1226938",
     "ca": "Jove Lituània",
     "es": null,
     "short": null,
-    "color": "#CA0123"
+    "color": "#CA0123",
+    "en": "Young Lithuania",
+    "it": "Lituania Giovane"
    },
    "Lithuanian Farmers and Greens Union": {
     "qid": "Q285817",
     "ca": "Unió Lituana d'Agricultors i Verds",
     "es": "Unión de los Campesinos y Verdes Lituanos",
     "short": null,
-    "color": "#00A54F"
+    "color": "#00A54F",
+    "fr": "Union populaire agraire lituanienne",
+    "en": "Lithuanian Farmers and Greens Union",
+    "it": "Unione Agrari e Verdi Lituani"
    },
    "Electoral Action of Poles in Lithuania – Christian Families Alliance": {
     "qid": "Q1357218",
     "ca": "Acció Electoral dels Polonesos a Lituània",
     "es": "Acción Electoral de Polacos en Lituania - Alianza de Familias Cristianas",
     "short": null,
-    "color": "#781323"
+    "color": "#781323",
+    "fr": "Action électorale polonaise de Lituanie",
+    "en": "Electoral Action of Poles in Lithuania",
+    "it": "Azione degli Elettori Polacchi di Lituania"
    }
   },
   "LU": {
@@ -15317,49 +15965,70 @@
     "ca": "Comitè d'Acció per a la Justícia i la Democràcia dels Pensionistes",
     "es": "Partido Alternativo de la Reforma Democrática",
     "short": null,
-    "color": "#00ADDC"
+    "color": "#00ADDC",
+    "fr": "Parti réformiste d'alternative démocratique",
+    "en": "Alternative Democratic Reform Party",
+    "it": "Partito Riformista di Alternativa Democratica"
    },
    "Christian Social People's Party": {
     "qid": "Q1344670",
     "ca": "Partit Popular Social Cristià",
     "es": "Partido Popular Social Cristiano",
     "short": null,
-    "color": "#FFC300"
+    "color": "#FFC300",
+    "fr": "Parti populaire chrétien-social",
+    "en": "Christian Social People's Party",
+    "it": "Partito Popolare Cristiano Sociale"
    },
    "Democratic Party": {
     "qid": "Q1029792",
     "ca": "Partit Democràtic",
     "es": "Partido Democrático",
     "short": null,
-    "color": "#002C4F"
+    "color": "#002C4F",
+    "fr": "Parti démocratique",
+    "en": "Democratic Party",
+    "it": "Partito Democratico"
    },
    "Luxembourg Socialist Workers' Party": {
     "qid": "Q1070311",
     "ca": "Partit Socialista dels Treballadors",
     "es": "Partido Socialista Obrero Luxemburgués",
     "short": null,
-    "color": "#F00035"
+    "color": "#F00035",
+    "fr": "Parti ouvrier socialiste luxembourgeois",
+    "en": "Luxembourg Socialist Workers' Party",
+    "it": "Partito Socialista Operaio del Lussemburgo"
    },
    "Pirate Party Luxembourg": {
     "qid": "Q3079953",
     "ca": "Partit Pirata de Luxemburg",
     "es": "Partido Pirata Luxemburgués",
     "short": null,
-    "color": "#993399"
+    "color": "#993399",
+    "fr": "Parti pirate",
+    "en": "Pirate Party Luxembourg",
+    "it": "Partito Pirata"
    },
    "The Greens": {
     "qid": "Q767761",
     "ca": "Els Verds",
     "es": "Los Verdes",
     "short": null,
-    "color": "#99CC33"
+    "color": "#99CC33",
+    "fr": "Les Verts",
+    "en": "The Greens",
+    "it": "I Verdi"
    },
    "The Left": {
     "qid": "Q1270494",
     "ca": "L'Esquerra",
     "es": "La Izquierda (Luxemburgo)",
     "short": null,
-    "color": "#8B0000"
+    "color": "#8B0000",
+    "fr": "La Gauche",
+    "en": "The Left",
+    "it": "La Sinistra"
    }
   },
   "MD": {
@@ -15368,98 +16037,134 @@
     "ca": null,
     "es": "Bloque Alternativo",
     "short": null,
-    "color": null
+    "color": null,
+    "en": "Alternative"
    },
    "Christian-Democratic People's Party": {
     "qid": "Q1811403",
     "ca": "Partit Popular Democristià",
     "es": "Partido Popular Cristiano Demócrata",
     "short": null,
-    "color": "#FFA70F"
+    "color": "#FFA70F",
+    "fr": "Parti populaire chrétien-démocrate",
+    "en": "Christian-Democratic People's Party",
+    "it": "Partito Popolare Cristiano Democratico"
    },
    "Democracy at Home Party": {
     "qid": "Q4345957",
     "ca": null,
     "es": "Partido Democracia en Casa",
     "short": null,
-    "color": null
+    "color": null,
+    "fr": "Parti Démocratie à la maison",
+    "en": "Democracy at Home Party"
    },
    "Democratic Party of Moldova": {
     "qid": "Q1186294",
     "ca": "Partit Socialdemòcrata Europeu",
     "es": "Partido Socialdemócrata Europeo",
     "short": null,
-    "color": "#0000C0"
+    "color": "#0000C0",
+    "fr": "Parti social-démocrate européen",
+    "en": "European Social Democratic Party",
+    "it": "Partito Social Democratico Europeo"
    },
    "Liberal Democratic Party of Moldova": {
     "qid": "Q663461",
     "ca": "Partit Liberal Democràtic de Moldàvia",
     "es": null,
     "short": null,
-    "color": "#026C02"
+    "color": "#026C02",
+    "fr": "Parti libéral-démocrate de Moldavie",
+    "en": "Liberal Democratic Party of Moldova",
+    "it": "Partito Liberale Democratico di Moldavia"
    },
    "Liberal Party": {
     "qid": "Q1822918",
     "ca": "Partit Liberal (Moldàvia)",
     "es": "Partido Liberal",
     "short": null,
-    "color": "#73C2FB"
+    "color": "#73C2FB",
+    "fr": "Parti libéral",
+    "en": "Liberal Party",
+    "it": "Partito Liberale"
    },
    "NOW Platform DA and PAS": {
     "qid": "Q61086544",
     "ca": null,
     "es": "Platforma AHORA",
     "short": null,
-    "color": null
+    "color": null,
+    "fr": "Bloc électoral ACUM (DA-PAS)",
+    "en": "NOW Platform",
+    "it": "ORA Piattaforma DA e PAS"
    },
    "Our Moldova Alliance": {
     "qid": "Q542010",
     "ca": "Partit Aliança Moldàvia Nostra",
     "es": "Alianza de Nuestra Moldavia",
     "short": null,
-    "color": null
+    "color": null,
+    "fr": "Alliance Notre Moldavie",
+    "en": "Party Alliance Our Moldova",
+    "it": "Alleanza Moldavia Nostra"
    },
    "Our Party": {
     "qid": "Q7314695",
     "ca": null,
     "es": "Nuestro Partido (Moldavia)",
     "short": null,
-    "color": "#003366"
+    "color": "#003366",
+    "fr": "Notre Parti",
+    "en": "Our Party"
    },
    "Party of Action and Solidarity": {
     "qid": "Q24909066",
     "ca": "Partit d'Acció i Solidaritat",
     "es": "Partido de Acción y Solidaridad",
     "short": null,
-    "color": "#E6C300"
+    "color": "#E6C300",
+    "fr": "Parti action et solidarité",
+    "en": "Party of Action and Solidarity",
+    "it": "Partito dell'Azione e della Solidarietà"
    },
    "Party of Socialists of the Republic of Moldova": {
     "qid": "Q2603304",
     "ca": "Partit Socialista de la República de Moldàvia",
     "es": "Partido de los Socialistas de la República de Moldavia",
     "short": null,
-    "color": "#8B0000"
+    "color": "#8B0000",
+    "fr": "Parti des socialistes de la République de Moldavie",
+    "en": "Party of Socialists of the Republic of Moldova",
+    "it": "Partito dei Socialisti della Repubblica di Moldavia"
    },
    "Patriotic Electoral Bloc": {
     "qid": "Q135670828",
     "ca": "Bloc Electoral Patriòtic",
     "es": null,
     "short": null,
-    "color": null
+    "color": null,
+    "fr": "Bloc patriotique",
+    "en": "Patriotic Electoral Bloc"
    },
    "Șor Party": {
     "qid": "Q3624010",
     "ca": "Partit Șor",
     "es": "Partido Șor",
     "short": null,
-    "color": "#5CBB72"
+    "color": "#5CBB72",
+    "fr": "Parti Șor",
+    "en": "Șor Party",
+    "it": "Partito Șor"
    },
    "BECS": {
     "qid": "Q106833368",
     "ca": null,
     "es": "Bloque Electoral de Comunistas y Socialistas",
     "short": null,
-    "color": null
+    "color": null,
+    "fr": "Bloc électoral des communistes et socialistes",
+    "en": "Electoral Bloc of Communists and Socialists"
    }
   },
   "MX": {
@@ -15468,77 +16173,106 @@
     "ca": null,
     "es": "Coalición Por el Bien de Todos",
     "short": null,
-    "color": null
+    "color": null,
+    "fr": "Coalition pour le bien de tous",
+    "en": "Coalition for the Good of All"
    },
    "Convergence": {
     "qid": "Q10920094",
     "ca": "Moviment Ciutadà",
     "es": "Movimiento Ciudadano",
     "short": null,
-    "color": "#FF8C00"
+    "color": "#FF8C00",
+    "fr": "Movimiento Ciudadano",
+    "en": "Citizens' Movement",
+    "it": "Movimento Cittadino"
    },
    "Institutional Revolutionary Party": {
     "qid": "Q682969",
     "ca": "Partit Revolucionari Institucional",
     "es": "Partido Revolucionario Institucional",
     "short": null,
-    "color": "#4DA663"
+    "color": "#4DA663",
+    "fr": "Parti révolutionnaire institutionnel",
+    "en": "Institutional Revolutionary Party",
+    "it": "Partito Rivoluzionario Istituzionale"
    },
    "Labor Party": {
     "qid": "Q540320",
     "ca": "Partit del Treball",
     "es": "Partido del Trabajo",
     "short": null,
-    "color": "#DB2017"
+    "color": "#DB2017",
+    "fr": "Parti du travail",
+    "en": "Labor Party of Mexico",
+    "it": "Partito del Lavoro (Messico)"
    },
    "Morena": {
     "qid": "Q15717618",
     "ca": "Moviment de Regeneració Nacional",
     "es": "Morena",
     "short": null,
-    "color": "#B62118"
+    "color": "#B62118",
+    "fr": "Mouvement de régénération nationale",
+    "en": "Morena",
+    "it": "Movimento di Rigenerazione Nazionale"
    },
    "National Action Party": {
     "qid": "Q851087",
     "ca": "Partit Acció Nacional",
     "es": "Partido Acción Nacional",
     "short": null,
-    "color": "#0957A4"
+    "color": "#0957A4",
+    "fr": "Parti action nationale",
+    "en": "National Action Party",
+    "it": "Partito Azione Nazionale"
    },
    "New Alliance Party": {
     "qid": "Q2080372",
     "ca": "Nova Aliança",
     "es": "Nueva Alianza",
     "short": null,
-    "color": "#00AAAA"
+    "color": "#00AAAA",
+    "fr": "Parti nouvelle alliance",
+    "en": "New Alliance Party"
    },
    "PASC": {
     "qid": "Q1803295",
     "ca": null,
     "es": "Partido Socialdemócrata",
     "short": null,
-    "color": null
+    "color": null,
+    "en": "Social Democratic Party"
    },
    "Party of the Democratic Revolution": {
     "qid": "Q767010",
     "ca": "Partit de la Revolució Democràtica",
     "es": "Partido de la Revolución Democrática",
     "short": null,
-    "color": "#FFCD00"
+    "color": "#FFCD00",
+    "fr": "Parti de la révolution démocratique",
+    "en": "Party of the Democratic Revolution",
+    "it": "Partito della Rivoluzione Democratica"
    },
    "Social Encounter Party": {
     "qid": "Q6064040",
     "ca": "Partido Encuentro Social",
     "es": "Partido Encuentro Social",
     "short": null,
-    "color": "#6E2F7D"
+    "color": "#6E2F7D",
+    "fr": "Parti de la Réunion sociale",
+    "en": "Social Encounter Party",
+    "it": "Partito di Incontro Sociale"
    },
    "Citizens' Movement": {
     "qid": "Q10920094",
     "ca": "Moviment Ciutadà",
     "es": "Movimiento Ciudadano",
     "short": null,
-    "color": "#FF8C00"
+    "color": "#FF8C00",
+    "fr": "Movimiento Ciudadano",
+    "en": "Citizens' Movement",
+    "it": "Movimento Cittadino"
    }
   },
   "NO": {
@@ -15547,70 +16281,99 @@
     "ca": "Partit Democristià",
     "es": "Partido Demócrata Cristiano",
     "short": null,
-    "color": "#FDEE31"
+    "color": "#FDEE31",
+    "fr": "Parti populaire chrétien",
+    "en": "Christian Democratic Party",
+    "it": "Partito Popolare Cristiano"
    },
    "Coastal Party": {
     "qid": "Q1580985",
     "ca": "Partit Costaner",
     "es": null,
     "short": null,
-    "color": "#00AD8E"
+    "color": "#00AD8E",
+    "fr": "Parti du littoral",
+    "en": "Coastal Party"
    },
    "Conservative Party": {
     "qid": "Q586364",
     "ca": "Partit Conservador de Noruega",
     "es": "Partido Conservador de Noruega",
     "short": null,
-    "color": "#0065F1"
+    "color": "#0065F1",
+    "fr": "Parti conservateur",
+    "en": "Conservative Party of Norway",
+    "it": "Høyre"
    },
    "Conservative Party of Norway": {
     "qid": "Q586364",
     "ca": "Partit Conservador de Noruega",
     "es": "Partido Conservador de Noruega",
     "short": null,
-    "color": "#0065F1"
+    "color": "#0065F1",
+    "fr": "Parti conservateur",
+    "en": "Conservative Party of Norway",
+    "it": "Høyre"
    },
    "Green Party": {
     "qid": "Q1518568",
     "ca": "Partit Verd",
     "es": "Partido Verde",
     "short": null,
-    "color": "#307100"
+    "color": "#307100",
+    "fr": "Les Verts",
+    "en": "Green Party",
+    "it": "Partito Ambientalista I Verdi (Norvegia)"
    },
    "Liberal Party": {
     "qid": "Q500190",
     "ca": "Venstre",
     "es": "Venstre",
     "short": null,
-    "color": "#006666"
+    "color": "#006666",
+    "fr": "Venstre",
+    "en": "Liberal Party",
+    "it": "Venstre"
    },
    "Liberal Party of Norway": {
     "qid": "Q500190",
     "ca": "Venstre",
     "es": "Venstre",
     "short": null,
-    "color": "#006666"
+    "color": "#006666",
+    "fr": "Venstre",
+    "en": "Liberal Party",
+    "it": "Venstre"
    },
    "Progress Party": {
     "qid": "Q485665",
     "ca": "Partit del Progrés",
     "es": "Partido del Progreso",
     "short": null,
-    "color": "#024C93"
+    "color": "#024C93",
+    "fr": "Parti du progrès",
+    "en": "Progress Party",
+    "it": "Partito del Progresso"
    },
    "Red Party": {
     "qid": "Q1512994",
     "ca": "Partit Roig",
     "es": "Partido Rojo",
     "short": null,
-    "color": "#E73445"
+    "color": "#E73445",
+    "fr": "Rouge",
+    "en": "Red Party",
+    "it": "Rødt"
    },
    "Socialist Left Party": {
     "qid": "Q488418",
     "ca": "Partit Socialista d'Esquerra",
     "es": "Partido de la Izquierda Socialista",
     "short": null,
-    "color": "#B5317C"
+    "color": "#B5317C",
+    "fr": "Parti socialiste de gauche",
+    "en": "Socialist Left Party",
+    "it": "Partito della Sinistra Socialista"
    }
   },
   "NZ": {
@@ -15619,91 +16382,126 @@
     "ca": "ACT Nova Zelanda",
     "es": "ACT Nueva Zelanda",
     "short": "ACT",
-    "color": "#FDE401"
+    "color": "#FDE401",
+    "fr": "ACT New Zealand",
+    "en": "ACT New Zealand",
+    "it": "ACT Nuova Zelanda"
    },
    "Alliance": {
     "qid": "Q4732275",
     "ca": "Aliança",
     "es": null,
     "short": null,
-    "color": "#33CC66"
+    "color": "#33CC66",
+    "fr": "Alliance",
+    "en": "Alliance"
    },
    "Internet Party and Mana Movement": {
     "qid": "Q18167309",
     "ca": null,
     "es": null,
     "short": null,
-    "color": "#7F0000"
+    "color": "#7F0000",
+    "en": "Internet Party and Mana Movement"
    },
    "Mana Party": {
     "qid": "Q1888545",
     "ca": "Moviment Mana",
     "es": null,
     "short": null,
-    "color": "#770808"
+    "color": "#770808",
+    "en": "Mana Movement",
+    "it": "Movimento Mana"
    },
    "Māori Party": {
     "qid": "Q1375170",
     "ca": "Partit Maori",
     "es": "Partido Maorí",
     "short": null,
-    "color": "#EF4A42"
+    "color": "#EF4A42",
+    "fr": "Parti māori",
+    "en": "Te Pāti Māori",
+    "it": "Partito Māori"
    },
    "New Zealand First": {
     "qid": "Q180059",
     "ca": "Nova Zelanda Primer",
     "es": "Nueva Zelanda Primero",
     "short": null,
-    "color": "#000000"
+    "color": "#000000",
+    "fr": "New Zealand First",
+    "en": "New Zealand First",
+    "it": "Nuova Zelanda per Prima"
    },
    "New Zealand Labour Party": {
     "qid": "Q1048192",
     "ca": "Partit Laborista de Nova Zelanda",
     "es": "Partido Laborista de Nueva Zelanda",
     "short": null,
-    "color": "#D82A20"
+    "color": "#D82A20",
+    "fr": "Parti travailliste néo-zélandais",
+    "en": "New Zealand Labour Party",
+    "it": "Partito Laburista della Nuova Zelanda"
    },
    "New Zealand National Party": {
     "qid": "Q204716",
     "ca": "Partit Nacional de Nova Zelanda",
     "es": "Partido Nacional de Nueva Zelanda",
     "short": null,
-    "color": "#00529F"
+    "color": "#00529F",
+    "fr": "Parti national de Nouvelle-Zélande",
+    "en": "New Zealand National Party",
+    "it": "Partito Nazionale della Nuova Zelanda"
    },
    "New Zealand Progressive Party": {
     "qid": "Q1071444",
     "ca": null,
     "es": null,
     "short": null,
-    "color": "#9E9E9E"
+    "color": "#9E9E9E",
+    "fr": "Parti progressiste de Nouvelle-Zélande",
+    "en": "Jim Anderton's Progressive Party",
+    "it": "Partito Progressista"
    },
    "Opportunity Party": {
     "qid": "Q28181034",
     "ca": null,
     "es": null,
     "short": null,
-    "color": "#151A61"
+    "color": "#151A61",
+    "fr": "Parti de l'opportunité",
+    "en": "The Opportunity Party",
+    "it": "Partito delle Opportunità"
    },
    "United Future New Zealand": {
     "qid": "Q211656",
     "ca": "Unit Futur",
     "es": null,
     "short": null,
-    "color": "#501557"
+    "color": "#501557",
+    "fr": "United Future",
+    "en": "United Future",
+    "it": "Unità Futuro"
    },
    "Te Pāti Māori": {
     "qid": "Q1375170",
     "ca": "Partit Maori",
     "es": "Partido Maorí",
     "short": null,
-    "color": "#EF4A42"
+    "color": "#EF4A42",
+    "fr": "Parti māori",
+    "en": "Te Pāti Māori",
+    "it": "Partito Māori"
    },
    "United Future": {
     "qid": "Q211656",
     "ca": "Unit Futur",
     "es": null,
     "short": null,
-    "color": "#501557"
+    "color": "#501557",
+    "fr": "United Future",
+    "en": "United Future",
+    "it": "Unità Futuro"
    }
   },
   "PH": {
@@ -15712,301 +16510,376 @@
     "ca": null,
     "es": null,
     "short": null,
-    "color": null
+    "color": null,
+    "en": "One Patriotic Coalition of Marginalized Nationals"
    },
    "A TEACHER": {
     "qid": "Q4686874",
     "ca": null,
     "es": null,
     "short": null,
-    "color": null
+    "color": null,
+    "en": "Advocacy for Teacher Empowerment Through Action, Cooperation and Harmony Towards Educational Reforms"
    },
    "ACT Teachers": {
     "qid": "Q4732438",
     "ca": null,
     "es": null,
     "short": null,
-    "color": "#ADD8E6"
+    "color": "#ADD8E6",
+    "en": "Alliance of Concerned Teachers",
+    "it": "Alliance of Concerned Teachers"
    },
    "ACT-CIS": {
     "qid": "Q65071955",
     "ca": null,
     "es": null,
     "short": "ACT-CIS",
-    "color": null
+    "color": null,
+    "en": "ACT-CIS Partylist"
    },
    "AGAP": {
     "qid": "Q4693925",
     "ca": null,
     "es": null,
     "short": null,
-    "color": null
+    "color": null,
+    "en": "Agricultural Sector Alliance of the Philippines"
    },
    "Abono": {
     "qid": "Q4668298",
     "ca": "Abono",
     "es": "Abono",
     "short": null,
-    "color": null
+    "color": null,
+    "en": "Abono"
    },
    "Akbayan": {
     "qid": "Q2828960",
     "ca": null,
     "es": "Partido Acción de los Ciudadanos",
     "short": null,
-    "color": "#FE0000"
+    "color": "#FE0000",
+    "fr": "Akbayan",
+    "en": "Akbayan",
+    "it": "Akbayan"
    },
    "Ako Bicol": {
     "qid": "Q4701483",
     "ca": null,
     "es": null,
     "short": null,
-    "color": null
+    "color": null,
+    "en": "Ako Bicol Political Party"
    },
    "Aksyon Demokratiko": {
     "qid": "Q5255536",
     "ca": null,
     "es": "Acción Democrática",
     "short": null,
-    "color": null
+    "color": null,
+    "fr": "Aksyon Demokratiko",
+    "en": "Aksyon Demokratiko",
+    "it": "Azione Democratica (Filippine)"
    },
    "An Waray": {
     "qid": "Q4750262",
     "ca": null,
     "es": null,
     "short": null,
-    "color": null
+    "color": null,
+    "en": "An Waray"
    },
    "Anak Mindanao": {
     "qid": "Q4750957",
     "ca": null,
     "es": null,
     "short": null,
-    "color": null
+    "color": null,
+    "en": "Anak Mindanao"
    },
    "Anakpawis": {
     "qid": "Q4750985",
     "ca": null,
     "es": null,
     "short": null,
-    "color": "#DC143C"
+    "color": "#DC143C",
+    "en": "Anakpawis",
+    "it": "Anakpawis"
    },
    "Bayan Muna": {
     "qid": "Q2648064",
     "ca": null,
     "es": null,
     "short": null,
-    "color": "#BF0C0C"
+    "color": "#BF0C0C",
+    "en": "Bayan Muna",
+    "it": "Bayan Muna"
    },
    "Buhay Party-List": {
     "qid": "Q4986299",
     "ca": "Buhay Hayaan Yumabong",
     "es": null,
     "short": null,
-    "color": null
+    "color": null,
+    "en": "Buhay Hayaan Yumabong"
    },
    "Butil": {
     "qid": "Q5002524",
     "ca": null,
     "es": "Partido Agrario",
     "short": null,
-    "color": null
+    "color": null,
+    "fr": "Parti agrarien",
+    "en": "Butil Farmers Party",
+    "it": "Partito Agrario"
    },
    "CIBAC": {
     "qid": "Q5122625",
     "ca": null,
     "es": null,
     "short": null,
-    "color": "#FFBF00"
+    "color": "#FFBF00",
+    "en": "Citizens' Battle Against Corruption"
    },
    "Centrist Democratic Party of the Philippines": {
     "qid": "Q15980833",
     "ca": null,
     "es": null,
     "short": null,
-    "color": "#0067B4"
+    "color": "#0067B4",
+    "fr": "Parti démocrate centriste des Philippines",
+    "en": "Centrist Democratic Party of the Philippines"
    },
    "Coop-NATCCO": {
     "qid": "Q5167904",
     "ca": null,
     "es": null,
     "short": null,
-    "color": null
+    "color": null,
+    "en": "Cooperative NATCCO Network Party"
    },
    "Gabriela Women's Party": {
     "qid": "Q5512790",
     "ca": null,
     "es": null,
     "short": null,
-    "color": "#800080"
+    "color": "#800080",
+    "fr": "Gabriela Women's Party",
+    "en": "GABRIELA",
+    "it": "Partito delle donne di Gabriela"
    },
    "Laban ng Demokratikong Pilipino": {
     "qid": "Q12966903",
     "ca": null,
     "es": "Lucha de los Filipinos Democráticos",
     "short": null,
-    "color": "#002868"
+    "color": "#002868",
+    "fr": "Laban ng Demokratikong Pilipino",
+    "en": "Laban ng Demokratikong Pilipino"
    },
    "Lakas-NUCD-UMDP": {
     "qid": "Q6474567",
     "ca": "Lakas-CMD",
     "es": null,
     "short": null,
-    "color": null
+    "color": null,
+    "en": "Lakas–CMD"
    },
    "Lakas–CMD": {
     "qid": "Q3240730",
     "ca": "Lakas Kampi CMD",
     "es": "Lakas Kampi CMD",
     "short": null,
-    "color": null
+    "color": null,
+    "fr": "Lakas-CMD",
+    "en": "Lakas–CMD"
    },
    "Liberal Party": {
     "qid": "Q1476937",
     "ca": "Partit Liberal de les Filipines",
     "es": "Partido Liberal de Filipinas",
     "short": null,
-    "color": "#F0E68C"
+    "color": "#F0E68C",
+    "fr": "Parti libéral",
+    "en": "Liberal Party of the Philippines",
+    "it": "Partito Liberale delle Filippine"
    },
    "Nacionalista Party": {
     "qid": "Q302210",
     "ca": "Partit Nacionalista",
     "es": "Partido Nacionalista",
     "short": null,
-    "color": "#98FB98"
+    "color": "#98FB98",
+    "fr": "Parti nationaliste",
+    "en": "Nacionalista Party",
+    "it": "Partito Nazionalista (Filippine)"
    },
    "National Unity Party": {
     "qid": "Q6979208",
     "ca": null,
     "es": null,
     "short": null,
-    "color": "#104A21"
+    "color": "#104A21",
+    "fr": "National Unity Party",
+    "en": "National Unity Party",
+    "it": "Partito di Unità Nazionale"
    },
    "Nationalist People's Coalition": {
     "qid": "Q1798571",
     "ca": null,
     "es": "Coalición Popular Nacionalista",
     "short": null,
-    "color": "#4AA02C"
+    "color": "#4AA02C",
+    "fr": "Coalition nationaliste du peuple",
+    "en": "Nationalist People's Coalition",
+    "it": "Coalizione Popolare Nazionalista"
    },
    "OFW Family Club": {
     "qid": "Q66791312",
     "ca": null,
     "es": null,
     "short": null,
-    "color": null
+    "color": null,
+    "en": "OFW Family Club"
    },
    "PDP–Laban": {
     "qid": "Q7140531",
     "ca": "Partit Democràtic Filipí-Poder Popular",
     "es": "Partido Democrático Filipino–Poder Popular",
     "short": null,
-    "color": "#FFD700"
+    "color": "#FFD700",
+    "fr": "Parti démocrate philippin",
+    "en": "Partido Demokratiko Pilipino",
+    "it": "Partito Democratico delle Filippine"
    },
    "Partido Federal ng Pilipinas": {
     "qid": "Q60749150",
     "ca": "Partit Federal de les Filipines",
     "es": "Partido Federal",
     "short": null,
-    "color": "#C01D2E"
+    "color": "#C01D2E",
+    "en": "Partido Federal ng Pilipinas",
+    "it": "Partito Federale delle Filippine"
    },
    "Partido ng Demokratikong Reporma": {
     "qid": "Q7140557",
     "ca": "Partit per a la Reforma Democràtica",
     "es": "Partido de la Reforma Democrática",
     "short": null,
-    "color": null
+    "color": null,
+    "en": "Partido para sa Demokratikong Reporma"
    },
    "People's Reform Party": {
     "qid": "Q7165740",
     "ca": null,
     "es": null,
     "short": null,
-    "color": "#F08080"
+    "color": "#F08080",
+    "en": "People's Reform Party"
    },
    "Pwersa ng Masang Pilipino": {
     "qid": "Q2788486",
     "ca": "Força de les Masses Filipines",
     "es": "Fuerza de las Masas Filipinas",
     "short": null,
-    "color": "#FFA500"
+    "color": "#FFA500",
+    "fr": "Pwersa ng Masang Pilipino",
+    "en": "Pwersa ng Masang Pilipino"
    },
    "United Nationalist Alliance": {
     "qid": "Q7888308",
     "ca": "Aliança Nacionalista Unida",
     "es": "Alianza Nacionalista Unida",
     "short": null,
-    "color": null
+    "color": null,
+    "fr": "United Nationalist Alliance",
+    "en": "United Nationalist Alliance",
+    "it": "Alleanza Nazionalista Unita"
    },
    "VFP": {
     "qid": "Q7923617",
     "ca": null,
     "es": null,
     "short": null,
-    "color": null
+    "color": null,
+    "en": "Veterans Freedom Party"
    },
    "ALIF": {
     "qid": "Q115347805",
     "ca": null,
     "es": null,
     "short": null,
-    "color": null
+    "color": null,
+    "en": "Ang Laban Ng Indiginog Filipino"
    },
    "Probinsyano Ako": {
     "qid": "Q66791299",
     "ca": null,
     "es": null,
     "short": null,
-    "color": null
+    "color": null,
+    "en": "Probinsyano Ako"
    },
    "YACAP": {
     "qid": "Q66809529",
     "ca": null,
     "es": null,
     "short": null,
-    "color": null
+    "color": null,
+    "en": "You Against Corruption and Poverty"
    },
    "BUTIL": {
     "qid": "Q5002524",
     "ca": null,
     "es": "Partido Agrario",
     "short": null,
-    "color": null
+    "color": null,
+    "fr": "Parti agrarien",
+    "en": "Butil Farmers Party",
+    "it": "Partito Agrario"
    },
    "PBA": {
     "qid": "Q66791310",
     "ca": null,
     "es": null,
     "short": null,
-    "color": null
+    "color": null,
+    "en": "Puwersa ng Bayaning Atleta"
    },
    "Citizens' Battle Against Corruption": {
     "qid": "Q5122625",
     "ca": null,
     "es": null,
     "short": null,
-    "color": "#FFBF00"
+    "color": "#FFBF00",
+    "en": "Citizens' Battle Against Corruption"
    },
    "APEC": {
     "qid": "Q4809970",
     "ca": null,
     "es": null,
     "short": null,
-    "color": null
+    "color": null,
+    "en": "Association of Philippine Electric Cooperatives"
    },
    "Gabriela": {
     "qid": "Q5512790",
     "ca": null,
     "es": null,
     "short": null,
-    "color": "#800080"
+    "color": "#800080",
+    "fr": "Gabriela Women's Party",
+    "en": "GABRIELA",
+    "it": "Partito delle donne di Gabriela"
    },
    "Marino": {
     "qid": "Q66791301",
     "ca": null,
     "es": null,
     "short": null,
-    "color": null
+    "color": null,
+    "en": "Marino Samahan ng mga Seaman"
    }
   },
   "PL": {
@@ -16015,28 +16888,36 @@
     "ca": "L'Esquerra",
     "es": null,
     "short": null,
-    "color": "#AC145A"
+    "color": "#AC145A",
+    "fr": "La Gauche",
+    "en": "The Left"
    },
    "United Right": {
     "qid": "Q124749032",
     "ca": null,
     "es": null,
     "short": null,
-    "color": null
+    "color": null,
+    "en": "United Right"
    },
    "Lewica": {
     "qid": "Q66807204",
     "ca": "L'Esquerra",
     "es": null,
     "short": null,
-    "color": "#AC145A"
+    "color": "#AC145A",
+    "fr": "La Gauche",
+    "en": "The Left"
    },
    "KO": {
     "qid": "Q1021144",
     "ca": "Coalició Cívica",
     "es": "Coalición Cívica",
     "short": null,
-    "color": null
+    "color": null,
+    "fr": "Coalition civique",
+    "en": "Civic Coalition",
+    "it": "Coalizione Civica"
    }
   },
   "PT": {
@@ -16045,70 +16926,99 @@
     "ca": "Centre Democràtic Social / Partit Popular",
     "es": "CDS - Partido Popular",
     "short": null,
-    "color": "#0093DD"
+    "color": "#0093DD",
+    "fr": "CDS - Partido Popular",
+    "en": "CDS - Partido Popular",
+    "it": "CDS - Partido Populare"
    },
    "LIVRE": {
     "qid": "Q16947563",
     "ca": "LIVRE",
     "es": "Livre",
     "short": "L",
-    "color": "#C2D216"
+    "color": "#C2D216",
+    "fr": "Libre",
+    "en": "LIVRE",
+    "it": "Livre (partito politico)"
    },
    "Left Bloc": {
     "qid": "Q884840",
     "ca": "Bloc d'Esquerra",
     "es": "Bloco de Esquerda",
     "short": null,
-    "color": "#8B0000"
+    "color": "#8B0000",
+    "fr": "Bloc de gauche",
+    "en": "Left Bloc",
+    "it": "Blocco di Sinistra"
    },
    "People-Animals-Nature": {
     "qid": "Q2054840",
     "ca": "Persones–Animals–Natura",
     "es": "Personas–Animales–Naturaleza",
     "short": null,
-    "color": "#036A84"
+    "color": "#036A84",
+    "fr": "Pessoas–Animais–Natureza",
+    "en": "People–Animals–Nature",
+    "it": "Persone Animali Natura"
    },
    "Social Democratic Party": {
     "qid": "Q595575",
     "ca": "Partit Socialdemòcrata",
     "es": "Partido Social Demócrata",
     "short": null,
-    "color": "#FF9900"
+    "color": "#FF9900",
+    "fr": "parti social-démocrate",
+    "en": "Social Democratic Party",
+    "it": "Partito Social Democratico"
    },
    "Socialist Party": {
     "qid": "Q847263",
     "ca": "Partit Socialista",
     "es": "Partido Socialista",
     "short": null,
-    "color": "#FF66FF"
+    "color": "#FF66FF",
+    "fr": "Parti socialiste",
+    "en": "Socialist Party",
+    "it": "Partito Socialista"
    },
    "PAN": {
     "qid": "Q2054840",
     "ca": "Persones–Animals–Natura",
     "es": "Personas–Animales–Naturaleza",
     "short": null,
-    "color": "#036A84"
+    "color": "#036A84",
+    "fr": "Pessoas–Animais–Natureza",
+    "en": "People–Animals–Nature",
+    "it": "Persone Animali Natura"
    },
    "IL": {
     "qid": "Q46122950",
     "ca": "Iniciativa Liberal",
     "es": "Iniciativa Liberal",
     "short": null,
-    "color": "#00ADEF"
+    "color": "#00ADEF",
+    "fr": "Initiative libérale",
+    "en": "Liberal Initiative",
+    "it": "Iniziativa Liberale"
    },
    "PSD": {
     "qid": "Q595575",
     "ca": "Partit Socialdemòcrata",
     "es": "Partido Social Demócrata",
     "short": null,
-    "color": "#FF9900"
+    "color": "#FF9900",
+    "fr": "parti social-démocrate",
+    "en": "Social Democratic Party",
+    "it": "Partito Social Democratico"
    },
    "JPP": {
     "qid": "Q19694667",
     "ca": "Junts pel Poble",
     "es": null,
     "short": null,
-    "color": "#00A28B"
+    "color": "#00A28B",
+    "fr": "Ensemble pour le peuple",
+    "en": "Together for the People"
    }
   },
   "RO": {
@@ -16117,98 +17027,138 @@
     "ca": "Aliança per a la Unió dels Romanesos",
     "es": "Alianza por la Unión Rumana (AUR)",
     "short": null,
-    "color": "#FCB21F"
+    "color": "#FCB21F",
+    "fr": "Alliance pour l'Unité des Roumains",
+    "en": "Alliance for the Union of Romanians",
+    "it": "Alleanza per l'Unione dei Romeni"
    },
    "Alliance of Liberals and Democrats": {
     "qid": "Q26934816",
     "ca": "Partit Aliança dels Liberals i Demòcrates",
     "es": null,
     "short": null,
-    "color": "#075697"
+    "color": "#075697",
+    "fr": "Alliance des libéraux et démocrates",
+    "en": "Alliance of Liberals and Democrats Party",
+    "it": "Alleanza dei Liberali e dei Democratici"
    },
    "Democratic Alliance of Hungarians in Romania": {
     "qid": "Q266582",
     "ca": "Unió Democràtica dels Hongaresos de Romania",
     "es": "Unión Democrática de Húngaros en Rumania",
     "short": null,
-    "color": "#296633"
+    "color": "#296633",
+    "fr": "Union démocrate magyare de Roumanie",
+    "en": "Democratic Union of Hungarians in Romania",
+    "it": "Unione Democratica degli Ungheresi di Romania"
    },
    "PDL": {
     "qid": "Q852402",
     "ca": "Partit Demòcrata-Liberal",
     "es": "Partido Social Demócrat",
     "short": null,
-    "color": "#FFA500"
+    "color": "#FFA500",
+    "fr": "Parti démocrate-social",
+    "en": "Democratic Liberal Party",
+    "it": "Partito Democratico Liberale (Romania)"
    },
    "PNL": {
     "qid": "Q686228",
     "ca": "Partit Nacional Liberal",
     "es": "Partido Nacional Liberal",
     "short": null,
-    "color": "#FFDD00"
+    "color": "#FFDD00",
+    "fr": "Parti national libéral",
+    "en": "National Liberal Party",
+    "it": "Partito Nazionale Liberale"
    },
    "PSD+PC": {
     "qid": "Q5369055",
     "ca": null,
     "es": null,
     "short": null,
-    "color": null
+    "color": null,
+    "en": "National Union PSD+PUR"
    },
    "Party of Young People": {
     "qid": "Q130612277",
     "ca": null,
     "es": "Partido de los Jóvenes",
     "short": null,
-    "color": "#330099"
+    "color": "#330099",
+    "fr": "Parti de la jeunesse",
+    "en": "Partidul Oamenilor Tineri",
+    "it": "Partito dei Giovani"
    },
    "People's Movement Party": {
     "qid": "Q15732550",
     "ca": "Partit del Moviment Popular",
     "es": "Partido del Movimiento Popular",
     "short": null,
-    "color": "#A7CF35"
+    "color": "#A7CF35",
+    "fr": "Mouvement populaire",
+    "en": "People's Movement Party",
+    "it": "Partito del Movimento Popolare"
    },
    "Romanian ethnic minority parties": {
     "qid": "Q1904908",
     "ca": "Partits de les Minories Ètniques de Romania",
     "es": "Partidos de minorías étnicas de Rumania",
     "short": null,
-    "color": null
+    "color": null,
+    "fr": "Partis des minorités ethniques de Roumanie",
+    "en": "Romanian ethnic minorities parties",
+    "it": "Partiti delle minoranze etniche in Romania"
    },
    "S.O.S. Romania": {
     "qid": "Q113470144",
     "ca": null,
     "es": "S.O.S. Rumania",
     "short": null,
-    "color": "#4DA9DA"
+    "color": "#4DA9DA",
+    "fr": "Parti S.O.S. Roumanie",
+    "en": "S.O.S. Romania Party",
+    "it": "S.O.S. Romania"
    },
    "Social Democratic Party": {
     "qid": "Q752435",
     "ca": "Partit Socialdemòcrata de Romania",
     "es": "Partido Socialdemócrata",
     "short": null,
-    "color": "#EF3340"
+    "color": "#EF3340",
+    "fr": "parti social-démocrate",
+    "en": "Social Democratic Party",
+    "it": "Partito Social Democratico"
    },
    "USR PLUS": {
     "qid": "Q63991888",
     "ca": null,
     "es": null,
     "short": null,
-    "color": "#00B7FF"
+    "color": "#00B7FF",
+    "fr": "Alliance 2020 USR-PLUS",
+    "en": "USR-PLUS",
+    "it": "Alleanza 2020 USR PLUS"
    },
    "National Liberal Party": {
     "qid": "Q686228",
     "ca": "Partit Nacional Liberal",
     "es": "Partido Nacional Liberal",
     "short": null,
-    "color": "#FFDD00"
+    "color": "#FFDD00",
+    "fr": "Parti national libéral",
+    "en": "National Liberal Party",
+    "it": "Partito Nazionale Liberale"
    },
    "UDMR": {
     "qid": "Q266582",
     "ca": "Unió Democràtica dels Hongaresos de Romania",
     "es": "Unión Democrática de Húngaros en Rumania",
     "short": null,
-    "color": "#296633"
+    "color": "#296633",
+    "fr": "Union démocrate magyare de Roumanie",
+    "en": "Democratic Union of Hungarians in Romania",
+    "it": "Unione Democratica degli Ungheresi di Romania"
    }
   },
   "SE": {
@@ -16217,63 +17167,90 @@
     "ca": "Partit de Centre",
     "es": "Partido del Centro",
     "short": null,
-    "color": "#124838"
+    "color": "#124838",
+    "fr": "Parti du centre",
+    "en": "Centre Party",
+    "it": "Partito di Centro"
    },
    "Christian Democrats": {
     "qid": "Q213654",
     "ca": "Democristians",
     "es": "Demócratas Cristianos",
     "short": null,
-    "color": "#231977"
+    "color": "#231977",
+    "fr": "Les chrétiens-démocrates",
+    "en": "Christian Democrats",
+    "it": "Democratici Cristiani"
    },
    "Green Party": {
     "qid": "Q213451",
     "ca": "Partit Verd",
     "es": "Partido Verde",
     "short": null,
-    "color": "#2B912C"
+    "color": "#2B912C",
+    "fr": "Parti de l'environnement Les Verts",
+    "en": "Green Party",
+    "it": "Verdi"
    },
    "Left Party": {
     "qid": "Q110837",
     "ca": "Partit de l'Esquerra",
     "es": "Partido de la Izquierda",
     "short": null,
-    "color": "#B00000"
+    "color": "#B00000",
+    "fr": "parti de gauche",
+    "en": "Left Party",
+    "it": "Partito della Sinistra"
    },
    "Liberal People's Party": {
     "qid": "Q110857",
     "ca": "Liberals",
     "es": "Liberales",
     "short": null,
-    "color": "#0069B4"
+    "color": "#0069B4",
+    "fr": "Les Libéraux",
+    "en": "Liberals",
+    "it": "Partito Popolare Liberale"
    },
    "Moderate Party": {
     "qid": "Q110843",
     "ca": "Partit Moderat",
     "es": "Partido Moderado",
     "short": null,
-    "color": "#019CDB"
+    "color": "#019CDB",
+    "fr": "Parti modéré de rassemblement",
+    "en": "Moderate Party",
+    "it": "Partito della Coalizione Moderata"
    },
    "Sweden Democrats": {
     "qid": "Q504069",
     "ca": "Demòcrates Suecs",
     "es": "Demócratas de Suecia",
     "short": null,
-    "color": "#FEDF09"
+    "color": "#FEDF09",
+    "fr": "Démocrates de Suède",
+    "en": "Sweden Democrats",
+    "it": "Democratici Svedesi"
    },
    "Swedish Social Democratic Party": {
     "qid": "Q105112",
     "ca": "Partit Socialdemòcrata de Suècia",
     "es": "Partido Socialdemócrata Sueco",
     "short": null,
-    "color": "#ED1B34"
+    "color": "#ED1B34",
+    "fr": "Parti social-démocrate suédois des travailleurs",
+    "en": "Swedish Social Democratic Party",
+    "it": "Partito Socialdemocratico Svedese dei Lavoratori"
    },
    "Liberals": {
     "qid": "Q110857",
     "ca": "Liberals",
     "es": "Liberales",
     "short": null,
-    "color": "#0069B4"
+    "color": "#0069B4",
+    "fr": "Les Libéraux",
+    "en": "Liberals",
+    "it": "Partito Popolare Liberale"
    }
   },
   "SI": {
@@ -16282,133 +17259,186 @@
     "ca": "Partit Democràtic dels Pensionistes d'Eslovènia",
     "es": null,
     "short": null,
-    "color": "#8DC63F"
+    "color": "#8DC63F",
+    "fr": "Parti démocrate des retraités slovènes",
+    "en": "Democratic Party of Pensioners of Slovenia",
+    "it": "Partito Democratico dei Pensionati della Slovenia"
    },
    "Democrats": {
     "qid": "Q131279103",
     "ca": "Demòcrates",
     "es": "Demócratas (Eslovenia)",
     "short": null,
-    "color": "#09115E"
+    "color": "#09115E",
+    "fr": "Les Démocrates",
+    "en": "Democrats"
    },
    "Gregor Virant's Civic List": {
     "qid": "Q1261838",
     "ca": "Llista Cívica (Eslovènia)",
     "es": null,
     "short": null,
-    "color": null
+    "color": null,
+    "fr": "liste civique",
+    "en": "Civic List",
+    "it": "Lista Civica"
    },
    "LV": {
     "qid": "Q139505356",
     "ca": null,
     "es": null,
     "short": null,
-    "color": null
+    "color": null,
+    "en": "Levica and Vesna"
    },
    "Levica": {
     "qid": "Q30668436",
     "ca": "L'Esquerra (Eslovènia)",
     "es": "La Izquierda, Levica (Eslovenia)",
     "short": null,
-    "color": "#E82C25"
+    "color": "#E82C25",
+    "fr": "La Gauche",
+    "en": "The Left",
+    "it": "La Sinistra"
    },
    "Liberal Democracy of Slovenia": {
     "qid": "Q1258672",
     "ca": "Liberal Democràcia d'Eslovènia",
     "es": "Democracia liberal de Eslovenia",
     "short": null,
-    "color": "#00BBF0"
+    "color": "#00BBF0",
+    "fr": "Démocratie libérale slovène",
+    "en": "Liberal Democracy of Slovenia",
+    "it": "Liberal Democrazia di Slovenia"
    },
    "List of Marjan Šarec": {
     "qid": "Q53678274",
     "ca": "Llista de Marjan Šarec",
     "es": "Lista de Marjan Šarec",
     "short": null,
-    "color": "#005AAB"
+    "color": "#005AAB",
+    "fr": "liste de Marjan Šarec",
+    "en": "List of Marjan Šarec",
+    "it": "Lista di Marjan Šarec"
    },
    "New Slovenia": {
     "qid": "Q1258564",
     "ca": "Nova Eslovènia",
     "es": "Nueva Eslovenia",
     "short": null,
-    "color": "#1DACD6"
+    "color": "#1DACD6",
+    "fr": "Nouvelle Slovénie",
+    "en": "New Slovenia",
+    "it": "Nuova Slovenia - Partito Popolare Cristiano"
    },
    "Party of Miro Cerar": {
     "qid": "Q17118212",
     "ca": "Partit del Centre Modern",
     "es": "Partido de Miro Cerar",
     "short": null,
-    "color": "#034EA2"
+    "color": "#034EA2",
+    "fr": "Parti de Miro Cerar",
+    "en": "Modern Centre Party",
+    "it": "Partito di Miro Cerar"
    },
    "Positive Slovenia": {
     "qid": "Q678466",
     "ca": "Eslovènia Positiva",
     "es": "Eslovenia Positiva",
     "short": null,
-    "color": "#93C572"
+    "color": "#93C572",
+    "fr": "Slovénie positive",
+    "en": "Positive Slovenia",
+    "it": "Slovenia Positiva"
    },
    "Resni.ca": {
     "qid": "Q108870451",
     "ca": "Resni.ca",
     "es": null,
     "short": null,
-    "color": "#7C5199"
+    "color": "#7C5199",
+    "fr": "Resni.ca",
+    "en": "Resni.ca"
    },
    "Slovenian Democratic Party": {
     "qid": "Q526294",
     "ca": "Partit Democràtic Eslovè",
     "es": "Partido Demócrata Esloveno",
     "short": null,
-    "color": "#FCDC00"
+    "color": "#FCDC00",
+    "fr": "Parti démocratique slovène",
+    "en": "Slovenian Democratic Party",
+    "it": "Partito Democratico Sloveno"
    },
    "Slovenian National Party": {
     "qid": "Q1049922",
     "ca": "Partit Nacional Eslovè",
     "es": "Partido Nacional Esloveno",
     "short": null,
-    "color": "#221F1F"
+    "color": "#221F1F",
+    "fr": "Parti national slovène",
+    "en": "Slovenian National Party",
+    "it": "Partito Nazionale Sloveno"
    },
    "Slovenian People's Party": {
     "qid": "Q1258654",
     "ca": "Partit Popular Eslovè",
     "es": null,
     "short": null,
-    "color": "#83BE60"
+    "color": "#83BE60",
+    "fr": "Parti populaire slovène",
+    "en": "Slovenian People's Party",
+    "it": "Partito Popolare Sloveno"
    },
    "Social Democrats": {
     "qid": "Q917211",
     "ca": "Socialdemòcrates",
     "es": "Social demócratas",
     "short": null,
-    "color": "#DD0000"
+    "color": "#DD0000",
+    "fr": "Sociaux-démocrates",
+    "en": "Social Democrats",
+    "it": "Social Democratici"
    },
    "United Left": {
     "qid": "Q17100146",
     "ca": "Esquerra Unida (Eslovènia)",
     "es": null,
     "short": null,
-    "color": null
+    "color": null,
+    "fr": "Gauche unie",
+    "en": "The Left",
+    "it": "Sinistra Unita"
    },
    "ZaAB": {
     "qid": "Q17061458",
     "ca": "Partit d'Alenka Bratušek",
     "es": "Partido de Alenka Bratušek",
     "short": null,
-    "color": null
+    "color": null,
+    "fr": "Parti d'Alenka Bratušek",
+    "en": "Party of Alenka Bratušek",
+    "it": "Alleanza di Alenka Bratušek"
    },
    "Zares": {
     "qid": "Q147910",
     "ca": "Zares-Nova Política",
     "es": null,
     "short": null,
-    "color": null
+    "color": null,
+    "fr": "Zares - Nouvelle politique",
+    "en": "Zares",
+    "it": "Zares"
    },
    "SAB": {
     "qid": "Q17061458",
     "ca": "Partit d'Alenka Bratušek",
     "es": "Partido de Alenka Bratušek",
     "short": null,
-    "color": null
+    "color": null,
+    "fr": "Parti d'Alenka Bratušek",
+    "en": "Party of Alenka Bratušek",
+    "it": "Alleanza di Alenka Bratušek"
    }
   },
   "SK": {
@@ -16417,70 +17447,99 @@
     "ca": "Moviment Democràtic Cristià",
     "es": "Movimiento Demócrata Cristiano",
     "short": null,
-    "color": "#173A70"
+    "color": "#173A70",
+    "fr": "Mouvement chrétien-démocrate",
+    "en": "Christian Democratic Movement",
+    "it": "Movimento Democratico Cristiano"
    },
    "Direction – Social Democracy": {
     "qid": "Q821929",
     "ca": "Direcció - Socialdemocràcia",
     "es": "Dirección-Socialdemocracia",
     "short": null,
-    "color": "#D82222"
+    "color": "#D82222",
+    "fr": "SMER - social-démocratie",
+    "en": "Direction – Social Democracy",
+    "it": "Direzione - Socialdemocrazia"
    },
    "Freedom and Solidarity": {
     "qid": "Q220847",
     "ca": "Llibertat i Solidaritat",
     "es": "Libertad y Solidaridad",
     "short": null,
-    "color": "#9BC31C"
+    "color": "#9BC31C",
+    "fr": "Liberté et Solidarité",
+    "en": "Freedom and Solidarity",
+    "it": "Libertà e Solidarietà"
    },
    "Most–Híd": {
     "qid": "Q121255110",
     "ca": "Most-Híd 2023",
     "es": null,
     "short": null,
-    "color": "#FF5300"
+    "color": "#FF5300",
+    "fr": "Most–Híd 2023",
+    "en": "Most-Híd 2023"
    },
    "People's Party – Our Slovakia": {
     "qid": "Q2532168",
     "ca": "Partit Popular La nostra Eslovàquia",
     "es": "Kotlebovci - Partido Popular Nuestra Eslovaquia",
     "short": null,
-    "color": "#005222"
+    "color": "#005222",
+    "fr": "Parti populaire Notre Slovaquie",
+    "en": "Kotlebists – People's Party Our Slovakia",
+    "it": "Partito del Popolo - La Nostra Slovacchia"
    },
    "SIEŤ": {
     "qid": "Q17115560",
     "ca": "Partit Conservador Eslovac",
     "es": null,
     "short": null,
-    "color": "#0F75BC"
+    "color": "#0F75BC",
+    "fr": "SIEŤ",
+    "en": "Slovak Conservative Party",
+    "it": "SIEŤ"
    },
    "Slovak National Party": {
     "qid": "Q221480",
     "ca": "Partit Nacional Eslovac",
     "es": "Partido Nacional Eslovaco",
     "short": null,
-    "color": "#253A79"
+    "color": "#253A79",
+    "fr": "Parti national slovaque",
+    "en": "Slovak National Party",
+    "it": "Partito Nazionale Slovacco"
    },
    "Slovakia Movement": {
     "qid": "Q372043",
     "ca": "Eslovàquia (partit polític)",
     "es": "Gente Común",
     "short": null,
-    "color": "#42B5C2"
+    "color": "#42B5C2",
+    "fr": "Mouvement Slovaquie",
+    "en": "Slovakia Movement",
+    "it": "Gente Comune e Personalità Indipendenti"
    },
    "Voice – Social Democracy": {
     "qid": "Q96754424",
     "ca": "Veu – Socialdemocràcia",
     "es": "Voz - Socialdemocracia",
     "short": null,
-    "color": "#830F38"
+    "color": "#830F38",
+    "fr": "HLAS – social-démocratie",
+    "en": "Voice – Social Democracy",
+    "it": "Voce - Socialdemocrazia"
    },
    "People's Party Our Slovakia": {
     "qid": "Q2532168",
     "ca": "Partit Popular La nostra Eslovàquia",
     "es": "Kotlebovci - Partido Popular Nuestra Eslovaquia",
     "short": null,
-    "color": "#005222"
+    "color": "#005222",
+    "fr": "Parti populaire Notre Slovaquie",
+    "en": "Kotlebists – People's Party Our Slovakia",
+    "it": "Partito del Popolo - La Nostra Slovacchia"
    }
   },
   "SV": {
@@ -16489,84 +17548,116 @@
     "ca": "Partit Demòcrata Cristià",
     "es": "Partido Demócrata Cristiano",
     "short": null,
-    "color": "#00A550"
+    "color": "#00A550",
+    "fr": "Parti démocrate-chrétien du Salvador",
+    "en": "Christian Democratic Party",
+    "it": "Partito Democratico Cristiano"
    },
    "Democratic Change": {
     "qid": "Q2728438",
     "ca": "Canvi Democràtic",
     "es": "Cambio Democrático",
     "short": null,
-    "color": "#FFFF00"
+    "color": "#FFFF00",
+    "fr": "Changement démocratique",
+    "en": "Democratic Change",
+    "it": "Cambiamento Democratico (El Salvador)"
    },
    "FMLN": {
     "qid": "Q648924",
     "ca": "Front Farabundo Martí per a l'Alliberament Nacional",
     "es": "FMLN",
     "short": null,
-    "color": "#DC143C"
+    "color": "#DC143C",
+    "fr": "Front Farabundo Martí de libération nationale",
+    "en": "Farabundo Martí National Liberation Front",
+    "it": "Fronte Farabundo Martí per la Liberazione Nazionale"
    },
    "Grand Alliance for National Unity": {
     "qid": "Q5594236",
     "ca": "Gran Alianza por la Unidad Nacional",
     "es": "Gran Alianza por la Unidad Nacional",
     "short": null,
-    "color": "#FF8C00"
+    "color": "#FF8C00",
+    "fr": "Grande alliance pour l'unité nationale",
+    "en": "Grand Alliance for National Unity",
+    "it": "Grande Alleanza per l'Unità Nazionale"
    },
    "National Action Party": {
     "qid": "Q6970166",
     "ca": null,
     "es": null,
     "short": null,
-    "color": null
+    "color": null,
+    "fr": "Parti d'action nationale",
+    "en": "National Action Party"
    },
    "National Coalition Party": {
     "qid": "Q1123900",
     "ca": null,
     "es": "Partido de Concertación Nacional",
     "short": null,
-    "color": "#4169E1"
+    "color": "#4169E1",
+    "fr": "Parti de la conciliation nationale",
+    "en": "National Coalition Party",
+    "it": "Partito di Concertazione Nazionale"
    },
    "Nationalist Republican Alliance": {
     "qid": "Q1146480",
     "ca": "Alianza Republicana Nacionalista",
     "es": "Alianza Republicana Nacionalista",
     "short": null,
-    "color": "#00529F"
+    "color": "#00529F",
+    "fr": "Alliance républicaine nationaliste",
+    "en": "Nationalist Republican Alliance",
+    "it": "Alleanza Repubblicana Nazionalista"
    },
    "Nuevas Ideas": {
     "qid": "Q57986086",
     "ca": "Nuevas Ideas",
     "es": "Nuevas Ideas",
     "short": null,
-    "color": "#00ADEF"
+    "color": "#00ADEF",
+    "fr": "Nouvelles idées",
+    "en": "Nuevas Ideas",
+    "it": "Nuove Idee"
    },
    "United Democratic Centre": {
     "qid": "Q1054268",
     "ca": null,
     "es": null,
     "short": null,
-    "color": null
+    "color": null,
+    "en": "United Democratic Centre"
    },
    "Vamos": {
     "qid": "Q55092488",
     "ca": null,
     "es": "VAMOS",
     "short": null,
-    "color": null
+    "color": null,
+    "fr": "En avant",
+    "en": "VAMOS"
    },
    "NI": {
     "qid": "Q57986086",
     "ca": "Nuevas Ideas",
     "es": "Nuevas Ideas",
     "short": null,
-    "color": "#00ADEF"
+    "color": "#00ADEF",
+    "fr": "Nouvelles idées",
+    "en": "Nuevas Ideas",
+    "it": "Nuove Idee"
    },
    "Farabundo Martí National Liberation Front": {
     "qid": "Q648924",
     "ca": "Front Farabundo Martí per a l'Alliberament Nacional",
     "es": "FMLN",
     "short": null,
-    "color": "#DC143C"
+    "color": "#DC143C",
+    "fr": "Front Farabundo Martí de libération nationale",
+    "en": "Farabundo Martí National Liberation Front",
+    "it": "Fronte Farabundo Martí per la Liberazione Nazionale"
    }
   },
   "TH": {
@@ -16575,119 +17666,162 @@
     "ca": "Partit Bhumjaithai",
     "es": "Bhum Jai Thai",
     "short": "BJT",
-    "color": "#0F1599"
+    "color": "#0F1599",
+    "fr": "Parti de la fierté thaï",
+    "en": "Bhumjaithai Party",
+    "it": "Partito Bhumjaithai"
    },
    "Chartthaipattana Party": {
     "qid": "Q4924582",
     "ca": null,
     "es": "Partido de Desarrollo de la Nación Tailandesa",
     "short": null,
-    "color": "#DE2559"
+    "color": "#DE2559",
+    "fr": "Parti du développement national thaïlandais",
+    "en": "Chartthaipattana Party"
    },
    "Democrat Party": {
     "qid": "Q1186248",
     "ca": "Partit Demòcrata de Tailàndia",
     "es": "Partido Demócrata de Tailandia",
     "short": null,
-    "color": "#00A1F1"
+    "color": "#00A1F1",
+    "fr": "Parti démocrate",
+    "en": "Democrat Party",
+    "it": "Partito Democratico"
    },
    "Future Forward Party": {
     "qid": "Q50549434",
     "ca": "Partit Futur Endavant",
     "es": "Futuro Hacia Adelante",
     "short": null,
-    "color": "#F47933"
+    "color": "#F47933",
+    "fr": "Parti du nouvel avenir",
+    "en": "Future Forward Party",
+    "it": "Partito del Futuro Nuovo"
    },
    "Mahachon": {
     "qid": "Q4389847",
     "ca": null,
     "es": "Partido Mahachon",
     "short": null,
-    "color": "#FF0000"
+    "color": "#FF0000",
+    "en": "Mahachon Party"
    },
    "Move Forward Party": {
     "qid": "Q87647572",
     "ca": "Avançar",
     "es": "Partido Avanzar",
     "short": null,
-    "color": null
+    "color": null,
+    "fr": "Move Forward Party",
+    "en": "Move Forward Party",
+    "it": "Partito Kao Klai"
    },
    "National Development Party": {
     "qid": "Q4921004",
     "ca": null,
     "es": null,
     "short": null,
-    "color": "#FFA500"
+    "color": "#FFA500",
+    "en": "National Development Party"
    },
    "Neutral Democratic Party": {
     "qid": "Q1889631",
     "ca": null,
     "es": "Partido Democrático Neutral",
     "short": null,
-    "color": "#FF0000"
+    "color": "#FF0000",
+    "fr": "Parti démocrate neutre",
+    "en": "Neutral Democratic Party"
    },
    "New Aspiration Party": {
     "qid": "Q1127756",
     "ca": null,
     "es": "Partido Nueva Aspiración",
     "short": null,
-    "color": "#FFFF00"
+    "color": "#FFFF00",
+    "fr": "Parti de la nouvelle aspiration",
+    "en": "New Aspiration Party"
    },
    "Palang Pracharat Party": {
     "qid": "Q55077745",
     "ca": null,
     "es": "Palang Pracharat",
     "short": null,
-    "color": "#4061A6"
+    "color": "#4061A6",
+    "fr": "Palang Pracharat",
+    "en": "Palang Pracharath Party",
+    "it": "Partito Palang Pracharath"
    },
    "People's Party (Thailand, 2024)": {
     "qid": "Q128605255",
     "ca": "Partit Popular de Tailàndia",
     "es": "Partido del Pueblo",
     "short": null,
-    "color": "#FF640B"
+    "color": "#FF640B",
+    "fr": "Parti du peuple",
+    "en": "People's Party (Thailand, 2024)",
+    "it": "Partito del Popolo (Thailandia)"
    },
    "People's Power Party": {
     "qid": "Q112051",
     "ca": "Partit del Poder del Poble",
     "es": "Partido del Poder del Pueblo",
     "short": null,
-    "color": "#FF0800"
+    "color": "#FF0800",
+    "fr": "Palang Prachachon",
+    "en": "People's Power Party",
+    "it": "Partito Potere Popolare"
    },
    "Pheu Thai Party": {
     "qid": "Q1142913",
     "ca": "Pheu Thai",
     "es": "Puea Thai",
     "short": "PTP",
-    "color": "#DA3731"
+    "color": "#DA3731",
+    "fr": "Pheu Thai",
+    "en": "Pheu Thai Party",
+    "it": "Partito Pheu Thai"
    },
    "Thai Nation Party": {
     "qid": "Q1067749",
     "ca": null,
     "es": "Nación Tailandesa",
     "short": null,
-    "color": "#FF69B4"
+    "color": "#FF69B4",
+    "fr": "Parti de la Nation thaïe",
+    "en": "Thai Nation Party",
+    "it": "Nazione Thai"
    },
    "Thai Rak Thai": {
     "qid": "Q1542181",
     "ca": "Thai Rak Thai",
     "es": "Partido Thai Rak Thai",
     "short": "TRT",
-    "color": null
+    "color": null,
+    "fr": "Thai rak Thai",
+    "en": "Thai Rak Thai Party",
+    "it": "Thai Rak Thai"
    },
    "United Thai Nation Party": {
     "qid": "Q115864566",
     "ca": null,
     "es": "Partido de la Nación Tailandesa Unida",
     "short": null,
-    "color": null
+    "color": null,
+    "fr": "Parti de la Nation thaïe unie",
+    "en": "United Thai Nation Party",
+    "it": "Partito Ruam Thai Sang Chart"
    },
    "Kla Tham Party": {
     "qid": "Q131747756",
     "ca": null,
     "es": null,
     "short": null,
-    "color": null
+    "color": null,
+    "fr": "Klatham",
+    "en": "Klatham Party"
    }
   },
   "TR": {
@@ -16696,49 +17830,70 @@
     "ca": null,
     "es": "Partido Bueno",
     "short": null,
-    "color": "#40B4E5"
+    "color": "#40B4E5",
+    "fr": "Le Bon Parti",
+    "en": "İYİ Party",
+    "it": "Buon Partito"
    },
    "Justice and Development Party": {
     "qid": "Q19077",
     "ca": "Partit de la Justícia i el Desenvolupament",
     "es": "Partido de la Justicia y el Desarrollo",
     "short": "JDP",
-    "color": "#FFCC00"
+    "color": "#FFCC00",
+    "fr": "Parti de la justice et du développement",
+    "en": "Justice and Development Party",
+    "it": "Partito della Giustizia e dello Sviluppo"
    },
    "Nationalist Movement Party": {
     "qid": "Q251077",
     "ca": "Partit del Moviment Nacionalista",
     "es": "Partido de Acción Nacionalista",
     "short": null,
-    "color": "#D20001"
+    "color": "#D20001",
+    "fr": "Parti d'action nationaliste",
+    "en": "Nationalist Movement Party",
+    "it": "Partito del Movimento Nazionalista"
    },
    "New Welfare Party": {
     "qid": "Q61076978",
     "ca": null,
     "es": "Partido del Nuevo Bienestar",
     "short": null,
-    "color": null
+    "color": null,
+    "fr": "Nouveau parti de la prospérité",
+    "en": "New Welfare Party",
+    "it": "Nuovo Partito del Benessere"
    },
    "Peoples' Democratic Party": {
     "qid": "Q15123187",
     "ca": "Partit Democràtic dels Pobles",
     "es": "Partido Democrático de los Pueblos",
     "short": null,
-    "color": "#951B81"
+    "color": "#951B81",
+    "fr": "Parti démocratique des peuples",
+    "en": "Peoples' Democratic Party",
+    "it": "Partito Democratico dei Popoli"
    },
    "Republican People's Party": {
     "qid": "Q19079",
     "ca": "Partit Republicà del Poble",
     "es": "Partido Republicano del Pueblo",
     "short": null,
-    "color": "#D40000"
+    "color": "#D40000",
+    "fr": "Parti républicain du peuple",
+    "en": "Republican People's Party",
+    "it": "Partito Popolare Repubblicano"
    },
    "Workers' Party of Turkey (2017)": {
     "qid": "Q59519227",
     "ca": null,
     "es": "Partido Obrero de Turquia",
     "short": null,
-    "color": "#B61918"
+    "color": "#B61918",
+    "fr": "Parti des travailleurs de Turquie",
+    "en": "Workers' Party of Turkey",
+    "it": "Partito dei Lavoratori della Turchia"
    }
   },
   "TW": {
@@ -16747,49 +17902,68 @@
     "ca": "Partit Progressista Democràtic",
     "es": "Partido Democrático Progresista",
     "short": "DPP",
-    "color": "#1B9431"
+    "color": "#1B9431",
+    "fr": "Parti démocrate progressiste",
+    "en": "Democratic Progressive Party",
+    "it": "Partito Progressista Democratico"
    },
    "Kuomintang": {
     "qid": "Q31113",
     "ca": "Guomindang",
     "es": "Kuomintang",
     "short": "KMT",
-    "color": "#000099"
+    "color": "#000099",
+    "fr": "Kuomintang",
+    "en": "Kuomintang",
+    "it": "Kuomintang"
    },
    "New Power Party": {
     "qid": "Q19825637",
     "ca": "Partit del Nou Poder",
     "es": "Partido del Nuevo Poder",
     "short": null,
-    "color": "#FBBE01"
+    "color": "#FBBE01",
+    "fr": "Parti du nouveau pouvoir",
+    "en": "New Power Party",
+    "it": "Nuovo Partito del Potere"
    },
    "Non-Partisan Solidarity Union": {
     "qid": "Q718487",
     "ca": null,
     "es": "Unión Solidaridad No Partidista",
     "short": null,
-    "color": "#C20F51"
+    "color": "#C20F51",
+    "en": "Non-Partisan Solidarity Union",
+    "it": "Unione Apartitica di Solidarietà"
    },
    "Taiwan People's Party": {
     "qid": "Q66029902",
     "ca": null,
     "es": "Partido del Pueblo de Taiwán",
     "short": "TPP",
-    "color": "#40E0D0"
+    "color": "#40E0D0",
+    "fr": "Parti du peuple de Taiwan",
+    "en": "Taiwan People's Party",
+    "it": "Partito del Popolo di Taiwan"
    },
    "Taiwan Solidarity Union": {
     "qid": "Q706834",
     "ca": null,
     "es": null,
     "short": null,
-    "color": "#C69E6A"
+    "color": "#C69E6A",
+    "fr": "Union pour la solidarité de Taïwan",
+    "en": "Taiwan Solidarity Union"
    },
    "People First Party": {
     "qid": "Q1442482",
     "ca": "Partit Primer el Poble",
     "es": "Partido Primero el Pueblo",
     "short": null,
-    "color": "#FF6310"
+    "color": "#FF6310",
+    "fr": "Qinmindang",
+    "en": "People First Party",
+    "it": "Partito Prima la Gente (Taiwan)"
    }
   },
   "UA": {
@@ -16798,133 +17972,186 @@
     "ca": "Unió Panucraïnesa «Pàtria»",
     "es": "Batkivshchyna",
     "short": null,
-    "color": "#ED1C24"
+    "color": "#ED1C24",
+    "fr": "Union panukrainienne « Patrie »",
+    "en": "Batkivshchyna",
+    "it": "Patria"
    },
    "For United Ukraine!": {
     "qid": "Q974724",
     "ca": "Per Ucraïna Unida",
     "es": "Por una Ucrania Unida!",
     "short": null,
-    "color": null
+    "color": null,
+    "fr": "Pour l'Ukraine unie !",
+    "en": "For United Ukraine"
    },
    "Holos": {
     "qid": "Q63869413",
     "ca": "Holos",
     "es": "Voz",
     "short": null,
-    "color": "#FA4616"
+    "color": "#FA4616",
+    "fr": "Holos",
+    "en": "Holos",
+    "it": "Holos"
    },
    "Lytvyn Bloc": {
     "qid": "Q884932",
     "ca": "Bloc Lytvyn",
     "es": null,
     "short": null,
-    "color": "#FFD700"
+    "color": "#FFD700",
+    "en": "Lytvyn Bloc",
+    "it": "Blocco di Lytvyn"
    },
    "Opposition Bloc": {
     "qid": "Q18121206",
     "ca": "Bloc d'Oposició",
     "es": null,
     "short": null,
-    "color": "#034EA1"
+    "color": "#034EA1",
+    "fr": "bloc d'opposition",
+    "en": "Opposition Bloc",
+    "it": "Blocco di Opposizione"
    },
    "Opposition Platform — For Life": {
     "qid": "Q4127627",
     "ca": "Plataforma d'Oposició - Per la Vida",
     "es": "Plataforma de Oposición - Por la Vida",
     "short": null,
-    "color": "#1B62B0"
+    "color": "#1B62B0",
+    "fr": "Plateforme d'opposition-Pour la vie",
+    "en": "Opposition Platform — For Life",
+    "it": "Opposition Platform — For Life"
    },
    "Our Ukraine – People's Self-Defense Bloc": {
     "qid": "Q788180",
     "ca": "Bloc la Nostra Ucraïna-Autodefensa Popular",
     "es": "Bloque Nuestra Ucrania-Autodefensa Popular",
     "short": null,
-    "color": "#FFB000"
+    "color": "#FFB000",
+    "fr": "Notre Ukraine",
+    "en": "Our Ukraine–People's Self-Defense Bloc",
+    "it": "Blocco Nostra Ucraina"
    },
    "Party of Regions": {
     "qid": "Q4266",
     "ca": "Partit de les Regions",
     "es": "Partido de las Regiones",
     "short": null,
-    "color": "#27408B"
+    "color": "#27408B",
+    "fr": "Parti des régions",
+    "en": "Party of Regions",
+    "it": "Partito delle Regioni"
    },
    "People's Front": {
     "qid": "Q18015490",
     "ca": "Front Popular",
     "es": "Frente Popular",
     "short": null,
-    "color": "#E4B122"
+    "color": "#E4B122",
+    "fr": "Front populaire",
+    "en": "People's Front",
+    "it": "Fronte Popolare"
    },
    "Petro&nbsp;Poroshenko&nbsp;Bloc": {
     "qid": "Q4349891",
     "ca": "Solidaritat Europea",
     "es": "Solidaridad Europea",
     "short": null,
-    "color": "#1B3892"
+    "color": "#1B3892",
+    "fr": "Solidarité européenne",
+    "en": "European Solidarity",
+    "it": "Solidarietà Europea"
    },
    "Radical Party of Oleh Liashko": {
     "qid": "Q2355317",
     "ca": null,
     "es": "Partido Radical",
     "short": null,
-    "color": "#F3534D"
+    "color": "#F3534D",
+    "fr": "Parti radical d'Oleh Lyashko",
+    "en": "Radical Party of Oleh Liashko",
+    "it": "Partito Radicale di Oleh Ljaško"
    },
    "Servant of the People": {
     "qid": "Q52292915",
     "ca": "Servidor del Poble",
     "es": "Servidor del Pueblo",
     "short": null,
-    "color": "#38B34A"
+    "color": "#38B34A",
+    "fr": "Serviteur du peuple",
+    "en": "Servant of the People",
+    "it": "Servitore del Popolo"
    },
    "Social Democratic Party of Ukraine (united)": {
     "qid": "Q1499300",
     "ca": "Partit Socialdemòcrata d'Ucraïna",
     "es": "Partido Socialdemócrata de Ucrania (unificado)",
     "short": null,
-    "color": "#FF007F"
+    "color": "#FF007F",
+    "fr": "Parti social-démocrate d'Ukraine (uni)",
+    "en": "Social Democratic Party of Ukraine (united)"
    },
    "Socialist Party of Ukraine": {
     "qid": "Q922724",
     "ca": "Partit Socialista d'Ucraïna",
     "es": "Partido Socialista de Ucrania",
     "short": null,
-    "color": "#EE82EE"
+    "color": "#EE82EE",
+    "fr": "Parti socialiste d'Ukraine",
+    "en": "Socialist Party of Ukraine",
+    "it": "Partito Socialista d'Ucraina"
    },
    "Svoboda": {
     "qid": "Q4396",
     "ca": "Unió Panucraïnesa «Llibertat»",
     "es": "Unión Panucraniana Libertad",
     "short": null,
-    "color": "#0E294D"
+    "color": "#0E294D",
+    "fr": "Union panukrainienne « Liberté »",
+    "en": "All-Ukrainian Union “Svoboda”",
+    "it": "Unione Pan-Ucraina \"Libertà\""
    },
    "Ukrainian Democratic Alliance for Reform": {
     "qid": "Q290441",
     "ca": "Aliança Democràtica Ucraïnesa per a la Reforma",
     "es": "Alianza Democrática Ucraniana para la Reforma",
     "short": "UDAR",
-    "color": "#D42427"
+    "color": "#D42427",
+    "fr": "Alliance démocratique ukrainienne pour la réforme",
+    "en": "Ukrainian Democratic Alliance for Reform",
+    "it": "Alleanza Democratica Ucraina per la Riforma"
    },
    "Yulia Tymoshenko Bloc": {
     "qid": "Q383371",
     "ca": "Bloc Iúlia Timoixenko",
     "es": "Bloque Yulia Timoshenko",
     "short": null,
-    "color": "#FF3030"
+    "color": "#FF3030",
+    "fr": "bloc Ioulia Tymochenko",
+    "en": "Yulia Tymoshenko Bloc",
+    "it": "Blocco Julija Tymošenko"
    },
    "European Solidarity": {
     "qid": "Q4349891",
     "ca": "Solidaritat Europea",
     "es": "Solidaridad Europea",
     "short": null,
-    "color": "#1B3892"
+    "color": "#1B3892",
+    "fr": "Solidarité européenne",
+    "en": "European Solidarity",
+    "it": "Solidarietà Europea"
    },
    "Self Reliance": {
     "qid": "Q12139013",
     "ca": "Autoajuda",
     "es": "Samopomich",
     "short": null,
-    "color": "#007229"
+    "color": "#007229",
+    "fr": "Samopomitch",
+    "en": "Samopomich"
    }
   },
   "VE": {
@@ -16933,119 +18160,160 @@
     "ca": "Un Nou Temps",
     "es": "Un Nuevo Tiempo",
     "short": null,
-    "color": "#003399"
+    "color": "#003399",
+    "fr": "Un nouveau temps",
+    "en": "A New Era",
+    "it": "Un Nuovo Tempo"
    },
    "COPEI": {
     "qid": "Q1114939",
     "ca": "Comitè Organitzat de Participació Político Electoral Independent",
     "es": "Copei",
     "short": null,
-    "color": "#009900"
+    "color": "#009900",
+    "fr": "Comité d'organisation politique électorale indépendante",
+    "en": "Copei",
+    "it": "COPEI"
    },
    "Convergence": {
     "qid": "Q388554",
     "ca": "Convergència",
     "es": "Convergencia",
     "short": null,
-    "color": null
+    "color": null,
+    "en": "Convergence",
+    "it": "Convergenza"
    },
    "Democratic Action": {
     "qid": "Q339183",
     "ca": "Acción Democrática",
     "es": "Acción Democrática",
     "short": null,
-    "color": null
+    "color": null,
+    "fr": "Action démocratique",
+    "en": "Democratic Action",
+    "it": "Azione Democratica"
    },
    "Fatherland for All": {
     "qid": "Q60668",
     "ca": "Pàtria per a Tots",
     "es": "Patria Para Todos",
     "short": null,
-    "color": "#0000FF"
+    "color": "#0000FF",
+    "fr": "Patria Para Todos",
+    "en": "Fatherland for All"
    },
    "Fifth Republic Movement": {
     "qid": "Q1336488",
     "ca": "Moviment Cinquena República",
     "es": "Movimiento V República",
     "short": null,
-    "color": "#FF0000"
+    "color": "#FF0000",
+    "fr": "Mouvement Cinquième République",
+    "en": "Fifth Republic Movement",
+    "it": "Movimento Quinta Repubblica"
    },
    "Great Patriotic Pole": {
     "qid": "Q5599744",
     "ca": "Gran Pol Patriòtic Simón Bolívar",
     "es": "Gran Polo Patriótico Simón Bolívar",
     "short": null,
-    "color": "#F0001C"
+    "color": "#F0001C",
+    "fr": "Grand Pôle patriotique Simón Bolívar",
+    "en": "Simón Bolívar Broad Front for the Homeland",
+    "it": "Grande Polo Patriottico"
    },
    "Justice First": {
     "qid": "Q8794",
     "ca": "Primer Justícia",
     "es": "Primero Justicia",
     "short": null,
-    "color": null
+    "color": null,
+    "fr": "Primero Justicia",
+    "en": "Primero Justicia",
+    "it": "Primero Justicia"
    },
    "MIGATO": {
     "qid": "Q9035475",
     "ca": "Moviment Independent Guanyem Tots",
     "es": "Movimiento Independiente Ganamos Todos",
     "short": null,
-    "color": null
+    "color": null,
+    "en": "MIGATO"
    },
    "Movement for Socialism": {
     "qid": "Q429548",
     "ca": "Moviment al Socialisme",
     "es": "Movimiento al Socialismo",
     "short": null,
-    "color": null
+    "color": null,
+    "fr": "Mouvement vers le socialisme",
+    "en": "Movement for Socialism",
+    "it": "Movimento per il socialismo"
    },
    "PSUV": {
     "qid": "Q197864",
     "ca": "Partit Socialista Unit de Veneçuela",
     "es": "Partido Socialista Unido de Venezuela",
     "short": null,
-    "color": "#F0001C"
+    "color": "#F0001C",
+    "fr": "Parti socialiste unifié du Venezuela",
+    "en": "United Socialist Party of Venezuela",
+    "it": "Partito Socialista Unito del Venezuela"
    },
    "PUAMA": {
     "qid": "Q6091012",
     "ca": null,
     "es": "Pueblos Unidos Multiétnicos de Amazonas",
     "short": null,
-    "color": null
+    "color": null,
+    "en": "United Multiethnic Peoples of the Amazonas"
    },
    "Project Venezuela": {
     "qid": "Q3179082",
     "ca": "Projecte Veneçuela",
     "es": "Proyecto Venezuela",
     "short": null,
-    "color": "#FFFF00"
+    "color": "#FFFF00",
+    "fr": "Projet Venezuela",
+    "en": "Project Venezuela",
+    "it": "Progetto Venezuela"
    },
    "Radical Cause": {
     "qid": "Q506107",
     "ca": "La Causa Radical",
     "es": "La Causa Radical",
     "short": null,
-    "color": "#1E90FF"
+    "color": "#1E90FF",
+    "en": "Radical Cause",
+    "it": "Causa Radicale"
    },
    "EL CAMBIO": {
     "qid": "Q58368572",
     "ca": null,
     "es": "Partido El Cambio",
     "short": null,
-    "color": "#7A8C2A"
+    "color": "#7A8C2A",
+    "en": "Party Change"
    },
    "PPT": {
     "qid": "Q60668",
     "ca": "Pàtria per a Tots",
     "es": "Patria Para Todos",
     "short": null,
-    "color": "#0000FF"
+    "color": "#0000FF",
+    "fr": "Patria Para Todos",
+    "en": "Fatherland for All"
    },
    "PCV": {
     "qid": "Q847914",
     "ca": "Partit Comunista de Veneçuela",
     "es": "Partido Comunista de Venezuela",
     "short": null,
-    "color": null
+    "color": null,
+    "fr": "Parti communiste du Venezuela",
+    "en": "Communist Party of Venezuela",
+    "it": "Partito Comunista del Venezuela"
    }
   },
   "ZA": {
@@ -17054,77 +18322,109 @@
     "ca": null,
     "es": "Partido Demócrata Cristiano Africano",
     "short": null,
-    "color": "#BA0C2F"
+    "color": "#BA0C2F",
+    "fr": "Parti chrétien-démocrate africain",
+    "en": "African Christian Democratic Party",
+    "it": "Partito Democratico Cristiano Africano"
    },
    "African National Congress": {
     "qid": "Q83162",
     "ca": "Congrés Nacional Africà",
     "es": "Congreso Nacional Africano",
     "short": null,
-    "color": "#006600"
+    "color": "#006600",
+    "fr": "Congrès national africain",
+    "en": "African National Congress",
+    "it": "Congresso Nazionale Africano"
    },
    "Democratic Alliance": {
     "qid": "Q761877",
     "ca": "Aliança Democràtica",
     "es": "Alianza Democrática",
     "short": null,
-    "color": "#005BA6"
+    "color": "#005BA6",
+    "fr": "Alliance démocratique",
+    "en": "Democratic Alliance",
+    "it": "Alleanza Democratica"
    },
    "Economic Freedom Fighters": {
     "qid": "Q15613585",
     "ca": "Economic Freedom Fighters",
     "es": "Los combatientes de la libertad económica",
     "short": null,
-    "color": "#852A2A"
+    "color": "#852A2A",
+    "fr": "Economic Freedom Fighters",
+    "en": "Economic Freedom Fighters",
+    "it": "Economic Freedom Fighters"
    },
    "Freedom Front Plus": {
     "qid": "Q510163",
     "ca": "Freedom Front Plus",
     "es": "Frente de la Libertad",
     "short": null,
-    "color": "#EC8713"
+    "color": "#EC8713",
+    "fr": "Front de la liberté",
+    "en": "Freedom Front Plus",
+    "it": "Fronte della Libertà Più"
    },
    "Independent Democrats": {
     "qid": "Q256561",
     "ca": null,
     "es": "Demócratas Independientes",
     "short": null,
-    "color": "#EF8321"
+    "color": "#EF8321",
+    "fr": "Démocrates indépendants",
+    "en": "Independent Democrats",
+    "it": "Democratici Indipendenti (Sudafrica)"
    },
    "Inkatha Freedom Party": {
     "qid": "Q654444",
     "ca": "Partit Inkatha per la Llibertat",
     "es": "Inkatha",
     "short": "IFP",
-    "color": "#FF0000"
+    "color": "#FF0000",
+    "fr": "Parti Inkatha de la liberté",
+    "en": "Inkatha Freedom Party",
+    "it": "Partito della Libertà Inkata"
    },
    "National Freedom Party": {
     "qid": "Q6972795",
     "ca": null,
     "es": "Partido Nacional de la Libertad",
     "short": null,
-    "color": "#FF8040"
+    "color": "#FF8040",
+    "fr": "Parti national pour la liberté",
+    "en": "National Freedom Party",
+    "it": "Partito Nazionale della Libertà"
    },
    "New National Party": {
     "qid": "Q1751732",
     "ca": "Nou Partit Nacional",
     "es": null,
     "short": null,
-    "color": "#FF9933"
+    "color": "#FF9933",
+    "fr": "Nouveau Parti national",
+    "en": "New National Party"
    },
    "United Democratic Movement": {
     "qid": "Q1788070",
     "ca": null,
     "es": "Movimiento Democrático Unido",
     "short": null,
-    "color": "#FFDE01"
+    "color": "#FFDE01",
+    "fr": "Mouvement démocratique uni",
+    "en": "United Democratic Movement",
+    "it": "Movimento Democratico Unito"
    },
    "Congress of the People": {
     "qid": "Q1125988",
     "ca": null,
     "es": "Congreso del Pueblo",
     "short": null,
-    "color": "#FFCA08"
+    "color": "#FFCA08",
+    "fr": "Congrès du Peuple",
+    "en": "Congress of the People",
+    "it": "Congresso del Popolo"
    }
   },
   "CA": {
@@ -17133,49 +18433,70 @@
     "ca": "Bloc Quebequès",
     "es": "Bloc québécois",
     "short": null,
-    "color": "#87CEFA"
+    "color": "#87CEFA",
+    "fr": "Bloc québécois",
+    "en": "Bloc Québécois",
+    "it": "Blocco del Québec"
    },
    "Canadian Alliance": {
     "qid": "Q546881",
     "ca": "Aliança Canadenca",
     "es": "Alianza Canadiense",
     "short": null,
-    "color": null
+    "color": null,
+    "fr": "Alliance canadienne",
+    "en": "Canadian Alliance",
+    "it": "Alleanza Canadese"
    },
    "Conservative Party of Canada": {
     "qid": "Q488523",
     "ca": "Partit Conservador del Canadà",
     "es": "Partido Conservador de Canadá",
     "short": null,
-    "color": "#003F72"
+    "color": "#003F72",
+    "fr": "Parti conservateur du Canada",
+    "en": "Conservative Party of Canada",
+    "it": "Partito Conservatore del Canada"
    },
    "Liberal Party of Canada": {
     "qid": "Q138345",
     "ca": "Partit Liberal del Canadà",
     "es": "Partido Liberal de Canadá",
     "short": null,
-    "color": "#D71920"
+    "color": "#D71920",
+    "fr": "Parti libéral du Canada",
+    "en": "Liberal Party of Canada",
+    "it": "Partito Liberale del Canada"
    },
    "New Democratic Party": {
     "qid": "Q130765",
     "ca": "Nou Partit Democràtic",
     "es": "Nuevo Partido Democrático",
     "short": "NDP",
-    "color": "#F58220"
+    "color": "#F58220",
+    "fr": "Nouveau Parti démocratique",
+    "en": "New Democratic Party",
+    "it": "Nuovo Partito Democratico"
    },
    "People's Party of Canada": {
     "qid": "Q56612740",
     "ca": "Partit Popular del Canadà",
     "es": "Partido Popular de Canadá",
     "short": null,
-    "color": "#442D7B"
+    "color": "#442D7B",
+    "fr": "Parti populaire du Canada",
+    "en": "People's Party of Canada",
+    "it": "Partito Popolare del Canada"
    },
    "Progressive Conservative Party of Canada": {
     "qid": "Q1292617",
     "ca": "Partit Conservador Progressista",
     "es": "Partido Conservador Progresivo",
     "short": null,
-    "color": "#9999FF"
+    "color": "#9999FF",
+    "fr": "Parti progressiste-conservateur du Canada",
+    "en": "Progressive Conservative Party of Canada",
+    "it": "Partito Conservatore Progressista del Canada"
    }
   },
   "DK": {
@@ -17184,105 +18505,149 @@
     "ca": "Partit dels Ciutadans",
     "es": "Partido Ciudadano",
     "short": null,
-    "color": "#2B72FD"
+    "color": "#2B72FD",
+    "fr": "Parti citoyen",
+    "en": "Citizens' Party"
    },
    "Conservative People's Party": {
     "qid": "Q902619",
     "ca": "Partit Popular Conservador",
     "es": "Partido Popular Conservador",
     "short": null,
-    "color": "#6B9249"
+    "color": "#6B9249",
+    "fr": "Parti populaire conservateur",
+    "en": "Conservative People's Party",
+    "it": "Partito Popolare Conservatore"
    },
    "Danish People's Party": {
     "qid": "Q507170",
     "ca": "Partit Popular Danès",
     "es": "Partido Popular Danés",
     "short": null,
-    "color": "#FCD03B"
+    "color": "#FCD03B",
+    "fr": "Parti populaire danois",
+    "en": "Danish People's Party",
+    "it": "Partito Popolare Danese"
    },
    "Danish Social Liberal Party": {
     "qid": "Q916161",
     "ca": "Partit Socioliberal Danés",
     "es": "Izquierda Radical",
     "short": null,
-    "color": "#733280"
+    "color": "#733280",
+    "fr": "Radikale Venstre",
+    "en": "Danish Social Liberal Party",
+    "it": "Sinistra Radicale"
    },
    "Denmark Democrats": {
     "qid": "Q112677506",
     "ca": "Demòcrates de Dinamarca",
     "es": "Demócratas de Dinamarca",
     "short": null,
-    "color": "#1D70B5"
+    "color": "#1D70B5",
+    "fr": "Démocrates danois",
+    "en": "Denmark Democrats - Inger Støjberg",
+    "it": "Democratici Danesi"
    },
    "Moderates": {
     "qid": "Q107110050",
     "ca": "Els Moderats",
     "es": "Moderados",
     "short": null,
-    "color": "#B48CD2"
+    "color": "#B48CD2",
+    "fr": "Modérés",
+    "en": "Moderate Party",
+    "it": "Moderati (Danimarca)"
    },
    "New Alliance": {
     "qid": "Q478180",
     "ca": "Aliança Liberal",
     "es": "Alianza Liberal",
     "short": null,
-    "color": "#3FB2BE"
+    "color": "#3FB2BE",
+    "fr": "Alliance libérale",
+    "en": "Liberal Alliance",
+    "it": "Alleanza Liberale"
    },
    "New Right": {
     "qid": "Q23014672",
     "ca": "Nova Dreta",
     "es": "La Nueva Derecha",
     "short": null,
-    "color": "#004451"
+    "color": "#004451",
+    "fr": "Nye Borgerlige",
+    "en": "Nye Borgerlige",
+    "it": "Nuova Destra (Danimarca)"
    },
    "Red–Green Alliance": {
     "qid": "Q25785",
     "ca": "Aliança Roja-Verda",
     "es": "Alianza Roji-Verde",
     "short": null,
-    "color": "#F7660D"
+    "color": "#F7660D",
+    "fr": "Liste de l'unité",
+    "en": "Red–Green Alliance",
+    "it": "Lista dell'Unità - I Rosso-Verdi"
    },
    "Social Democrats": {
     "qid": "Q212101",
     "ca": "Socialdemòcrates",
     "es": "Socialdemócratas",
     "short": null,
-    "color": "#C82518"
+    "color": "#C82518",
+    "fr": "Sociaux-démocrates",
+    "en": "Social Democrats",
+    "it": "Socialdemocratici"
    },
    "Socialist People's Party": {
     "qid": "Q615603",
     "ca": "Esquerra Verda",
     "es": "Partido Popular Socialista",
     "short": null,
-    "color": "#EB94D1"
+    "color": "#EB94D1",
+    "fr": "Parti populaire socialiste",
+    "en": "Green Left",
+    "it": "Partito Popolare Socialista"
    },
    "The Alternative": {
     "qid": "Q18042964",
     "ca": "L'Alternativa",
     "es": "La Alternativa",
     "short": null,
-    "color": "#18942D"
+    "color": "#18942D",
+    "fr": "L'Alternative",
+    "en": "The Alternative",
+    "it": "L'Alternativa"
    },
    "Venstre": {
     "qid": "Q217321",
     "ca": "Venstre",
     "es": "Venstre",
     "short": null,
-    "color": "#01438E"
+    "color": "#01438E",
+    "fr": "Venstre",
+    "en": "Venstre",
+    "it": "Sinistra - Partito Liberale di Danimarca"
    },
    "Green Left": {
     "qid": "Q615603",
     "ca": "Esquerra Verda",
     "es": "Partido Popular Socialista",
     "short": null,
-    "color": "#EB94D1"
+    "color": "#EB94D1",
+    "fr": "Parti populaire socialiste",
+    "en": "Green Left",
+    "it": "Partito Popolare Socialista"
    },
    "Liberal Alliance": {
     "qid": "Q478180",
     "ca": "Aliança Liberal",
     "es": "Alianza Liberal",
     "short": null,
-    "color": "#3FB2BE"
+    "color": "#3FB2BE",
+    "fr": "Alliance libérale",
+    "en": "Liberal Alliance",
+    "it": "Alleanza Liberale"
    }
   },
   "HU": {
@@ -17291,84 +18656,120 @@
     "ca": "Aliança dels Demòcrates Lliures",
     "es": "Alianza de los Demócratas Libres-Partido Liberal Húngaro",
     "short": null,
-    "color": "#73C2FB"
+    "color": "#73C2FB",
+    "fr": "Alliance des démocrates libres",
+    "en": "Alliance of Free Democrats",
+    "it": "Alleanza dei Liberi Democratici"
    },
    "Democratic Coalition": {
     "qid": "Q847504",
     "ca": "Coalició Democràtica",
     "es": "Coalición Democrática (Hungría)",
     "short": null,
-    "color": "#0067AA"
+    "color": "#0067AA",
+    "fr": "Coalition démocratique",
+    "en": "Democratic Coalition",
+    "it": "Coalizione Democratica"
    },
    "Fidesz": {
     "qid": "Q387006",
     "ca": "Fidesz – Unió Cívica Hongaresa",
     "es": "Fidesz-Unión Cívica Húngara",
     "short": null,
-    "color": "#FF6A00"
+    "color": "#FF6A00",
+    "fr": "Fidesz-Union civique hongroise",
+    "en": "Fidesz",
+    "it": "Fidesz"
    },
    "Hungarian Democratic Forum": {
     "qid": "Q766275",
     "ca": "Fòrum Democràtic Hongarès",
     "es": "Foro Democrático de Hungría",
     "short": null,
-    "color": "#008000"
+    "color": "#008000",
+    "fr": "Forum démocrate hongrois",
+    "en": "Hungarian Democratic Forum",
+    "it": "Forum Democratico Ungherese"
    },
    "Jobbik": {
     "qid": "Q633442",
     "ca": "Jobbik - Conservadors",
     "es": "Movimiento por una Hungría Mejor",
     "short": null,
-    "color": "#047B60"
+    "color": "#047B60",
+    "fr": "Jobbik",
+    "en": "Jobbik",
+    "it": "Movimento per un'Ungheria Migliore"
    },
    "MSZP": {
     "qid": "Q753223",
     "ca": "Partit Socialista Hongarès",
     "es": "Partido Socialista Húngaro",
     "short": null,
-    "color": "#CD2626"
+    "color": "#CD2626",
+    "fr": "Parti socialiste hongrois",
+    "en": "Hungarian Socialist Party",
+    "it": "Partito Socialista Ungherese"
    },
    "Mi Hazánk": {
     "qid": "Q55443054",
     "ca": "Moviment La Nostra Pàtria",
     "es": "Movimiento Nuestra Patria",
     "short": null,
-    "color": "#688D1B"
+    "color": "#688D1B",
+    "fr": "Mouvement Notre patrie",
+    "en": "Our Homeland Movement",
+    "it": "Movimento Patria Nostra"
    },
    "Politics Can Be Different": {
     "qid": "Q54801",
     "ca": "LMP - Partit Verd d'Hongria",
     "es": "La Política Puede Ser Diferente",
     "short": null,
-    "color": "#54B586"
+    "color": "#54B586",
+    "fr": "La politique peut être différente",
+    "en": "Politics Can Be Different",
+    "it": "La Politica Può Essere Diversa"
    },
    "Párbeszéd": {
     "qid": "Q15177537",
     "ca": "Diàleg – Partit dels Verds",
     "es": null,
     "short": null,
-    "color": "#39B54A"
+    "color": "#39B54A",
+    "fr": "Parti du dialogue pour la Hongrie",
+    "en": "Dialogue – The Greens' Party",
+    "it": "Dialogo per l'Ungheria"
    },
    "TISZA": {
     "qid": "Q125418097",
     "ca": "Partit Respecte i Llibertat",
     "es": "Partido Respeto y Libertad",
     "short": null,
-    "color": "#88E8FF"
+    "color": "#88E8FF",
+    "fr": "Parti du Respect et de la Liberté",
+    "en": "Respect and Freedom Party",
+    "it": "Partito del Rispetto e della Libertà"
    },
    "Together 2014": {
     "qid": "Q3054830",
     "ca": "Junts (Hongria)",
     "es": "Együtt",
     "short": null,
-    "color": "#FED500"
+    "color": "#FED500",
+    "fr": "Ensemble 2014",
+    "en": "Together 2014",
+    "it": "Insieme 2014"
    },
    "United for Hungary": {
     "qid": "Q97196460",
     "ca": "Units per Hongria",
     "es": "Oposición Unida (Hungría)",
     "short": null,
-    "color": "#40E0D0"
+    "color": "#40E0D0",
+    "fr": "Unis pour la Hongrie",
+    "en": "United for Hungary",
+    "it": "Uniti per l'Ungheria"
    }
   },
   "JP": {
@@ -17377,161 +18778,221 @@
     "ca": "Aliança Reformista Centrista",
     "es": "Alianza de la Reforma Centrista",
     "short": "CRA",
-    "color": "#1E90FF"
+    "color": "#1E90FF",
+    "fr": "Alliance réformiste centriste",
+    "en": "Centrist Reform Alliance",
+    "it": "Alleanza Centrista Riformista"
    },
    "Conservative Party of Japan": {
     "qid": "Q122639399",
     "ca": "Partit Conservador del Japó",
     "es": "Partido Conservador de Japón",
     "short": null,
-    "color": "#0B80DB"
+    "color": "#0B80DB",
+    "en": "Conservative Party of Japan"
    },
    "Constitutional Democratic Party of Japan": {
     "qid": "Q99233271",
     "ca": "Partit Democràtic Constitucional",
     "es": "Partido Democrático Constitucional de Japón",
     "short": "CDP",
-    "color": "#184589"
+    "color": "#184589",
+    "fr": "Parti démocrate constitutionnel",
+    "en": "Constitutional Democratic Party of Japan",
+    "it": "Partito Costituzionale Democratico del Giappone"
    },
    "Democratic Party For the People": {
     "qid": "Q99527550",
     "ca": "Partit Democràtic Popular (Japó)",
     "es": "Partido Democrático para el Pueblo",
     "short": "DPFP",
-    "color": "#FFD700"
+    "color": "#FFD700",
+    "fr": "Parti démocrate du peuple",
+    "en": "Democratic Party For the People",
+    "it": "Partito Democratico per il Popolo"
    },
    "Democratic Party of Japan": {
     "qid": "Q200314",
     "ca": "Partit Democràtic",
     "es": "Partido Democrático de Japón",
     "short": "DPJ",
-    "color": "#DC143C"
+    "color": "#DC143C",
+    "fr": "Parti démocrate du Japon",
+    "en": "Democratic Party of Japan",
+    "it": "Partito Democratico del Giappone"
    },
    "Japan Innovation Party (2014–2016)": {
     "qid": "Q18116909",
     "ca": "Partit de la Innovació",
     "es": "Partido de la Innovación",
     "short": null,
-    "color": "#006699"
+    "color": "#006699",
+    "fr": "Parti de la restauration",
+    "en": "Japan Innovation Party",
+    "it": "Ishin no tō"
    },
    "Japan Restoration Party": {
     "qid": "Q1027055",
     "ca": "Partit de la Restauració del Japó",
     "es": "Partido de la Restauración",
     "short": null,
-    "color": "#6FBA2C"
+    "color": "#6FBA2C",
+    "fr": "Association pour la restauration du Japon",
+    "en": "Japan Restoration Party"
    },
    "Japanese Communist Party": {
     "qid": "Q641600",
     "ca": "Partit Comunista del Japó",
     "es": "Partido Comunista Japonés",
     "short": "JCP",
-    "color": "#FF0000"
+    "color": "#FF0000",
+    "fr": "Parti communiste japonais",
+    "en": "Japanese Communist Party",
+    "it": "Partito Comunista Giapponese"
    },
    "Kibō no Tō": {
     "qid": "Q41040535",
     "ca": "Partit de l'Esperança",
     "es": "Partido de la Esperanza",
     "short": null,
-    "color": "#186439"
+    "color": "#186439",
+    "fr": "Kibō no tō",
+    "en": "Party of Hope",
+    "it": "Kibō no tō"
    },
    "Liberal Democratic Party": {
     "qid": "Q232595",
     "ca": "Partit Liberal Democràtic",
     "es": "Partido Liberal Democrático",
     "short": "LDP",
-    "color": "#D7003A"
+    "color": "#D7003A",
+    "fr": "Parti libéral-démocrate",
+    "en": "Liberal Democratic Party",
+    "it": "Partito Liberal Democratico"
    },
    "Liberal Democratic Party (Japan, pre-2017)": {
     "qid": "Q232595",
     "ca": "Partit Liberal Democràtic",
     "es": "Partido Liberal Democrático",
     "short": "LDP",
-    "color": "#D7003A"
+    "color": "#D7003A",
+    "fr": "Parti libéral-démocrate",
+    "en": "Liberal Democratic Party",
+    "it": "Partito Liberal Democratico"
    },
    "New Conservative Party": {
     "qid": "Q1807627",
     "ca": null,
     "es": "Nuevo Partido Conservador",
     "short": null,
-    "color": "#1A70A5"
+    "color": "#1A70A5",
+    "fr": "Nouveau Parti conservateur",
+    "en": "New Conservative Party"
    },
    "New Komeito": {
     "qid": "Q1061354",
     "ca": "Kōmeitō",
     "es": "Nuevo Kōmeitō",
     "short": "Kōmeitō",
-    "color": "#F55881"
+    "color": "#F55881",
+    "fr": "Nouveau Kōmeitō",
+    "en": "Komeito",
+    "it": "Kōmeitō"
    },
    "Nippon Ishin no Kai": {
     "qid": "Q21499745",
     "ca": "Nippon Ishin no Kai",
     "es": "Iniciativas desde Osaka",
     "short": "Ishin",
-    "color": "#B8CE43"
+    "color": "#B8CE43",
+    "fr": "Parti japonais de l'innovation",
+    "en": "Nippon Ishin no Kai",
+    "it": "Nippon Ishin no Kai"
    },
    "Party for Future Generations": {
     "qid": "Q17488856",
     "ca": null,
     "es": "Partido para las Futuras Generaciones",
     "short": null,
-    "color": null
+    "color": null,
+    "fr": "Parti pour le Kokoro japonais",
+    "en": "Party for Japanese Kokoro"
    },
    "People's New Party": {
     "qid": "Q241325",
     "ca": "Nou partit del poble",
     "es": "Nuevo Partido del Pueblo",
     "short": null,
-    "color": "#FFA500"
+    "color": "#FFA500",
+    "fr": "Nouveau parti du peuple",
+    "en": "People's New Party"
    },
    "Reiwa Shinsengumi": {
     "qid": "Q64405573",
     "ca": "Partit de la Vida",
     "es": "Reiwa Shinsengumi",
     "short": null,
-    "color": "#ED008C"
+    "color": "#ED008C",
+    "fr": "Reiwa Shinsengumi",
+    "en": "Party of Life",
+    "it": "Reiwa Shinsengumi"
    },
    "Sanseitō": {
     "qid": "Q113009668",
     "ca": "Sanseitō",
     "es": "Sanseitō",
     "short": null,
-    "color": "#ED7301"
+    "color": "#ED7301",
+    "fr": "Sanseitō",
+    "en": "Sanseitō",
+    "it": "Sanseitō"
    },
    "Social Democratic Party": {
     "qid": "Q835109",
     "ca": "Partit Socialdemòcrata",
     "es": "Partido Socialdemócrata",
     "short": "SDP",
-    "color": "#0099FF"
+    "color": "#0099FF",
+    "fr": "parti social-démocrate",
+    "en": "Social Democratic Party",
+    "it": "Partito Socialdemocratico (Giappone)"
    },
    "Tax Cuts Japan and Yukoku Alliance": {
     "qid": "Q137873854",
     "ca": null,
     "es": "Genzei Nippon-Alianza Yūkoku",
     "short": null,
-    "color": null
+    "color": null,
+    "fr": "Genzei Nippon - Yūkoku Rengō",
+    "en": "Tax Cuts Japan and Yukoku Alliance"
    },
    "Team Mirai": {
     "qid": "Q134414127",
     "ca": null,
     "es": "Equipo para el futuro",
     "short": null,
-    "color": "#84E6D5"
+    "color": "#84E6D5",
+    "fr": "Équipe pour le futur",
+    "en": "Team for the future",
+    "it": "Squadra per il futuro"
    },
    "Tomorrow Party of Japan": {
     "qid": "Q194683",
     "ca": null,
     "es": null,
     "short": null,
-    "color": "#00A550"
+    "color": "#00A550",
+    "fr": "Parti du futur du Japon",
+    "en": "Tomorrow Party of Japan"
    },
    "Your Party": {
     "qid": "Q1355093",
     "ca": "El Vostre Partit",
     "es": "Minna no Tō",
     "short": null,
-    "color": "#FF004C"
+    "color": "#FF004C",
+    "fr": "Votre Parti",
+    "en": "Your Party"
    }
   },
   "NL": {
@@ -17540,154 +19001,219 @@
     "ca": "50PLUS",
     "es": "50PLUS",
     "short": null,
-    "color": "#92107D"
+    "color": "#92107D",
+    "fr": "50 Plus",
+    "en": "50PLUS",
+    "it": "50PLUS"
    },
    "BIJ1": {
     "qid": "Q28857892",
     "ca": "BIJ1",
     "es": "BIJ1",
     "short": null,
-    "color": "#FDFD00"
+    "color": "#FDFD00",
+    "fr": "BIJ1",
+    "en": "BIJ1",
+    "it": "BIJ1"
    },
    "Christian Democratic Appeal": {
     "qid": "Q273749",
     "ca": "Crida Demòcrata Cristiana",
     "es": "Llamada Demócrata Cristiana",
     "short": null,
-    "color": "#1F9359"
+    "color": "#1F9359",
+    "fr": "Appel chrétien-démocrate",
+    "en": "Christian Democratic Appeal",
+    "it": "Appello Cristiano Democratico"
    },
    "ChristianUnion": {
     "qid": "Q239539",
     "ca": "Unió Cristiana",
     "es": "Unión Cristiana",
     "short": null,
-    "color": "#00A7EB"
+    "color": "#00A7EB",
+    "fr": "Union chrétienne",
+    "en": "Christian Union",
+    "it": "Unione Cristiana"
    },
    "Democrats 66": {
     "qid": "Q747910",
     "ca": "Demòcrates 66",
     "es": "Democrats 66",
     "short": null,
-    "color": "#00AE41"
+    "color": "#00AE41",
+    "fr": "Démocrates 66",
+    "en": "Democrats 66",
+    "it": "Democratici 66"
    },
    "Farmer–Citizen Movement": {
     "qid": "Q101083924",
     "ca": "Moviment Ciutadans-Pagesos",
     "es": "Movimiento Campesino-Ciudadano",
     "short": null,
-    "color": "#95C11F"
+    "color": "#95C11F",
+    "fr": "BoerBurgerBeweging",
+    "en": "Farmer–Citizen Movement",
+    "it": "Movimento Contadino-Cittadino"
    },
    "Forum for Democracy": {
     "qid": "Q28163962",
     "ca": "Fòrum per a la Democràcia",
     "es": "Foro para la Democracia",
     "short": null,
-    "color": "#A71C20"
+    "color": "#A71C20",
+    "fr": "Forum pour la démocratie",
+    "en": "Forum for Democracy",
+    "it": "Forum per la Democrazia"
    },
    "GreenLeft": {
     "qid": "Q667680",
     "ca": "Esquerra Verda",
     "es": "Izquierda Verde",
     "short": null,
-    "color": "#32CD32"
+    "color": "#32CD32",
+    "fr": "Gauche verte",
+    "en": "GroenLinks",
+    "it": "Sinistra Verde"
    },
    "GroenLinks–PvdA": {
     "qid": "Q110853869",
     "ca": "Esquerra Verda-Partit del Treball",
     "es": null,
     "short": null,
-    "color": "#DD2132"
+    "color": "#DD2132",
+    "fr": "Parti travailliste–Gauche verte",
+    "en": "GroenLinks–PvdA",
+    "it": "Sinistra Verde - Partito del Lavoro"
    },
    "JA21": {
     "qid": "Q104244010",
     "ca": "JA21",
     "es": "JA21",
     "short": null,
-    "color": "#1F2756"
+    "color": "#1F2756",
+    "fr": "JA21",
+    "en": "JA21",
+    "it": "JA21"
    },
    "Livable Netherlands": {
     "qid": "Q1416031",
     "ca": "Leefbaar Nederland",
     "es": null,
     "short": null,
-    "color": "#FF4400"
+    "color": "#FF4400",
+    "fr": "Pays-Bas vivables",
+    "en": "Livable Netherlands"
    },
    "New Social Contract": {
     "qid": "Q121705847",
     "ca": "Nou Contracte Social",
     "es": "Nuevo Contrato Social",
     "short": null,
-    "color": "#F0C400"
+    "color": "#F0C400",
+    "fr": "Nouveau contrat social",
+    "en": "New Social Contract",
+    "it": "Nuovo Contratto Sociale"
    },
    "Party for Freedom": {
     "qid": "Q332739",
     "ca": "Partit per la Llibertat",
     "es": "Partido por la Libertad",
     "short": null,
-    "color": "#244674"
+    "color": "#244674",
+    "fr": "Parti pour la liberté",
+    "en": "Party for Freedom",
+    "it": "Partito per la Libertà"
    },
    "Party for the Animals": {
     "qid": "Q663535",
     "ca": "Partit pels Animals",
     "es": "Partido por los Animales",
     "short": null,
-    "color": "#00743C"
+    "color": "#00743C",
+    "fr": "Parti pour les animaux",
+    "en": "Party for the Animals",
+    "it": "Partito per gli Animali"
    },
    "People's Party for Freedom and Democracy": {
     "qid": "Q239333",
     "ca": "Partit Popular per la Llibertat i la Democràcia",
     "es": "Partido Popular por la Libertad y la Democracia",
     "short": "VVD",
-    "color": "#0328CB"
+    "color": "#0328CB",
+    "fr": "Parti populaire pour la liberté et la démocratie",
+    "en": "People's Party for Freedom and Democracy",
+    "it": "Partito Popolare per la Libertà e la Democrazia"
    },
    "Pim Fortuyn List": {
     "qid": "Q1573190",
     "ca": "Llista Pim Fortuyn",
     "es": "Lista Pim Fortuyn",
     "short": null,
-    "color": "#FCE11F"
+    "color": "#FCE11F",
+    "fr": "Liste Pim Fortuyn",
+    "en": "Pim Fortuyn List",
+    "it": "Lista Pim Fortuyn"
    },
    "Reformed Political Party": {
     "qid": "Q60172",
     "ca": "Partit Polític Reformat",
     "es": "Partido Político Reformado",
     "short": null,
-    "color": "#EA5D06"
+    "color": "#EA5D06",
+    "fr": "Parti politique réformé",
+    "en": "Reformed Political Party",
+    "it": "Partito Politico Riformato"
    },
    "Volt Netherlands": {
     "qid": "Q105412880",
     "ca": "Volt Països Baixos",
     "es": "Volt Países Bajos",
     "short": null,
-    "color": "#582C83"
+    "color": "#582C83",
+    "fr": "Volt Pays-Bas",
+    "en": "Volt Netherlands",
+    "it": "Volt Nederland"
    },
    "Labour Party": {
     "qid": "Q275441",
     "ca": "Partit del Treball",
     "es": "Partido del Trabajo",
     "short": null,
-    "color": "#DF111A"
+    "color": "#DF111A",
+    "fr": "Parti travailliste",
+    "en": "Labour Party",
+    "it": "Partito Laburista"
    },
    "Christian Union": {
     "qid": "Q239539",
     "ca": "Unió Cristiana",
     "es": "Unión Cristiana",
     "short": null,
-    "color": "#00A7EB"
+    "color": "#00A7EB",
+    "fr": "Union chrétienne",
+    "en": "Christian Union",
+    "it": "Unione Cristiana"
    },
    "GroenLinks": {
     "qid": "Q667680",
     "ca": "Esquerra Verda",
     "es": "Izquierda Verde",
     "short": null,
-    "color": "#32CD32"
+    "color": "#32CD32",
+    "fr": "Gauche verte",
+    "en": "GroenLinks",
+    "it": "Sinistra Verde"
    },
    "DENK": {
     "qid": "Q28147283",
     "ca": "DENK",
     "es": "DENK",
     "short": null,
-    "color": "#00B7B2"
+    "color": "#00B7B2",
+    "fr": "Denk",
+    "en": "DENK",
+    "it": "Denk"
    }
   },
   "FR": {
@@ -17696,21 +19222,30 @@
     "ca": "Reagrupament Nacional",
     "es": "Agrupación Nacional",
     "short": null,
-    "color": "#104E8B"
+    "color": "#104E8B",
+    "fr": "Rassemblement national",
+    "en": "National Rally",
+    "it": "Rassemblement National"
    },
    "Socialist Party": {
     "qid": "Q170972",
     "ca": "Partit Socialista",
     "es": "Partido Socialista",
     "short": null,
-    "color": "#E3265B"
+    "color": "#E3265B",
+    "fr": "Parti socialiste",
+    "en": "Socialist Party",
+    "it": "Partito Socialista"
    },
    "Union for a Popular Movement": {
     "qid": "Q173152",
     "ca": "Unió per a un Moviment Popular",
     "es": "Unión por un Movimiento Popular",
     "short": null,
-    "color": "#0066CC"
+    "color": "#0066CC",
+    "fr": "Union pour un mouvement populaire",
+    "en": "Union for a Popular Movement",
+    "it": "Unione per un Movimento Popolare"
    }
   },
   "IT": {
@@ -17719,91 +19254,130 @@
     "ca": "Acció – Itàlia Viva",
     "es": "Acción - Italia Viva",
     "short": null,
-    "color": "#293487"
+    "color": "#293487",
+    "fr": "Action - Italia Viva",
+    "en": "Action – Italia Viva",
+    "it": "Azione - Italia Viva"
    },
    "Brothers of Italy": {
     "qid": "Q1757843",
     "ca": "Germans d'Itàlia - Aliança Nacional",
     "es": "Hermanos de Italia",
     "short": null,
-    "color": "#003366"
+    "color": "#003366",
+    "fr": "Frères d'Italie",
+    "en": "Brothers of Italy",
+    "it": "Fratelli d'Italia"
    },
    "Civic Choice": {
     "qid": "Q2792033",
     "ca": "Elecció Cívica",
     "es": "Elección Cívica",
     "short": null,
-    "color": "#1560BD"
+    "color": "#1560BD",
+    "fr": "Choix civique",
+    "en": "Civic Choice",
+    "it": "Scelta Civica"
    },
    "Communist Refoundation Party": {
     "qid": "Q780997",
     "ca": "Partit de la Refundació Comunista",
     "es": "Partido de la Refundación Comunista",
     "short": null,
-    "color": "#B40404"
+    "color": "#B40404",
+    "fr": "Parti de la refondation communiste",
+    "en": "Communist Refoundation Party",
+    "it": "Partito della Rifondazione Comunista"
    },
    "Democracy is Freedom – The Daisy": {
     "qid": "Q1141788",
     "ca": "La Margherita",
     "es": "Democracia es Libertad-La Margarita",
     "short": null,
-    "color": null
+    "color": null,
+    "fr": "La Marguerite",
+    "en": "Democracy Is Freedom – The Daisy",
+    "it": "Democrazia è Libertà – La Margherita"
    },
    "Democratic Party": {
     "qid": "Q47729",
     "ca": "Partit Democràtic",
     "es": "Partido Democrático",
     "short": null,
-    "color": "#FFA500"
+    "color": "#FFA500",
+    "fr": "Parti démocrate",
+    "en": "Democratic Party",
+    "it": "Partito Democratico"
    },
    "Five Star Movement": {
     "qid": "Q47817",
     "ca": "Moviment 5 Estrelles",
     "es": "Movimiento 5 Estrellas",
     "short": null,
-    "color": "#FFEB3B"
+    "color": "#FFEB3B",
+    "fr": "Mouvement 5 Étoiles",
+    "en": "Five Star Movement",
+    "it": "Movimento 5 Stelle"
    },
    "Forza Italia (1994)": {
     "qid": "Q215350",
     "ca": "Força Itàlia",
     "es": "Forza Italia",
     "short": null,
-    "color": "#0087DC"
+    "color": "#0087DC",
+    "fr": "Forza Italia",
+    "en": "Forza Italia",
+    "it": "Forza Italia"
    },
    "Free and Equal": {
     "qid": "Q44929224",
     "ca": "Lliures i Iguals (Itàlia)",
     "es": "Libres e Iguales",
     "short": null,
-    "color": "#E30513"
+    "color": "#E30513",
+    "fr": "Libres et égaux",
+    "en": "Free and Equal",
+    "it": "Liberi e Uguali"
    },
    "League": {
     "qid": "Q85776185",
     "ca": "Lliga per Salvini Premier",
     "es": "Liga",
     "short": null,
-    "color": "#203087"
+    "color": "#203087",
+    "fr": "Lega per Salvini Premier",
+    "en": "Lega per Salvini Premier",
+    "it": "Lega per Salvini Premier"
    },
    "The People of Freedom": {
     "qid": "Q47720",
     "ca": "Poble de la Llibertat",
     "es": "El Pueblo de la Libertad",
     "short": null,
-    "color": "#0087DC"
+    "color": "#0087DC",
+    "fr": "Le Peuple de la liberté",
+    "en": "The People of Freedom",
+    "it": "Il Popolo della Libertà"
    },
    "The Union (political coalition)": {
     "qid": "Q1138768",
     "ca": "L'Unione",
     "es": "L'Unione",
     "short": null,
-    "color": "#F37272"
+    "color": "#F37272",
+    "fr": "L'Union",
+    "en": "The Union",
+    "it": "L'Unione"
    },
    "Union of the Centre (2002)": {
     "qid": "Q47781",
     "ca": "Unió dels Demòcrates Cristians i de Centre",
     "es": "Unión de Centro",
     "short": null,
-    "color": "#87CEFA"
+    "color": "#87CEFA",
+    "fr": "Union de Centre",
+    "en": "Union of the Centre",
+    "it": "Unione di Centro (2002)"
    }
   }
  }

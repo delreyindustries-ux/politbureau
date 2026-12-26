@@ -260,8 +260,9 @@ def ideology(code: str, country: str) -> dict | None:
     extra = _ideologies_extra().get(country, {}).get(code)
     if not extra:
         return wd
-    out = {k: v for k, v in (wd or {}).items() if k not in ("es", "ca")}
-    for lang in ("es", "ca"):
+    langs = ("es", "ca", "fr", "en", "it")
+    out = {k: v for k, v in (wd or {}).items() if k not in langs}
+    for lang in langs:
         w, x = (wd or {}).get(lang) or {}, extra.get(lang) or {}
         out[lang] = {"position": w.get("position") or x.get("position"),
                      "ideology": w.get("ideology") or x.get("ideology") or [],

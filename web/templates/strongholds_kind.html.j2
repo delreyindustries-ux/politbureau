@@ -1,8 +1,8 @@
 {% extends "base.html.j2" %}
 {% block content %}
 <article class="doc wide">
-  <nav class="crumbs"><a href="{{ root }}{{ lang }}/">{{ t('world') }}</a> <span>›</span>
-    <a href="{{ root }}{{ lang }}/{{ page('spain') }}/">{{ t('nav_spain') }}</a></nav>
+  <nav class="crumbs"><a href="{{ root }}{{ link('home') }}">{{ t('world') }}</a> <span>›</span>
+    <a href="{{ root }}{{ link('spain') }}">{{ t('nav_spain') }}</a></nav>
   {% include "_elecsw.html.j2" %}
 {% if kind == 'municipal' %}
 {% if lang == 'es' %}

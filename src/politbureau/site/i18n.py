@@ -411,10 +411,192 @@ T = {
 }
 
 
+# ----------------------------------------------------------------- cinc idiomes
+# Fase 1 (25/12/2026): frances, angles i italia. `LANGS` continua sent el castella i
+# el catala, els idiomes en que es fa TOT el lloc; els nous (`EXTRA`) nomes surten a
+# les seccions de `ENABLED`, quan ja estan traduides senceres.
+from contextvars import ContextVar as _CV
+
+from . import i18n_extra as _x
+
+EXTRA = ("fr", "en", "it")
+ALL = LANGS + EXTRA
+# Ordre del selector d'idioma i nom de cada idioma en ell mateix.
+NAMES = {"ca": "Català", "es": "Castellano", "fr": "Français", "en": "English", "it": "Italiano"}
+LOCALES = {"es": "es_ES", "ca": "ca_ES", "fr": "fr_FR", "en": "en_GB", "it": "it_IT"}
+# Seccio -> idiomes nous en que ja es publica. Fase 2 (26/12/2026): el mapamundi,
+# la llista de paisos, les enquestes d'arreu (amb les fitxes de territori) i la
+# metodologia. La resta (Espanya, pagines legals...) arriba a les fases 3 i 4.
+ENABLED: dict[str, tuple] = {"home": EXTRA, "countries": EXTRA, "abroad": EXTRA, "method": EXTRA}
+
+for _k, _v in _x.PATHS.items():
+    PATHS[_k] = _v
+for _k, _v in _x.PAGES.items():
+    PAGES.setdefault(_k, {}).update(_v)
+for _k, _v in _x.T.items():
+    T.setdefault(_k, {}).update(_v)
+
+# Idioma de la pagina que s'esta generant: el fan servir els formats de xifres i
+# dates, que es criden des de les plantilles sense saber-ne l'idioma.
+CURRENT: _CV = _CV("pb_lang", default="es")
+MISSING: set = set()
+# Adreces generades en cada idioma nou, per al seu sitemap (render_page les apunta).
+RENDERED: dict = {code: set() for code in EXTRA}
+
+
+POLLS_PREFIX = _x.POLLS_PREFIX
+PYCAT = _x.PYCAT
+
+# Proves locals (26/12/2026): PB_ENABLE="abroad,countries,home,method" activa
+# seccions als tres idiomes nous sense tocar `ENABLED`.
+import os as _os
+import re
+for _sec in filter(None, (_os.environ.get("PB_ENABLE") or "").split(",")):
+    ENABLED[_sec.strip()] = EXTRA
+
+
+def tx(d):
+    """{es, ca} de text -> el mateix diccionari amb fr, en i it (de PYCAT). El que
+    no hi es queda apuntat a MISSING i, mentrestant, en castella."""
+    if not isinstance(d, dict) or not isinstance(d.get("ca"), str):
+        return d
+    if d["ca"].startswith(("/", "http", "dades/")):     # adreces: es queden com son
+        return d
+    tr = PYCAT.get(d["ca"])
+    for i, lg in enumerate(EXTRA):
+        if lg not in d:
+            if tr:
+                d[lg] = tr[i]
+            else:
+                MISSING.add((d["ca"][:70], lg))
+                d[lg] = d.get("es") or d["ca"]
+    return d
+
+
+def fill(obj, _seen=None):
+    """Recorre les dades d'una pagina i completa amb tx() cada {es, ca} de text."""
+    _seen = _seen if _seen is not None else set()
+    if id(obj) in _seen:
+        return obj
+    if isinstance(obj, dict):
+        _seen.add(id(obj))
+        if isinstance(obj.get("es"), str) and isinstance(obj.get("ca"), str):
+            tx(obj)
+        # Parelles `x_es`/`x_ca` (notes de chambers.yaml, noms de coalicions...).
+        for k in [k for k in obj if isinstance(k, str) and k.endswith("_ca")]:
+            base = k[:-3]
+            if isinstance(obj[k], str) and isinstance(obj.get(base + "_es"), str) and base + "_fr" not in obj:
+                n = tx({"es": obj[base + "_es"], "ca": obj[k]})
+                for lg in EXTRA:
+                    obj[base + "_" + lg] = n[lg]
+        for v in obj.values():
+            if isinstance(v, (dict, list, tuple)):
+                fill(v, _seen)
+    elif isinstance(obj, (list, tuple)):
+        _seen.add(id(obj))
+        for v in obj:
+            if isinstance(v, (dict, list, tuple)):
+                fill(v, _seen)
+    return obj
+
+
+def abroad_langs(election: dict) -> tuple:
+    """Idiomes d'una pagina d'enquestes d'arreu: els de sempre i els nous activats,
+    si el pais te nom traduit. Les d'Espanya (parent: spain) son de la fase 4."""
+    if election.get("parent") == "spain":
+        return LANGS
+    return LANGS + tuple(lg for lg in ENABLED.get("abroad", ()) if has_country(election, lg))
+
+
+def country(election: dict, lang: str) -> tuple:
+    """(nom, on) d'un pais o territori de les enquestes d'arreu en un idioma nou."""
+    eid = election.get("id") or election.get("_id")
+    names = _x.COUNTRIES.get(eid, {})
+    if lang in names:
+        return names[lang]
+    pub = election.get("pub") or {}
+    return (pub.get("name_es", ""), "")
+
+
+def has_country(election: dict, lang: str) -> bool:
+    return lang in _x.COUNTRIES.get(election.get("id") or election.get("_id"), {})
+
+
+def langs_for(section: str) -> tuple:
+    """Idiomes en que es genera una seccio: els dos de sempre i els nous activats."""
+    return LANGS + tuple(ENABLED.get(section, ()))
+
+
+def link(key: str, lang: str) -> str:
+    """Enllac relatiu a una seccio ("fr/methodologie/"). Si la seccio encara no es
+    publica en aquest idioma, l'enllac porta a la versio en castella: millor una
+    pagina en un altre idioma que una adreca que no existeix."""
+    if lang in EXTRA and lang not in ENABLED.get(key, ()):
+        lang = "es"
+    return f"{lang}/" if key == "home" else f"{lang}/{page_for(key, lang)}/"
+
+
+def num(v, digits: int = 1, lang: str | None = None) -> str:
+    """Xifra amb la coma o el punt de cada idioma (l'angles fa servir el punt)."""
+    if v is None:
+        return "—"
+    s = f"{v:.{digits}f}"
+    return s if (lang or CURRENT.get()) == "en" else s.replace(".", ",")
+
+
+def thousands_sep(lang: str | None = None) -> str:
+    lang = lang or CURRENT.get()
+    return {"en": ",", "fr": "\u202f"}.get(lang, ".")
+
+
+_MONTHS_EN = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"]
+
+
+def date(d, lang: str | None = None) -> str:
+    """Data curta: 25/12/2026, i en angles 25 Dec 2026 (el 12/25 dels EUA confon)."""
+    lang = lang or CURRENT.get()
+    if lang == "en":
+        return f"{d.day} {_MONTHS_EN[d.month - 1]} {d.year}"
+    return d.strftime("%d/%m/%Y")
+
+
+def pick(**kw) -> str:
+    """El text de l'idioma de la pagina que s'esta generant (CURRENT)."""
+    lang = CURRENT.get()
+    if lang in kw:
+        return kw[lang]
+    if lang in EXTRA:
+        MISSING.add((kw.get("ca", "")[:60], lang))
+    return kw.get("es", "")
+
+
+_ART_IT = {"il ": "l ", "lo ": "llo ", "la ": "lla ", "l'": "ll'", "i ": "i ", "gli ": "gli ", "le ": "lle "}
+_PREP_IT = {"a": "a", "di": "de", "da": "da", "in": "ne", "su": "su"}
+
+
+def contract(text: str, lang: str | None = None) -> str:
+    """Preposicio + article en frances i italia: "lors de le premier tour" ->
+    "lors du premier tour", "a il primo turno" -> "al primo turno"."""
+    lang = lang or CURRENT.get()
+    if lang == "fr":
+        for a, b in (("de le ", "du "), ("de les ", "des "), ("à le ", "au "), ("à les ", "aux ")):
+            text = re.sub(r"\b" + a, b, text)
+    elif lang == "it":
+        for p, stem in _PREP_IT.items():
+            for art, tail in _ART_IT.items():
+                joined = stem + (tail if not (stem == "a" and tail == "i ") else "i ")
+                if art in ("i ", "gli "):
+                    joined = {"a": "a", "de": "de", "da": "da", "ne": "ne", "su": "su"}[stem] + art
+                text = re.sub(r"(?<![\w'])" + p + " " + re.escape(art), joined, text)
+    return text
+
+
 def t(key: str, lang: str) -> str:
     entry = T.get(key)
     if not entry:
         return key
+    if lang in EXTRA and lang not in entry:
+        MISSING.add((key, lang))
     return entry.get(lang) or entry.get("es") or key
 
 

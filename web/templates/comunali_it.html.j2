@@ -4,7 +4,7 @@
 {% set ncap = rows | length %}
 {% set nreg = rows | selectattr('regcap') | list | length %}
 <article class="doc wide comunali">
-  <nav class="crumbs"><a href="{{ root }}{{ lang }}/">{{ t('world') }}</a>{% if italy_url %} › <a href="{{ root }}{{ italy_url.lstrip('/') }}">{{ 'Italia' if es else 'Itàlia' }}</a>{% endif %}</nav>
+  <nav class="crumbs"><a href="{{ root }}{{ link('home') }}">{{ t('world') }}</a>{% if italy_url %} › <a href="{{ root }}{{ italy_url.lstrip('/') }}">{{ 'Italia' if es else 'Itàlia' }}</a>{% endif %}</nav>
 {% if es %}
   <h1>Elecciones municipales en Italia 2027</h1>
   <p class="lede">En la primavera de 2027 votan unos {{ rnd.communes | thousands }} municipios italianos, entre ellos

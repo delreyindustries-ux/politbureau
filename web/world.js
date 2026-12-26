@@ -475,10 +475,32 @@
       if (m.length) meta(m.join(" · "));
     } else if (info.noelection) {
       row(box.getAttribute("data-noelection"));
+      if (info.rg && info.rg.why) meta(info.rg.why);
     } else {
       row(box.getAttribute("data-empty"));
       row(info.leg ? box.getAttribute("data-leg") + ": " + info.leg : "");
       row(info.pres ? box.getAttribute("data-pres") + ": " + info.pres : "");
+    }
+    // Sistema politic i ideologia de qui governa (26/12/2026), per als paisos
+    // sense enquestes.
+    if (!info.first && info.rg) {
+      var g = info.rg, dl = document.createElement("dl");
+      dl.className = "wrg";
+      function item(label, text, color) {
+        if (!text) return;
+        var dt = document.createElement("dt"), dd = document.createElement("dd");
+        dt.textContent = label;
+        if (color) {
+          var sw = document.createElement("span");
+          sw.className = "sw"; sw.style.background = color;
+          dd.appendChild(sw);
+        }
+        dd.appendChild(document.createTextNode(text));
+        dl.appendChild(dt); dl.appendChild(dd);
+      }
+      item(box.getAttribute("data-sys"), g.sys);
+      item(box.getAttribute("data-ide"), g.ide, g.col);
+      if (dl.childNodes.length) el.appendChild(dl);
     }
   }
 

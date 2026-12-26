@@ -275,6 +275,11 @@ def run(clean=True):
     print("6/6  Sitemap i robots")
     for name, count in pagemod.sitemaps(cfg, urls):
         print(f"     {name:<18} {count:,} adreces")
+    # Idiomes nous (25/12/2026): textos comuns que encara falten, que surten en castella.
+    from . import i18n
+    if i18n.MISSING:
+        print(f"     sense traduir: {len(i18n.MISSING)} textos ("
+              + ", ".join(sorted({lg for _k, lg in i18n.MISSING})) + ")")
 
     files = sum(1 for _ in DIST.rglob("*") if _.is_file())
     size = sum(f.stat().st_size for f in DIST.rglob("*") if f.is_file())

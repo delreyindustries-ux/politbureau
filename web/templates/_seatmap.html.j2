@@ -2,14 +2,14 @@
    al centre de cada circumscripció. `sm`: pages._seatmap()[lang]; `smx`: el comú. #}
 {% macro seatmap(sm, smx, lang, title='', note='') %}
 {% set es = lang == 'es' %}
-<figure class="seatmap{% if smx.filled %} filled{% endif %}">
+<figure class="seatmap{% if smx.filled %} filled{% endif %}"{% if smx.ls %} data-ls{% endif %}>
   {% if title %}<figcaption class="smt">{{ title }}</figcaption>{% endif %}
   <svg viewBox="0 0 {{ sm.w }} {{ sm.h }}" role="img"
-       aria-label="{{ 'Escaños por' if es else 'Escons per' }} {{ smx.units[lang] }}">
+       aria-label="{{ L(es='Escaños por', ca='Escons per', fr='Sièges par', en='Seats by', it='Seggi per') }} {{ smx.units[lang] }}">
     <g class="smu">{% for u in sm.units if u.d %}<path d="{{ u.d }}"{% if u.fill %} style="fill:{{ u.fill[0] }};fill-opacity:{{ u.fill[1] }}"{% endif %}/>{% endfor %}</g>
     {% for u in sm.units if u.lead %}<line class="sml" x1="{{ u.lead.x1 }}" y1="{{ u.lead.y1 }}" x2="{{ u.lead.x2 }}" y2="{{ u.lead.y2 }}"/>{% endfor %}
     {% for i in smx.insets %}<rect class="smi" x="{{ i.x }}" y="{{ i.y }}" width="{{ i.w }}" height="{{ i.h }}"/>{% endfor %}
-    {% for u in sm.units if u.n %}<g class="smg"><title>{{ u.title }}</title>
+    {% for u in sm.units if u.n %}<g class="smg"{% if smx.ls %} data-u="{{ u.code }}"{% endif %}><title>{{ u.title }}</title>
       {%- for p in u.dots %}<circle cx="{{ p.x }}" cy="{{ p.y }}" r="{{ sm.r }}"{% if p.ring %} class="ring" stroke="{{ p.c }}"{% else %} fill="{{ p.c }}"{% endif %}/>{% endfor %}</g>
     {% endfor %}
   </svg>
@@ -20,4 +20,24 @@
   {% endif %}
   <div class="seatleg">{% for l in sm.legend %}<span><span class="sw" style="background:{{ l.color }}"></span>{{ l.name }} <b>{{ l.n }}</b></span>{% endfor %}{% if note %}<span class="smn">{{ note }}</span>{% endif %}</div>
 </figure>
+{% endmacro %}
+
+{# L'ultim esco de cada circumscripcio (26/12/2026): el mateix que la pagina
+   d'Espanya (web/lastseat.js), a partir de pages._district_lastseat(). #}
+{% macro lastseat(ls, lang, units, root='') %}
+{% set es = lang == 'es' %}
+<div class="sg-close">
+  <b>{{ L(es='Los últimos escaños más ajustados', ca='Els últims escons més ajustats', fr='Les derniers sièges les plus serrés', en='The tightest last seats', it='Gli ultimi seggi più in bilico') }}:</b>
+  {% for t in ls.close %}<button type="button" class="sg-chip" data-c="{{ t.c }}"><b>{{ t.name }}</b> <i style="background:{{ t.last_c | vis }}"></i>{{ t.last }} <span class="vs">{{ L(es='por delante de', ca='davant de', fr='devant', en='ahead of', it='davanti a') }}</span> <i style="background:{{ t.rival_c | vis }}"></i>{{ t.rival }} <em>{% if t.pts < 0.02 %}{{ L(es='empate', ca='empat', fr='égalité', en='tie', it='pareggio') }}{% else %}a {{ ('%.2f'|format(t.pts)) | replace('.', ',') }} {{ L(es='puntos', ca='punts', fr='points', en='points', it='punti') }}{% endif %}</em></button>{% endfor %}
+</div>
+<p class="ls-pickrow"><label>{{ L(es='Elige una de las', ca='Tria una de les', fr="Choisissez l'une des", en='Pick one of the', it='Scegli una delle') }} {{ ls.p | length }} {{ units }}:
+  <select class="ls-pick"></select></label> <span class="fine">{{ L(es='o toca un grupo del mapa', ca='o toca un grup del mapa', fr='ou touchez un groupe sur la carte', en='or tap a group on the map', it='o tocca un gruppo sulla mappa') }}</span></p>
+<div id="ls-panel" class="ls-panel" aria-live="polite" hidden>
+  <h4 class="ls-title"></h4>
+  <div class="ls-body"></div>
+</div>
+<h4 class="lp-title">{{ L(es='Escaño a escaño: el último que tiene cada partido y el primero que se le queda fuera', ca="Escó a escó: l'últim que té cada partit i el primer que se li queda fora", fr='Siège par siège : le dernier de chaque parti et le premier qui lui échappe', en="Seat by seat: each party's last seat and the first one it misses", it="Seggio per seggio: l'ultimo di ogni partito e il primo che gli sfugge") }}</h4>
+<div id="lp-chart" class="lp"><p class="note">{{ L(es='Hace falta JavaScript para ver este gráfico.', ca='Cal JavaScript per veure aquest gràfic.', fr='Ce graphique a besoin de JavaScript.', en='This chart needs JavaScript.', it='Questo grafico ha bisogno di JavaScript.') }}</p></div>
+<script type="application/json" id="ls-data">{{ ls.js[lang] | tojson }}</script>
+<script src="{{ root }}assets/lastseat.js" defer></script>
 {% endmacro %}

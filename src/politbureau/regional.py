@@ -231,7 +231,10 @@ def projector(eid: str, chamber: dict):
     dmethod = chamber.get("district_method", "dhondt")
     lev = chamber.get("levelling")
 
-    def project(shares: dict, detail: dict | None = None) -> dict:
+    def project(shares: dict, detail: dict | None = None, info: dict | None = None) -> dict:
+        """`info` (26/12/2026): per a cada circumscripcio, el % estimat de cada
+        partit, els escons que reparteix i quins partits entren al repartiment,
+        per al detall de l'ultim esco (el mateix que la pagina d'Espanya)."""
         now = {p: v for p, v in shares.items() if p != "OTHER" and v and v > 0}
         if not now:
             return {}
@@ -259,6 +262,10 @@ def projector(eid: str, chamber: dict):
                                         chamber.get("first_divisor", 1.0))
             if detail is not None:
                 detail[d["name"]] = {p: n for p, n in got.items() if n}
+            if info is not None:
+                s100 = sum(sh.values()) or 1.0
+                info[d["name"]] = {"s": {p: round(v * 100.0 / s100, 3) for p, v in sh.items()},
+                                   "m": mag, "ok": sorted(running)}
             for p, n in got.items():
                 if n:
                     totals[p] = totals.get(p, 0) + n
@@ -269,6 +276,14 @@ def projector(eid: str, chamber: dict):
             for p, n in extra.items():
                 totals[p] = totals.get(p, 0) + n
         return totals
+    # Regles del repartiment per circumscripcio, per refer-lo al navegador (lastseat.js).
+    project.rules = {
+        "div": ("sl" if dmethod == "sainte_lague" else "dh"),
+        "first": chamber.get("first_divisor", 1.0) if dmethod == "sainte_lague" else 1.0,
+        # Llindar que es pot superar amb vots de la mateixa circumscripcio (en %);
+        # None si el llindar es de tot el territori.
+        "thr": (None if scope in ("region", "national") else round(local * 100, 2)),
+    }
     project.n_districts = len(dists)
     project.source = base.get("source")
     project.base = base.get("base")

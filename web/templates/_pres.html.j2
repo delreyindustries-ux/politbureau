@@ -4,7 +4,7 @@
 {% set es = lang == 'es' %}
 {% set a, b = pr.first, pr.second %}
   <section class="pres">
-    <h2>{% if pr.rule == 'plurality' %}{{ '¿Quién ganaría?' if es else 'Qui guanyaria?' }}{% else %}{{ '¿Habría segunda vuelta?' if es else 'Hi hauria segona volta?' }}{% endif %}</h2>
+    <h2>{% if pr.rule == 'plurality' %}{{ L(es='¿Quién ganaría?', ca='Qui guanyaria?', fr='Qui gagnerait ?', en='Who would win?', it='Chi vincerebbe?') }}{% else %}{{ L(es='¿Habría segunda vuelta?', ca='Hi hauria segona volta?', fr='Y aurait-il un second tour ?', en='Would there be a run-off?', it='Ci sarebbe un ballottaggio?') }}{% endif %}</h2>
     <p>{% if es %}
       {%- if pr.rule == 'plurality' -%}
         Aquí no hay segunda vuelta: gana quien tiene más votos. Con esta media ganaría
@@ -18,6 +18,48 @@
         Para ganar en la primera vuelta hace falta más de la mitad de los votos válidos{% if pr.extra == 'id' %} y al menos el 20 % en la mitad de las provincias{% endif %}.
         {% if pr.wins %}Con esta media <b>{{ a.name }}</b> ganaría en la primera vuelta, con el {{ fmt(a.share) }} %.
         {% else %}Con esta media habría <b>segunda vuelta entre {{ a.name }} y {{ b.name }}</b> ({{ fmt(a.share) }} % y {{ fmt(b.share) }} %).{% endif %}
+      {%- endif %}
+    {% elif lang == 'fr' %}
+      {%- if pr.rule == 'plurality' -%}
+        Ici, il n'y a pas de second tour : celui qui a le plus de voix gagne. Avec cette moyenne,
+        <b>{{ a.name }}</b> gagnerait, avec {{ fmt(a.share) }} % et {{ fmt(pr.lead) }} points d'avance sur {{ b.name }}.
+      {%- elif pr.rule == 'ar' -%}
+        Pour gagner au premier tour, il faut 45 % des suffrages exprimés, ou 40 % avec 10 points d'avance
+        sur le deuxième.
+        {% if pr.wins %}Avec cette moyenne, <b>{{ a.name }}</b> gagnerait au premier tour ({{ fmt(a.share) }} %, {{ fmt(pr.lead) }} points d'avance).
+        {% else %}Avec cette moyenne, il y aurait un <b>second tour entre {{ a.name }} et {{ b.name }}</b> ({{ fmt(a.share) }} % et {{ fmt(b.share) }} %).{% endif %}
+      {%- else -%}
+        Pour gagner au premier tour, il faut plus de la moitié des suffrages exprimés{% if pr.extra == 'id' %} et au moins 20 % dans la moitié des provinces{% endif %}.
+        {% if pr.wins %}Avec cette moyenne, <b>{{ a.name }}</b> gagnerait au premier tour, avec {{ fmt(a.share) }} %.
+        {% else %}Avec cette moyenne, il y aurait un <b>second tour entre {{ a.name }} et {{ b.name }}</b> ({{ fmt(a.share) }} % et {{ fmt(b.share) }} %).{% endif %}
+      {%- endif %}
+    {% elif lang == 'en' %}
+      {%- if pr.rule == 'plurality' -%}
+        There is no run-off here: whoever has the most votes wins. With this average
+        <b>{{ a.name }}</b> would win, with {{ fmt(a.share) }}% and a {{ fmt(pr.lead) }}-point lead over {{ b.name }}.
+      {%- elif pr.rule == 'ar' -%}
+        Winning in the first round takes 45% of valid votes, or 40% with a 10-point lead
+        over the runner-up.
+        {% if pr.wins %}With this average <b>{{ a.name }}</b> would win in the first round ({{ fmt(a.share) }}%, a {{ fmt(pr.lead) }}-point lead).
+        {% else %}With this average there would be a <b>run-off between {{ a.name }} and {{ b.name }}</b> ({{ fmt(a.share) }}% and {{ fmt(b.share) }}%).{% endif %}
+      {%- else -%}
+        Winning in the first round takes more than half of valid votes{% if pr.extra == 'id' %} and at least 20% in half of the provinces{% endif %}.
+        {% if pr.wins %}With this average <b>{{ a.name }}</b> would win in the first round, with {{ fmt(a.share) }}%.
+        {% else %}With this average there would be a <b>run-off between {{ a.name }} and {{ b.name }}</b> ({{ fmt(a.share) }}% and {{ fmt(b.share) }}%).{% endif %}
+      {%- endif %}
+    {% elif lang == 'it' %}
+      {%- if pr.rule == 'plurality' -%}
+        Qui non c'è ballottaggio: vince chi ha più voti. Con questa media vincerebbe
+        <b>{{ a.name }}</b>, con il {{ fmt(a.share) }}% e {{ fmt(pr.lead) }} punti di vantaggio su {{ b.name }}.
+      {%- elif pr.rule == 'ar' -%}
+        Per vincere al primo turno serve il 45% dei voti validi, o il 40% con 10 punti di vantaggio
+        sul secondo.
+        {% if pr.wins %}Con questa media <b>{{ a.name }}</b> vincerebbe al primo turno ({{ fmt(a.share) }}%, {{ fmt(pr.lead) }} punti di vantaggio).
+        {% else %}Con questa media ci sarebbe un <b>ballottaggio tra {{ a.name }} e {{ b.name }}</b> ({{ fmt(a.share) }}% e {{ fmt(b.share) }}%).{% endif %}
+      {%- else -%}
+        Per vincere al primo turno serve più della metà dei voti validi{% if pr.extra == 'id' %} e almeno il 20% in metà delle province{% endif %}.
+        {% if pr.wins %}Con questa media <b>{{ a.name }}</b> vincerebbe al primo turno, con il {{ fmt(a.share) }}%.
+        {% else %}Con questa media ci sarebbe un <b>ballottaggio tra {{ a.name }} e {{ b.name }}</b> ({{ fmt(a.share) }}% e {{ fmt(b.share) }}%).{% endif %}
       {%- endif %}
     {% else %}
       {%- if pr.rule == 'plurality' -%}
@@ -35,7 +77,13 @@
       {%- endif %}
     {% endif %}</p>
     <p class="fine">{% if es %}Porcentajes sobre los candidatos, sin indecisos, como el voto válido.
-      La regla es la de la constitución o la ley electoral de cada país.{% else %}Percentatges sobre els
+      La regla es la de la constitución o la ley electoral de cada país.{% elif lang == 'fr' %}Pourcentages sur les
+      candidats, sans indécis, comme les suffrages exprimés. La règle est celle de la constitution ou de la loi électorale
+      de chaque pays.{% elif lang == 'en' %}Percentages of the
+      candidates' total, without undecided voters, like valid votes. The rule is the one in each country's constitution or electoral
+      law.{% elif lang == 'it' %}Percentuali sui
+      candidati, senza indecisi, come i voti validi. La regola è quella della costituzione o della legge elettorale
+      di ogni paese.{% else %}Percentatges sobre els
       candidats, sense indecisos, com el vot vàlid. La regla és la de la constitució o la llei electoral
       de cada país.{% endif %}</p>
   </section>

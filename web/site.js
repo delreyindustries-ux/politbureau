@@ -84,8 +84,23 @@
       .replace(/[^\w\s'-]/g, " ").replace(/\s+/g, " ").trim().toLowerCase();
   }
 
+  // Cercador del pais de la pagina (26/12/2026): les pagines d'altres paisos porten
+  // els seus territoris a <script id="pbscope"> ([nom, clau, tipus, adreca]); les
+  // d'Espanya, els municipis de search.json.
+  var scope = null;
+  (function () {
+    var node = document.getElementById("pbscope");
+    if (node) { try { scope = JSON.parse(node.textContent); } catch (e) { scope = null; } }
+  })();
+
+  function hitUrl(h) {
+    if (h.length === 4) return h[3].charAt(0) === "#" ? h[3] : PB.root.replace(/\/$/, "") + h[3];
+    return PB.root.replace(/\/$/, "") + (PB.lang === "ca" ? h[5] : h[4]);
+  }
+
   function loadIndex() {
     if (index) return Promise.resolve(index);
+    if (scope) { index = scope; return Promise.resolve(index); }
     return fetch(PB.root + "assets/search.json")
       .then(function (r) { return r.json(); })
       .then(function (rows) { index = rows; return rows; });
@@ -93,7 +108,10 @@
 
   var LEVEL = {
     es: { municipality: "Municipio", province: "Provincia", region: "Comunidad" },
-    ca: { municipality: "Municipi", province: "Província", region: "Comunitat" }
+    ca: { municipality: "Municipi", province: "Província", region: "Comunitat" },
+    fr: { municipality: "Commune", province: "Province", region: "Communauté autonome" },
+    en: { municipality: "Municipality", province: "Province", region: "Region" },
+    it: { municipality: "Comune", province: "Provincia", region: "Comunità autonoma" }
   };
 
   function render() {
@@ -105,10 +123,10 @@
     }
     var lang = PB.lang;
     box.innerHTML = hits.map(function (h, i) {
-      var url = lang === "ca" ? h[5] : h[4];
-      return '<a href="' + PB.root.replace(/\/$/, "") + url + '" class="' +
+      var label = h.length === 4 ? h[2] : (LEVEL[lang] || LEVEL.es)[h[2]];
+      return '<a href="' + hitUrl(h) + '" class="' +
         (i === sel ? "sel" : "") + '"><span>' + h[0] + '</span>' +
-        '<span class="lv">' + (LEVEL[lang] || LEVEL.es)[h[2]] + "</span></a>";
+        '<span class="lv">' + label + "</span></a>";
     }).join("");
     box.hidden = false;
   }
@@ -131,8 +149,10 @@
 
   window.pbSearch = function (ev) {
     ev.preventDefault();
-    if (hits[sel]) location.href = PB.root.replace(/\/$/, "") +
-      (PB.lang === "ca" ? hits[sel][5] : hits[sel][4]);
+    if (hits[sel]) {
+      location.href = hitUrl(hits[sel]);
+      document.getElementById("pbhits").hidden = true;
+    }
     return false;
   };
 
@@ -160,11 +180,29 @@
       setTimeout(function () { document.getElementById("pbhits").hidden = true; }, 150);
     });
     input.addEventListener("focus", function () { if (hits.length) render(); });
+    // Un territori de la mateixa pagina (#t-..., #ls-...): es tanca la llista.
+    document.getElementById("pbhits").addEventListener("click", function (e) {
+      if (e.target.closest("a")) { this.hidden = true; input.blur(); }
+    });
   }
 
+  // Un territori de la mateixa pagina: obre la taula si cal i el marca un moment.
+  // Les circumscripcions (#ls-...) les obre lastseat.js.
+  function goHash() {
+    var id = decodeURIComponent(location.hash.slice(1));
+    if (!id || id.indexOf("ls-") === 0) return;
+    var el = document.getElementById(id);
+    if (!el || !/^(t|r)-/.test(id)) return;
+    var det = el.closest("details");
+    if (det) det.open = true;
+    el.scrollIntoView({ behavior: "smooth", block: "center" });
+    el.classList.remove("flash"); void el.offsetWidth; el.classList.add("flash");
+  }
+  window.addEventListener("hashchange", goHash);
+
   if (document.readyState === "loading") {
-    document.addEventListener("DOMContentLoaded", function () { initConsent(); initSearch(); });
-  } else { initConsent(); initSearch(); }
+    document.addEventListener("DOMContentLoaded", function () { initConsent(); initSearch(); goHash(); });
+  } else { initConsent(); initSearch(); goHash(); }
 })();
 
 /* La pagina on ets, marcada al menu de dalt (21/11/2026). */
@@ -177,3 +215,13 @@
   });
   if (best) { best.classList.add("on"); best.setAttribute("aria-current", "page"); }
 })();
+
+// Selector d'idioma (25/12/2026): es tanca en clicar fora o amb Esc.
+document.addEventListener("click", function (e) {
+  document.querySelectorAll("details.langmenu[open]").forEach(function (d) {
+    if (!d.contains(e.target)) d.open = false;
+  });
+});
+document.addEventListener("keydown", function (e) {
+  if (e.key === "Escape") document.querySelectorAll("details.langmenu[open]").forEach(function (d) { d.open = false; });
+});

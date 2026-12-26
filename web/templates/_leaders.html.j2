@@ -1,11 +1,17 @@
 {# Valoracio dels lideres (08/11/2026). `leaders`: blocs de pages.leaders_view(). #}
 {% if leaders %}
 {% set es = lang == 'es' %}
-<h2 id="lideres">{{ 'Valoración de los líderes' if es else 'Valoració dels líders' }}</h2>
+<h2 id="lideres">{{ L(es='Valoración de los líderes', ca='Valoració dels líders', fr='Cote des dirigeants', en='Leader ratings', it='Gradimento dei leader') }}</h2>
 <p class="note">{% if es %}La última encuesta de cada instituto de los últimos 120 días; la más
   reciente pesa más. La columna «30 días» dice cuánto ha cambiado cada instituto respecto a su encuesta de hace un mes (en puntos).
   Fuente: las tablas de Wikipedia, que recogen lo que publica cada
-  instituto.{% else %}La darrera enquesta de cada institut dels últims 120 dies; la més recent
+  instituto.{% elif lang == 'fr' %}Le dernier sondage de chaque institut des 120 derniers jours ; le plus récent
+  pèse davantage. La colonne « 30 jours » indique de combien chaque institut a évolué par rapport à son sondage d'il y a un mois (en points).
+  Source : les tableaux de Wikipédia, qui reprennent ce que publie chaque institut.{% elif lang == 'en' %}Each pollster's latest poll from the last 120 days; the most recent
+  weighs more. The "30 days" column shows how much each pollster has changed since its poll a month earlier (in points).
+  Source: the Wikipedia tables, which collect what each pollster publishes.{% elif lang == 'it' %}L'ultimo sondaggio di ogni istituto degli ultimi 120 giorni; il più recente
+  pesa di più. La colonna «30 giorni» dice quanto è cambiato ogni istituto rispetto al suo sondaggio di un mese prima (in punti).
+  Fonte: le tabelle di Wikipedia, che raccolgono ciò che pubblica ogni istituto.{% else %}La darrera enquesta de cada institut dels últims 120 dies; la més recent
   pesa més. La columna «30 dies» diu quant ha canviat cada institut respecte de la seva enquesta de fa un mes (en punts).
   Font: les taules de Wikipedia, que recullen el que publica cada institut.{% endif %}</p>
 {% for b in leaders %}
@@ -14,10 +20,10 @@
   <div class="tablewrap">
   <table class="results part lead-{{ b.metric }}">
     <thead><tr>
-      <th>{{ 'Quién' if es else 'Qui' }}</th>
+      <th>{{ L(es='Quién', ca='Qui', fr='Qui', en='Who', it='Chi') }}</th>
       {% if b.metric == 'approval' %}
-      <th class="n">{{ 'Aprueba' if es else 'Aprova' }}</th>
-      <th class="n">{{ 'Desaprueba' if es else 'Desaprova' }}</th>
+      <th class="n">{{ L(es='Aprueba', ca='Aprova', fr='Approuve', en='Approve', it='Approva') }}</th>
+      <th class="n">{{ L(es='Desaprueba', ca='Desaprova', fr='Désapprouve', en='Disapprove', it='Disapprova') }}</th>
       <th class="n">{{ 'Saldo' }}</th>
       <th class="bar" aria-hidden="true"></th>
       {% elif b.metric == 'score' %}
@@ -27,8 +33,8 @@
       <th class="n">%</th>
       <th class="bar" aria-hidden="true"></th>
       {% endif %}
-      <th class="n" title="{{ 'Cambio respecto a la media de hace 30 días' if es else 'Canvi respecte de la mitjana de fa 30 dies' }}">{{ '30 días' if es else '30 dies' }}</th>
-      <th class="n">{{ 'Encuestas' if es else 'Enquestes' }}</th>
+      <th class="n" title="{{ L(es='Cambio respecto a la media de hace 30 días', ca='Canvi respecte de la mitjana de fa 30 dies', fr="Évolution par rapport à la moyenne d'il y a 30 jours", en='Change from the average 30 days ago', it='Variazione rispetto alla media di 30 giorni fa') }}">{{ L(es='30 días', ca='30 dies', fr='30 jours', en='30 days', it='30 giorni') }}</th>
+      <th class="n">{{ L(es='Encuestas', ca='Enquestes', fr='Sondages', en='Polls', it='Sondaggi') }}</th>
     </tr></thead>
     <tbody>
     {% for r in b.rows %}
@@ -47,14 +53,14 @@
       <td class="bar"><span class="lb"><i class="v" style="width:{{ '%.1f'|format(r.value) }}%"></i></span></td>
       {% endif %}
       {% set step = 0.05 if b.metric == 'score' else 0.5 %}
-      <td title="{{ r.delta_n }} {{ 'institutos' if es else 'instituts' }}" class="n {{ 'up' if r.delta is not none and r.delta >= step else ('dn' if r.delta is not none and r.delta <= -step else '') }}">{% if r.delta is none %}—{% elif r.delta >= step %}▲ {{ fmt(r.delta) if b.metric != 'score' else ('%.2f'|format(r.delta))|replace('.', ',') }}{% elif r.delta <= -step %}▼ {{ fmt(-r.delta) if b.metric != 'score' else ('%.2f'|format(-r.delta))|replace('.', ',') }}{% else %}={% endif %}</td>
+      <td title="{{ r.delta_n }} {{ L(es='institutos', ca='instituts', fr='instituts', en='pollsters', it='istituti') }}" class="n {{ 'up' if r.delta is not none and r.delta >= step else ('dn' if r.delta is not none and r.delta <= -step else '') }}">{% if r.delta is none %}—{% elif r.delta >= step %}▲ {{ fmt(r.delta) if b.metric != 'score' else ('%.2f'|format(r.delta))|replace('.', ',') }}{% elif r.delta <= -step %}▼ {{ fmt(-r.delta) if b.metric != 'score' else ('%.2f'|format(-r.delta))|replace('.', ',') }}{% else %}={% endif %}</td>
       <td class="n" title="{{ r.pollsters | join(', ') }}">{{ r.n }}</td>
     </tr>
     {% endfor %}
     </tbody>
   </table>
   </div>
-  <p class="fine">{{ 'Última encuesta' if es else 'Darrera enquesta' }}: {{ fdate(b.last) }} ·
+  <p class="fine">{{ L(es='Última encuesta', ca='Darrera enquesta', fr='Dernier sondage', en='Latest poll', it='Ultimo sondaggio') }}: {{ fdate(b.last) }} ·
     {{ b.pollsters | join(', ') }} · <a href="{{ b.source }}" rel="noopener">Wikipedia</a></p>
 </section>
 {% endfor %}

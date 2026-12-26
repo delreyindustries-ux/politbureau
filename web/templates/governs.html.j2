@@ -2,7 +2,7 @@
 {% block content %}
 {% set es = lang == 'es' %}
 <article class="doc wide governs">
-  <nav class="crumbs"><a href="{{ root }}{{ lang }}/">{{ t('world') }}</a></nav>
+  <nav class="crumbs"><a href="{{ root }}{{ link('home') }}">{{ t('world') }}</a></nav>
 {% if es %}
   <h1>Quién gobierna el mundo</h1>
   <p class="lede">El jefe de gobierno de {{ n }} países, coloreado por la posición de su partido, y qué

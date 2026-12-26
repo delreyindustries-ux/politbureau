@@ -213,3 +213,40 @@ def write(only=None):
     OUT.write_text(json.dumps(data, ensure_ascii=False, indent=1, sort_keys=True) + "\n",
                    encoding="utf-8")
     return data
+
+
+def add_langs(langs=("fr", "en", "it"), session=None):
+    """Fase 2 de les traduccions (26/12/2026): afegeix a config/ideologies.json la
+    posicio i les ideologies en altres llengues, sense tocar el castella ni el catala.
+    Per a cada partit es tornen a llegir de Wikidata (el mateix element `qid`) els
+    valors de P1387 i P1142, i se'n baixen les etiquetes en aquestes llengues."""
+    session = session or requests.Session()
+    data = json.loads(OUT.read_text(encoding="utf-8"))
+    qids = {row["qid"] for c in data.values() for row in c.values() if row.get("qid")}
+    ents = _entities(session, qids, props="claims")
+    wanted = set()
+    for e in ents.values():
+        wanted.update(v for v, _ in _values(e, "P1142")[:MAX_IDEOLOGIES])
+        wanted.update(v for v, _ in _values(e, "P1387")[:1])
+    labels = {}
+    ids = sorted(wanted)
+    for i in range(0, len(ids), 50):
+        j = _get(session, WD, {"action": "wbgetentities", "ids": "|".join(ids[i:i + 50]),
+                               "props": "labels", "languages": "|".join(langs)})
+        for q, e in (j.get("entities") or {}).items():
+            labels[q] = {l: _lc((e.get("labels") or {}).get(l, {}).get("value")) for l in langs}
+    n = 0
+    for c in data.values():
+        for row in c.values():
+            e = ents.get(row.get("qid")) or {}
+            pos = [v for v, _ in _values(e, "P1387")[:1]]
+            ide = [v for v, _ in _values(e, "P1142")[:MAX_IDEOLOGIES]]
+            for l in langs:
+                p = [labels.get(v, {}).get(l) for v in pos]
+                i = [labels.get(v, {}).get(l) for v in ide]
+                row[l] = {"position": next((x for x in p if x), None),
+                          "ideology": [x for x in i if x]}
+            n += 1
+    OUT.write_text(json.dumps(data, ensure_ascii=False, indent=1, sort_keys=True) + "\n",
+                   encoding="utf-8", newline="\n")
+    return n

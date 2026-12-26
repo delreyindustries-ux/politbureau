@@ -1,53 +1,58 @@
 {% extends "base.html.j2" %}
+{% block find_ph %}{% if find %}{{ find.ph }}{% else %}{{ t('search_placeholder') }}{% endif %}{% endblock %}
+{% block find_scope %}{% if find %}<script type="application/json" id="pbscope">{{ find["items"] | tojson }}</script>{% endif %}{% endblock %}
 {% block content %}
 {% set es = lang == 'es' %}
 <article class="doc wide">
   <header class="whead">
-    <nav class="crumbs"><a href="{{ root }}{{ lang }}/">{{ t('world') }}</a></nav>
-    <h1>{{ 'Todos los países' if es else 'Tots els països' }}</h1>
+    <nav class="crumbs"><a href="{{ root }}{{ link('home') }}">{{ t('world') }}</a></nav>
+    <h1>{{ L(es='Todos los países', ca='Tots els països', fr='Tous les pays', en='All countries', it='Tutti i paesi') }}</h1>
     <p class="lede">{% if es %}La media de las encuestas de las próximas elecciones en
       {{ ncountries }} países, actualizada cada día, y el calendario electoral de todo el
-      mundo.{% else %}La mitjana de les enquestes de les properes eleccions a {{ ncountries }}
+      mundo.{% elif lang == 'fr' %}La moyenne des sondages des prochaines élections dans {{ ncountries }}
+      pays, mise à jour chaque jour, et le calendrier électoral du monde entier.{% elif lang == 'en' %}The polling average for the next elections in {{ ncountries }}
+      countries, updated daily, and the election calendar for the whole world.{% elif lang == 'it' %}La media dei sondaggi delle prossime elezioni in {{ ncountries }}
+      paesi, aggiornata ogni giorno, e il calendario elettorale di tutto il mondo.{% else %}La mitjana de les enquestes de les properes eleccions a {{ ncountries }}
       països, actualitzada cada dia, i el calendari electoral de tot el món.{% endif %}</p>
     <div class="facts">
-      <span><b>{{ ncountries }}</b>{{ 'países con encuestas' if es else 'països amb enquestes' }}</span>
-      {% if npolls %}<span><b>{{ npolls }}</b>{{ 'encuestas en las medias' if es else 'enquestes a les mitjanes' }}</span>{% endif %}
-      {% if nsoon %}<span><b>{{ nsoon }}</b>{{ 'países votan en los próximos 4 meses' if es else 'països voten els pròxims 4 mesos' }}</span>{% endif %}
+      <span><b>{{ ncountries }}</b>{{ L(es='países con encuestas', ca='països amb enquestes', fr='pays avec des sondages', en='countries with polls', it='paesi con sondaggi') }}</span>
+      {% if npolls %}<span><b>{{ npolls }}</b>{{ L(es='encuestas en las medias', ca='enquestes a les mitjanes', fr='sondages dans les moyennes', en='polls in the averages', it='sondaggi nelle medie') }}</span>{% endif %}
+      {% if nsoon %}<span><b>{{ nsoon }}</b>{{ L(es='países votan en los próximos 4 meses', ca='països voten els pròxims 4 mesos', fr='pays votent dans les 4 prochains mois', en='countries vote in the next 4 months', it='paesi votano nei prossimi 4 mesi') }}</span>{% endif %}
     </div>
   </header>
 
 
 {% if upcoming %}
-  <h2>{{ 'Próximas elecciones' if es else 'Properes eleccions' }}</h2>
+  <h2>{{ L(es='Próximas elecciones', ca='Properes eleccions', fr='Prochaines élections', en='Upcoming elections', it='Prossime elezioni') }}</h2>
   <ol class="soon">
   {% for u in upcoming %}
     <li{% if u.lead %} style="--lead:{{ u.lead.color }}"{% endif %}>
       {% if u.url %}<a href="{{ root }}{{ u.url.lstrip('/') }}">{% endif %}
       <time datetime="{{ u.date }}"><b>{{ u.day }}</b> {{ u.month }}</time>
-      <span class="when">{% if u.days == 0 %}{{ 'hoy' if es else 'avui' }}{% elif u.days == 1 %}{{ 'mañana' if es else 'demà' }}{% else %}{{ 'en ' ~ u.days ~ ' días' if es else "d'aquí a " ~ u.days ~ ' dies' }}{% endif %}</span>
+      <span class="when">{% if u.days == 0 %}{{ L(es='hoy', ca='avui', fr="aujourd'hui", en='today', it='oggi') }}{% elif u.days == 1 %}{{ L(es='mañana', ca='demà', fr='demain', en='tomorrow', it='domani') }}{% else %}{{ L(es='en ' ~ u.days ~ ' días', ca="d'aquí a " ~ u.days ~ ' dies', fr='dans ' ~ u.days ~ ' jours', en='in ' ~ u.days ~ ' days', it='tra ' ~ u.days ~ ' giorni') }}{% endif %}</span>
       <strong>{{ u.name }}</strong>
-      <span class="kind">{% for k in u.kinds %}{{ (('legislativas' if es else 'legislatives') if k == 'leg' else ('presidenciales' if es else 'presidencials')) }}{{ ' · ' if not loop.last }}{% endfor %}</span>
-      {% if u.lead %}<span class="lead"><span class="sw" style="background:{{ u.lead.color }}"></span>{{ u.lead.name }} {{ u.lead.pct }} %</span>{% else %}<span class="lead none">{{ 'sin encuestas' if es else 'sense enquestes' }}</span>{% endif %}
+      <span class="kind">{% for k in u.kinds %}{{ ((L(es='legislativas', ca='legislatives', fr='législatives', en='legislative', it='politiche')) if k == 'leg' else (L(es='presidenciales', ca='presidencials', fr='présidentielle', en='presidential', it='presidenziali'))) }}{{ ' · ' if not loop.last }}{% endfor %}</span>
+      {% if u.lead %}<span class="lead"><span class="sw" style="background:{{ u.lead.color }}"></span>{{ u.lead.name }} {{ u.lead.pct }} %</span>{% else %}<span class="lead none">{{ L(es='sin encuestas', ca='sense enquestes', fr='sans sondages', en='no polls', it='senza sondaggi') }}</span>{% endif %}
       {% if u.url %}</a>{% endif %}
     </li>
   {% endfor %}
   </ol>
 {% endif %}
 
-  <h2>{{ 'Las medias, país a país' if es else 'Les mitjanes, país a país' }}</h2>
+  <h2>{{ L(es='Las medias, país a país', ca='Les mitjanes, país a país', fr='Les moyennes, pays par pays', en='The averages, country by country', it='Le medie, paese per paese') }}</h2>
   <div class="tablewrap">
   <table class="results part">
     <thead><tr>
       <th>País</th>
-      <th>{{ 'Primero' if es else 'Primer' }}</th>
-      <th>{{ 'Segundo' if es else 'Segon' }}</th>
-      <th class="n">{{ 'Encuestas' if es else 'Enquestes' }}</th>
+      <th>{{ L(es='Primero', ca='Primer', fr='Premier', en='First', it='Primo') }}</th>
+      <th>{{ L(es='Segundo', ca='Segon', fr='Deuxième', en='Second', it='Secondo') }}</th>
+      <th class="n">{{ L(es='Encuestas', ca='Enquestes', fr='Sondages', en='Polls', it='Sondaggi') }}</th>
       <th class="n">{{ 'Última' }}</th>
     </tr></thead>
     <tbody>
     {% for r in rows %}
     <tr>
-      <td><a href="{{ root }}{{ r.url.lstrip('/') }}">{{ r.name }}</a>{% if r.presidential %} <span class="fine">({{ 'presidenciales' if es else 'presidencials' }})</span>{% endif %}{% if r.spain %} <span class="fine">({{ 'estimación municipio a municipio' if es else 'estimació municipi a municipi' }})</span>{% endif %}</td>
+      <td><a href="{{ root }}{{ r.url.lstrip('/') }}">{{ r.name }}</a>{% if r.presidential %} <span class="fine">({{ L(es='presidenciales', ca='presidencials', fr='présidentielle', en='presidential', it='presidenziali') }})</span>{% endif %}{% if r.spain %} <span class="fine">({{ L(es='estimación municipio a municipio', ca='estimació municipi a municipi', fr='estimation commune par commune', en='municipality-by-municipality estimate', it='stima comune per comune') }})</span>{% endif %}</td>
       <td><span class="sw" style="background:{{ r.first.color }}"></span>{{ r.first.person or r.first.name }} {{ fmt(r.first.share) }} %</td>
       <td>{% if r.second %}<span class="sw" style="background:{{ r.second.color }}"></span>{{ r.second.person or r.second.name }} {{ fmt(r.second.share) }} %{% else %}—{% endif %}</td>
       <td class="n">{{ r.n if r.n else '—' }}</td>
@@ -59,22 +64,31 @@
   </div>
 
 {% if heads %}
-  <h2 id="lideres">{{ 'Cómo valoran a su gobierno' if es else 'Com valoren el seu govern' }}</h2>
+  <h2 id="lideres">{{ L(es='Cómo valoran a su gobierno', ca='Com valoren el seu govern', fr='Comment ils jugent leur gouvernement', en='How they rate their government', it='Come giudicano il loro governo') }}</h2>
   <p class="note">{% if es %}El jefe de gobierno (o el gobierno) de cada país con encuestas de aprobación de
     los últimos 120 días, del saldo más alto al más bajo. Cada país pregunta a su manera
-    («aprueba», «opinión favorable»…): compara tendencias más que cifras exactas.{% else %}El cap de
+    («aprueba», «opinión favorable»…): compara tendencias más que cifras exactas.{% elif lang == 'fr' %}Le chef du
+    gouvernement (ou le gouvernement) de chaque pays ayant des sondages de popularité des 120 derniers jours, du solde le plus
+    élevé au plus bas. Chaque pays pose la question à sa manière (« approuve », « opinion favorable »…) : comparez
+    des tendances plutôt que des chiffres exacts.{% elif lang == 'en' %}The head of
+    government (or the government) of each country with approval polls from the last 120 days, from the highest net
+    rating to the lowest. Each country asks in its own way ("approve", "favourable opinion"…): compare
+    trends rather than exact figures.{% elif lang == 'it' %}Il capo del
+    governo (o il governo) di ogni paese con sondaggi di gradimento degli ultimi 120 giorni, dal saldo più alto
+    al più basso. Ogni paese fa la domanda a modo suo («approva», «opinione favorevole»…): confronta
+    le tendenze più che le cifre esatte.{% else %}El cap de
     govern (o el govern) de cada país amb enquestes d'aprovació dels últims 120 dies, del saldo més alt
     al més baix. Cada país pregunta a la seva manera («aprova», «opinió favorable»…): compara
     tendències més que xifres exactes.{% endif %}</p>
   <div class="tablewrap">
   <table class="results part leaders-cmp">
     <thead><tr>
-      <th>{{ 'País' if es else 'País' }}</th>
-      <th>{{ 'Quién' if es else 'Qui' }}</th>
-      <th class="n">{{ 'Aprueba' if es else 'Aprova' }}</th>
-      <th class="n">{{ 'Desaprueba' if es else 'Desaprova' }}</th>
+      <th>{{ L(es='País', ca='País', fr='Pays', en='Country', it='Paese') }}</th>
+      <th>{{ L(es='Quién', ca='Qui', fr='Qui', en='Who', it='Chi') }}</th>
+      <th class="n">{{ L(es='Aprueba', ca='Aprova', fr='Approuve', en='Approve', it='Approva') }}</th>
+      <th class="n">{{ L(es='Desaprueba', ca='Desaprova', fr='Désapprouve', en='Disapprove', it='Disapprova') }}</th>
       <th class="n">Saldo</th>
-      <th class="n">{{ '30 días' if es else '30 dies' }}</th>
+      <th class="n">{{ L(es='30 días', ca='30 dies', fr='30 jours', en='30 days', it='30 giorni') }}</th>
       <th class="n">{{ 'Última' }}</th>
     </tr></thead>
     <tbody>
@@ -97,17 +111,20 @@
 {% include "_recent.html.j2" %}
 
 {% if subrows %}
-  <h2 id="subnacionals">{{ 'Elecciones regionales y municipales' if es else 'Eleccions regionals i municipals' }}</h2>
+  <h2 id="subnacionals">{{ L(es='Elecciones regionales y municipales', ca='Eleccions regionals i municipals', fr='Élections régionales et municipales', en='Regional and local elections', it='Elezioni regionali e comunali') }}</h2>
   <p class="note">{% if es %}Parlamentos regionales, estados federados, ayuntamientos y alcaldías con
-    encuestas de los últimos 90 días.{% else %}Parlaments regionals, estats federats, ajuntaments i alcaldies
+    encuestas de los últimos 90 días.{% elif lang == 'fr' %}Parlements régionaux, États fédérés, conseils municipaux et mairies
+    avec des sondages des 90 derniers jours.{% elif lang == 'en' %}Regional parliaments, federal states, city councils and mayoralties
+    with polls from the last 90 days.{% elif lang == 'it' %}Parlamenti regionali, stati federati, consigli comunali e sindaci
+    con sondaggi degli ultimi 90 giorni.{% else %}Parlaments regionals, estats federats, ajuntaments i alcaldies
     amb enquestes dels últims 90 dies.{% endif %}</p>
   <div class="tablewrap">
   <table class="results part">
     <thead><tr>
-      <th>{{ 'Elección' if es else 'Elecció' }}</th>
-      <th>{{ 'Primero' if es else 'Primer' }}</th>
-      <th>{{ 'Segundo' if es else 'Segon' }}</th>
-      <th class="n">{{ 'Encuestas' if es else 'Enquestes' }}</th>
+      <th>{{ L(es='Elección', ca='Elecció', fr='Élection', en='Election', it='Elezione') }}</th>
+      <th>{{ L(es='Primero', ca='Primer', fr='Premier', en='First', it='Primo') }}</th>
+      <th>{{ L(es='Segundo', ca='Segon', fr='Deuxième', en='Second', it='Secondo') }}</th>
+      <th class="n">{{ L(es='Encuestas', ca='Enquestes', fr='Sondages', en='Polls', it='Sondaggi') }}</th>
       <th class="n">{{ 'Última' }}</th>
     </tr></thead>
     <tbody>
@@ -126,21 +143,28 @@
 {% endif %}
 
 {% if calendar %}
-  <h2>{{ 'Calendario electoral de todos los países' if es else 'Calendari electoral de tots els països' }}</h2>
+  <h2>{{ L(es='Calendario electoral de todos los países', ca='Calendari electoral de tots els països', fr='Calendrier électoral de tous les pays', en='Election calendar for every country', it='Calendario elettorale di tutti i paesi') }}</h2>
   <p class="note">{% if es %}{{ nelections }} países celebran elecciones nacionales. En el globo cada
     país lleva su bandera: al pasar por encima se ve quién va primero en las encuestas o, si no hay,
-    cuándo vota.{% else %}{{ nelections }} països fan eleccions nacionals. Al globus cada país porta la
+    cuándo vota.{% elif lang == 'fr' %}{{ nelections }} pays tiennent des élections nationales. Sur le globe, chaque pays porte son
+    drapeau : en le survolant, on voit qui est en tête des sondages ou, s'il n'y en a pas, quand il
+    vote.{% elif lang == 'en' %}{{ nelections }} countries hold national elections. On the globe each country carries its
+    flag: hover over it to see who leads the polls or, if there are none, when it
+    votes.{% elif lang == 'it' %}{{ nelections }} paesi tengono elezioni nazionali. Sul globo ogni paese porta la
+    sua bandiera: passandoci sopra si vede chi è in testa ai sondaggi o, se non ce ne sono, quando
+    vota.{% else %}{{ nelections }} països fan eleccions nacionals. Al globus cada país porta la
     seva bandera: en passar-hi per sobre es veu qui va primer a les enquestes o, si no n'hi ha, quan
     vota.{% endif %}</p>
   <details class="cal">
-  <summary>{{ ('Ver los ' ~ calendar|length ~ ' países') if es else ('Mostra els ' ~ calendar|length ~ ' països') }}</summary>
+  <summary>{% set nc = calendar|length %}{{ L(es='Ver los ' ~ nc ~ ' países', ca='Mostra els ' ~ nc ~ ' països', fr='Voir les ' ~ nc ~ ' pays', en='Show all ' ~ nc ~ ' countries', it='Mostra i ' ~ nc ~ ' paesi') }}</summary>
   <div class="tablewrap">
   <table class="results part">
     <thead><tr>
       <th>País</th>
-      <th>{{ 'Legislativas' if es else 'Legislatives' }}</th>
-      <th>{{ 'Presidenciales' if es else 'Presidencials' }}</th>
-      <th>{{ 'Encuestas' if es else 'Enquestes' }}</th>
+      <th>{{ L(es='Legislativas', ca='Legislatives', fr='Législatives', en='Legislative', it='Politiche') }}</th>
+      <th>{{ L(es='Presidenciales', ca='Presidencials', fr='Présidentielle', en='Presidential', it='Presidenziali') }}</th>
+      <th>{{ L(es='Encuestas', ca='Enquestes', fr='Sondages', en='Polls', it='Sondaggi') }}</th>
+      <th>{{ tr(es='Sistema', ca='Sistema', fr='Système', en='System', it='Sistema') }}</th>
     </tr></thead>
     <tbody>
     {% for r in calendar %}
@@ -148,30 +172,71 @@
       <td>{{ r.name }}</td>
       <td>{{ r.leg or '—' }}</td>
       <td>{{ r.pres or '—' }}</td>
-      <td>{% if r.url %}<a href="{{ root }}{{ r.url.lstrip('/') }}">{{ 'Ver' if es else 'Veure' }}</a>{% else %}—{% endif %}</td>
+      <td>{% if r.url %}<a href="{{ root }}{{ r.url.lstrip('/') }}">{{ L(es='Ver', ca='Veure', fr='Voir', en='See', it='Vedi') }}</a>{% else %}—{% endif %}</td>
+      <td class="sysc">{{ r.rg.sys or '—' }}</td>
     </tr>
     {% endfor %}
     </tbody>
   </table>
   </div>
   </details>
+
+  {#- Paisos sense eleccions nacionals previstes (26/12/2026): com es governen i per que no voten. #}
+  {% set novote = calendar | selectattr('leg', 'none') | selectattr('pres', 'none') | list %}
+  {% if novote %}
+  <h2 id="sense-eleccions">{{ tr(es='Países sin elecciones previstas', ca='Països sense eleccions previstes', fr='Pays sans élection prévue', en='Countries with no election scheduled', it='Paesi senza elezioni previste') }}</h2>
+  <p class="note">{{ tr(es='Cómo se gobiernan, de qué ideología es quien manda y por qué no votan.', ca='Com es governen, de quina ideologia és qui mana i per què no voten.', fr="Comment ils sont gouvernés, l'idéologie de ceux qui dirigent et pourquoi ils ne votent pas.", en='How they are governed, the ideology of those in charge and why they do not vote.', it='Come sono governati, l’ideologia di chi comanda e perché non votano.') }}</p>
+  <div class="tablewrap">
+  <table class="results part novote">
+    <thead><tr>
+      <th>{{ tr(es='País', ca='País', fr='Pays', en='Country', it='Paese') }}</th>
+      <th>{{ tr(es='Sistema', ca='Sistema', fr='Système', en='System', it='Sistema') }}</th>
+      <th>{{ tr(es='Ideología de quien gobierna', ca='Ideologia de qui governa', fr='Idéologie au pouvoir', en='Ideology in power', it='Ideologia al governo') }}</th>
+      <th>{{ tr(es='Por qué no vota', ca='Per què no vota', fr='Pourquoi il ne vote pas', en='Why it does not vote', it='Perché non vota') }}</th>
+    </tr></thead>
+    <tbody>
+    {% for r in novote %}
+    <tr>
+      <td>{{ r.name }}</td>
+      <td>{{ r.rg.sys or '—' }}</td>
+      <td>{% if r.rg.col %}<span class="sw" style="background:{{ r.rg.col }}"></span>{% endif %}{{ r.rg.ide or '—' }}</td>
+      <td class="why">{{ r.rg.why or '—' }}</td>
+    </tr>
+    {% endfor %}
+    </tbody>
+  </table>
+  </div>
+  {% endif %}
 {% endif %}
 
 {% if es %}
   <p class="note">Solo hay color en los países con encuestas de los últimos 90 días. Faltan, entre
     otros, Bélgica (sus encuestas van por regiones y no hay media nacional) y los países que
     acaban de votar y aún no tienen encuestas de las próximas elecciones.</p>
+{% elif lang == 'fr' %}
+  <p class="note">Seuls les pays ayant des sondages des 90 derniers jours sont en couleur. Il manque, entre
+    autres, la Belgique (ses sondages se font par région et il n'y a pas de moyenne nationale) et les
+    pays qui viennent de voter et n'ont pas encore de sondages pour les prochaines élections.</p>
+{% elif lang == 'en' %}
+  <p class="note">Only countries with polls from the last 90 days are coloured. Missing, among
+    others, are Belgium (its polls are done by region and there is no national average) and
+    countries that have just voted and have no polls yet for the next election.</p>
+{% elif lang == 'it' %}
+  <p class="note">Sono colorati solo i paesi con sondaggi degli ultimi 90 giorni. Mancano, tra
+    gli altri, il Belgio (i suoi sondaggi si fanno per regione e non c'è una media nazionale) e i
+    paesi che hanno appena votato e non hanno ancora sondaggi per le prossime elezioni.</p>
 {% else %}
   <p class="note">Només tenen color els països amb enquestes dels últims 90 dies. En falten, entre
     d'altres, Bèlgica (les seves enquestes van per regions i no hi ha mitjana estatal) i els
     països que acaben de votar i encara no tenen enquestes de les properes eleccions.</p>
 {% endif %}
-  <p class="fine">{{ 'Fuentes' if es else 'Fonts' }}: {{ 'recopilaciones de encuestas de' if es else "recopilacions d'enquestes de" }}
+  <p class="fine">{{ L(es='Fuentes', ca='Fonts', fr='Sources', en='Sources', it='Fonti') }}: {{ L(es='recopilaciones de encuestas de', ca="recopilacions d'enquestes de", fr='compilations de sondages de', en='poll compilations from', it='raccolte di sondaggi da') }}
     <a href="https://en.wikipedia.org/" rel="noopener" target="_blank">Wikipedia</a> (CC BY-SA 4.0);
-    {{ 'calendario' if es else 'calendari' }}: <a href="https://en.wikipedia.org/wiki/List_of_next_general_elections" rel="noopener" target="_blank">Wikipedia, List of next general elections</a>;
-    {{ 'nombres de los países' if es else 'noms dels països' }}: <a href="https://www.wikidata.org/" rel="noopener" target="_blank">Wikidata</a> (CC0);
-    {{ 'fronteras y relieve del globo' if es else 'fronteres i relleu del globus' }}: <a href="https://www.naturalearthdata.com/" rel="noopener" target="_blank">Natural Earth</a>
-    ({{ 'escala 1:10 millones y relieve sombreado 1:50 millones; dominio público' if es else 'escala 1:10 milions i relleu ombrejat 1:50 milions; domini públic' }});
-    {{ 'banderas' if es else 'banderes' }}: <a href="https://github.com/lipis/flag-icons" rel="noopener" target="_blank">flag-icons</a> (MIT).</p>
+    {{ L(es='calendario', ca='calendari', fr='calendrier', en='calendar', it='calendario') }}: <a href="https://en.wikipedia.org/wiki/List_of_next_general_elections" rel="noopener" target="_blank">Wikipedia, List of next general elections</a>;
+    {{ L(es='nombres de los países', ca='noms dels països', fr='noms des pays', en='country names', it='nomi dei paesi') }}: <a href="https://www.wikidata.org/" rel="noopener" target="_blank">Wikidata</a> (CC0);
+    {{ L(es='sistema e ideología: Wikidata (forma de gobierno y posición del partido del jefe de gobierno), corregido a mano donde el régimen real no coincide con el de derecho', ca='sistema i ideologia: Wikidata (forma de govern i posició del partit del cap de govern), corregit a mà on el règim real no coincideix amb el de dret', fr="système et idéologie : Wikidata (forme de gouvernement et position du parti du chef du gouvernement), corrigé à la main là où le régime réel ne correspond pas au régime de droit", en='system and ideology: Wikidata (form of government and position of the head of government\'s party), corrected by hand where the actual regime differs from the legal one', it='sistema e ideologia: Wikidata (forma di governo e posizione del partito del capo del governo), corretti a mano dove il regime reale non coincide con quello di diritto') }};
+    {{ L(es='fronteras y relieve del globo', ca='fronteres i relleu del globus', fr='frontières et relief du globe', en='globe borders and relief', it='confini e rilievo del globo') }}: <a href="https://www.naturalearthdata.com/" rel="noopener" target="_blank">Natural Earth</a>
+    ({{ L(es='escala 1:10 millones y relieve sombreado 1:50 millones; dominio público', ca='escala 1:10 milions i relleu ombrejat 1:50 milions; domini públic', fr='échelle 1:10 millions et relief ombré 1:50 millions ; domaine public', en='1:10 million scale and 1:50 million shaded relief; public domain', it='scala 1:10 milioni e rilievo ombreggiato 1:50 milioni; pubblico dominio') }});
+    {{ L(es='banderas', ca='banderes', fr='drapeaux', en='flags', it='bandiere') }}: <a href="https://github.com/lipis/flag-icons" rel="noopener" target="_blank">flag-icons</a> (MIT).</p>
 </article>
 {% endblock %}

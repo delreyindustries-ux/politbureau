@@ -1,15 +1,18 @@
 {# Qui seu avui a cada escó (26/11/2026). `st`: pages._seated(); llista completa (l'hemicicle amb fitxes es va treure el 16/12/2026). #}
 {% if st and st.url %}
 {% set es = lang == 'es' %}
-  <h3 id="diputats">{{ 'Quién se sienta hoy en cada escaño' if es else 'Qui seu avui a cada escó' }}</h3>
-  <p class="note">{% if es %}Las {{ st.count }} personas que hoy tienen el escaño según Wikidata, agrupadas por su partido.{% else %}Les
+  <h3 id="diputats">{{ L(es='Quién se sienta hoy en cada escaño', ca='Qui seu avui a cada escó', fr="Qui occupe chaque siège aujourd'hui", en='Who sits in each seat today', it='Chi siede oggi in ogni seggio') }}</h3>
+  <p class="note">{% if es %}Las {{ st.count }} personas que hoy tienen el escaño según Wikidata, agrupadas por su partido.{% elif lang == 'fr' %}Les
+    {{ st.count }} personnes qui occupent aujourd'hui un siège selon Wikidata, regroupées par parti.{% elif lang == 'en' %}The
+    {{ st.count }} people who hold a seat today according to Wikidata, grouped by party.{% elif lang == 'it' %}Le
+    {{ st.count }} persone che oggi hanno il seggio secondo Wikidata, raggruppate per partito.{% else %}Les
     {{ st.count }} persones que avui tenen l'escó segons Wikidata, agrupades pel seu partit.{% endif %}</p>
   {% from "_chamber.html.j2" import chamber %}
   {{ chamber(st.iso ~ '-avui', st.rows[lang], st.iso, st.majority, st.count, lang, 'seats',
-             'Diputados de hoy por partido (Wikidata)' if es else "Diputats d'avui per partit (Wikidata)",
+             L(es='Diputados de hoy por partido (Wikidata)', ca="Diputats d'avui per partit (Wikidata)", fr='Députés actuels par parti (Wikidata)', en='Current MPs by party (Wikidata)', it='Deputati attuali per partito (Wikidata)'),
              root ~ st.url[lang]) }}
   <details class="mplist">
-    <summary>{{ 'Lista completa de diputados' if es else 'Llista completa de diputats' }}</summary>
+    <summary>{{ L(es='Lista completa de diputados', ca='Llista completa de diputats', fr='Liste complète des députés', en='Full list of MPs', it='Elenco completo dei deputati') }}</summary>
     {% for g in st.lists[lang] %}
     <p><span class="sw" style="background:{{ g.color }}"></span><b>{{ g.name }}</b>{% if g.short and g.short != g.name %} ({{ g.short }}){% endif %} · {{ g.members | length }}</p>
     <p class="fine">{% for m in g.members %}{{ m.n }}{% if m.w %} <small>({{ m.w }})</small>{% endif %}{{ ' · ' if not loop.last }}{% endfor %}</p>
@@ -18,7 +21,13 @@
   <p class="fine">{% if es %}Fuente: Wikidata (CC0), consultada el {{ fdate(st.built) }}: los cargos de diputado
     abiertos (sin fecha de fin) y el partido sin fecha de fin. Solo se muestra si Wikidata tiene la cámara casi entera
     (aquí, {{ st.count }} personas para {{ st.seats }} escaños; puede haber suplentes o escaños que aún no recoge). Puede haber errores o cambios recientes que Wikidata aún no
-    recoge.{% else %}Font: Wikidata (CC0), consultada el {{ fdate(st.built) }}: els càrrecs de diputat oberts (sense
+    recoge.{% elif lang == 'fr' %}Source : Wikidata (CC0), consulté le {{ fdate(st.built) }} : les mandats de député ouverts (sans
+    date de fin) et le parti sans date de fin. Affiché seulement si Wikidata a la chambre presque complète (ici,
+    {{ st.count }} personnes pour {{ st.seats }} sièges ; il peut y avoir des suppléants ou des sièges pas encore enregistrés). Il peut y avoir des erreurs ou des changements récents que Wikidata n'a pas encore enregistrés.{% elif lang == 'en' %}Source: Wikidata (CC0), consulted on {{ fdate(st.built) }}: open MP positions (no
+    end date) and the party with no end date. Only shown if Wikidata has the chamber almost complete (here,
+    {{ st.count }} people for {{ st.seats }} seats; there may be substitutes or seats not yet recorded). There may be errors or recent changes that Wikidata has not yet picked up.{% elif lang == 'it' %}Fonte: Wikidata (CC0), consultata il {{ fdate(st.built) }}: gli incarichi di deputato aperti (senza
+    data di fine) e il partito senza data di fine. Si mostra solo se Wikidata ha la camera quasi completa (qui,
+    {{ st.count }} persone per {{ st.seats }} seggi; ci possono essere supplenti o seggi non ancora registrati). Ci possono essere errori o cambiamenti recenti che Wikidata non ha ancora registrato.{% else %}Font: Wikidata (CC0), consultada el {{ fdate(st.built) }}: els càrrecs de diputat oberts (sense
     data de fi) i el partit sense data de fi. Només es mostra si Wikidata té la cambra gairebé sencera (aquí,
     {{ st.count }} persones per a {{ st.seats }} escons; hi pot haver suplents o escons que encara no recull). Hi pot haver errors o canvis recents que Wikidata encara no recull.{% endif %}</p>
 {% endif %}

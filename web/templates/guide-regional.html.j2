@@ -7,9 +7,9 @@
 {% macro n2(x) %}{{ ('%.2f'|format(x))|replace('.', ',') }}{% endmacro %}
 {% macro pn(code) %}<span class="sw" style="background:{{ (meta[code] or {}).color | default('#999') | vis }}"></span>{{ (meta[code] or {}).name | default(code) }}{% endmacro %}
 <article class="doc wide">
-  <nav class="crumbs"><a href="{{ root }}{{ lang }}/">{{ t('world') }}</a> <span>›</span>
-    <a href="{{ root }}{{ lang }}/{{ page('spain') }}/">{{ t('nav_spain') }}</a> <span>›</span>
-    <a href="{{ root }}{{ lang }}/{{ page('guide') }}/">{{ 'Cómo se vota' if es else 'Com es vota' }}</a></nav>
+  <nav class="crumbs"><a href="{{ root }}{{ link('home') }}">{{ t('world') }}</a> <span>›</span>
+    <a href="{{ root }}{{ link('spain') }}">{{ t('nav_spain') }}</a> <span>›</span>
+    <a href="{{ root }}{{ link('guide') }}">{{ 'Cómo se vota' if es else 'Com es vota' }}</a></nav>
   <h1>{{ ('Cómo se vota en ' if es else 'Com es vota a ') ~ place }}</h1>
   <p class="lede">{% if es %}{{ v.chamber }}: {{ v.seats }} escaños, repartidos circunscripción por circunscripción.
     Esta guía lo explica con el resultado real de {{ v.year }}.{% else %}{{ v.chamber }}: {{ v.seats }} escons, repartits
@@ -79,7 +79,7 @@
 
   <p>{% if sandbox_url %}<a href="{{ root }}{{ sandbox_url.lstrip('/') }}">{{ 'Pruébalo en el simulador' if es else 'Prova-ho al simulador' }} →</a> · {% endif %}
     <a href="{{ root }}{{ polls_url.lstrip('/') }}">{{ 'Encuestas' if es else 'Enquestes' }} →</a> ·
-    <a href="{{ root }}{{ lang }}/{{ page('guide') }}/">{{ 'Cómo se vota al Congreso' if es else 'Com es vota al Congrés' }} →</a></p>
+    <a href="{{ root }}{{ link('guide') }}">{{ 'Cómo se vota al Congreso' if es else 'Com es vota al Congrés' }} →</a></p>
   <p class="note">{% if es %}Resultado de cada circunscripción: artículo de Wikipedia de las elecciones de {{ v.year }} (CC BY-SA 4.0), en porcentaje sobre el voto válido.
     Reglas: sección «Electoral system» del mismo artículo. {% if v.mismatch %}Con porcentajes de un decimal, en {% for n in v.mismatch %}{{ n[L] }}{% if not loop.last %}, {% endif %}{% endfor %} el reparto calculado no coincide con el real: la tabla muestra el real.{% else %}Repartido con esos porcentajes, salen los mismos escaños que en la realidad.{% endif %}{% else %}Resultat de cada circumscripció:
     article de Wikipedia de les eleccions del {{ v.year }} (CC BY-SA 4.0), en percentatge sobre el vot vàlid. Regles: secció «Electoral system» del mateix article.

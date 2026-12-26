@@ -67,7 +67,7 @@
 {% endmacro %}
 
 <article class="doc wide unions">
-  <nav class="crumbs"><a href="{{ root }}{{ lang }}/">{{ t('world') }}</a> › <a href="{{ root }}{{ lang }}/{{ page('spain') }}/">{{ 'España' if es else 'Espanya' }}</a></nav>
+  <nav class="crumbs"><a href="{{ root }}{{ link('home') }}">{{ t('world') }}</a> › <a href="{{ root }}{{ link('spain') }}">{{ 'España' if es else 'Espanya' }}</a></nav>
 {% if es %}
   <h1>Elecciones sindicales</h1>
   <p class="lede">Delegados y miembros de comités elegidos en las elecciones sindicales, sindicato a sindicato,

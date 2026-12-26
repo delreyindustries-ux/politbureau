@@ -2,8 +2,8 @@
 {% block content %}
 {% set es = lang == 'es' %}
 <article class="doc wide perfils">
-  <nav class="crumbs"><a href="{{ root }}{{ lang }}/">{{ t('world') }}</a> <span>›</span>
-    <a href="{{ root }}{{ lang }}/{{ page('spain') }}/">{{ t('nav_spain') }}</a></nav>
+  <nav class="crumbs"><a href="{{ root }}{{ link('home') }}">{{ t('world') }}</a> <span>›</span>
+    <a href="{{ root }}{{ link('spain') }}">{{ t('nav_spain') }}</a></nav>
 {% if es %}
   <h1>Perfiles de votantes</h1>
   <p class="lede">Qué preocupa a cada grupo de la sociedad, cuánto se mueve su voto y qué partidos compiten por él.
@@ -60,7 +60,7 @@
   {% if es %}
     <ul>
       <li>Fuente: microdatos de los barómetros del CIS {{ d.studies | join(', ') }}, ponderados con su peso (PESO). Las mismas entrevistas que
-        <a href="{{ root }}{{ lang }}/{{ page('groups') }}/">voto por colectivos</a>.</li>
+        <a href="{{ root }}{{ link('groups') }}">voto por colectivos</a>.</li>
       <li>Temas: los tres primeros problemas de España que cita cada persona (pregunta abierta, codificada por el CIS). «Le distingue» quiere decir
         que el grupo lo cita al menos 1,25 veces más que la media y lo menciona al menos un 5 %.</li>
       <li>Políticas: las preguntas de actualidad de cada barómetro (vivienda en el de noviembre, fronteras e incendios en el de septiembre, el papa en el de julio;
@@ -76,7 +76,7 @@
   {% else %}
     <ul>
       <li>Font: microdades dels baròmetres del CIS {{ d.studies | join(', ') }}, ponderades amb el seu pes (PESO). Les mateixes entrevistes que
-        <a href="{{ root }}{{ lang }}/{{ page('groups') }}/">vot per col·lectius</a>.</li>
+        <a href="{{ root }}{{ link('groups') }}">vot per col·lectius</a>.</li>
       <li>Temes: els tres primers problemes d'Espanya que cita cada persona (pregunta oberta, codificada pel CIS). «El distingeix» vol dir que el
         grup el cita almenys 1,25 vegades més que la mitjana i l'esmenta almenys un 5 %.</li>
       <li>Polítiques: les preguntes d'actualitat de cada baròmetre (habitatge al de novembre, fronteres i incendis al de setembre, el papa al de juliol;

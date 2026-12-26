@@ -99,13 +99,19 @@
       if (num) num.classList.toggle("ok", any && maj && s >= maj);
       if (!sum) return;
       if (!any) { sum.textContent = base; return; }
-      var msg = es ? "Seleccionados: " + s + " escaños" : "Seleccionats: " + s + " escons";
-      if (maj) {
-        msg += s >= maj
-          ? (es ? ". Tienen mayoría (" + maj + ")." : ". Tenen majoria (" + maj + ").")
-          : (es ? ". Les faltan " + (maj - s) + " para la mayoría (" + maj + ")." : ". Els en falten " + (maj - s) + " per a la majoria (" + maj + ").");
-      }
-      sum.textContent = msg + (es ? " Vuelve a clicar para quitar." : " Torna a clicar per treure'n.");
+      // Cinc idiomes (26/12/2026): l'idioma de la pagina; `data-es` es el de sempre.
+      var lg = es ? "es" : (document.documentElement.lang || "ca").slice(0, 2);
+      var T = {
+        es: ["Seleccionados: " + s + " escaños", ". Tienen mayoría (" + maj + ").", ". Les faltan " + (maj - s) + " para la mayoría (" + maj + ").", " Vuelve a clicar para quitar."],
+        ca: ["Seleccionats: " + s + " escons", ". Tenen majoria (" + maj + ").", ". Els en falten " + (maj - s) + " per a la majoria (" + maj + ").", " Torna a clicar per treure'n."],
+        fr: ["Sélectionnés : " + s + " sièges", ". Ils ont la majorité (" + maj + ").", ". Il leur manque " + (maj - s) + " sièges pour la majorité (" + maj + ").", " Cliquez à nouveau pour retirer."],
+        en: ["Selected: " + s + " seats", ". They have a majority (" + maj + ").", ". They are " + (maj - s) + " short of a majority (" + maj + ").", " Click again to remove."],
+        it: ["Selezionati: " + s + " seggi", ". Hanno la maggioranza (" + maj + ").", ". Mancano loro " + (maj - s) + " seggi per la maggioranza (" + maj + ").", " Clicca di nuovo per togliere."]
+      }[lg] || null;
+      if (!T) T = ["Seleccionats: " + s + " escons", ". Tenen majoria (" + maj + ").", ". Els en falten " + (maj - s) + " per a la majoria (" + maj + ").", " Torna a clicar per treure'n."];
+      var msg = T[0];
+      if (maj) msg += s >= maj ? T[1] : T[2];
+      sum.textContent = msg + T[3];
     }
 
     parts.forEach(function (b) {

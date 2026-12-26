@@ -23,17 +23,29 @@ GR:
     full: "Elliniki Aristeri Symparataxi (Alexis Tsipras)"
     ca: {position: "centreesquerra", ideology: ["socialdemocràcia", "progressisme"]}
     es: {position: "centroizquierda", ideology: ["socialdemocracia", "progresismo"]}
+    fr: {position: "centre gauche", ideology: ["social-démocratie", "progressisme"]}
+    en: {position: "centre-left", ideology: ["social democracy", "progressivism"]}
+    it: {position: "centro-sinistra", ideology: ["socialdemocrazia", "progressismo"]}
   "?HOPEFORDEMOCRACY":
     full: "Elpida gia ti Dimokratia (Maria Karystianou)"
     ca: {position: "transversal", ideology: ["reforma de la justícia", "anticorrupció", "justícia social"]}
     es: {position: "transversal", ideology: ["reforma de la justicia", "anticorrupción", "justicia social"]}
+    fr: {position: "transversal", ideology: ["réforme de la justice", "anticorruption", "justice sociale"]}
+    en: {position: "big tent", ideology: ["judicial reform", "anti-corruption", "social justice"]}
+    it: {position: "trasversale", ideology: ["riforma della giustizia", "anticorruzione", "giustizia sociale"]}
   "?ALLIANCEOFGREEKS":
     full: "Symmachia Ellinon"
     ca: {position: "extrema dreta", ideology: ["nacionalisme", "conservadorisme nacionalista", "antiimmigració"]}
     es: {position: "extrema derecha", ideology: ["nacionalismo", "conservadurismo nacionalista", "antiinmigración"]}
+    fr: {position: "extrême droite", ideology: ["nationalisme", "conservatisme national", "anti-immigration"]}
+    en: {position: "far-right", ideology: ["nationalism", "national conservatism", "anti-immigration"]}
+    it: {position: "estrema destra", ideology: ["nazionalismo", "conservatorismo nazionale", "anti-immigrazione"]}
 # Espanya (20/12/2026): la CUP no te posicio a Wikidata. La de la fitxa de la
 # Viquipedia anglesa («Left-wing to far-left»), per seure-la a l'hemicicle.
 ES:
   "CUP":
     ca: {position: "esquerra a extrema esquerra"}
     es: {position: "izquierda a extrema izquierda"}
+    fr: {position: "gauche à extrême gauche"}
+    en: {position: "left-wing to far-left"}
+    it: {position: "sinistra ed estrema sinistra"}

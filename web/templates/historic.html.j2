@@ -2,7 +2,7 @@
 {% block content %}
 {% set es = lang == 'es' %}
 <article class="doc wide">
-  <nav class="crumbs"><a href="{{ root }}{{ lang }}/">{{ t('world') }}</a> › <a href="{{ root }}{{ lang }}/{{ page('spain') }}/">{{ 'España' if es else 'Espanya' }}</a></nav>
+  <nav class="crumbs"><a href="{{ root }}{{ link('home') }}">{{ t('world') }}</a> › <a href="{{ root }}{{ link('spain') }}">{{ 'España' if es else 'Espanya' }}</a></nav>
   <h1>{{ 'Elecciones generales, 1977-2023' if es else 'Eleccions generals, 1977-2023' }}</h1>
   <p class="lede">{% if es %}Las {{ elections | length }} elecciones al Congreso de los Diputados desde la recuperación de la
     democracia: quién ganó, con cuántos votos y escaños, y cuánta gente fue a votar.{% else %}Les {{ elections | length }}

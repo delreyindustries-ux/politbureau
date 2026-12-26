@@ -1,21 +1,21 @@
 {# Parlament actual i cap de govern (09/11/2026). `pl`: results.parliament_view(). #}
 {% if pl %}
 {% set es = lang == 'es' %}
-  <h2 id="parlament">{{ 'El Parlamento de hoy' if es else "El Parlament d'avui" }}</h2>
+  <h2 id="parlament">{{ L(es='El Parlamento de hoy', ca="El Parlament d'avui", fr="Le Parlement aujourd'hui", en='Parliament today', it='Il Parlamento oggi') }}</h2>
   {% if pl.head %}
-  <p class="lede small">{{ 'Jefe del Gobierno' if es else 'Cap del Govern' }}: <b>{{ pl.head.name }}</b>{% if pl.head.party %} ({{ pl.head.party }}){% endif %}.</p>
+  <p class="lede small">{{ L(es='Jefe del Gobierno', ca='Cap del Govern', fr='Chef du gouvernement', en='Head of government', it='Capo del governo') }}: <b>{{ pl.head.name }}</b>{% if pl.head.party %} ({{ pl.head.party }}){% endif %}.</p>
   {% endif %}
   {% if pl.rows %}
   {% from "_chamber.html.j2" import chamber %}
   {{ chamber(pl.iso, pl.rows, pl.iso, pl.majority, pl.total, lang, 'seats',
-             'Escaños por partido' if es else 'Escons per partit') }}
+             L(es='Escaños por partido', ca='Escons per partit', fr='Sièges par parti', en='Seats by party', it='Seggi per partito')) }}
   <div class="tablewrap">
   <table class="results part">
-    <thead><tr><th>{{ 'Partido' if es else 'Partit' }}</th><th class="n">%</th>
-      <th class="n">{{ 'Escaños' if es else 'Escons' }}</th><th class="n">{{ 'Antes' if es else 'Abans' }}</th></tr></thead>
+    <thead><tr><th>{{ L(es='Partido', ca='Partit', fr='Parti', en='Party', it='Partito') }}</th><th class="n">%</th>
+      <th class="n">{{ L(es='Escaños', ca='Escons', fr='Sièges', en='Seats', it='Seggi') }}</th><th class="n">{{ L(es='Antes', ca='Abans', fr='Avant', en='Before', it='Prima') }}</th></tr></thead>
     <tbody>
     {% for r in pl.rows %}
-    <tr><td><span class="sw" style="background:{{ r.color }}"></span>{{ r.name or ('Otros' if es else 'Altres') }}</td>
+    <tr><td><span class="sw" style="background:{{ r.color }}"></span>{{ r.name or (L(es='Otros', ca='Altres', fr='Autres', en='Others', it='Altri')) }}</td>
       <td class="n">{{ fmt(r.pct) if r.pct is not none else '—' }}</td>
       <td class="n"><b>{{ r.seats }}</b></td><td class="n">{{ r.prev if r.prev is not none else '—' }}</td></tr>
     {% endfor %}
@@ -24,9 +24,15 @@
   </div>
   <p class="fine">{% if es %}Los escaños que salieron de las elecciones del {{ fdate(pl.date) }}
     ({{ pl.total }} en total; la mayoría absoluta es {{ pl.majority }}). Puede haber cambiado
-    después por escisiones o cambios de grupo.{% else %}Els escons que van sortir de les eleccions
+    después por escisiones o cambios de grupo.{% elif lang == 'fr' %}Les sièges issus des élections
+    du {{ fdate(pl.date) }} ({{ pl.total }} au total ; la majorité absolue est de {{ pl.majority }}). Cela peut
+    avoir changé depuis à cause de scissions ou de changements de groupe.{% elif lang == 'en' %}The seats that came out of the election
+    of {{ fdate(pl.date) }} ({{ pl.total }} in all; an absolute majority is {{ pl.majority }}). This may
+    have changed since through splits or changes of group.{% elif lang == 'it' %}I seggi usciti dalle elezioni
+    del {{ fdate(pl.date) }} ({{ pl.total }} in tutto; la maggioranza assoluta è {{ pl.majority }}). Può
+    essere cambiato dopo per scissioni o cambi di gruppo.{% else %}Els escons que van sortir de les eleccions
     del {{ fdate(pl.date) }} ({{ pl.total }} en total; la majoria absoluta és {{ pl.majority }}). Pot
     haver canviat després per escissions o canvis de grup.{% endif %}
-    <a href="{{ pl.url }}" rel="noopener">Wikipedia</a>{% if pl.head %} · {{ 'Jefe del Gobierno' if es else 'Cap del Govern' }}: Wikidata{% endif %}.</p>
+    <a href="{{ pl.url }}" rel="noopener">Wikipedia</a>{% if pl.head %} · {{ L(es='Jefe del Gobierno', ca='Cap del Govern', fr='Chef du gouvernement', en='Head of government', it='Capo del governo') }}: Wikidata{% endif %}.</p>
   {% endif %}
 {% endif %}

@@ -5,9 +5,9 @@
 {% macro n1(x) %}{{ ('%.1f'|format(x))|replace('.', ',') }}{% endmacro %}
 {% macro n2(x) %}{{ ('%.2f'|format(x))|replace('.', ',')|replace(',00', '') }}{% endmacro %}
 <article class="doc wide">
-  <nav class="crumbs"><a href="{{ root }}{{ lang }}/">{{ t('world') }}</a> <span>›</span>
-    <a href="{{ root }}{{ lang }}/{{ page('guide') }}/">{{ 'Cómo se vota' if es else 'Com es vota' }}</a> <span>›</span>
-    <a href="{{ root }}{{ lang }}/{{ page('guide') }}/{{ 'mundo' if es else 'mon' }}/">{{ 'En el mundo' if es else 'Al món' }}</a></nav>
+  <nav class="crumbs"><a href="{{ root }}{{ link('home') }}">{{ t('world') }}</a> <span>›</span>
+    <a href="{{ root }}{{ link('guide') }}">{{ 'Cómo se vota' if es else 'Com es vota' }}</a> <span>›</span>
+    <a href="{{ root }}{{ link('guide') }}{{ 'mundo' if es else 'mon' }}/">{{ 'En el mundo' if es else 'Al món' }}</a></nav>
   <h1>{{ ('Cómo se vota ' if es else 'Com es vota ') ~ where }}</h1>
   <p class="lede">{% if es %}{{ chamber }}: {{ v.seats }} escaños{% if v.total != v.seats %} de {{ v.total }}{% endif %}. Esta guía explica cómo se reparten
     con la media de encuestas de hoy, y qué pasaría con otras reglas.{% else %}{{ chamber }}: {{ v.seats }} escons{% if v.total != v.seats %} de {{ v.total }}{% endif %}.
@@ -53,7 +53,7 @@
 
   <p><a href="{{ root }}{{ sandbox_url.lstrip('/') }}">{{ 'Pruébalo en el simulador' if es else 'Prova-ho al simulador' }} →</a> ·
     <a href="{{ root }}{{ country_url.lstrip('/') }}">{{ 'Encuestas y escaños en juego' if es else 'Enquestes i escons en joc' }} →</a> ·
-    <a href="{{ root }}{{ lang }}/{{ page('guide') }}/{{ 'mundo' if es else 'mon' }}/">{{ 'Otros países' if es else 'Altres països' }} →</a></p>
+    <a href="{{ root }}{{ link('guide') }}{{ 'mundo' if es else 'mon' }}/">{{ 'Otros países' if es else 'Altres països' }} →</a></p>
   <p class="note">{% if es %}Media de encuestas de Polit Bureau (Wikipedia, CC BY-SA 4.0). Reglas: sección «Electoral system» del artículo de Wikipedia de la última elección. No es una previsión del resultado.
     {% else %}Mitjana d'enquestes de Polit Bureau (Wikipedia, CC BY-SA 4.0). Regles: secció «Electoral system» de l'article de Wikipedia de l'última elecció. No és una previsió del resultat.{% endif %}</p>
 </article>

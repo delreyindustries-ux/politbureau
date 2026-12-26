@@ -1,25 +1,42 @@
 {% extends "base.html.j2" %}
+{% block find_ph %}{% if d.find and d.find[lang] %}{{ d.find[lang].ph }}{% else %}{{ t('search_placeholder') }}{% endif %}{% endblock %}
+{% block find_scope %}{% if d.find and d.find[lang] %}<script type="application/json" id="pbscope">{{ d.find[lang]["items"] | tojson }}</script>{% endif %}{% endblock %}
 {% block content %}
 {% set es = lang == 'es' %}
 {% set name = d.name[lang] %}
 {% from "_ideo.html.j2" import ideo %}
 <article class="doc wide">
-  <nav class="crumbs"><a href="{{ root }}{{ lang }}/">{{ t('world') }}</a>{% if d.up %} › <a href="{{ root }}{{ d.up[lang].lstrip('/') }}">{{ d.up_name[lang] }}</a>{% endif %}</nav>
+  <nav class="crumbs"><a href="{{ root }}{{ link('home') }}">{{ t('world') }}</a>{% if d.up %} › <a href="{{ root }}{{ d.up[lang].lstrip('/') }}">{{ d.up_name[lang] }}</a>{% endif %}</nav>
 {% if d.sub %}
-  <h1>{{ ('Encuestas ' if es else 'Enquestes ') ~ d.of[lang] }}</h1>
+  <h1>{{ (L(es='Encuestas ', ca='Enquestes ', fr='Sondages ', en='Opinion polls ', it='Sondaggi ')) ~ d.of[lang] }}</h1>
   <p class="lede">{% if es %}Próximas {{ d.kind.es }}{% if d.presidential and not d.primary %}, primera vuelta{% endif %}.
-    La media de todas las encuestas publicadas, {{ 'candidato a candidato' if d.presidential else 'partido a partido' }}.{% else %}Properes
+    La media de todas las encuestas publicadas, {{ 'candidato a candidato' if d.presidential else 'partido a partido' }}.{% elif lang == 'fr' %}Prochaines
+    {{ d.kind[lang] }}{% if d.presidential and not d.primary %}, premier tour{% endif %}. La moyenne de tous les sondages publiés,
+    {{ 'candidat par candidat' if d.presidential else 'parti par parti' }}.{% elif lang == 'en' %}Upcoming
+    {{ d.kind[lang] }}{% if d.presidential and not d.primary %}, first round{% endif %}. The average of all published polls,
+    {{ 'candidate by candidate' if d.presidential else 'party by party' }}.{% elif lang == 'it' %}Prossime
+    {{ d.kind[lang] }}{% if d.presidential and not d.primary %}, primo turno{% endif %}. La media di tutti i sondaggi pubblicati,
+    {{ 'candidato per candidato' if d.presidential else 'partito per partito' }}.{% else %}Properes
     {{ d.kind.ca }}{% if d.presidential and not d.primary %}, primera volta{% endif %}. La mitjana de totes les enquestes publicades,
     {{ 'candidat a candidat' if d.presidential else 'partit a partit' }}.{% endif %}</p>
 {% elif d.presidential %}
-  <h1>{{ ('Encuestas ' if es else 'Enquestes ') ~ d.of[lang] }}</h1>
+  <h1>{{ (L(es='Encuestas ', ca='Enquestes ', fr='Sondages ', en='Opinion polls ', it='Sondaggi ')) ~ d.of[lang] }}</h1>
   <p class="lede">{% if es %}Próximas elecciones presidenciales, primera vuelta. La media de todas
-    las encuestas publicadas, candidato a candidato.{% else %}Properes eleccions presidencials,
+    las encuestas publicadas, candidato a candidato.{% elif lang == 'fr' %}Prochaine élection présidentielle,
+    premier tour. La moyenne de tous les sondages publiés, candidat par candidat.{% elif lang == 'en' %}Upcoming presidential election,
+    first round. The average of all published polls, candidate by candidate.{% elif lang == 'it' %}Prossime elezioni presidenziali,
+    primo turno. La media di tutti i sondaggi pubblicati, candidato per candidato.{% else %}Properes eleccions presidencials,
     primera volta. La mitjana de totes les enquestes publicades, candidat a candidat.{% endif %}</p>
 {% else %}
-  <h1>{{ ('Encuestas ' if es else 'Enquestes ') ~ d.of[lang] }}</h1>
+  <h1>{{ (L(es='Encuestas ', ca='Enquestes ', fr='Sondages ', en='Opinion polls ', it='Sondaggi ')) ~ d.of[lang] }}</h1>
   <p class="lede">{% if es %}Próximas elecciones {{ 'generales' if d.general else 'legislativas' }}.
-    La media de todas las encuestas publicadas, partido a partido.{% else %}Properes eleccions
+    La media de todas las encuestas publicadas, partido a partido.{% elif lang == 'fr' %}Prochaines élections
+    {{ 'générales' if d.general else 'législatives' }}. La moyenne de tous les sondages publiés,
+    parti par parti.{% elif lang == 'en' %}Upcoming
+    {{ 'general' if d.general else 'legislative' }} election. The average of all published polls,
+    party by party.{% elif lang == 'it' %}Prossime elezioni
+    {{ 'generali' if d.general else 'politiche' }}. La media di tutti i sondaggi pubblicati,
+    partito per partito.{% else %}Properes eleccions
     {{ 'generals' if d.general else 'legislatives' }}. La mitjana de totes les enquestes publicades,
     partit a partit.{% endif %}</p>
 {% endif %}
@@ -27,32 +44,47 @@
   <p class="warn">{{ d.notice[lang] | safe }}</p>
 {% endif %}
 {% if d.withdrawn %}
-  <p class="note">{% if es %}<b>Fuera de la media</b>, porque han dicho que no se presentan:{% else %}<b>Fora de la mitjana</b>, perquè han dit que no s'hi presenten:{% endif %}
-    {{ d.withdrawn | join(', ') }}. {% if es %}Se quitan de cada encuesta; los porcentajes de los demás no se tocan.{% else %}Es treuen de cada enquesta; els percentatges dels altres no es toquen.{% endif %}</p>
+  <p class="note">{% if es %}<b>Fuera de la media</b>, porque han dicho que no se presentan:{% elif lang == 'fr' %}<b>Hors de la moyenne</b>, parce qu'ils ont dit qu'ils ne se présentent pas :{% elif lang == 'en' %}<b>Left out of the average</b>, because they have said they are not running:{% elif lang == 'it' %}<b>Fuori dalla media</b>, perché hanno detto che non si candidano:{% else %}<b>Fora de la mitjana</b>, perquè han dit que no s'hi presenten:{% endif %}
+    {{ d.withdrawn | join(', ') }}. {% if es %}Se quitan de cada encuesta; los porcentajes de los demás no se tocan.{% elif lang == 'fr' %}On les retire de chaque sondage ; les pourcentages des autres ne changent pas.{% elif lang == 'en' %}They are removed from each poll; the others' percentages are left as they are.{% elif lang == 'it' %}Si tolgono da ogni sondaggio; le percentuali degli altri non si toccano.{% else %}Es treuen de cada enquesta; els percentatges dels altres no es toquen.{% endif %}</p>
 {% endif %}
 {% if not d.national %}
   <p class="note">{% if es %}<b>No hay media nacional.</b> En {{ name }} los partidos solo se presentan
     en una de las regiones, y las encuestas se hacen región por región. Las tres medias están más
-    abajo.{% else %}<b>No hi ha mitjana estatal.</b> A {{ name }} els partits només es presenten a una
+    abajo.{% elif lang == 'fr' %}<b>Il n'y a pas de moyenne nationale.</b> En {{ name }}, les partis ne se présentent que dans une
+    des régions, et les sondages se font région par région. Les trois moyennes sont plus bas.{% elif lang == 'en' %}<b>There is no national average.</b> In {{ name }} parties only run in one
+    of the regions, and polls are done region by region. The three averages are further down.{% elif lang == 'it' %}<b>Non c'è una media nazionale.</b> In {{ name }} i partiti si presentano solo in una
+    delle regioni, e i sondaggi si fanno regione per regione. Le tre medie sono più in basso.{% else %}<b>No hi ha mitjana estatal.</b> A {{ name }} els partits només es presenten a una
     de les regions, i les enquestes es fan regió per regió. Les tres mitjanes són més avall.{% endif %}</p>
 {% endif %}
 {% if d.national %}
 
   <div class="facts">
-    <span><b>{{ d.polls | length }}</b> {% if d.polls | length == 1 %}{{ 'encuesta en la media' if es else 'enquesta a la mitjana' }}{% else %}{{ 'encuestas en la media, una por instituto' if es else 'enquestes a la mitjana, una per institut' }}{% endif %}</span>
-    <span><b>{{ d.total_polls | thousands }}</b> {{ 'encuestas recogidas' if es else 'enquestes recollides' }}</span>
-    <span><b>{{ fdate(d.polls[0].end) }}</b> {{ 'la más reciente' if es else 'la més recent' }}</span>
+    <span><b>{{ d.polls | length }}</b> {% if d.polls | length == 1 %}{{ L(es='encuesta en la media', ca='enquesta a la mitjana', fr='sondage dans la moyenne', en='poll in the average', it='sondaggio nella media') }}{% else %}{{ L(es='encuestas en la media, una por instituto', ca='enquestes a la mitjana, una per institut', fr='sondages dans la moyenne, un par institut', en='polls in the average, one per pollster', it='sondaggi nella media, uno per istituto') }}{% endif %}</span>
+    <span><b>{{ d.total_polls | thousands }}</b> {{ L(es='encuestas recogidas', ca='enquestes recollides', fr='sondages recueillis', en='polls collected', it='sondaggi raccolti') }}</span>
+    <span><b>{{ fdate(d.polls[0].end) }}</b> {{ L(es='la más reciente', ca='la més recent', fr='le plus récent', en='most recent', it='il più recente') }}</span>
   </div>
 {% if d.stale %}
   <p class="note">{% if es %}<b>Encuestas antiguas.</b> No hay ninguna de los últimos 90 días: la media
     usa las de los últimos 12 meses, y la más reciente es del {{ fdate(d.polls[0].end) }}. Es orientativa
-    hasta que se publiquen nuevas.{% else %}<b>Enquestes antigues.</b> No n'hi ha cap dels últims 90 dies:
+    hasta que se publiquen nuevas.{% elif lang == 'fr' %}<b>Sondages anciens.</b> Aucun ne date des 90 derniers jours :
+    la moyenne utilise ceux des 12 derniers mois, et le plus récent date du {{ fdate(d.polls[0].end) }}. Elle est
+    indicative jusqu'à ce que de nouveaux sondages soient publiés.{% elif lang == 'en' %}<b>Old polls.</b> There are none from the last 90 days:
+    the average uses those from the last 12 months, and the most recent is from {{ fdate(d.polls[0].end) }}. It is
+    indicative until new ones are published.{% elif lang == 'it' %}<b>Sondaggi vecchi.</b> Non ce n'è nessuno degli ultimi 90 giorni:
+    la media usa quelli degli ultimi 12 mesi, e il più recente è del {{ fdate(d.polls[0].end) }}. È
+    indicativa finché non se ne pubblicano di nuovi.{% else %}<b>Enquestes antigues.</b> No n'hi ha cap dels últims 90 dies:
     la mitjana fa servir les dels últims 12 mesos, i la més recent és del {{ fdate(d.polls[0].end) }}. És
     orientativa fins que se'n publiquin de noves.{% endif %}</p>
 {% elif d.polls | length < 3 %}
   <p class="note">{% if es %}<b>Pocas encuestas.</b> La media se apoya en {{ d.polls | length }}
     {{ 'encuesta' if d.polls | length == 1 else 'encuestas' }} de los últimos 90 días: tómala con
-    precaución.{% else %}<b>Poques enquestes.</b> La mitjana es basa en {{ d.polls | length }}
+    precaución.{% elif lang == 'fr' %}<b>Peu de sondages.</b> La moyenne repose sur {{ d.polls | length }}
+    {{ 'sondage' if d.polls | length == 1 else 'sondages' }} des 90 derniers jours : à prendre avec
+    précaution.{% elif lang == 'en' %}<b>Few polls.</b> The average is based on {{ d.polls | length }}
+    {{ 'poll' if d.polls | length == 1 else 'polls' }} from the last 90 days: treat it with
+    caution.{% elif lang == 'it' %}<b>Pochi sondaggi.</b> La media si basa su {{ d.polls | length }}
+    {{ 'sondaggio' if d.polls | length == 1 else 'sondaggi' }} degli ultimi 90 giorni: prendila con
+    cautela.{% else %}<b>Poques enquestes.</b> La mitjana es basa en {{ d.polls | length }}
     {{ 'enquesta' if d.polls | length == 1 else 'enquestes' }} dels últims 90 dies: pren-la amb
     precaució.{% endif %}</p>
 {% endif %}
@@ -60,18 +92,18 @@
   <div class="tablewrap">
   <table class="results">
     <thead><tr>
-      <th>{{ ('Candidato' if es else 'Candidat') if d.presidential else ('Partido' if es else 'Partit') }}</th>
+      <th>{{ (L(es='Candidato', ca='Candidat', fr='Candidat', en='Candidate', it='Candidato')) if d.presidential else (L(es='Partido', ca='Partit', fr='Parti', en='Party', it='Partito')) }}</th>
       <th aria-hidden="true"></th>
-      <th class="n">{{ 'Media' if es else 'Mitjana' }}</th>
+      <th class="n">{{ L(es='Media', ca='Mitjana', fr='Moyenne', en='Average', it='Media') }}</th>
       {% set has_chg = d.avg | selectattr('chg', 'defined') | list %}
-      {% if has_chg %}<th class="n" title="{{ 'Cambio de la media en las últimas cuatro semanas' if es else 'Canvi de la mitjana en les últimes quatre setmanes' }}">{{ '4 semanas' if es else '4 setmanes' }}</th>{% endif %}
-      <th class="n">{{ 'Horquilla entre institutos' if es else 'Forquilla entre instituts' }}</th>
-      {% if d.seats %}<th class="n">{{ 'Escaños (orientativo)' if es else 'Escons (orientatiu)' }}</th>{% endif %}
+      {% if has_chg %}<th class="n" title="{{ L(es='Cambio de la media en las últimas cuatro semanas', ca='Canvi de la mitjana en les últimes quatre setmanes', fr='Évolution de la moyenne sur les quatre dernières semaines', en='Change in the average over the last four weeks', it='Variazione della media nelle ultime quattro settimane') }}">{{ L(es='4 semanas', ca='4 setmanes', fr='4 semaines', en='4 weeks', it='4 settimane') }}</th>{% endif %}
+      <th class="n">{{ L(es='Horquilla entre institutos', ca='Forquilla entre instituts', fr='Fourchette entre instituts', en='Range across pollsters', it='Forbice tra istituti') }}</th>
+      {% if d.seats %}<th class="n">{{ L(es='Escaños (orientativo)', ca='Escons (orientatiu)', fr='Sièges (indicatif)', en='Seats (indicative)', it='Seggi (indicativo)') }}</th>{% endif %}
     </tr></thead>
     <tbody>
     {% for r in d.avg %}
     <tr>
-      <td><span class="sw" style="background:{{ r.color }}"></span>{% if r.person %}{{ r.person }}{% if r.name != r.person %} <span class="fine">({{ r.name }})</span>{% endif %}{% elif r.code == 'OTHER' %}{{ 'Otros' if es else 'Altres' }}{% else %}{{ r.name }}{% endif %}{{ ideo(r.ideo, lang) }}</td>
+      <td><span class="sw" style="background:{{ r.color }}"></span>{% if r.person %}{{ r.person }}{% if r.name != r.person %} <span class="fine">({{ r.name }})</span>{% endif %}{% elif r.code == 'OTHER' %}{{ L(es='Otros', ca='Altres', fr='Autres', en='Others', it='Altri') }}{% else %}{{ r.name }}{% endif %}{{ ideo(r.ideo, lang) }}</td>
       {# Barra amb la forquilla entre instituts a sobre (25/12/2026, com DAWUM):
          l'escala va fins a la forquilla mes alta perque cap no surti de la cel.la. #}
       {% set vmax = [d.avg | map(attribute='share') | max, d.avg | rejectattr('hi', 'none') | map(attribute='hi') | max] | max %}
@@ -93,13 +125,13 @@
   </table>
   </div>
 {% if d.trend %}{% from "_trend.html.j2" import trendchart %}
-  <h3>{{ 'Cómo ha cambiado en el último año' if es else "Com ha canviat l'últim any" }}</h3>
+  <h3>{{ L(es='Cómo ha cambiado en el último año', ca="Com ha canviat l'últim any", fr="L'évolution sur un an", en='How it has changed over the last year', it="Com'è cambiato nell'ultimo anno") }}</h3>
   {{ trendchart(d.trend, lang, fdate, root) }}{% endif %}
 {% include "_pres.html.j2" %}
 {% include "_duels.html.j2" %}
 {% include "_coalpolls.html.j2" %}
 {% if d.sysnote %}
-  <p class="note"><b>{{ 'Cómo se vota.' if es else 'Com es vota.' }}</b> {{ d.sysnote.note_es if es else d.sysnote.note_ca }}</p>
+  <p class="note"><b>{{ L(es='Cómo se vota.', ca='Com es vota.', fr='Le mode de scrutin.', en='How the vote works.', it='Come si vota.') }}</b> {{ d.sysnote['note_' ~ lang] }}</p>
 {% endif %}
 
 {% if d.seats %}
@@ -107,18 +139,81 @@
   {% from "_chamber.html.j2" import chamber %}
   {% set cname = c.name_es if es and c.name_es else c.name %}
   {{ chamber(d.iso, d.seatrows or d.avg, d.iso, d.majority, c.seats, lang, 'seats',
-             ('Escaños orientativos: ' if es else 'Escons orientatius: ') ~ cname) }}
+             (L(es='Escaños orientativos: ', ca='Escons orientatius: ', fr='Sièges indicatifs : ', en='Indicative seats: ', it='Seggi indicativi: ')) ~ cname) }}
 {% if d.seatmap %}
   {% from "_seatmap.html.j2" import seatmap %}
   {{ seatmap(d.seatmap[lang], d.seatmap, lang,
-             'Dónde salen los escaños: un punto por escaño en cada circunscripción' if es
-             else "On surten els escons: un punt per escó a cada circumscripció") }}
+             L(es='Dónde salen los escaños: un punto por escaño en cada circunscripción', ca="On surten els escons: un punt per escó a cada circumscripció", fr="D'où viennent les sièges : un point par siège dans chaque circonscription", en='Where the seats come from: one dot per seat in each constituency', it='Da dove vengono i seggi: un punto per seggio in ogni circoscrizione')) }}
   <p class="fine">{% if es %}Cada punto es un escaño, del color del partido que lo gana con la estimación de hoy, en la
     circunscripción donde se reparte. Pasa el cursor por un grupo para ver los números.{% if d.seatmap.levelling %} Los
-    escaños de nivelación se reparten con el voto de todo el país y van aparte.{% endif %}{% else %}Cada punt és un escó, del
+    escaños de nivelación se reparten con el voto de todo el país y van aparte.{% endif %}{% elif lang == 'fr' %}Chaque point est un siège, de la
+    couleur du parti qui le remporte avec l'estimation d'aujourd'hui, dans la circonscription où il est attribué. Survolez un groupe
+    pour voir les chiffres.{% if d.seatmap.levelling %} Les sièges de compensation sont attribués avec le vote de tout le pays et
+    sont à part.{% endif %}{% elif lang == 'en' %}Each dot is a seat, in the
+    colour of the party that wins it with today's estimate, in the constituency where it is allocated. Hover over a group
+    to see the numbers.{% if d.seatmap.levelling %} Levelling seats are allocated with the nationwide vote and
+    are shown separately.{% endif %}{% elif lang == 'it' %}Ogni punto è un seggio, del
+    colore del partito che lo vince con la stima di oggi, nella circoscrizione dove viene assegnato. Passa il cursore su un gruppo
+    per vederne i numeri.{% if d.seatmap.levelling %} I seggi di compensazione si assegnano con il voto di tutto il paese e
+    sono a parte.{% endif %}{% else %}Cada punt és un escó, del
     color del partit que el guanya amb l'estimació d'avui, a la circumscripció on es reparteix. Passa el cursor per un grup
     per veure'n els números.{% if d.seatmap.levelling %} Els escons d'anivellament es reparteixen amb el vot de tot el país i
     van a part.{% endif %}{% endif %}</p>
+  {% if d.seatmap.fp %}{% set fp = d.seatmap.fp %}
+  <h3 id="ajustats">{{ L(es='Los escaños más ajustados, circunscripción a circunscripción', ca='Els escons més ajustats, circumscripció a circumscripció', fr='Les sièges les plus serrés, circonscription par circonscription', en='The tightest seats, constituency by constituency', it='I seggi più in bilico, circoscrizione per circoscrizione') }}</h3>
+  <div class="sg-close">
+    {% for x in fp.close %}<a class="sg-chip" href="#t-{{ x.k }}"><b>{{ x.n }}</b> <i style="background:{{ x.wc }}"></i>{{ x.w }} <span class="vs">{{ L(es='por delante de', ca='davant de', fr='devant', en='ahead of', it='davanti a') }}</span> <i style="background:{{ x.rc }}"></i>{{ x.r }} <em>{% if x.m < 0.02 %}{{ L(es='empate', ca='empat', fr='égalité', en='tie', it='pareggio') }}{% else %}{{ (('%.1f' if x.m >= 1 else '%.2f')|format(x.m)) | replace('.', ',') }} {{ L(es='puntos', ca='punts', fr='points', en='points', it='punti') }}{% endif %}</em></a>{% endfor %}
+  </div>
+  <p class="fine">{% if es %}{{ fp.tight }} de las {{ fp.n }} circunscripciones se deciden por menos de 5 puntos y
+    {{ fp.flips }} cambian de manos respecto a {{ d.fptp.date[:4] }}. Con un solo escaño por circunscripción, el margen
+    es la distancia entre el primero y el segundo.{% elif lang == 'fr' %}{{ fp.tight }} des {{ fp.n }} circonscriptions se jouent
+    à moins de 5 points et {{ fp.flips }} changent de mains par rapport à {{ d.fptp.date[:4] }}. Avec un seul siège par
+    circonscription, l'écart est la distance entre le premier et le deuxième.{% elif lang == 'en' %}{{ fp.tight }} of the {{ fp.n }} constituencies are decided
+    by less than 5 points and {{ fp.flips }} change hands compared with {{ d.fptp.date[:4] }}. With one seat per
+    constituency, the margin is the gap between first and second.{% elif lang == 'it' %}{{ fp.tight }} delle {{ fp.n }} circoscrizioni si decidono
+    per meno di 5 punti e {{ fp.flips }} cambiano di mano rispetto al {{ d.fptp.date[:4] }}. Con un solo seggio per
+    circoscrizione, il margine è la distanza tra il primo e il secondo.{% else %}{{ fp.tight }} de les {{ fp.n }} circumscripcions es decideixen
+    per menys de 5 punts i {{ fp.flips }} canvien de mans respecte al {{ d.fptp.date[:4] }}. Amb un sol escó per
+    circumscripció, el marge és la distància entre el primer i el segon.{% endif %}</p>
+  <details class="deptable fptable">
+    <summary>{{ L(es='Ver las ', ca='Veure les ', fr='Voir les ', en='See the ', it='Vedi le ') }}{{ fp.n }} {{ L(es='circunscripciones', ca='circumscripcions', fr='circonscriptions', en='constituencies', it='circoscrizioni') }}</summary>
+    <div class="tablewrap">
+    <table class="results part">
+      <thead><tr><th>{{ L(es='Circunscripción', ca='Circumscripció', fr='Circonscription', en='Constituency', it='Circoscrizione') }}</th><th>{{ L(es='Región', ca='Regió', fr='Région', en='Region', it='Regione') }}</th><th>{{ L(es='Gana', ca='Guanya', fr='Gagne', en='Wins', it='Vince') }}</th><th>{{ L(es='Segundo', ca='Segon', fr='Deuxième', en='Second', it='Secondo') }}</th><th class="n">{{ L(es='Margen', ca='Marge', fr='Écart', en='Margin', it='Margine') }}</th><th>{{ d.fptp.date[:4] }}</th></tr></thead>
+      <tbody>
+      {% for x in fp.rows %}
+      <tr id="t-{{ x.k }}"><td>{{ x.n }}</td><td>{{ x.g }}</td><td><span class="sw" style="background:{{ x.wc }}"></span>{{ x.w }}{% if x.s %} {{ fmt(x.s) }} %{% endif %}</td><td>{% if x.r %}<span class="sw" style="background:{{ x.rc }}"></span>{{ x.r }}{% else %}–{% endif %}</td><td class="n">{% if x.m is not none %}{{ ('%.1f'|format(x.m)) | replace('.', ',') }}{% else %}–{% endif %}</td><td>{% if x.flip %}<b>{{ x.w0 }}</b>{% else %}{{ x.w0 }}{% endif %}</td></tr>
+      {% endfor %}
+      </tbody>
+    </table>
+    </div>
+  </details>
+  {% endif %}
+  {% if d.seatmap.ls %}
+  {% from "_seatmap.html.j2" import lastseat %}
+  <h3 id="ultim-esco">{{ L(es='La lucha por el último escaño, circunscripción a circunscripción', ca="La lluita per l'últim escó, circumscripció a circumscripció", fr='La bataille pour le dernier siège, circonscription par circonscription', en='The fight for the last seat, constituency by constituency', it="La lotta per l'ultimo seggio, circoscrizione per circoscrizione") }}</h3>
+  {{ lastseat(d.seatmap.ls, lang, L(es='circunscripciones', ca='circumscripcions', fr='circonscriptions', en='constituencies', it='circoscrizioni'), root) }}
+  <p class="fine">{% if es %}Con el voto estimado de cada circunscripción (el de las últimas elecciones movido como las
+    encuestas) y la ley de reparto{% if d.seatmap.ls.js.es.div == 'sl' %} (Sainte-Laguë){% else %} (D'Hondt){% endif %}.
+    Las distancias van en puntos del voto de la circunscripción, no en votos.{% if d.seatmap.ls.js.es.thr is none %} El
+    umbral se cuenta con el voto de todo el país: aquí solo compiten los partidos que lo pasan.{% endif %}{% elif lang == 'fr' %}Avec le
+    vote estimé de chaque circonscription (celui des dernières élections, déplacé comme les sondages) et la règle de
+    répartition{% if d.seatmap.ls.js.es.div == 'sl' %} (Sainte-Laguë){% else %} (D'Hondt){% endif %}. Les écarts sont en
+    points du vote de la circonscription, pas en voix.{% if d.seatmap.ls.js.es.thr is none %} Le seuil se calcule sur le vote de
+    tout le pays : ici ne concourent que les partis qui le franchissent.{% endif %}{% elif lang == 'en' %}Using the
+    estimated vote in each constituency (the last election's, shifted as the polls have moved) and the allocation
+    rule{% if d.seatmap.ls.js.es.div == 'sl' %} (Sainte-Laguë){% else %} (D'Hondt){% endif %}. Gaps are in
+    points of the constituency vote, not in votes.{% if d.seatmap.ls.js.es.thr is none %} The threshold is measured on the
+    nationwide vote: only parties that clear it compete here.{% endif %}{% elif lang == 'it' %}Con il
+    voto stimato di ogni circoscrizione (quello delle ultime elezioni, spostato come i sondaggi) e la regola di
+    ripartizione{% if d.seatmap.ls.js.es.div == 'sl' %} (Sainte-Laguë){% else %} (D'Hondt){% endif %}. Le distanze sono in
+    punti del voto della circoscrizione, non in voti.{% if d.seatmap.ls.js.es.thr is none %} La soglia si calcola sul voto di
+    tutto il paese: qui competono solo i partiti che la superano.{% endif %}{% else %}Amb el
+    vot estimat de cada circumscripció (el de les últimes eleccions mogut com les enquestes) i la llei de
+    repartiment{% if d.seatmap.ls.js.ca.div == 'sl' %} (Sainte-Laguë){% else %} (D'Hondt){% endif %}. Les distàncies van en
+    punts del vot de la circumscripció, no en vots.{% if d.seatmap.ls.js.ca.thr is none %} El llindar es compta amb el vot de
+    tot el país: aquí només hi competeixen els partits que el passen.{% endif %}{% endif %}</p>
+  {% endif %}
 {% endif %}
 {% if c.method == 'fptp' %}
   <p class="note">{% if es %}<b>Los escaños son solo un orden de magnitud.</b> Cada
@@ -128,7 +223,28 @@
     con su media propia). Irlanda del Norte (18 escaños) no tiene encuestas para Westminster y se queda
     como en {{ d.fptp.date[:4] }}; el escaño del Speaker no se disputa. Con esta media cambian de manos
     {{ d.fptp.changed }} escaños. La mayoría absoluta es de {{ d.majority }}. Resultados por circunscripción:
-    House of Commons Library (Open Parliament Licence v3.0).{% else %}<b>Els escons només són un ordre de
+    House of Commons Library (Open Parliament Licence v3.0).{% elif lang == 'fr' %}<b>Les sièges ne sont qu'un ordre de
+    grandeur.</b> Chaque circonscription élit un député : celui qui a le plus de voix remporte le siège,
+    même sans la majorité. Ici, les {{ c.seats }} circonscriptions sont projetées une par une : le vote
+    de {{ d.fptp.date[:4] }} de chaque parti est multiplié par sa hausse ou sa baisse dans les sondages (en
+    Écosse, au pays de Galles et à Londres, avec leur propre moyenne). L'Irlande du Nord (18 sièges) n'a pas de sondages
+    pour Westminster et reste comme en {{ d.fptp.date[:4] }} ; le siège du Speaker n'est pas disputé. Avec cette
+    moyenne, {{ d.fptp.changed }} sièges changent de mains. La majorité absolue est de {{ d.majority }}.
+    Résultats par circonscription : House of Commons Library (Open Parliament Licence v3.0).{% elif lang == 'en' %}<b>The seats are only an order of
+    magnitude.</b> Each constituency elects one MP: whoever has the most votes wins the seat,
+    even without a majority. Here the {{ c.seats }} constituencies are projected one by one: each party's
+    {{ d.fptp.date[:4] }} vote is multiplied by how much it has risen or fallen in the polls (in
+    Scotland, Wales and London, with their own average). Northern Ireland (18 seats) has no polls
+    for Westminster and stays as in {{ d.fptp.date[:4] }}; the Speaker's seat is not contested. With this
+    average, {{ d.fptp.changed }} seats change hands. An absolute majority is {{ d.majority }}.
+    Constituency results: House of Commons Library (Open Parliament Licence v3.0).{% elif lang == 'it' %}<b>I seggi sono solo un ordine di
+    grandezza.</b> Ogni circoscrizione elegge un deputato: chi ha più voti vince il seggio,
+    anche senza la maggioranza. Qui le {{ c.seats }} circoscrizioni si proiettano una per una: il voto
+    del {{ d.fptp.date[:4] }} di ogni partito si moltiplica per quanto è salito o sceso nei sondaggi (in
+    Scozia, Galles e Londra, con la loro media). L'Irlanda del Nord (18 seggi) non ha sondaggi
+    per Westminster e resta come nel {{ d.fptp.date[:4] }}; il seggio dello Speaker non è conteso. Con questa
+    media cambiano di mano {{ d.fptp.changed }} seggi. La maggioranza assoluta è di {{ d.majority }}.
+    Risultati per circoscrizione: House of Commons Library (Open Parliament Licence v3.0).{% else %}<b>Els escons només són un ordre de
     magnitud.</b> Cada circumscripció tria un diputat: el que té més vots guanya l'escó,
     encara que no arribi a la meitat. Aquí es projecten les {{ c.seats }} circumscripcions una per una: el vot
     del {{ d.fptp.date[:4] }} de cada partit es multiplica pel que ha pujat o baixat a les enquestes (a
@@ -138,7 +254,7 @@
     Resultats per circumscripció: House of Commons Library (Open Parliament Licence v3.0).{% endif %}</p>
 {% elif d.stab %}
   {% set st = d.stab %}
-  <h3 id="llei">{{ 'Cómo se vota: la ley electoral de 2026' if es else 'Com es vota: la llei electoral del 2026' }}</h3>
+  <h3 id="llei">{{ L(es='Cómo se vota: la ley electoral de 2026', ca='Com es vota: la llei electoral del 2026', fr='Le mode de scrutin : la loi électorale de 2026', en='How the vote works: the 2026 electoral law', it='Come si vota: la legge elettorale del 2026') }}</h3>
   <p class="note">{% if es %}Desde octubre de 2026 Italia tiene una ley electoral nueva (el «Stabilicum», que
     la oposición llama «Melonellum»), en lugar del Rosatellum: ya no hay distritos uninominales. De los
     {{ c.seats }} diputados, {{ st.abroad }} los eligen los italianos en el extranjero y {{ st.domestic + st.taa + st.aosta }} se reparten
@@ -147,7 +263,34 @@
     al <b>{{ st.need|int }} %</b>, recibe un premio de {{ st.bonus }} escaños, con un máximo de {{ st.cap }}; si nadie
     llega, todo es proporcional y la mayoría se pacta después de votar. El premio solo se da si se gana
     con el {{ st.need|int }} % en las dos cámaras. <b>No hay segunda vuelta</b>: el primer borrador de la ley
-    preveía una entre las dos coaliciones más votadas, pero se quitó antes de aprobarla.{% else %}Des de l'octubre del 2026 Itàlia té una llei
+    preveía una entre las dos coaliciones más votadas, pero se quitó antes de aprobarla.{% elif lang == 'fr' %}Depuis octobre 2026, l'Italie a une nouvelle loi
+    électorale (le « Stabilicum », que l'opposition appelle « Melonellum ») à la place du Rosatellum : il n'y a plus de
+    circonscriptions uninominales. Sur les {{ c.seats }} députés, {{ st.abroad }} sont élus par les Italiens de l'étranger et
+    {{ st.domestic + st.taa + st.aosta }} sont répartis à la proportionnelle, avec un seuil de 3 % par liste et de 10 % par
+    coalition (de chaque coalition compte aussi la première liste sous les 3 %). Si la liste ou la
+    coalition gagnante atteint <b>{{ st.need|int }} %</b>, elle reçoit une prime de {{ st.bonus }} sièges, avec un maximum de
+    {{ st.cap }} ; si personne n'y arrive, tout est proportionnel et la majorité se négocie après le vote. La prime
+    n'est accordée que si l'on gagne avec {{ st.need|int }} % dans les deux chambres. <b>Il n'y a pas de second tour</b> : le
+    premier projet de loi en prévoyait un entre les deux coalitions arrivées en tête, mais il a été retiré avant
+    l'adoption.{% elif lang == 'en' %}Since October 2026 Italy has a new electoral
+    law (the "Stabilicum", which the opposition calls "Melonellum") instead of the Rosatellum: there are no longer
+    single-member districts. Of the {{ c.seats }} deputies, {{ st.abroad }} are elected by Italians abroad and
+    {{ st.domestic + st.taa + st.aosta }} are allocated in proportion to the vote, with a threshold of 3% per list and 10% per
+    coalition (in each coalition the first list below 3% also counts). If the winning list or
+    coalition reaches <b>{{ st.need|int }}%</b>, it gets a bonus of {{ st.bonus }} seats, up to a maximum of
+    {{ st.cap }}; if nobody does, everything is proportional and the majority is negotiated after the vote. The bonus
+    is only given if the {{ st.need|int }}% is won in both chambers. <b>There is no run-off</b>: the
+    first draft of the law had one between the two leading coalitions, but it was dropped before
+    the law was passed.{% elif lang == 'it' %}Dall'ottobre 2026 l'Italia ha una nuova legge
+    elettorale (lo «Stabilicum», che l'opposizione chiama «Melonellum») al posto del Rosatellum: non ci sono più
+    collegi uninominali. Dei {{ c.seats }} deputati, {{ st.abroad }} sono eletti dagli italiani all'estero e
+    {{ st.domestic + st.taa + st.aosta }} si ripartiscono in proporzione ai voti, con una soglia del 3% per lista e del 10% per
+    coalizione (di ogni coalizione conta anche la prima lista sotto il 3%). Se la lista o la
+    coalizione vincente arriva al <b>{{ st.need|int }}%</b>, riceve un premio di {{ st.bonus }} seggi, con un massimo di
+    {{ st.cap }}; se nessuno ci arriva, tutto è proporzionale e la maggioranza si tratta dopo il voto. Il premio
+    si dà solo se si vince con il {{ st.need|int }}% in entrambe le Camere. <b>Non c'è ballottaggio</b>: la
+    prima bozza della legge ne prevedeva uno tra le due coalizioni più votate, ma è stato tolto prima
+    dell'approvazione.{% else %}Des de l'octubre del 2026 Itàlia té una llei
     electoral nova (l'«Stabilicum», que l'oposició anomena «Melonellum»), en lloc del Rosatellum: ja no hi ha
     districtes uninominals. Dels {{ c.seats }} diputats, {{ st.abroad }} els trien els italians a l'estranger i
     {{ st.domestic + st.taa + st.aosta }} es reparteixen en proporció als vots, amb un llindar del 3 % per llista i del 10 % per
@@ -158,10 +301,10 @@
     primer esborrany de la llei en preveia una entre les dues coalicions més votades, però es va treure abans
     d'aprovar-la.{% endif %}</p>
   <div class="tablewrap"><table class="results">
-    <thead><tr><th>{{ 'Coalición' if es else 'Coalició' }}</th><th class="n">{{ 'Voto' if es else 'Vot' }}</th>
-      <th class="n">{{ 'Cuenta para el premio' if es else 'Compta per al premi' }}</th></tr></thead>
+    <thead><tr><th>{{ L(es='Coalición', ca='Coalició', fr='Coalition', en='Coalition', it='Coalizione') }}</th><th class="n">{{ L(es='Voto', ca='Vot', fr='Vote', en='Vote', it='Voto') }}</th>
+      <th class="n">{{ L(es='Cuenta para el premio', ca='Compta per al premi', fr='Compte pour la prime', en='Counts for the bonus', it='Conta per il premio') }}</th></tr></thead>
     <tbody>{% for co in st.coalitions %}<tr>
-      <td><b>{{ co.name_es if es else co.name_ca }}</b> <span class="fine">({% for m in co.members %}{{ m.name }}{{ ', ' if not loop.last }}{% endfor %})</span></td>
+      <td><b>{{ co['name_' ~ lang] }}</b> <span class="fine">({% for m in co.members %}{{ m.name }}{{ ', ' if not loop.last }}{% endfor %})</span></td>
       <td class="n">{{ fmt(co.votes) }} %</td>
       <td class="n">{{ (fmt(co.cifra) ~ ' %') if co.cifra is not none else '—' }}</td>
     </tr>{% endfor %}</tbody>
@@ -176,7 +319,40 @@
     se cerrarán antes de las elecciones, y cualquier alianza nueva (Futuro Nazionale, Italia Viva, +Europa...)
     lo puede cambiar todo. Los escaños son solo un orden de magnitud: no se modelan los {{ st.abroad }} escaños del
     extranjero, el del Valle de Aosta se elige aparte y los {{ st.taa }} del Trentino-Alto Adige, que también vota aparte, son
-    una aproximación. La mayoría absoluta es de {{ d.majority }}.{% else %}{% if st.premium %}<b>Amb
+    una aproximación. La mayoría absoluta es de {{ d.majority }}.{% elif lang == 'fr' %}{% if st.premium %}<b>Avec
+    cette moyenne, il y aurait une prime</b> :
+    {{ (st.coalitions | selectattr('id', 'equalto', st.winner) | first)['name_' ~ lang] if st.winner_is_coalition else st.winner }}
+    atteint {{ fmt(st.winner_cifra) }} % et obtiendrait {{ st.cap if st.capped else 'les sièges ci-dessus' }}.{% else %}<b>Avec cette
+    moyenne, il n'y aurait pas de prime</b> : personne n'atteint {{ st.need|int }} % (il manque {{ fmt(st.gap) }} points au premier)
+    et les {{ st.domestic }} sièges sont répartis à la proportionnelle.{% endif %} Les coalitions sont celles d'aujourd'hui, comme dans la
+    simulation du <a href="https://cise.luiss.it/2026/07/23/la-nuova-legge-elettorale-garantisce-davvero-stabilita-analisi-e-simulazioni-della-riforma-approvata-alla-camera/">CISE (Luiss)</a> :
+    le centre droit, les partis du gouvernement Meloni ; le centre gauche, PD, M5S et AVS. Les candidatures seront
+    déposées avant les élections, et toute nouvelle alliance (Futuro Nazionale, Italia Viva, +Europa...) peut
+    tout changer. Les sièges ne sont qu'un ordre de grandeur : les {{ st.abroad }} sièges de
+    l'étranger ne sont pas modélisés, celui de la Vallée d'Aoste est élu à part et les {{ st.taa }} du Trentin-Haut-Adige, qui vote aussi à part, sont
+    une approximation. La majorité absolue est de {{ d.majority }}.{% elif lang == 'en' %}{% if st.premium %}<b>With
+    this average there would be a bonus</b>:
+    {{ (st.coalitions | selectattr('id', 'equalto', st.winner) | first)['name_' ~ lang] if st.winner_is_coalition else st.winner }}
+    reaches {{ fmt(st.winner_cifra) }}% and would get {{ st.cap if st.capped else 'the seats above' }}.{% else %}<b>With this
+    average there would be no bonus</b>: nobody reaches {{ st.need|int }}% (the leader is {{ fmt(st.gap) }} points short)
+    and the {{ st.domestic }} seats are allocated proportionally.{% endif %} The coalitions are today's, as in the
+    simulation by <a href="https://cise.luiss.it/2026/07/23/la-nuova-legge-elettorale-garantisce-davvero-stabilita-analisi-e-simulazioni-della-riforma-approvata-alla-camera/">CISE (Luiss)</a>:
+    the centre-right, the parties of the Meloni government; the centre-left, PD, M5S and AVS. Candidacies will
+    close before the election, and any new alliance (Futuro Nazionale, Italia Viva, +Europa...) could
+    change everything. The seats are only an order of magnitude: the {{ st.abroad }} seats
+    abroad are not modelled, the Aosta Valley seat is elected separately and the {{ st.taa }} in Trentino-Alto Adige, which also votes separately, are
+    an approximation. An absolute majority is {{ d.majority }}.{% elif lang == 'it' %}{% if st.premium %}<b>Con
+    questa media ci sarebbe il premio</b>:
+    {{ (st.coalitions | selectattr('id', 'equalto', st.winner) | first)['name_' ~ lang] if st.winner_is_coalition else st.winner }}
+    arriva al {{ fmt(st.winner_cifra) }}% e otterrebbe {{ st.cap if st.capped else 'i seggi qui sopra' }}.{% else %}<b>Con questa
+    media non ci sarebbe il premio</b>: nessuno arriva al {{ st.need|int }}% (al primo mancano {{ fmt(st.gap) }} punti)
+    e i {{ st.domestic }} seggi si ripartiscono in proporzione.{% endif %} Le coalizioni sono quelle di oggi, come nella
+    simulazione del <a href="https://cise.luiss.it/2026/07/23/la-nuova-legge-elettorale-garantisce-davvero-stabilita-analisi-e-simulazioni-della-riforma-approvata-alla-camera/">CISE (Luiss)</a>:
+    il centrodestra, i partiti del governo Meloni; il centrosinistra, PD, M5S e AVS. Le candidature si
+    chiuderanno prima delle elezioni, e qualsiasi nuova alleanza (Futuro Nazionale, Italia Viva, +Europa...) può
+    cambiare tutto. I seggi sono solo un ordine di grandezza: non si modellano i {{ st.abroad }} seggi
+    dell'estero, quello della Valle d'Aosta si elegge a parte e i {{ st.taa }} del Trentino-Alto Adige, che vota anch'esso a parte, sono
+    un'approssimazione. La maggioranza assoluta è di {{ d.majority }}.{% else %}{% if st.premium %}<b>Amb
     aquesta mitjana hi hauria premi</b>:
     {{ (st.coalitions | selectattr('id', 'equalto', st.winner) | first).name_ca if st.winner_is_coalition else st.winner }}
     arriba al {{ fmt(st.winner_cifra) }} % i sumaria {{ st.cap if st.capped else 'els escons de dalt' }}.{% else %}<b>Amb aquesta
@@ -189,7 +365,7 @@
     l'estranger, el de la Vall d'Aosta s'escull a part i els {{ st.taa }} del Trentino-Alto Adige, que també vota a part, són
     una aproximació. La majoria absoluta és de {{ d.majority }}.{% endif %}</p>
   {% if st.collegi %}{% set sc = st.collegi %}
-  <h3 id="collegis">{{ 'Escaños por circunscripción y colegio' if es else 'Escons per circumscripció i col·legi' }}</h3>
+  <h3 id="collegis">{{ L(es='Escaños por circunscripción y colegio', ca='Escons per circumscripció i col·legi', fr='Sièges par circonscription et collège', en='Seats by constituency and district', it='Seggi per circoscrizione e collegio') }}</h3>
   <p class="note">{% if es %}<b>Esto es una estimación, no una encuesta.</b> Los escaños se reparten como manda la ley
     (arts. 83 y 83-bis del DPR 361/1957): primero los {{ sc.prop }} escaños en toda Italia, después entre las 26
     circunscripciones y, dentro de cada una, entre sus colegios plurinominales, según dónde saca los votos cada lista.
@@ -199,7 +375,34 @@
     aquí se reparten entre sus partidos en proporción y se dibujan con anillo en el colegio más grande de cada
     circunscripción.{% endif %} El Trentino-Alto Adige ({{ sc.taa }} escaños) vota aparte, con colegios uninominales: aquí es
     solo un orden de magnitud, con el voto estimado de la región. El Valle de Aosta elige su diputado aparte (punto
-    gris).{% else %}<b>Això és una estimació, no una enquesta.</b> Els escons es reparteixen com mana la llei (arts. 83 i
+    gris).{% elif lang == 'fr' %}<b>Ceci est une estimation, pas un sondage.</b> Les sièges sont répartis comme le prévoit la loi (art. 83 et
+    83-bis du DPR 361/1957) : d'abord les {{ sc.prop }} sièges dans toute l'Italie, puis entre les 26 circonscriptions et, dans
+    chacune, entre ses collèges plurinominaux, selon où chaque liste obtient ses voix. Si une liste a
+    trop de sièges à un endroit et une autre pas assez, ils sont transférés comme le dit la loi. Le vote de chaque collège est
+    la moyenne d'aujourd'hui projetée sur son résultat de 2022 : les 49 collèges sont les mêmes.{% if sc.premium %} Les
+    {{ sc.bonus }} sièges de la prime sont élus dans chaque circonscription sur une liste propre à la coalition gagnante ; ici, ils sont
+    répartis entre ses partis à la proportionnelle et dessinés avec un anneau dans le plus grand collège de chaque
+    circonscription.{% endif %} Le Trentin-Haut-Adige ({{ sc.taa }} sièges) vote à part, avec des collèges uninominaux : ici, ce n'est
+    qu'un ordre de grandeur, avec le vote estimé de la région. La Vallée d'Aoste élit son député à part (point
+    gris).{% elif lang == 'en' %}<b>This is an estimate, not a poll.</b> Seats are allocated as the law requires (arts. 83 and
+    83-bis of DPR 361/1957): first the {{ sc.prop }} seats across Italy, then among the 26 constituencies and, within
+    each, among its multi-member districts, according to where each list wins its votes. If one list ends up with
+    too many seats in one place and another with too few, they are transferred as the law says. Each district's vote is
+    today's average projected onto its 2022 result: the 49 districts are the same.{% if sc.premium %} The
+    {{ sc.bonus }} bonus seats are elected in each constituency from a separate list of the winning coalition; here they are
+    shared among its parties proportionally and drawn with a ring in the largest district of each
+    constituency.{% endif %} Trentino-Alto Adige ({{ sc.taa }} seats) votes separately, with single-member districts: here it is
+    only an order of magnitude, using the region's estimated vote. The Aosta Valley elects its deputy separately (grey
+    dot).{% elif lang == 'it' %}<b>Questa è una stima, non un sondaggio.</b> I seggi si ripartiscono come prevede la legge (artt. 83 e
+    83-bis del DPR 361/1957): prima i {{ sc.prop }} seggi in tutta Italia, poi tra le 26 circoscrizioni e, all'interno di
+    ognuna, tra i suoi collegi plurinominali, secondo dove ogni lista prende i voti. Se una lista resta con
+    seggi in eccesso in un posto e un'altra con seggi in difetto, si trasferiscono come dice la legge. Il voto di ogni collegio è
+    la media di oggi proiettata sul suo risultato del 2022: i 49 collegi sono gli stessi.{% if sc.premium %} I
+    {{ sc.bonus }} seggi del premio si eleggono in ogni circoscrizione con una lista propria della coalizione vincente; qui si
+    ripartiscono tra i suoi partiti in proporzione e si disegnano con l'anello nel collegio più grande di ogni
+    circoscrizione.{% endif %} Il Trentino-Alto Adige ({{ sc.taa }} seggi) vota a parte, con collegi uninominali: qui è
+    solo un ordine di grandezza, con il voto stimato della regione. La Valle d'Aosta elegge il suo deputato a parte (punto
+    grigio).{% else %}<b>Això és una estimació, no una enquesta.</b> Els escons es reparteixen com mana la llei (arts. 83 i
     83-bis del DPR 361/1957): primer els {{ sc.prop }} escons a tota Itàlia, després entre les 26 circumscripcions i, dins de
     cadascuna, entre els seus col·legis plurinominals, segons on treu els vots cada llista. Si una llista es queda amb
     escons de més en un lloc i una altra amb escons de menys, se'ls passen com diu la llei. El vot de cada col·legi és
@@ -210,48 +413,66 @@
     només un ordre de magnitud, amb el vot estimat de la regió. La Vall d'Aosta tria el seu diputat a part (punt
     gris).{% endif %}</p>
   {% if sc.map %}{% from "_seatmap.html.j2" import seatmap %}
-  {{ seatmap(sc.map, {"insets": [], "units": {"ca": "col·legis", "es": "colegios"}, "filled": true}, lang,
-     'Un punto por escaño en cada colegio plurinominal, del color del partido' if es else "Un punt per escó a cada col·legi plurinominal, del color del partit",
-     (('Color del colegio: quién va primero; más intenso, con más votos.' if es else "Color del col·legi: qui hi va primer; més intens, amb més vots.")
-      ~ ((' <i class="sw ring"></i> ' ~ ('Con anillo: escaño del premio.' if es else 'Amb anella: escó del premi.'))|safe if sc.premium else ''))) }}{% endif %}
-  <details class="bydist"><summary>{{ 'Escaños por circunscripción y colegio' if es else 'Escons per circumscripció i col·legi' }}</summary>
+  {{ seatmap(sc.map, {"insets": [], "units": {"ca": "col·legis", "es": "colegios", "fr": "collèges", "en": "districts", "it": "collegi"}, "filled": true}, lang,
+     L(es='Un punto por escaño en cada colegio plurinominal, del color del partido', ca="Un punt per escó a cada col·legi plurinominal, del color del partit", fr='Un point par siège dans chaque collège plurinominal, de la couleur du parti', en="One dot per seat in each multi-member district, in the party's colour", it='Un punto per seggio in ogni collegio plurinominale, del colore del partito'),
+     ((L(es='Color del colegio: quién va primero; más intenso, con más votos.', ca="Color del col·legi: qui hi va primer; més intens, amb més vots.", fr='Couleur du collège : qui arrive en tête ; plus intense, avec plus de voix.', en='District colour: who comes first; more intense, more votes.', it='Colore del collegio: chi è primo; più intenso, con più voti.'))
+      ~ ((' <i class="sw ring"></i> ' ~ (L(es='Con anillo: escaño del premio.', ca='Amb anella: escó del premi.', fr='Avec un anneau : siège de la prime.', en='Ringed: bonus seat.', it="Con l'anello: seggio del premio.")))|safe if sc.premium else ''))) }}{% endif %}
+  <details class="bydist"><summary>{{ L(es='Escaños por circunscripción y colegio', ca='Escons per circumscripció i col·legi', fr='Sièges par circonscription et collège', en='Seats by constituency and district', it='Seggi per circoscrizione e collegio') }}</summary>
   <div class="tablewrap"><table class="results">
-    <thead><tr><th>{{ 'Circunscripción · colegio' if es else 'Circumscripció · col·legi' }}</th><th class="n">{{ 'Escaños' if es else 'Escons' }}</th>{% for a in sc.cols %}<th class="n"><span class="sw" style="background:{{ a.color }}"></span>{{ a.name }}</th>{% endfor %}</tr></thead>
-    <tbody>{% for row in sc.rows %}<tr{% if not row.circ %} class="fine"{% endif %}><td>{% if row.circ %}<b>{{ row.name }}</b>{% if row.approx %} <span class="fine">({{ 'aproximado' if es else 'aproximat' }})</span>{% endif %}{% else %}&nbsp;&nbsp;{{ row.name }}{% endif %}</td><td class="n">{% if row.circ %}<b>{{ row.seats }}</b>{% if row.bonus %} <span class="fine">({{ row.bonus }} {{ 'de premio' if es else 'de premi' }})</span>{% endif %}{% else %}{{ row.seats }}{% endif %}</td>{% for a in sc.cols %}<td class="n">{{ row.got.get(a.code, 0) or '–' }}</td>{% endfor %}</tr>{% endfor %}</tbody>
+    <thead><tr><th>{{ L(es='Circunscripción · colegio', ca='Circumscripció · col·legi', fr='Circonscription · collège', en='Constituency · district', it='Circoscrizione · collegio') }}</th><th class="n">{{ L(es='Escaños', ca='Escons', fr='Sièges', en='Seats', it='Seggi') }}</th>{% for a in sc.cols %}<th class="n"><span class="sw" style="background:{{ a.color }}"></span>{{ a.name }}</th>{% endfor %}</tr></thead>
+    <tbody>{% for row in sc.rows %}<tr{% if not row.circ %} class="fine"{% endif %}><td>{% if row.circ %}<b>{{ row.name }}</b>{% if row.approx %} <span class="fine">({{ L(es='aproximado', ca='aproximat', fr='approximatif', en='approximate', it='approssimativo') }})</span>{% endif %}{% else %}&nbsp;&nbsp;{{ row.name }}{% endif %}</td><td class="n">{% if row.circ %}<b>{{ row.seats }}</b>{% if row.bonus %} <span class="fine">({{ row.bonus }} {{ L(es='de premio', ca='de premi', fr='de prime', en='bonus', it='di premio') }})</span>{% endif %}{% else %}{{ row.seats }}{% endif %}</td>{% for a in sc.cols %}<td class="n">{{ row.got.get(a.code, 0) or '–' }}</td>{% endfor %}</tr>{% endfor %}</tbody>
   </table></div>
   <p class="fine">{% if es %}Escaños de cada circunscripción y colegio: dossier A.C. 2822-B del Servizio Studi de la Camera
-    (tabla 4, con la población del censo de 2021; el decreto de convocatoria los puede mover).{% else %}Escons de cada
+    (tabla 4, con la población del censo de 2021; el decreto de convocatoria los puede mover).{% elif lang == 'fr' %}Sièges de chaque
+    circonscription et collège : dossier A.C. 2822-B du Servizio Studi de la Camera (tableau 4, avec la population du recensement de
+    2021 ; le décret de convocation peut les modifier).{% elif lang == 'en' %}Seats per
+    constituency and district: dossier A.C. 2822-B of the Camera's Servizio Studi (table 4, using the 2021 census
+    population; the decree calling the election may change them).{% elif lang == 'it' %}Seggi di ogni
+    circoscrizione e collegio: dossier A.C. 2822-B del Servizio Studi della Camera (tabella 4, con la popolazione del censimento
+    2021; il decreto di convocazione li può modificare).{% else %}Escons de cada
     circumscripció i col·legi: dossier A.C. 2822-B del Servizio Studi de la Camera (taula 4, amb la població del cens del
     2021; el decret de convocatòria els pot moure).{% endif %}
     <a href="https://documenti.camera.it/leg19/dossier/testi/AC0469f.htm">Camera dei deputati</a>.
-    {{ 'Votos de 2022 por colegio:' if es else 'Vots del 2022 per col·legi:' }} Ministero dell'Interno (Eligendo), {{ 'vía' if es else 'via' }}
-    <a href="https://github.com/ondata/elezioni-politiche-2022">ondata</a>. {{ 'Contornos:' if es else 'Contorns:' }}
+    {{ L(es='Votos de 2022 por colegio:', ca='Vots del 2022 per col·legi:', fr='Voix de 2022 par collège :', en='2022 votes by district:', it='Voti del 2022 per collegio:') }} Ministero dell'Interno (Eligendo), {{ L(es='vía', ca='via', fr='via', en='via', it='tramite') }}
+    <a href="https://github.com/ondata/elezioni-politiche-2022">ondata</a>. {{ L(es='Contornos:', ca='Contorns:', fr='Contours :', en='Boundaries:', it='Confini:') }}
     <a href="https://www.istat.it/notizia/le-basi-geografiche-dei-nuovi-collegi-elettorali-2/">ISTAT</a> (CC BY 4.0).</p>
   </details>
   {% elif st.regions %}{% set sr = st.regions %}
-  <details class="bydist"><summary>{{ 'Escaños por región' if es else 'Escons per regió' }}</summary>
+  <details class="bydist"><summary>{{ L(es='Escaños por región', ca='Escons per regió', fr='Sièges par région', en='Seats by region', it='Seggi per regione') }}</summary>
   <p class="fine">{% if es %}La ley reparte los escaños de cada partido entre las circunscripciones según
     dónde ha sacado los votos. Aquí se hace región por región: el voto de cada región es la estimación del
     mapa (la media de hoy sobre el resultado de 2022) y cada región tiene los escaños que tuvo en 2022.
     Primero cada partido reparte sus escaños entre las regiones y después las regiones que tienen de más
-    los pasan a las que tienen de menos, como hace la ley.{% else %}La llei reparteix els escons de cada
+    los pasan a las que tienen de menos, como hace la ley.{% elif lang == 'fr' %}La loi répartit les sièges de chaque
+    parti entre les circonscriptions selon où il a obtenu ses voix. Ici, on le fait région par région : le vote de chaque
+    région est l'estimation de la carte (la moyenne d'aujourd'hui sur le résultat de 2022) et chaque région a les sièges
+    qu'elle avait en 2022. D'abord chaque parti répartit ses sièges entre les régions, puis les
+    régions qui en ont trop les cèdent à celles qui n'en ont pas assez, comme le fait la loi.{% elif lang == 'en' %}The law shares each party's seats
+    among the constituencies according to where it won its votes. Here it is done region by region: each
+    region's vote is the map estimate (today's average on the 2022 result) and each region has the seats
+    it had in 2022. First each party shares its seats among the regions, and then the
+    regions with too many pass them to those with too few, as the law does.{% elif lang == 'it' %}La legge ripartisce i seggi di ogni
+    partito tra le circoscrizioni secondo dove ha preso i voti. Qui si fa regione per regione: il voto di ogni
+    regione è la stima della mappa (la media di oggi sul risultato del 2022) e ogni regione ha i seggi
+    che aveva nel 2022. Prima ogni partito ripartisce i suoi seggi tra le regioni e poi le
+    regioni che ne hanno in eccesso li passano a quelle che ne hanno in difetto, come fa la legge.{% else %}La llei reparteix els escons de cada
     partit entre les circumscripcions segons on ha tret els vots. Aquí es fa regió per regió: el vot de cada
     regió és l'estimació del mapa (la mitjana d'avui sobre el resultat del 2022) i cada regió té els escons
     que va tenir el 2022. Primer cada partit reparteix els seus escons entre les regions i després les
     regions que en tenen de més els passen a les que en tenen de menys, com fa la llei.{% endif %}</p>
   <div class="tablewrap"><table class="results">
-    <thead><tr><th>{{ 'Región' if es else 'Regió' }}</th><th class="n">{{ 'Escaños' if es else 'Escons' }}</th>{% for a in sr.cols %}<th class="n"><span class="sw" style="background:{{ a.color }}"></span>{{ a.name }}</th>{% endfor %}</tr></thead>
+    <thead><tr><th>{{ L(es='Región', ca='Regió', fr='Région', en='Region', it='Regione') }}</th><th class="n">{{ L(es='Escaños', ca='Escons', fr='Sièges', en='Seats', it='Seggi') }}</th>{% for a in sr.cols %}<th class="n"><span class="sw" style="background:{{ a.color }}"></span>{{ a.name }}</th>{% endfor %}</tr></thead>
     <tbody>{% for row in sr.rows %}<tr><td>{{ row.name }}</td><td class="n"><b>{{ row.seats }}</b></td>{% for a in sr.cols %}<td class="n">{{ row.got.get(a.code, 0) or '–' }}</td>{% endfor %}</tr>{% endfor %}</tbody>
   </table></div>
-  <p class="fine">{{ 'Escaños de cada región: tablas del decreto de convocatoria de 2022, vía' if es else "Escons de cada regió: taules del decret de convocatòria del 2022, via" }}
+  <p class="fine">{{ L(es='Escaños de cada región: tablas del decreto de convocatoria de 2022, vía', ca="Escons de cada regió: taules del decret de convocatòria del 2022, via", fr='Sièges de chaque région : tableaux du décret de convocation de 2022, via', en='Seats per region: tables from the 2022 decree calling the election, via', it='Seggi di ogni regione: tabelle del decreto di convocazione del 2022, tramite') }}
     <a href="https://it.wikipedia.org/wiki/Elezioni_politiche_in_Italia_del_2022">Wikipedia</a> (CC BY-SA 4.0).</p>
   </details>{% endif %}
   {% if st.senate %}{% set sn = st.senate %}
-  <h3 id="senat">{{ 'Senado: escaños orientativos' if es else 'Senat: escons orientatius' }}</h3>
+  <h3 id="senat">{{ L(es='Senado: escaños orientativos', ca='Senat: escons orientatius', fr='Sénat : sièges indicatifs', en='Senate: indicative seats', it='Senato: seggi indicativi') }}</h3>
   {{ chamber('it-senato', sn.rows, d.iso, sn.majority, sn.total, lang, 'seats',
-             ('Escaños orientativos: ' if es else 'Escons orientatius: ') ~ 'Senato della Repubblica') }}
+             (L(es='Escaños orientativos: ', ca='Escons orientatius: ', fr='Sièges indicatifs : ', en='Indicative seats: ', it='Seggi indicativi: ')) ~ 'Senato della Repubblica') }}
   <div class="tablewrap"><table class="results">
-    <thead><tr><th>{{ 'Partido' if es else 'Partit' }}</th><th class="n">{{ 'Escaños' if es else 'Escons' }}</th></tr></thead>
+    <thead><tr><th>{{ L(es='Partido', ca='Partit', fr='Parti', en='Party', it='Partito') }}</th><th class="n">{{ L(es='Escaños', ca='Escons', fr='Sièges', en='Seats', it='Seggi') }}</th></tr></thead>
     <tbody>{% for r in sn.rows %}<tr{% if r.code in ('ESTERO', 'AOSTA') %} class="fine"{% endif %}><td><span class="sw" style="background:{{ r.color }}"></span>{{ r.name }}</td><td class="n">{{ r.seats }}</td></tr>{% endfor %}</tbody>
   </table></div>
   <p class="note">{% if es %}<b>Los escaños son solo un orden de magnitud.</b> El Senado se vota con la misma
@@ -262,7 +483,34 @@
     electivos es de {{ sn.majority }}. {% if sn.premium %}Con esta media habría premio: {{ sn.bonus }} escaños, sacados aquí de las
     regiones en proporción (la ley no se modela al detalle), con un máximo de {{ sn.cap }}.{% else %}Con esta media no
     habría premio ({{ sn.bonus }} escaños con el {{ st.need|int }} %, con un máximo de {{ sn.cap }}).{% endif %} Como el Senado se
-    reparte región por región, los partidos medianos pierden escaños en las regiones pequeñas.{% else %}<b>Els escons
+    reparte región por región, los partidos medianos pierden escaños en las regiones pequeñas.{% elif lang == 'fr' %}<b>Les sièges
+    ne sont qu'un ordre de grandeur.</b> Le Sénat est élu avec la même loi, les mêmes seuils et les mêmes
+    coalitions, mais la Constitution (art. 57) impose de l'élire par région : chaque région répartit ses sièges selon le
+    vote de la région. Ici, le vote de chaque région est l'estimation de la carte et chaque région a les sièges de 2022. Il y a
+    {{ sn.total }} sénateurs élus ({{ sn.abroad }} de l'étranger et {{ sn.aosta }} de la Vallée d'Aoste, non modélisés) et, en plus,
+    les sénateurs à vie. La majorité absolue des élus est de {{ sn.majority }}. {% if sn.premium %}Avec cette moyenne, il y
+    aurait une prime : {{ sn.bonus }} sièges, pris ici aux régions à la proportionnelle (la loi n'est pas modélisée en détail), avec un maximum
+    de {{ sn.cap }}.{% else %}Avec cette moyenne, il n'y aurait pas de prime ({{ sn.bonus }} sièges avec {{ st.need|int }} %, avec un maximum de
+    {{ sn.cap }}).{% endif %} Comme le Sénat est réparti région par région, les partis moyens perdent des sièges dans les
+    petites régions.{% elif lang == 'en' %}<b>The seats
+    are only an order of magnitude.</b> The Senate is elected with the same law, the same thresholds and the same
+    coalitions, but the Constitution (art. 57) requires it to be elected by region: each region allocates its seats according to the
+    region's vote. Here each region's vote is the map estimate and each region has its 2022 seats. There are
+    {{ sn.total }} elected senators ({{ sn.abroad }} from abroad and {{ sn.aosta }} from the Aosta Valley, not modelled) plus
+    the senators for life. An absolute majority of the elected members is {{ sn.majority }}. {% if sn.premium %}With this average there
+    would be a bonus: {{ sn.bonus }} seats, taken here from the regions proportionally (the law is not modelled in detail), up to a maximum
+    of {{ sn.cap }}.{% else %}With this average there would be no bonus ({{ sn.bonus }} seats at {{ st.need|int }}%, up to a maximum of
+    {{ sn.cap }}).{% endif %} Because the Senate is allocated region by region, mid-sized parties lose seats in the
+    small regions.{% elif lang == 'it' %}<b>I seggi
+    sono solo un ordine di grandezza.</b> Il Senato si vota con la stessa legge, le stesse soglie e le stesse
+    coalizioni, ma la Costituzione (art. 57) impone di eleggerlo su base regionale: ogni regione ripartisce i suoi seggi secondo il
+    voto della regione. Qui il voto di ogni regione è la stima della mappa e ogni regione ha i seggi del 2022. Ci sono
+    {{ sn.total }} senatori elettivi ({{ sn.abroad }} dell'estero e {{ sn.aosta }} della Valle d'Aosta, che non si modellano) e, in più,
+    i senatori a vita. La maggioranza assoluta degli elettivi è di {{ sn.majority }}. {% if sn.premium %}Con questa media ci
+    sarebbe il premio: {{ sn.bonus }} seggi, tolti qui alle regioni in proporzione (la legge non si modella nel dettaglio), con un massimo
+    di {{ sn.cap }}.{% else %}Con questa media non ci sarebbe il premio ({{ sn.bonus }} seggi con il {{ st.need|int }}%, con un massimo di
+    {{ sn.cap }}).{% endif %} Poiché il Senato si ripartisce regione per regione, i partiti medi perdono seggi nelle regioni
+    piccole.{% else %}<b>Els escons
     només són un ordre de magnitud.</b> El Senat es vota amb la mateixa llei, els mateixos llindars i les mateixes
     coalicions, però la Constitució (art. 57) mana triar-lo per regions: cada regió reparteix els seus escons segons el
     vot de la regió. Aquí el vot de cada regió és l'estimació del mapa i cada regió té els escons del 2022. Hi ha
@@ -272,18 +520,18 @@
     de {{ sn.cap }}.{% else %}Amb aquesta mitjana no hi hauria premi ({{ sn.bonus }} escons amb el {{ st.need|int }} %, amb un màxim de
     {{ sn.cap }}).{% endif %} Com que el Senat es reparteix regió per regió, els partits mitjans perden escons a les regions
     petites.{% endif %}</p>
-  <details class="bydist"><summary>{{ 'Senado: escaños por región' if es else 'Senat: escons per regió' }}</summary>
+  <details class="bydist"><summary>{{ L(es='Senado: escaños por región', ca='Senat: escons per regió', fr='Sénat : sièges par région', en='Senate: seats by region', it='Senato: seggi per regione') }}</summary>
   <div class="tablewrap"><table class="results">
-    <thead><tr><th>{{ 'Región' if es else 'Regió' }}</th><th class="n">{{ 'Escaños' if es else 'Escons' }}</th>{% for a in sn.cols %}<th class="n"><span class="sw" style="background:{{ a.color }}"></span>{{ a.name }}</th>{% endfor %}</tr></thead>
+    <thead><tr><th>{{ L(es='Región', ca='Regió', fr='Région', en='Region', it='Regione') }}</th><th class="n">{{ L(es='Escaños', ca='Escons', fr='Sièges', en='Seats', it='Seggi') }}</th>{% for a in sn.cols %}<th class="n"><span class="sw" style="background:{{ a.color }}"></span>{{ a.name }}</th>{% endfor %}</tr></thead>
     <tbody>{% for row in sn.regions %}<tr><td>{{ row.name }}</td><td class="n"><b>{{ row.seats }}</b></td>{% for a in sn.cols %}<td class="n">{{ row.got.get(a.code, 0) or '–' }}</td>{% endfor %}</tr>{% endfor %}
-    {% if sn.premium_seats %}<tr><td>{{ 'Premio (nacional)' if es else 'Premi (estatal)' }}</td><td class="n"><b>{{ sn.bonus }}</b></td>{% for a in sn.cols %}<td class="n">{{ (sn.premium_seats | selectattr('code', 'equalto', a.code) | map(attribute='n') | first) or '–' }}</td>{% endfor %}</tr>{% endif %}</tbody>
+    {% if sn.premium_seats %}<tr><td>{{ L(es='Premio (nacional)', ca='Premi (estatal)', fr='Prime (nationale)', en='Bonus (national)', it='Premio (nazionale)') }}</td><td class="n"><b>{{ sn.bonus }}</b></td>{% for a in sn.cols %}<td class="n">{{ (sn.premium_seats | selectattr('code', 'equalto', a.code) | map(attribute='n') | first) or '–' }}</td>{% endfor %}</tr>{% endif %}</tbody>
   </table></div>
-  <p class="fine">{{ 'Escaños de cada región: tablas del decreto de convocatoria de 2022, vía' if es else "Escons de cada regió: taules del decret de convocatòria del 2022, via" }}
+  <p class="fine">{{ L(es='Escaños de cada región: tablas del decreto de convocatoria de 2022, vía', ca="Escons de cada regió: taules del decret de convocatòria del 2022, via", fr='Sièges de chaque région : tableaux du décret de convocation de 2022, via', en='Seats per region: tables from the 2022 decree calling the election, via', it='Seggi di ogni regione: tabelle del decreto di convocazione del 2022, tramite') }}
     <a href="https://it.wikipedia.org/wiki/Elezioni_politiche_in_Italia_del_2022">Wikipedia</a> (CC BY-SA 4.0).</p>
   </details>{% endif %}
 {% elif d.bt %}
   {% set bt = d.bt %}
-  <h3 id="llei">{{ 'Cómo se vota: la ley electoral de 2023' if es else 'Com es vota: la llei electoral del 2023' }}</h3>
+  <h3 id="llei">{{ L(es='Cómo se vota: la ley electoral de 2023', ca='Com es vota: la llei electoral del 2023', fr='Le mode de scrutin : la loi électorale de 2023', en='How the vote works: the 2023 electoral law', it='Come si vota: la legge elettorale del 2023') }}</h3>
   <p class="note">{% if es %}Cada elector tiene dos votos: el <b>primer voto</b> elige al candidato de su
     circunscripción ({{ bt.n_wk }} en total) y el <b>segundo voto</b>, una lista de partido. Los {{ bt.seats }} escaños se
     reparten con el segundo voto: entran los partidos con el {{ bt.threshold|int }} % en toda Alemania o con
@@ -291,7 +539,31 @@
     los partidos de minorías nacionales, como el SSW danés, no tienen umbral. Primero se reparten los {{ bt.seats }}
     escaños entre partidos con el método Sainte-Laguë y después los de cada partido entre los estados federados.
     Desde 2025 ya no hay escaños excedentarios: si un partido gana en un estado más circunscripciones que escaños
-    le tocan, los ganadores con menos porcentaje se quedan <b>sin escaño</b>.{% else %}Cada elector té dos vots:
+    le tocan, los ganadores con menos porcentaje se quedan <b>sin escaño</b>.{% elif lang == 'fr' %}Chaque électeur a deux voix :
+    la <b>première voix</b> choisit le candidat de sa circonscription ({{ bt.n_wk }} au total) et la <b>seconde voix</b>, une
+    liste de parti. Les {{ bt.seats }} sièges sont répartis selon la seconde voix : y entrent les partis qui ont
+    {{ bt.threshold|int }} % dans toute l'Allemagne ou {{ bt.need }} circonscriptions gagnées (la clause que la Cour
+    constitutionnelle a maintenue en juillet 2024), et les partis des minorités nationales, comme le SSW danois, n'ont pas de
+    seuil. D'abord les {{ bt.seats }} sièges sont répartis entre les partis par la méthode Sainte-Laguë, puis ceux de
+    chaque parti entre les Länder. Depuis 2025, il n'y a plus de mandats excédentaires : si un parti gagne dans un
+    Land plus de circonscriptions que de sièges qui lui reviennent, les vainqueurs au pourcentage le plus faible restent <b>sans
+    siège</b>.{% elif lang == 'en' %}Each voter has two votes:
+    the <b>first vote</b> picks the candidate in their constituency ({{ bt.n_wk }} in all) and the <b>second vote</b>, a
+    party list. The {{ bt.seats }} seats are allocated by the second vote: parties get in with
+    {{ bt.threshold|int }}% across Germany or {{ bt.need }} constituencies won (the clause the Constitutional
+    Court upheld in July 2024), and national-minority parties, such as the Danish SSW, have no
+    threshold. First the {{ bt.seats }} seats are shared among parties by the Sainte-Laguë method, and then each
+    party's seats among the states. Since 2025 there are no overhang seats: if a party wins more constituencies in a
+    state than the seats it is entitled to, the winners with the lowest share are left <b>without a
+    seat</b>.{% elif lang == 'it' %}Ogni elettore ha due voti:
+    il <b>primo voto</b> sceglie il candidato del suo collegio ({{ bt.n_wk }} in tutto) e il <b>secondo voto</b>, una
+    lista di partito. I {{ bt.seats }} seggi si ripartiscono con il secondo voto: entrano i partiti con il
+    {{ bt.threshold|int }}% in tutta la Germania o con {{ bt.need }} collegi vinti (la clausola che la Corte
+    costituzionale ha mantenuto nel luglio 2024), e i partiti delle minoranze nazionali, come il danese SSW, non hanno
+    soglia. Prima si ripartiscono i {{ bt.seats }} seggi tra i partiti con il metodo Sainte-Laguë e poi quelli di
+    ogni partito tra i Länder. Dal 2025 non ci sono più seggi in eccedenza: se un partito vince in un
+    Land più collegi dei seggi che gli spettano, i vincitori con la percentuale più bassa restano <b>senza
+    seggio</b>.{% else %}Cada elector té dos vots:
     el <b>primer vot</b> tria el candidat de la seva circumscripció ({{ bt.n_wk }} en total) i el <b>segon vot</b>, una
     llista de partit. Els {{ bt.seats }} escons es reparteixen amb el segon vot: hi entren els partits amb el
     {{ bt.threshold|int }} % a tota Alemanya o amb {{ bt.need }} circumscripcions guanyades (la clàusula que el Tribunal
@@ -301,8 +573,8 @@
     estat més circumscripcions que escons li toquen, els guanyadors amb menys percentatge es queden <b>sense
     escó</b>.{% endif %}</p>
   <div class="tablewrap"><table class="results">
-    <thead><tr><th>{{ 'Partido' if es else 'Partit' }}</th><th class="n">{{ 'Circunscripciones ganadas' if es else 'Circumscripcions guanyades' }}</th>
-      <th class="n">{{ 'Con escaño' if es else 'Amb escó' }}</th><th class="n">{{ 'Sin escaño' if es else 'Sense escó' }}</th></tr></thead>
+    <thead><tr><th>{{ L(es='Partido', ca='Partit', fr='Parti', en='Party', it='Partito') }}</th><th class="n">{{ L(es='Circunscripciones ganadas', ca='Circumscripcions guanyades', fr='Circonscriptions gagnées', en='Constituencies won', it='Collegi vinti') }}</th>
+      <th class="n">{{ L(es='Con escaño', ca='Amb escó', fr='Avec siège', en='With a seat', it='Con seggio') }}</th><th class="n">{{ L(es='Sin escaño', ca='Sense escó', fr='Sans siège', en='Without a seat', it='Senza seggio') }}</th></tr></thead>
     <tbody>{% for r in bt.wk %}<tr><td><span class="sw" style="background:{{ r.color }}"></span>{{ r.name }}</td>
       <td class="n">{{ r.wins }}</td><td class="n">{{ r.covered }}</td><td class="n">{{ r.orphan or '–' }}</td></tr>{% endfor %}</tbody>
   </table></div>
@@ -314,7 +586,31 @@
     por las circunscripciones: {{ bt.by_mandate | join(', ') }}.{% endif %} CDU y CSU se cuentan como un solo bloque
     (la CSU solo se presenta en Baviera). El SSW no sale en las encuestas y se queda con el voto de 2025. Con el
     resultado de 2025 este cálculo da exactamente los escaños de cada partido. La mayoría absoluta es de
-    {{ d.majority }}.{% else %}<b>Els escons només són un ordre de magnitud.</b> El segon vot de cada estat és
+    {{ d.majority }}.{% elif lang == 'fr' %}<b>Les sièges ne sont qu'un ordre de grandeur.</b> La seconde voix de chaque Land est
+    l'estimation de la carte (la moyenne d'aujourd'hui sur le résultat de 2025) et la première voix de chaque circonscription est celle
+    de 2025 multipliée par la hausse ou la baisse de chaque parti dans la moyenne.{% if bt.out %} Restent dehors
+    {% for o in bt.out %}{{ o.name }} ({{ fmt(o.share) }} %){{ ', ' if not loop.last else '' }}{% endfor %} : ils n'atteignent pas
+    {{ bt.threshold|int }} % et ne gagnent pas {{ bt.need }} circonscriptions.{% endif %}{% if bt.by_mandate %} Entre{{ 'nt' if bt.by_mandate|length > 1 }}
+    grâce aux circonscriptions : {{ bt.by_mandate | join(', ') }}.{% endif %} La CDU et la
+    CSU comptent comme un seul bloc (la CSU ne se présente qu'en Bavière). Le SSW n'apparaît pas dans les sondages et garde
+    son vote de 2025. Avec le résultat de 2025, ce calcul donne exactement les sièges de chaque parti. La majorité
+    absolue est de {{ d.majority }}.{% elif lang == 'en' %}<b>The seats are only an order of magnitude.</b> Each state's second vote is
+    the map estimate (today's average on the 2025 result) and each constituency's first vote is the
+    2025 one multiplied by how much each party has risen or fallen in the average.{% if bt.out %} Left out:
+    {% for o in bt.out %}{{ o.name }} ({{ fmt(o.share) }}%){{ ', ' if not loop.last else '' }}{% endfor %}: they neither reach
+    {{ bt.threshold|int }}% nor win {{ bt.need }} constituencies.{% endif %}{% if bt.by_mandate %} Getting
+    in through constituencies: {{ bt.by_mandate | join(', ') }}.{% endif %} CDU and
+    CSU count as a single bloc (the CSU only runs in Bavaria). The SSW does not appear in the polls and keeps
+    its 2025 vote. With the 2025 result this calculation gives exactly each party's seats. An absolute
+    majority is {{ d.majority }}.{% elif lang == 'it' %}<b>I seggi sono solo un ordine di grandezza.</b> Il secondo voto di ogni Land è
+    la stima della mappa (la media di oggi sul risultato del 2025) e il primo voto di ogni collegio è quello
+    del 2025 moltiplicato per quanto ogni partito è salito o sceso nella media.{% if bt.out %} Restano fuori
+    {% for o in bt.out %}{{ o.name }} ({{ fmt(o.share) }}%){{ ', ' if not loop.last else '' }}{% endfor %}: non arrivano
+    al {{ bt.threshold|int }}% né vincono {{ bt.need }} collegi.{% endif %}{% if bt.by_mandate %} Entra{{ 'no' if bt.by_mandate|length > 1 }}
+    grazie ai collegi: {{ bt.by_mandate | join(', ') }}.{% endif %} CDU e
+    CSU contano come un solo blocco (la CSU si presenta solo in Baviera). L'SSW non compare nei sondaggi e mantiene
+    il voto del 2025. Con il risultato del 2025 questo calcolo dà esattamente i seggi di ogni partito. La maggioranza
+    assoluta è di {{ d.majority }}.{% else %}<b>Els escons només són un ordre de magnitud.</b> El segon vot de cada estat és
     l'estimació del mapa (la mitjana d'avui sobre el resultat del 2025) i el primer vot de cada circumscripció és el
     del 2025 multiplicat pel que cada partit ha pujat o baixat a la mitjana.{% if bt.out %} Queden fora
     {% for o in bt.out %}{{ o.name }} ({{ fmt(o.share) }} %){{ ', ' if not loop.last else '' }}{% endfor %}: no arriben
@@ -323,26 +619,41 @@
     CSU es compten com un sol bloc (la CSU només es presenta a Baviera). L'SSW no surt a les enquestes i es queda amb
     el vot del 2025. Amb el resultat del 2025 aquest càlcul dona exactament els escons de cada partit. La majoria
     absoluta és de {{ d.majority }}.{% endif %}</p>
-  <details class="bydist"><summary>{{ 'Escaños por estado federado' if es else 'Escons per estat federat' }}</summary>
+  <details class="bydist"><summary>{{ L(es='Escaños por estado federado', ca='Escons per estat federat', fr='Sièges par Land', en='Seats by state', it='Seggi per Land') }}</summary>
   <div class="tablewrap"><table class="results">
-    <thead><tr><th>{{ 'Estado' if es else 'Estat' }}</th><th class="n">{{ 'Escaños' if es else 'Escons' }}</th>{% for a in bt.cols %}<th class="n"><span class="sw" style="background:{{ a.color }}"></span>{{ a.name }}</th>{% endfor %}</tr></thead>
+    <thead><tr><th>{{ L(es='Estado', ca='Estat', fr='Land', en='State', it='Land') }}</th><th class="n">{{ L(es='Escaños', ca='Escons', fr='Sièges', en='Seats', it='Seggi') }}</th>{% for a in bt.cols %}<th class="n"><span class="sw" style="background:{{ a.color }}"></span>{{ a.name }}</th>{% endfor %}</tr></thead>
     <tbody>{% for row in bt.lands %}<tr><td>{{ row.name }}</td><td class="n"><b>{{ row.seats }}</b></td>{% for a in bt.cols %}<td class="n">{{ row.got.get(a.code, 0) or '–' }}</td>{% endfor %}</tr>{% endfor %}</tbody>
   </table></div>
   <p class="fine">{% if es %}Con la ley de 2023 los estados no tienen un número fijo de escaños: salen del reparto de
-    cada partido.{% else %}Amb la llei del 2023 els estats no tenen un nombre fix d'escons: surten del repartiment de
+    cada partido.{% elif lang == 'fr' %}Avec la loi de 2023, les Länder n'ont pas un nombre fixe de sièges : il découle de la répartition de
+    chaque parti.{% elif lang == 'en' %}Under the 2023 law the states have no fixed number of seats: it comes out of each
+    party's allocation.{% elif lang == 'it' %}Con la legge del 2023 i Länder non hanno un numero fisso di seggi: deriva dalla ripartizione di
+    ogni partito.{% else %}Amb la llei del 2023 els estats no tenen un nombre fix d'escons: surten del repartiment de
     cada partit.{% endif %}</p>
   </details>
   {% if bt.orphan %}
-  <details class="bydist"><summary>{{ 'Ganadores de circunscripción sin escaño' if es else 'Guanyadors de circumscripció sense escó' }} ({{ bt.orphan|length }})</summary>
+  <details class="bydist"><summary>{{ L(es='Ganadores de circunscripción sin escaño', ca='Guanyadors de circumscripció sense escó', fr='Vainqueurs de circonscription sans siège', en='Constituency winners without a seat', it='Vincitori di collegio senza seggio') }} ({{ bt.orphan|length }})</summary>
   <div class="tablewrap"><table class="results">
-    <thead><tr><th>{{ 'Circunscripción' if es else 'Circumscripció' }}</th><th>{{ 'Estado' if es else 'Estat' }}</th><th>{{ 'Ganador' if es else 'Guanyador' }}</th><th class="n">{{ 'Primer voto' if es else 'Primer vot' }}</th></tr></thead>
+    <thead><tr><th>{{ L(es='Circunscripción', ca='Circumscripció', fr='Circonscription', en='Constituency', it='Circoscrizione') }}</th><th>{{ L(es='Estado', ca='Estat', fr='Land', en='State', it='Land') }}</th><th>{{ L(es='Ganador', ca='Guanyador', fr='Vainqueur', en='Winner', it='Vincitore') }}</th><th class="n">{{ L(es='Primer voto', ca='Primer vot', fr='Première voix', en='First vote', it='Primo voto') }}</th></tr></thead>
     <tbody>{% for o in bt.orphan %}<tr><td>{{ o.wk|int }} {{ o.name }}</td><td>{{ o.lname }}</td><td><span class="sw" style="background:{{ o.color }}"></span>{{ o.pname }}</td><td class="n">{{ fmt(o.pct) }} %</td></tr>{% endfor %}</tbody>
   </table></div></details>
   {% endif %}
   <p class="fine">{% if es %}Fuentes: resultados de 2025 por estado y por circunscripción, Die Bundeswahlleiterin
     (<a href="https://www.bundeswahlleiterin.de/bundestagswahlen/2025/ergebnisse/opendata.html">kerg2.csv</a>, licencia
     dl-de/by-2-0); ley electoral federal (<a href="https://www.gesetze-im-internet.de/bwahlg/">BWahlG</a>), reformada en 2023;
-    sentencia del Tribunal Constitucional Federal del 30 de julio de 2024 (2 BvF 1/23).{% else %}Fonts: resultats del 2025
+    sentencia del Tribunal Constitucional Federal del 30 de julio de 2024 (2 BvF 1/23).{% elif lang == 'fr' %}Sources : résultats de 2025
+    par Land et par circonscription, Die Bundeswahlleiterin
+    (<a href="https://www.bundeswahlleiterin.de/bundestagswahlen/2025/ergebnisse/opendata.html">kerg2.csv</a>, licence
+    dl-de/by-2-0) ; loi électorale fédérale (<a href="https://www.gesetze-im-internet.de/bwahlg/">BWahlG</a>), réformée en 2023 ;
+    arrêt de la Cour constitutionnelle fédérale du 30 juillet 2024 (2 BvF 1/23).{% elif lang == 'en' %}Sources: 2025 results
+    by state and constituency, Die Bundeswahlleiterin
+    (<a href="https://www.bundeswahlleiterin.de/bundestagswahlen/2025/ergebnisse/opendata.html">kerg2.csv</a>, licence
+    dl-de/by-2-0); Federal Electoral Act (<a href="https://www.gesetze-im-internet.de/bwahlg/">BWahlG</a>), reformed in 2023;
+    Federal Constitutional Court ruling of 30 July 2024 (2 BvF 1/23).{% elif lang == 'it' %}Fonti: risultati del 2025
+    per Land e per collegio, Die Bundeswahlleiterin
+    (<a href="https://www.bundeswahlleiterin.de/bundestagswahlen/2025/ergebnisse/opendata.html">kerg2.csv</a>, licenza
+    dl-de/by-2-0); legge elettorale federale (<a href="https://www.gesetze-im-internet.de/bwahlg/">BWahlG</a>), riformata nel 2023;
+    sentenza della Corte costituzionale federale del 30 luglio 2024 (2 BvF 1/23).{% else %}Fonts: resultats del 2025
     per estat i per circumscripció, Die Bundeswahlleiterin
     (<a href="https://www.bundeswahlleiterin.de/bundestagswahlen/2025/ergebnisse/opendata.html">kerg2.csv</a>, llicència
     dl-de/by-2-0); llei electoral federal (<a href="https://www.gesetze-im-internet.de/bwahlg/">BWahlG</a>), reformada el 2023;
@@ -366,6 +677,39 @@
     modificado){% else %} (D'Hondt){% endif %}. Si un partido ya tiene más con los de circunscripción, se los queda.{% endif %} {% if c.family %}Los partidos que en {{ bd.base[:4] }} se presentaron en una lista común, o que han salido de otro partido,
     se mueven sobre el resultado de esa lista o de ese partido. {% endif %}Un partido nuevo recibe la misma cuota en todas. La mayoría absoluta es de
     {{ d.majority }}.{% if c.note_es %} {{ c.note_es }}{% endif %} Resultado de {{ bd.base[:4] }} por circunscripción:
+    <a href="{{ bd.source }}">Wikipedia</a> (CC BY-SA 4.0).{% elif lang == 'fr' %}<b>Les sièges ne sont qu'un ordre de grandeur.</b>
+    Les {{ c.seats }} sièges {{ ('sur ' ~ c.total ~ ' ') if c.total }}({{ cname }}) sont répartis circonscription par
+    circonscription, comme le prévoit la loi. Dans chacune des {{ bd.n }}, le résultat de {{ bd.base[:4] }} de chaque parti est
+    multiplié par sa hausse ou sa baisse dans la moyenne et on applique {{ 'la méthode Sainte-Laguë modifiée (premier diviseur ' ~ fmt(c.first_divisor) ~ ')' if c.district_method == 'sainte_lague' else "la méthode D'Hondt" }}{% if c.threshold_scope == 'national' %}, avec
+    le seuil de {{ '%g'|format(c.threshold * 100) }} % dans tout le pays{% elif not dthr %},
+    sans seuil{% else %}, avec le seuil de {{ thr }} % dans chaque circonscription{% endif %}.{% if lv %} En outre, il y a
+    {{ lv.seats }} sièges de compensation : les partis qui ont {{ '%g'|format(lv.threshold * 100) }} % dans tout le pays en reçoivent autant qu'il
+    faut pour que leur total corresponde à leur vote national{% if lv.method == 'sainte_lague' %} (Sainte-Laguë
+    modifiée){% else %} (D'Hondt){% endif %}. Si un parti en a déjà plus avec ceux des circonscriptions, il les garde.{% endif %} {% if c.family %}Les partis qui en {{ bd.base[:4] }} se sont présentés sur une liste commune, ou qui sont issus d'un autre
+    parti, évoluent sur le résultat de cette liste ou de ce parti. {% endif %}Un nouveau parti reçoit la même part partout. La majorité absolue est de
+    {{ d.majority }}.{% if c['note_' ~ lang] %} {{ c['note_' ~ lang] }}{% endif %} Résultat de {{ bd.base[:4] }} par circonscription :
+    <a href="{{ bd.source }}">Wikipédia</a> (CC BY-SA 4.0).{% elif lang == 'en' %}<b>The seats are only an order of magnitude.</b>
+    The {{ c.seats }} seats {{ ('of the ' ~ c.total ~ ' ') if c.total }}({{ cname }}) are allocated constituency by
+    constituency, as the law requires. In each of the {{ bd.n }}, each party's {{ bd.base[:4] }} result is
+    multiplied by how much it has risen or fallen in the average and {{ 'the modified Sainte-Laguë method (first divisor ' ~ fmt(c.first_divisor) ~ ')' if c.district_method == 'sainte_lague' else "the D'Hondt method" }} is applied{% if c.threshold_scope == 'national' %}, with
+    the {{ '%g'|format(c.threshold * 100) }}% threshold nationwide{% elif not dthr %},
+    with no threshold{% else %}, with the {{ thr }}% threshold in each constituency{% endif %}.{% if lv %} There are also
+    {{ lv.seats }} levelling seats: parties with {{ '%g'|format(lv.threshold * 100) }}% nationwide get as many as
+    needed for their total to match their national vote{% if lv.method == 'sainte_lague' %} (modified
+    Sainte-Laguë){% else %} (D'Hondt){% endif %}. If a party already has more from the constituencies, it keeps them.{% endif %} {% if c.family %}Parties that ran on a joint list in {{ bd.base[:4] }}, or that split from another
+    party, move on the result of that list or party. {% endif %}A new party gets the same share everywhere. An absolute majority is
+    {{ d.majority }}.{% if c['note_' ~ lang] %} {{ c['note_' ~ lang] }}{% endif %} {{ bd.base[:4] }} result by constituency:
+    <a href="{{ bd.source }}">Wikipedia</a> (CC BY-SA 4.0).{% elif lang == 'it' %}<b>I seggi sono solo un ordine di grandezza.</b>
+    I {{ c.seats }} seggi {{ ('dei ' ~ c.total ~ ' ') if c.total }}({{ cname }}) si ripartiscono circoscrizione per
+    circoscrizione, come prevede la legge. In ognuna delle {{ bd.n }}, il risultato del {{ bd.base[:4] }} di ogni partito si
+    moltiplica per quanto è salito o sceso nella media e si applica {{ 'il metodo Sainte-Laguë modificato (primo divisore ' ~ fmt(c.first_divisor) ~ ')' if c.district_method == 'sainte_lague' else "il metodo D'Hondt" }}{% if c.threshold_scope == 'national' %}, con
+    la soglia del {{ '%g'|format(c.threshold * 100) }}% in tutto il paese{% elif not dthr %},
+    senza soglia{% else %}, con la soglia del {{ thr }}% in ogni circoscrizione{% endif %}.{% if lv %} Inoltre ci sono
+    {{ lv.seats }} seggi di compensazione: i partiti con il {{ '%g'|format(lv.threshold * 100) }}% in tutto il paese ne ricevono quanti
+    servono perché il totale si adegui al loro voto nazionale{% if lv.method == 'sainte_lague' %} (Sainte-Laguë
+    modificato){% else %} (D'Hondt){% endif %}. Se un partito ne ha già di più con quelli delle circoscrizioni, li tiene.{% endif %} {% if c.family %}I partiti che nel {{ bd.base[:4] }} si sono presentati in una lista comune, o che sono nati da un altro
+    partito, si muovono sul risultato di quella lista o di quel partito. {% endif %}Un partito nuovo riceve la stessa quota ovunque. La maggioranza assoluta è di
+    {{ d.majority }}.{% if c['note_' ~ lang] %} {{ c['note_' ~ lang] }}{% endif %} Risultato del {{ bd.base[:4] }} per circoscrizione:
     <a href="{{ bd.source }}">Wikipedia</a> (CC BY-SA 4.0).{% else %}<b>Els escons només són un ordre de magnitud.</b>
     Es reparteixen els {{ c.seats }} escons {{ ('dels ' ~ c.total ~ ' ') if c.total }}({{ cname }}) circumscripció per
     circumscripció, com mana la llei. A cadascuna de les {{ bd.n }}, el resultat del {{ bd.base[:4] }} de cada partit es
@@ -398,11 +742,11 @@
     majoria absoluta és de {{ d.majority }}. Resultat del {{ bd.base[:4] }} per circumscripció:
     <a href="{{ bd.source }}">Viquipèdia</a> (CC BY-SA 4.0).{% endif %}</p>
   {% endif %}
-  <details class="bydist"><summary>{{ 'Escaños por circunscripción' if es else 'Escons per circumscripció' }}</summary>
+  <details class="bydist"><summary>{{ L(es='Escaños por circunscripción', ca='Escons per circumscripció', fr='Sièges par circonscription', en='Seats by constituency', it='Seggi per circoscrizione') }}</summary>
   <div class="tablewrap"><table class="results">
-    <thead><tr><th>{{ 'Circunscripción' if es else 'Circumscripció' }}</th>{% for a in bd.cols %}<th>{{ a.person or a.name }}</th>{% endfor %}</tr></thead>
+    <thead><tr><th>{{ L(es='Circunscripción', ca='Circumscripció', fr='Circonscription', en='Constituency', it='Circoscrizione') }}</th>{% for a in bd.cols %}<th>{{ a.person or a.name }}</th>{% endfor %}</tr></thead>
     <tbody>{% for dn, got in bd.detail.items() %}<tr><td>{{ dn }}</td>{% for a in bd.cols %}<td>{{ got.get(a.code, 0) or '–' }}</td>{% endfor %}</tr>{% endfor %}
-    {% if bd.lev is not none %}<tr><td><i>{{ 'Compensación (nacional)' if es else 'Anivellament (estatal)' }}</i></td>{% for a in bd.cols %}<td>{{ bd.lev.get(a.code, 0) or '–' }}</td>{% endfor %}</tr>{% endif %}</tbody>
+    {% if bd.lev is not none %}<tr><td><i>{{ L(es='Compensación (nacional)', ca='Anivellament (estatal)', fr='Compensation (nationale)', en='Levelling (national)', it='Compensazione (nazionale)') }}</i></td>{% for a in bd.cols %}<td>{{ bd.lev.get(a.code, 0) or '–' }}</td>{% endfor %}</tr>{% endif %}</tbody>
   </table></div></details>
 {% else %}
   {% set m = c.method if c.method != 'proportional' else 'dhondt' %}
@@ -413,7 +757,25 @@
     con {{ {'dhondt': 'el método D\'Hondt', 'sainte_lague': 'el método Sainte-Laguë' ~ (' modificado (primer divisor ' ~ fmt(c.first_divisor) ~ ')' if c.first_divisor and c.first_divisor != 1 else ''), 'hare': 'el resto mayor (cuota Hare)', 'droop': 'el resto mayor (cuota Hagenbach-Bischoff)'}[m] }}{% if c.threshold %} y un umbral del {{ thr }} %{% endif %}{% if c.bonus == 'gr' %}. Antes, la prima de la ley de 2020: si el primer partido llega al 25 %, 20 escaños, y uno más por cada medio punto hasta el 40 % (50 escaños como máximo); los demás escaños se reparten entre los partidos que pasan el umbral. A las coaliciones la ley les pide más para darles la prima, y eso aquí no se modela. Que en las circunscripciones gane uno u otro no cambia el total de cada partido, que se decide en todo el país{% endif %}.
     {% if c.districts %}La ley los reparte circunscripción a circunscripción, y eso favorece a los
     partidos grandes: aquí los pequeños salen favorecidos.{% endif %} La mayoría absoluta es de
-    {{ d.majority }}.{% if c.note_es %} {{ c.note_es }}{% endif %}{% else %}<b>Els escons només són un
+    {{ d.majority }}.{% if c.note_es %} {{ c.note_es }}{% endif %}{% elif lang == 'fr' %}<b>Les sièges ne sont qu'un
+    ordre de grandeur.</b> Les {{ c.seats }} sièges {{ ('sur ' ~ c.total ~ ' ') if c.total }}({{ cname }}) sont répartis
+    {% if d.sub and not c.districts %}dans une seule circonscription, comme le prévoit la loi,{% elif d.sub %}comme si tout le territoire formait une seule
+    circonscription,{% else %}au niveau national{% endif %} avec {{ {'dhondt': 'la méthode D\'Hondt', 'sainte_lague': 'la méthode Sainte-Laguë' ~ (' modifiée (premier diviseur ' ~ fmt(c.first_divisor) ~ ')' if c.first_divisor and c.first_divisor != 1 else ''), 'hare': 'le plus fort reste (quotient de Hare)', 'droop': 'le plus fort reste (quotient de Hagenbach-Bischoff)'}[m] }}{% if c.threshold %} et un seuil de {{ thr }} %{% endif %}{% if c.bonus == 'gr' %}. Avant cela, la prime de la loi de 2020 : si le premier parti atteint 25 %, 20 sièges, plus un par demi-point jusqu'à 40 % (50 sièges au maximum) ; le reste des sièges est réparti entre les partis qui franchissent le seuil. La loi exige davantage des coalitions pour leur accorder la prime, ce qui n'est pas modélisé ici. Le vainqueur dans chaque circonscription ne change pas le total de chaque parti, qui se décide dans tout le pays{% endif %}.
+    {% if c.districts %}La loi les répartit circonscription par circonscription, ce qui favorise les
+    grands partis : ici, les petits sont avantagés.{% endif %} La majorité absolue est de
+    {{ d.majority }}.{% if c['note_' ~ lang] %} {{ c['note_' ~ lang] }}{% endif %}{% elif lang == 'en' %}<b>The seats are only an
+    order of magnitude.</b> The {{ c.seats }} seats {{ ('of the ' ~ c.total ~ ' ') if c.total }}({{ cname }}) are allocated
+    {% if d.sub and not c.districts %}in a single constituency, as the law requires,{% elif d.sub %}as if the whole territory were a single
+    constituency,{% else %}nationwide{% endif %} using {{ {'dhondt': 'the D\'Hondt method', 'sainte_lague': 'the Sainte-Laguë method' ~ (' modified (first divisor ' ~ fmt(c.first_divisor) ~ ')' if c.first_divisor and c.first_divisor != 1 else ''), 'hare': 'the largest remainder (Hare quota)', 'droop': 'the largest remainder (Hagenbach-Bischoff quota)'}[m] }}{% if c.threshold %} and a {{ thr }}% threshold{% endif %}{% if c.bonus == 'gr' %}. Before that, the bonus from the 2020 law: if the first party reaches 25%, 20 seats, plus one for every half point up to 40% (50 seats at most); the remaining seats go to the parties above the threshold. The law asks more of coalitions before giving them the bonus, which is not modelled here. Who wins each constituency does not change each party's total, which is decided nationwide{% endif %}.
+    {% if c.districts %}The law allocates them constituency by constituency, which favours the
+    big parties: here the small ones come out ahead.{% endif %} An absolute majority is
+    {{ d.majority }}.{% if c['note_' ~ lang] %} {{ c['note_' ~ lang] }}{% endif %}{% elif lang == 'it' %}<b>I seggi sono solo un
+    ordine di grandezza.</b> I {{ c.seats }} seggi {{ ('dei ' ~ c.total ~ ' ') if c.total }}({{ cname }}) si ripartiscono
+    {% if d.sub and not c.districts %}in un'unica circoscrizione, come prevede la legge,{% elif d.sub %}come se tutto il territorio fosse un'unica
+    circoscrizione,{% else %}su scala nazionale{% endif %} con {{ {'dhondt': 'il metodo D\'Hondt', 'sainte_lague': 'il metodo Sainte-Laguë' ~ (' modificato (primo divisore ' ~ fmt(c.first_divisor) ~ ')' if c.first_divisor and c.first_divisor != 1 else ''), 'hare': 'i resti più alti (quoziente Hare)', 'droop': 'i resti più alti (quoziente Hagenbach-Bischoff)'}[m] }}{% if c.threshold %} e una soglia del {{ thr }}%{% endif %}{% if c.bonus == 'gr' %}. Prima, il premio della legge del 2020: se il primo partito arriva al 25%, 20 seggi, e uno in più ogni mezzo punto fino al 40% (50 seggi al massimo); il resto dei seggi si ripartisce tra i partiti che superano la soglia. Alle coalizioni la legge chiede di più per dare loro il premio, e qui non si modella. Chi vince nelle circoscrizioni non cambia il totale di ogni partito, che si decide in tutto il paese{% endif %}.
+    {% if c.districts %}La legge li ripartisce circoscrizione per circoscrizione, e questo favorisce i
+    partiti grandi: qui i piccoli risultano favoriti.{% endif %} La maggioranza assoluta è di
+    {{ d.majority }}.{% if c['note_' ~ lang] %} {{ c['note_' ~ lang] }}{% endif %}{% else %}<b>Els escons només són un
     ordre de magnitud.</b> Es reparteixen els {{ c.seats }} escons {{ ('dels ' ~ c.total ~ ' ') if c.total }}({{ cname }})
     {% if d.sub and not c.districts %}en una sola circumscripció, com mana la llei,{% elif d.sub %}com si tot el territori fos una sola
     circumscripció,{% else %}a escala estatal{% endif %} amb {{ {'dhondt': 'el mètode D\'Hondt', 'sainte_lague': 'el mètode Sainte-Laguë' ~ (' modificat (primer divisor ' ~ fmt(c.first_divisor) ~ ')' if c.first_divisor and c.first_divisor != 1 else ''), 'hare': 'la resta més gran (quota Hare)', 'droop': 'la resta més gran (quota Hagenbach-Bischoff)'}[m] }}{% if c.threshold %} i un llindar del {{ thr }} %{% endif %}{% if c.bonus == 'gr' %}. Abans, la prima de la llei del 2020: si el primer partit arriba al 25 %, 20 escons, i un més per cada mig punt fins al 40 % (50 escons com a màxim); la resta d'escons es reparteix entre els partits que passen el llindar. A les coalicions la llei els demana més per donar-los la prima, i això aquí no es modela. Que a les circumscripcions guanyi un o altre no canvia el total de cada partit, que es decideix a tot el país{% endif %}.
@@ -425,11 +787,23 @@
 {% set fc = d.forecast %}
 {% if fc and fc.parties %}
   <section class="forecast" id="previsio">
-    <h2>{{ 'Previsión con probabilidades' if es else 'Previsió amb probabilitats' }}</h2>
+    <h2>{{ L(es='Previsión con probabilidades', ca='Previsió amb probabilitats', fr='Prévision avec probabilités', en='Forecast with probabilities', it='Previsione con probabilità') }}</h2>
     <p class="note">{% if es %}Las encuestas se equivocan. Aquí se repite el reparto {{ fc.n | thousands }} veces, cada una con
       un error distinto en el voto de cada partido, del tamaño de los errores habituales de las medias de encuestas.
       {% if fc.none >= 0.995 %}En ninguna simulación un partido llega solo a la mayoría absoluta ({{ fc.majority }}).{% else %}En
-      <b>{{ (fc.none * 100) | round | int }} de cada 100</b> simulaciones ningún partido llega solo a la mayoría absoluta ({{ fc.majority }}).{% endif %}{% else %}Les
+      <b>{{ (fc.none * 100) | round | int }} de cada 100</b> simulaciones ningún partido llega solo a la mayoría absoluta ({{ fc.majority }}).{% endif %}{% elif lang == 'fr' %}Les
+      sondages se trompent. Ici, la répartition est répétée {{ fc.n | thousands }} fois, chacune avec une erreur différente
+      sur le vote de chaque parti, de la taille des erreurs habituelles des moyennes de sondages.
+      {% if fc.none >= 0.995 %}Dans aucune simulation un parti n'obtient seul la majorité absolue ({{ fc.majority }}).{% else %}Dans
+      <b>{{ (fc.none * 100) | round | int }} cas sur 100</b>, aucun parti n'obtient seul la majorité absolue ({{ fc.majority }}).{% endif %}{% elif lang == 'en' %}Polls
+      get it wrong. Here the allocation is repeated {{ fc.n | thousands }} times, each with a different error
+      in each party's vote, of the size of the usual errors of polling averages.
+      {% if fc.none >= 0.995 %}In no simulation does a party reach an absolute majority on its own ({{ fc.majority }}).{% else %}In
+      <b>{{ (fc.none * 100) | round | int }} out of 100</b> simulations no party reaches an absolute majority on its own ({{ fc.majority }}).{% endif %}{% elif lang == 'it' %}I
+      sondaggi sbagliano. Qui la ripartizione si ripete {{ fc.n | thousands }} volte, ognuna con un errore diverso
+      nel voto di ogni partito, della dimensione degli errori abituali delle medie dei sondaggi.
+      {% if fc.none >= 0.995 %}In nessuna simulazione un partito arriva da solo alla maggioranza assoluta ({{ fc.majority }}).{% else %}In
+      <b>{{ (fc.none * 100) | round | int }} simulazioni su 100</b> nessun partito arriva da solo alla maggioranza assoluta ({{ fc.majority }}).{% endif %}{% else %}Les
       enquestes s'equivoquen. Aquí es repeteix el repartiment {{ fc.n | thousands }} vegades, cadascuna amb un error diferent
       en el vot de cada partit, de la mida dels errors habituals de les mitjanes d'enquestes.
       {% if fc.none >= 0.995 %}En cap simulació un partit arriba sol a la majoria absoluta ({{ fc.majority }}).{% else %}En
@@ -437,12 +811,12 @@
     <div class="tablewrap">
     <table class="results part">
       <thead><tr>
-        <th>{{ ('Candidato' if es else 'Candidat') if d.presidential else ('Partido' if es else 'Partit') }}</th>
-        <th class="n">{{ 'Escaños (mediana)' if es else 'Escons (mediana)' }}</th>
-        <th class="n">{{ '8 de cada 10 veces' if es else '8 de cada 10 vegades' }}</th>
-        <th class="n">{{ 'Queda primero' if es else 'Queda primer' }}</th>
-        <th class="n">{{ 'Mayoría absoluta' if es else 'Majoria absoluta' }}</th>
-        <th class="n">{{ 'Entra' if es else 'Hi entra' }}</th>
+        <th>{{ (L(es='Candidato', ca='Candidat', fr='Candidat', en='Candidate', it='Candidato')) if d.presidential else (L(es='Partido', ca='Partit', fr='Parti', en='Party', it='Partito')) }}</th>
+        <th class="n">{{ L(es='Escaños (mediana)', ca='Escons (mediana)', fr='Sièges (médiane)', en='Seats (median)', it='Seggi (mediana)') }}</th>
+        <th class="n">{{ L(es='8 de cada 10 veces', ca='8 de cada 10 vegades', fr='8 fois sur 10', en='8 times out of 10', it='8 volte su 10') }}</th>
+        <th class="n">{{ L(es='Queda primero', ca='Queda primer', fr='Arrive en tête', en='Comes first', it='Arriva primo') }}</th>
+        <th class="n">{{ L(es='Mayoría absoluta', ca='Majoria absoluta', fr='Majorité absolue', en='Absolute majority', it='Maggioranza assoluta') }}</th>
+        <th class="n">{{ L(es='Entra', ca='Hi entra', fr='Entre', en='Gets in', it='Entra') }}</th>
       </tr></thead>
       <tbody>
       {% for r in fc.parties %}
@@ -460,7 +834,19 @@
     <p class="fine">{% if es %}Error de cada partido: desviación de 0,6 × √(su porcentaje) puntos, con un tope del 25 % de su voto.
       {% if fc.widen > 1.06 %}Con solo {{ fc.polls }} {{ 'encuesta' if fc.polls == 1 else 'encuestas' }} en la media, se amplía un {{ ((fc.widen - 1) * 100) | round | int }} %. {% endif %}Es
       una hipótesis, no una medida. El reparto es el mismo de arriba{% if d.chamber.districts %}, a escala de todo el territorio y no
-      circunscripción a circunscripción{% endif %}.{% else %}Error de cada partit: desviació de 0,6 × √(el seu percentatge) punts, amb un
+      circunscripción a circunscripción{% endif %}.{% elif lang == 'fr' %}Erreur de chaque parti : écart-type de 0,6 × √(son pourcentage) points, plafonné
+      à 25 % de son vote.
+      {% if fc.widen > 1.06 %}Avec seulement {{ fc.polls }} {{ 'sondage' if fc.polls == 1 else 'sondages' }} dans la moyenne, elle est élargie de {{ ((fc.widen - 1) * 100) | round | int }} %. {% endif %}C'est
+      une hypothèse, pas une mesure. La répartition est la même que ci-dessus{% if d.chamber.districts %}, au niveau de tout le territoire et non
+      circonscription par circonscription{% endif %}.{% elif lang == 'en' %}Each party's error: a standard deviation of 0.6 × √(its percentage) points, capped
+      at 25% of its vote.
+      {% if fc.widen > 1.06 %}With only {{ fc.polls }} {{ 'poll' if fc.polls == 1 else 'polls' }} in the average, it is widened by {{ ((fc.widen - 1) * 100) | round | int }}%. {% endif %}It is
+      an assumption, not a measurement. The allocation is the same as above{% if d.chamber.districts %}, at the level of the whole territory rather than
+      constituency by constituency{% endif %}.{% elif lang == 'it' %}Errore di ogni partito: deviazione di 0,6 × √(la sua percentuale) punti, con un
+      tetto del 25% del suo voto.
+      {% if fc.widen > 1.06 %}Con solo {{ fc.polls }} {{ 'sondaggio' if fc.polls == 1 else 'sondaggi' }} nella media, si allarga del {{ ((fc.widen - 1) * 100) | round | int }}%. {% endif %}È
+      un'ipotesi, non una misura. La ripartizione è la stessa di sopra{% if d.chamber.districts %}, su scala di tutto il territorio e non
+      circoscrizione per circoscrizione{% endif %}.{% else %}Error de cada partit: desviació de 0,6 × √(el seu percentatge) punts, amb un
       sostre del 25 % del seu vot.
       {% if fc.widen > 1.06 %}Amb només {{ fc.polls }} {{ 'enquesta' if fc.polls == 1 else 'enquestes' }} a la mitjana, s'eixampla un {{ ((fc.widen - 1) * 100) | round | int }} %. {% endif %}És
       una hipòtesi, no una mesura. El repartiment és el mateix de dalt{% if d.chamber.districts %}, a escala de tot el territori i no
@@ -472,11 +858,20 @@
 {# Nomes cambres petites: amb 600 escons tots els quocients queden a 0,1 punts. #}
 {% if mg and mg.won and d.chamber.seats <= 120 %}
   <section>
-    <h2>{{ 'Escaños en juego' if es else 'Escons en joc' }}</h2>
+    <h2>{{ L(es='Escaños en juego', ca='Escons en joc', fr='Sièges en jeu', en='Seats in play', it='Seggi in bilico') }}</h2>
     <p class="note">{% if es %}Los últimos escaños del reparto y los partidos que se quedan más cerca
       del siguiente, con el cociente de cada uno (su media dividida por el divisor que le toca). Los
       puntos que faltan son los que debería subir cada partido para pasar por delante del último
-      escaño si los demás no se movieran.{% else %}Els últims escons del repartiment i els partits que
+      escaño si los demás no se movieran.{% elif lang == 'fr' %}Les derniers sièges de la répartition et les partis qui
+      sont les plus proches du suivant, avec le quotient de chacun (sa moyenne divisée par le
+      diviseur qui lui revient). Les points manquants sont ceux que chaque parti devrait gagner pour passer
+      devant le dernier siège si les autres ne bougeaient pas.{% elif lang == 'en' %}The last seats in the allocation and the parties
+      closest to the next one, with each one's quotient (its average divided by the
+      divisor it is on). The missing points are how much each party would need to rise to overtake
+      the last seat if the others did not move.{% elif lang == 'it' %}Gli ultimi seggi della ripartizione e i partiti che
+      restano più vicini al successivo, con il quoziente di ognuno (la sua media divisa per il
+      divisore che gli spetta). I punti mancanti sono quelli che ogni partito dovrebbe guadagnare per passare
+      davanti all'ultimo seggio se gli altri non si muovessero.{% else %}Els últims escons del repartiment i els partits que
       es queden més a prop del següent, amb el quocient de cadascun (la seva mitjana dividida pel
       divisor que li toca). Els punts que falten són els que hauria de pujar cada partit per passar
       per davant de l'últim escó si els altres no es moguessin.{% endif %}</p>
@@ -490,7 +885,7 @@
       </li>
       {%- endfor %}
     </ol>
-    <p class="cut">{{ 'último escaño repartido' if es else 'últim escó repartit' }} · {{ ('%.3f'|format(mg.cutoff))|replace('.', ',') }}</p>
+    <p class="cut">{{ L(es='último escaño repartido', ca='últim escó repartit', fr='dernier siège attribué', en='last seat allocated', it='ultimo seggio assegnato') }} · {{ ('%.3f'|format(mg.cutoff))|replace('.', ',') }}</p>
     <ol class="hondt miss">
       {%- for n in mg.next %}
       <li>
@@ -498,7 +893,7 @@
         <span class="p">{{ n.name }}</span>
         <span class="d">÷{{ ('%g'|format(n.divisor))|replace('.', ',') }}</span>
         <span class="q">{{ ('%.3f'|format(n.quotient))|replace('.', ',') }}</span>
-        <span class="need">{{ 'le faltan' if es else 'li falten' }} {{ fmt(n.need) if n.need >= 0.1 else ('%.2f'|format([n.need, 0.01]|max))|replace('.', ',') }} {{ 'puntos' if es else 'punts' }}</span>
+        <span class="need">{{ L(es='le faltan', ca='li falten', fr='il lui manque', en='it needs', it='gli mancano') }} {{ fmt(n.need) if n.need >= 0.1 else ('%.2f'|format([n.need, 0.01]|max))|replace('.', ',') }} {{ L(es='puntos', ca='punts', fr='points', en='points', it='punti') }}</span>
       </li>
       {%- endfor %}
     </ol>
@@ -506,19 +901,22 @@
 {% endif %}
 {% if mg and mg.out %}
   <section>
-    <h2>{{ 'Por debajo del umbral' if es else 'Per sota del llindar' }}</h2>
+    <h2>{{ L(es='Por debajo del umbral', ca='Per sota del llindar', fr='Sous le seuil', en='Below the threshold', it='Sotto la soglia') }}</h2>
     <p class="note">{% if es %}Partidos que hoy no llegarían al {{ thr }} % y se quedarían sin
-      escaño en el reparto nacional.{% else %}Partits que avui no arribarien al {{ thr }} % i es
+      escaño en el reparto nacional.{% elif lang == 'fr' %}Partis qui aujourd'hui n'atteindraient pas {{ thr }} % et
+      resteraient sans siège dans la répartition nationale.{% elif lang == 'en' %}Parties that today would not reach {{ thr }}% and
+      would be left without a seat in the national allocation.{% elif lang == 'it' %}Partiti che oggi non arriverebbero al {{ thr }}% e
+      resterebbero senza seggio nella ripartizione nazionale.{% else %}Partits que avui no arribarien al {{ thr }} % i es
       quedarien sense escó al repartiment estatal.{% endif %}</p>
     <div class="tablewrap">
     <table class="results">
-      <thead><tr><th>{{ 'Partido' if es else 'Partit' }}</th><th class="n">{{ 'Media' if es else 'Mitjana' }}</th>
-        <th class="n">{{ 'Le faltan' if es else 'Li falten' }}</th></tr></thead>
+      <thead><tr><th>{{ L(es='Partido', ca='Partit', fr='Parti', en='Party', it='Partito') }}</th><th class="n">{{ L(es='Media', ca='Mitjana', fr='Moyenne', en='Average', it='Media') }}</th>
+        <th class="n">{{ L(es='Le faltan', ca='Li falten', fr='Il lui manque', en='It needs', it='Gli mancano') }}</th></tr></thead>
       <tbody>
       {%- for o in mg.out %}
       <tr><td><span class="sw" style="background:{{ o.color }}"></span>{{ o.name }}</td>
         <td class="n">{{ fmt(o.share) }} %</td>
-        <td class="n">{{ fmt(o.short if o.short > 0.05 else 0.05) }} {{ 'puntos' if es else 'punts' }}</td></tr>
+        <td class="n">{{ fmt(o.short if o.short > 0.05 else 0.05) }} {{ L(es='puntos', ca='punts', fr='points', en='points', it='punti') }}</td></tr>
       {%- endfor %}
       </tbody>
     </table>
@@ -527,12 +925,15 @@
 {% endif %}
 
   <section class="coal" data-majority="{{ d.majority }}"
-           data-yes="{{ 'Mayoría absoluta' if es else 'Majoria absoluta' }}"
-           data-no="{{ 'Faltan' if es else 'Falten' }}"
-           data-seats="{{ 'escaños' if es else 'escons' }}">
-    <h2>{{ 'Calculadora de mayorías' if es else 'Calculadora de majories' }}</h2>
+           data-yes="{{ L(es='Mayoría absoluta', ca='Majoria absoluta', fr='Majorité absolue', en='Absolute majority', it='Maggioranza assoluta') }}"
+           data-no="{{ L(es='Faltan', ca='Falten', fr='Il manque', en='Short by', it='Mancano') }}"
+           data-seats="{{ L(es='escaños', ca='escons', fr='sièges', en='seats', it='seggi') }}">
+    <h2>{{ L(es='Calculadora de mayorías', ca='Calculadora de majories', fr='Calculateur de majorités', en='Majority calculator', it='Calcolatore di maggioranze') }}</h2>
     <p class="note">{% if es %}Marca los partidos de una posible coalición y mira si suman los
-      {{ d.majority }} escaños de la mayoría absoluta.{% else %}Marca els partits d'una possible
+      {{ d.majority }} escaños de la mayoría absoluta.{% elif lang == 'fr' %}Cochez les partis d'une coalition possible
+      et voyez s'ils atteignent les {{ d.majority }} sièges de la majorité absolue.{% elif lang == 'en' %}Tick the parties of a possible
+      coalition and see whether they add up to the {{ d.majority }} seats of an absolute majority.{% elif lang == 'it' %}Seleziona i partiti di una possibile
+      coalizione e guarda se sommano i {{ d.majority }} seggi della maggioranza assoluta.{% else %}Marca els partits d'una possible
       coalició i mira si sumen els {{ d.majority }} escons de la majoria absoluta.{% endif %}</p>
     <ul class="coal-list">
     {% for r in d.avg if r.seats %}
@@ -564,37 +965,49 @@
    pero si mapa (cada provincia amb la mitjana de la seva regio). #}
 {% if d.depmap %}
   {% set units = d.depmap.units[lang] %}
-  <h2 id="departements">{{ ('Por ' if es else 'Per ') ~ units }}</h2>
+  <h2 id="departements">{{ (L(es='Por ', ca='Per ', fr='Par ', en='By ', it='Per ')) ~ units }}</h2>
   <p class="note">{% if es %}<b>Esto es una estimación, no una encuesta.</b> No hay encuestas por
     {{ units }}: la media de hoy se proyecta sobre el voto real de cada uno en {{ d.depmap.base_label.es }},
     con el mismo método que los municipios de España.{% if d.depmap.regional %} No hay media
     nacional: cada uno se proyecta con la media de su región.{% endif %} Donde hay encuestas propias (las de la sección
-    «Por regiones»), mandan ellas. Pasa el cursor por el mapa para ver los tres primeros.{% else %}<b>Això és una estimació, no una enquesta.</b> No hi ha enquestes per {{ units }}:
+    «Por regiones»), mandan ellas. Pasa el cursor por el mapa para ver los tres primeros.{% elif lang == 'fr' %}<b>Ceci est une estimation, pas un sondage.</b> Il n'y a pas de sondages par {{ units }} :
+    la moyenne d'aujourd'hui est projetée sur le vote réel de chacun {{ ('lors de ' ~ d.depmap.base_label[lang]) | contract }}, avec la
+    même méthode que pour les communes d'Espagne.{% if d.depmap.regional %} Il n'y a pas de moyenne
+    nationale : chacun est projeté avec la moyenne de sa région.{% endif %} Là où il y a des sondages propres (ceux de la section « Par
+    régions »), ce sont eux qui comptent. Survolez la carte pour voir les trois premiers.{% elif lang == 'en' %}<b>This is an estimate, not a poll.</b> There are no polls by {{ units }}:
+    today's average is projected onto each one's actual vote in {{ d.depmap.base_label[lang] }}, using the
+    same method as for Spain's municipalities.{% if d.depmap.regional %} There is no national
+    average: each one is projected with its region's average.{% endif %} Where there are local polls (those in the "By
+    region" section), they take over. Hover over the map to see the top three.{% elif lang == 'it' %}<b>Questa è una stima, non un sondaggio.</b> Non ci sono sondaggi per {{ units }}:
+    la media di oggi si proietta sul voto reale di ognuno {{ ('a ' ~ d.depmap.base_label[lang]) | contract }}, con lo
+    stesso metodo dei comuni della Spagna.{% if d.depmap.regional %} Non c'è una media
+    nazionale: ognuno si proietta con la media della sua regione.{% endif %} Dove ci sono sondaggi propri (quelli della sezione «Per
+    regioni»), comandano loro. Passa il cursore sulla mappa per vederne i primi tre.{% else %}<b>Això és una estimació, no una enquesta.</b> No hi ha enquestes per {{ units }}:
     la mitjana d'avui es projecta sobre el vot real de cadascun a {{ d.depmap.base_label.ca }}, amb el
     mateix mètode que els municipis d'Espanya.{% if d.depmap.regional %} No hi ha mitjana
     estatal: cadascun es projecta amb la mitjana de la seva regió.{% endif %} On hi ha enquestes pròpies (les de la secció «Per
     regions»), manen elles. Passa el cursor pel mapa per veure'n els tres primers.{% endif %}</p>
   <figure class="depmap">
     <svg viewBox="0 0 {{ d.depmap.w }} {{ d.depmap.h }}" role="img"
-         aria-label="{{ ('Mapa: ' ~ units ~ ' ' ~ d.of.es) if es else ('Mapa: ' ~ units ~ ' ' ~ d.of.ca) }}">
+         aria-label="{{ L(es='Mapa: ', ca='Mapa: ', fr='Carte : ', en='Map: ', it='Mappa: ') ~ units ~ ' ' ~ d.of[lang] }}">
     {% for f in d.depmap.insets %}
       <rect class="inset" x="{{ f.x }}" y="{{ f.y }}" width="{{ f.w }}" height="{{ f.h }}" rx="8"/>
       <text class="inset-l" x="{{ f.x + f.w / 2 }}" y="{{ f.y + f.h - 10 }}">{{ f.t }}</text>
     {% endfor %}
     {% for g in d.depmap.deps %}
-      {% if g.url %}<a href="{{ root }}{{ g.url[lang].lstrip('/') }}">{% endif %}<path d="{{ g.d }}" {% if g.color %}fill="{{ g.color }}" fill-opacity="{{ g.alpha }}"{% else %}class="nodata"{% endif %}><title>{{ g.name }}{% if g.polled %} · {{ 'encuestas propias' if es else 'enquestes pròpies' }}{% endif %}{% for r in g.rows %}&#10;{{ r.name }}: {{ fmt(r.share) }} %{% else %}&#10;{{ 'Sin datos de base' if es else 'Sense dades de base' }}{% endfor %}</title></path>{% if g.url %}</a>{% endif %}
+      {% if g.url %}<a href="{{ root }}{{ g.url[lang].lstrip('/') }}">{% endif %}<path d="{{ g.d }}" {% if g.color %}fill="{{ g.color }}" fill-opacity="{{ g.alpha }}"{% else %}class="nodata"{% endif %}><title>{{ g.name }}{% if g.polled %} · {{ L(es='encuestas propias', ca='enquestes pròpies', fr='sondages propres', en='own polls', it='sondaggi propri') }}{% endif %}{% for r in g.rows %}&#10;{{ r.name }}: {{ fmt(r.share) }} %{% else %}&#10;{{ L(es='Sin datos de base', ca='Sense dades de base', fr='Pas de données de base', en='No baseline data', it='Nessun dato di base') }}{% endfor %}</title></path>{% if g.url %}</a>{% endif %}
     {% endfor %}
     </svg>
-    <figcaption><span>{{ 'Color: quién va primero; intensidad: con qué porcentaje.' if es else 'Color: qui va primer; intensitat: amb quin percentatge.' }}</span>{% for n, c, k in d.depmap.leaders %}<span><i class="sw" style="background:{{ c }}"></i>{{ n }}: {{ k }}</span>{% endfor %}</figcaption>
+    <figcaption><span>{{ L(es='Color: quién va primero; intensidad: con qué porcentaje.', ca='Color: qui va primer; intensitat: amb quin percentatge.', fr='Couleur : qui arrive en tête ; intensité : avec quel pourcentage.', en='Colour: who is first; intensity: by what percentage.', it='Colore: chi è primo; intensità: con quale percentuale.') }}</span>{% for n, c, k in d.depmap.leaders %}<span><i class="sw" style="background:{{ c }}"></i>{{ n }}: {{ k }}</span>{% endfor %}</figcaption>
   </figure>
   <details class="deptable">
-    <summary>{{ ('Ver los ' if es else 'Veure els ') ~ (d.depmap.deps | selectattr('rows') | list | length) ~ ' ' ~ units }}</summary>
+    <summary>{{ (L(es='Ver los ', ca='Veure els ', fr='Voir les ', en='See the ', it='Vedi i ')) ~ (d.depmap.deps | selectattr('rows') | list | length) ~ ' ' ~ units }}</summary>
     <div class="tablewrap">
     <table class="results part">
-      <thead><tr><th>{{ 'Territorio' if es else 'Territori' }}</th><th>{{ 'Primero' if es else 'Primer' }}</th><th>{{ 'Segundo' if es else 'Segon' }}</th><th>{{ 'Tercero' if es else 'Tercer' }}</th></tr></thead>
+      <thead><tr><th>{{ L(es='Territorio', ca='Territori', fr='Territoire', en='Area', it='Territorio') }}</th><th>{{ L(es='Primero', ca='Primer', fr='Premier', en='First', it='Primo') }}</th><th>{{ L(es='Segundo', ca='Segon', fr='Deuxième', en='Second', it='Secondo') }}</th><th>{{ L(es='Tercero', ca='Tercer', fr='Troisième', en='Third', it='Terzo') }}</th></tr></thead>
       <tbody>
       {% for g in d.depmap.deps if g.rows %}
-      <tr><td>{% if g.url %}<a href="{{ root }}{{ g.url[lang].lstrip('/') }}">{{ g.name }}</a>{% else %}{{ g.name }}{% endif %}{% if g.polled %} <span class="fine">({{ 'encuestas' if es else 'enquestes' }})</span>{% endif %}</td>{% for r in g.rows %}<td><span class="sw" style="background:{{ r.color }}"></span>{{ r.name }} {{ fmt(r.share) }} %</td>{% endfor %}</tr>
+      <tr id="t-{{ g.code }}"><td>{% if g.url %}<a href="{{ root }}{{ g.url[lang].lstrip('/') }}">{{ g.name }}</a>{% else %}{{ g.name }}{% endif %}{% if g.polled %} <span class="fine">({{ L(es='encuestas', ca='enquestes', fr='sondages', en='polls', it='sondaggi') }})</span>{% endif %}</td>{% for r in g.rows %}<td><span class="sw" style="background:{{ r.color }}"></span>{{ r.name }} {{ fmt(r.share) }} %</td>{% endfor %}</tr>
       {% endfor %}
       </tbody>
     </table>
@@ -602,13 +1015,16 @@
   </details>
 
 {% if d.depmap.strongholds %}
-  <h2>{{ 'Dónde es más fuerte cada partido' if es else 'On és més fort cada partit' }}</h2>
+  <h2>{{ L(es='Dónde es más fuerte cada partido', ca='On és més fort cada partit', fr='Où chaque parti est le plus fort', en='Where each party is strongest', it='Dove ogni partito è più forte') }}</h2>
   <p class="note">{% if es %}Los tres {{ units }} donde la estimación de hoy da más voto a cada uno
-    de los primeros partidos.{% else %}Els tres {{ units }} on l'estimació d'avui dona més vot a cada
+    de los primeros partidos.{% elif lang == 'fr' %}Les trois {{ units }} où l'estimation d'aujourd'hui donne le plus de voix à chacun
+    des premiers partis.{% elif lang == 'en' %}The three {{ units }} where today's estimate gives each of the leading parties
+    its highest vote.{% elif lang == 'it' %}I tre {{ units }} dove la stima di oggi dà più voti a ognuno
+    dei primi partiti.{% else %}Els tres {{ units }} on l'estimació d'avui dona més vot a cada
     un dels primers partits.{% endif %}</p>
   <div class="tablewrap">
   <table class="results part">
-    <thead><tr><th>{{ ('Candidato' if es else 'Candidat') if d.presidential else ('Partido' if es else 'Partit') }}</th>
+    <thead><tr><th>{{ (L(es='Candidato', ca='Candidat', fr='Candidat', en='Candidate', it='Candidato')) if d.presidential else (L(es='Partido', ca='Partit', fr='Parti', en='Party', it='Partito')) }}</th>
       <th>1.º</th><th>2.º</th><th>3.º</th></tr></thead>
     <tbody>
     {% for s in d.depmap.strongholds %}
@@ -630,13 +1046,13 @@
 {% include "_seated.html.j2" %}
 
 {% if d.national %}
-  <h2>{{ 'Las encuestas que entran en la media' if es else 'Les enquestes que entren a la mitjana' }}</h2>
+  <h2>{{ L(es='Las encuestas que entran en la media', ca='Les enquestes que entren a la mitjana', fr='Les sondages qui entrent dans la moyenne', en='The polls in the average', it='I sondaggi che entrano nella media') }}</h2>
   <div class="tablewrap">
   <table class="results part">
     <thead><tr>
-      <th>{{ 'Fin del trabajo de campo' if es else 'Fi del treball de camp' }}</th>
-      <th>{{ 'Instituto' if es else 'Institut' }}</th>
-      <th class="n">{{ 'Muestra' if es else 'Mostra' }}</th>
+      <th>{{ L(es='Fin del trabajo de campo', ca='Fi del treball de camp', fr='Fin du terrain', en='Fieldwork end', it='Fine rilevazione') }}</th>
+      <th>{{ L(es='Instituto', ca='Institut', fr='Institut', en='Pollster', it='Istituto') }}</th>
+      <th class="n">{{ L(es='Muestra', ca='Mostra', fr='Échantillon', en='Sample', it='Campione') }}</th>
       {% for p in d.order %}<th class="n">{{ (p.person.split(' ')[-1] if p.person else p.name) }}</th>{% endfor %}
     </tr></thead>
     <tbody>
@@ -651,9 +1067,9 @@
     </tbody>
   </table>
   </div>
-  <p class="fine heatkey"><span class="hi2"></span><span class="hi1"></span> {{ 'por encima de la media' if es else 'per sobre de la mitjana' }}
-    · <span class="lo1"></span><span class="lo2"></span> {{ 'por debajo' if es else 'per sota' }}
-    ({{ 'medio punto o más; más intenso, punto y medio' if es else 'mig punt o més; més intens, punt i mig' }})</p>
+  <p class="fine heatkey"><span class="hi2"></span><span class="hi1"></span> {{ L(es='por encima de la media', ca='per sobre de la mitjana', fr='au-dessus de la moyenne', en='above the average', it='sopra la media') }}
+    · <span class="lo1"></span><span class="lo2"></span> {{ L(es='por debajo', ca='per sota', fr='en dessous', en='below', it='sotto') }}
+    ({{ L(es='medio punto o más; más intenso, punto y medio', ca='mig punt o més; més intens, punt i mig', fr='un demi-point ou plus ; plus intense, un point et demi', en='half a point or more; more intense, a point and a half', it='mezzo punto o più; più intenso, un punto e mezzo') }})</p>
 {% endif %}
 
 {% set le = d.lasterror %}
@@ -661,16 +1077,19 @@
 {% include "_history_world.html.j2" %}
 
 {% if d.regions %}
-  <h2 id="regions">{{ 'Por regiones' if es else 'Per regions' }}</h2>
+  <h2 id="regions">{{ L(es='Por regiones', ca='Per regions', fr='Par régions', en='By region', it='Per regioni') }}</h2>
   <p class="note">{% if es %}Solo las regiones con encuestas propias de los últimos 90 días. Cada media
-    se hace con las mismas reglas que la nacional.{% else %}Només les regions amb enquestes pròpies
+    se hace con las mismas reglas que la nacional.{% elif lang == 'fr' %}Seulement les régions ayant leurs propres sondages
+    des 90 derniers jours. Chaque moyenne suit les mêmes règles que la nationale.{% elif lang == 'en' %}Only regions with their own polls
+    from the last 90 days. Each average follows the same rules as the national one.{% elif lang == 'it' %}Solo le regioni con sondaggi propri
+    degli ultimi 90 giorni. Ogni media segue le stesse regole di quella nazionale.{% else %}Només les regions amb enquestes pròpies
     dels últims 90 dies. Cada mitjana es fa amb les mateixes regles que l'estatal.{% endif %}</p>
   <div class="regions">
   {% for g in d.regions %}
-  <section class="region">
+  <section class="region" id="r-{{ g.name.ca | urlslug }}">
     <h3>{{ g.name[lang] }}</h3>
-    <p class="fine">{{ g.polls | length }} {{ ('encuesta' if g.polls | length == 1 else 'encuestas') if es else ('enquesta' if g.polls | length == 1 else 'enquestes') }}
-      · {{ 'la más reciente' if es else 'la més recent' }} {{ fdate(g.polls[0].end) }}
+    <p class="fine">{{ g.polls | length }} {% set one = g.polls | length == 1 %}{{ L(es='encuesta' if one else 'encuestas', ca='enquesta' if one else 'enquestes', fr='sondage' if one else 'sondages', en='poll' if one else 'polls', it='sondaggio' if one else 'sondaggi') }}
+      · {{ L(es='la más reciente', ca='la més recent', fr='le plus récent', en='most recent', it='il più recente') }} {{ fdate(g.polls[0].end) }}
       ({{ g.polls[0].pollster }})</p>
     <table class="results">
       <tbody>
@@ -689,20 +1108,26 @@
 
 {% if d.iso == 'IT' and not d.sub %}
   <p class="note">{% if es %}<b>Municipales de la primavera de 2027:</b> votan Roma, Milán, Nápoles, Turín, Bolonia,
-    Palermo y otras 36 capitales de provincia.{% else %}<b>Municipals de la primavera del 2027:</b> voten Roma, Milà,
+    Palermo y otras 36 capitales de provincia.{% elif lang == 'fr' %}<b>Municipales du printemps 2027 :</b> votent Rome, Milan,
+    Naples, Turin, Bologne, Palerme et 36 autres chefs-lieux de province.{% elif lang == 'en' %}<b>Spring 2027 local elections:</b> Rome, Milan,
+    Naples, Turin, Bologna, Palermo and 36 other provincial capitals vote.{% elif lang == 'it' %}<b>Comunali della primavera 2027:</b> votano Roma, Milano,
+    Napoli, Torino, Bologna, Palermo e altri 36 capoluoghi di provincia.{% else %}<b>Municipals de la primavera del 2027:</b> voten Roma, Milà,
     Nàpols, Torí, Bolonya, Palerm i 36 capitals de província més.{% endif %}
-    <a href="{{ root }}{{ lang }}/{{ page('comunali_it') }}/">{{ 'Calendario y ciudades' if es else 'Calendari i ciutats' }}</a></p>
+    <a href="{{ root }}{{ link('comunali_it') }}">{{ L(es='Calendario y ciudades', ca='Calendari i ciutats', fr='Calendrier et villes', en='Calendar and cities', it='Calendario e città') }}</a></p>
 {% endif %}
 {% if d.subs %}
-  <h2 id="subnacionals">{{ 'Elecciones regionales y municipales' if es else 'Eleccions regionals i municipals' }}</h2>
-  <p class="note">{% if es %}Las que tienen encuestas de los últimos 90 días, cada una con su página.{% else %}Les que
+  <h2 id="subnacionals">{{ L(es='Elecciones regionales y municipales', ca='Eleccions regionals i municipals', fr='Élections régionales et municipales', en='Regional and local elections', it='Elezioni regionali e comunali') }}</h2>
+  <p class="note">{% if es %}Las que tienen encuestas de los últimos 90 días, cada una con su página.{% elif lang == 'fr' %}Celles qui
+    ont des sondages des 90 derniers jours, chacune avec sa page.{% elif lang == 'en' %}Those with
+    polls from the last 90 days, each with its own page.{% elif lang == 'it' %}Quelle che
+    hanno sondaggi degli ultimi 90 giorni, ognuna con la sua pagina.{% else %}Les que
     tenen enquestes dels últims 90 dies, cadascuna amb la seva pàgina.{% endif %}</p>
   <div class="tablewrap">
   <table class="results part">
     <thead><tr>
-      <th>{{ 'Elección' if es else 'Elecció' }}</th>
-      <th>{{ 'Primero' if es else 'Primer' }}</th>
-      <th class="n">{{ 'Encuestas' if es else 'Enquestes' }}</th>
+      <th>{{ L(es='Elección', ca='Elecció', fr='Élection', en='Election', it='Elezione') }}</th>
+      <th>{{ L(es='Primero', ca='Primer', fr='Premier', en='First', it='Primo') }}</th>
+      <th class="n">{{ L(es='Encuestas', ca='Enquestes', fr='Sondages', en='Polls', it='Sondaggi') }}</th>
       <th class="n">{{ 'Última' }}</th>
     </tr></thead>
     <tbody>
@@ -734,6 +1159,51 @@
     {% if not d.sub %}<li>Fuera de España no hay estimación por municipio. Donde hay mapa por territorios, cada uno
       parte de su resultado en las últimas elecciones y se mueve como la media nacional.</li>{% endif %}
   </ul>
+{% elif lang == 'fr' %}
+  <h2>Comment c'est calculé</h2>
+  <ul>
+    <li>De chaque institut, seul son sondage le plus récent compte. Le poids de chacun est divisé par
+      deux tous les 14 jours et augmente avec la racine carrée de l'échantillon, avec une limite.</li>
+    <li>Les sondages de plus de 90 jours et ceux de moins de 300 entretiens sont écartés.</li>
+    <li>La fourchette n'est pas une marge d'erreur : elle mesure à quel point les instituts divergent entre eux.</li>
+    <li>Les noms et les couleurs des partis sont ceux du tableau de Wikipédia. La position et
+      l'idéologie de chacun sont celles de <a href="https://www.wikidata.org" rel="noopener">Wikidata</a>
+      (domaine public, CC0) : trois idéologies au maximum sont affichées.</li>
+    {% if d.presidential %}<li>Chaque ligne porte le candidat sur lequel les sondages des
+      90 derniers jours interrogent le plus. Si les instituts changent de nom, la page change d'elle-même.</li>{% endif %}
+    {% if not d.sub %}<li>Hors d'Espagne, il n'y a pas d'estimation par commune. Là où il y a une carte par territoire, chacun
+      part de son résultat aux dernières élections et évolue comme la moyenne nationale.</li>{% endif %}
+  </ul>
+{% elif lang == 'en' %}
+  <h2>How it is calculated</h2>
+  <ul>
+    <li>Only each pollster's most recent poll counts. Each poll's weight halves
+      every 14 days and grows with the square root of the sample, up to a limit.</li>
+    <li>Polls older than 90 days and those with fewer than 300 interviews are discarded.</li>
+    <li>The range is not a margin of error: it measures how much pollsters disagree with each other.</li>
+    <li>Party names and colours are those in the Wikipedia table. Each party's position and
+      ideology come from <a href="https://www.wikidata.org" rel="noopener">Wikidata</a>
+      (public domain, CC0): up to three ideologies are shown.</li>
+    {% if d.presidential %}<li>Each line carries the candidate most asked about in the polls of the
+      last 90 days. If pollsters switch names, the page changes by itself.</li>{% endif %}
+    {% if not d.sub %}<li>Outside Spain there is no municipality-level estimate. Where there is a map by area, each one
+      starts from its result in the last election and moves with the national average.</li>{% endif %}
+  </ul>
+{% elif lang == 'it' %}
+  <h2>Come si calcola</h2>
+  <ul>
+    <li>Di ogni istituto conta solo il sondaggio più recente. Il peso di ognuno si dimezza
+      ogni 14 giorni e cresce con la radice quadrata del campione, con un limite.</li>
+    <li>Si scartano quelli di oltre 90 giorni e quelli con meno di 300 interviste.</li>
+    <li>La forbice non è un margine di errore: misura quanto gli istituti divergono tra loro.</li>
+    <li>I nomi e i colori dei partiti sono quelli della tabella di Wikipedia. La posizione e
+      l'ideologia di ognuno sono quelle di <a href="https://www.wikidata.org" rel="noopener">Wikidata</a>
+      (pubblico dominio, CC0): se ne mostrano al massimo tre ideologie.</li>
+    {% if d.presidential %}<li>Ogni riga porta il candidato su cui chiedono di più i sondaggi degli
+      ultimi 90 giorni. Se gli istituti cambiano nome, la pagina cambia da sola.</li>{% endif %}
+    {% if not d.sub %}<li>Fuori dalla Spagna non c'è una stima per comune. Dove c'è una mappa per territori, ognuno
+      parte dal suo risultato alle ultime elezioni e si muove come la media nazionale.</li>{% endif %}
+  </ul>
 {% else %}
   <h2>Com es calcula</h2>
   <ul>
@@ -750,8 +1220,8 @@
       parteix del seu resultat a les últimes eleccions i es mou com la mitjana estatal.</li>{% endif %}
   </ul>
 {% endif %}
-  <p class="fine">{{ 'Fuente' if es else 'Font' }}:
+  <p class="fine">{{ L(es='Fuente', ca='Font', fr='Source', en='Source', it='Fonte') }}:
     <a href="{{ d.wiki }}" rel="noopener" target="_blank">Wikipedia</a>
-    ({{ 'recopilación de encuestas' if es else "recopilació d'enquestes" }}, CC BY-SA 4.0).</p>
+    ({{ L(es='recopilación de encuestas', ca="recopilació d'enquestes", fr='compilation de sondages', en='poll compilation', it='raccolta di sondaggi') }}, CC BY-SA 4.0).</p>
 </article>
 {% endblock %}

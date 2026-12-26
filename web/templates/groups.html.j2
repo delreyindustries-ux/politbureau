@@ -4,8 +4,8 @@
 {% macro n1(x) %}{{ ('%.1f'|format(x))|replace('.', ',') }}{% endmacro %}
 {% macro n0(x) %}{{ '%.0f'|format(x) }}{% endmacro %}
 <article class="doc wide">
-  <nav class="crumbs"><a href="{{ root }}{{ lang }}/">{{ t('world') }}</a> <span>›</span>
-    <a href="{{ root }}{{ lang }}/{{ page('spain') }}/">{{ t('nav_spain') }}</a></nav>
+  <nav class="crumbs"><a href="{{ root }}{{ link('home') }}">{{ t('world') }}</a> <span>›</span>
+    <a href="{{ root }}{{ link('spain') }}">{{ t('nav_spain') }}</a></nav>
 {% if es %}
   <h1>Cómo vota cada colectivo</h1>
   <p class="lede">Mujeres y hombres, jóvenes y mayores, nacidos en España y fuera, cada profesión,

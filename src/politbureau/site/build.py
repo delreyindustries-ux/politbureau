@@ -89,14 +89,16 @@ def pct(x, decimals: int = 1) -> str:
     """Percentatge amb coma decimal, que es la correcta en castella i catala."""
     if x is None:
         return "—"
-    return f"{x:.{decimals}f}".replace(".", ",") + "%"
+    from . import i18n                    # el punt decimal, en angles (25/12/2026)
+    return i18n.num(x, decimals) + "%"
 
 
 def thousands(n) -> str:
     """Separador de milers a l'espanyola: 1.234.567."""
     if n is None:
         return "—"
-    return f"{int(n):,}".replace(",", ".")
+    from . import i18n                    # 1,234,567 en angles; 1 234 567 en frances
+    return f"{int(n):,}".replace(",", i18n.thousands_sep())
 
 
 def load_config() -> dict:

@@ -3,9 +3,9 @@
 {% set es = lang == 'es' %}
 {% set c = color | vis %}
 <article class="doc wide perfils pp" style="--pc:{{ c }}">
-  <nav class="crumbs"><a href="{{ root }}{{ lang }}/">{{ t('world') }}</a> <span>›</span>
-    <a href="{{ root }}{{ lang }}/{{ page('spain') }}/">{{ t('nav_spain') }}</a> <span>›</span>
-    <a href="{{ root }}{{ lang }}/{{ page('profiles') }}/">{{ t('nav_profiles') }}</a></nav>
+  <nav class="crumbs"><a href="{{ root }}{{ link('home') }}">{{ t('world') }}</a> <span>›</span>
+    <a href="{{ root }}{{ link('spain') }}">{{ t('nav_spain') }}</a> <span>›</span>
+    <a href="{{ root }}{{ link('profiles') }}">{{ t('nav_profiles') }}</a></nav>
   <header class="pp-head">
     <h1><span class="pp-dot"></span>{{ name }}</h1>
     <p class="lede">{% if es %}Quién vota a {{ name }}, qué le preocupa a quien podría votarle y qué propuestas conectan con cada grupo
@@ -159,7 +159,7 @@
       <div><h4 class="up">{{ 'Puede ganar' if es else 'Pot guanyar' }}</h4>{% if v.model.win %}<ul>{% for r in v.model.win %}<li><b>{{ r.name }}</b> ({{ r.seats }}/{{ r.m }}, {{ fmt(r.share) }} %): {% if r.tie %}{{ 'empate: lo decide un puñado de votos' if es else 'empat: el decideixen quatre vots' }}{% else %}{{ 'le faltan' if es else 'li falten' }} {{ fmt(r.pts, 2) }} {{ 'puntos' if es else 'punts' }} · ≈ {{ r.votes | int | thousands }} {{ 'votos' if es else 'vots' }}{% endif %}</li>{% endfor %}</ul>{% else %}<p>–</p>{% endif %}</div>
       <div><h4 class="down">{{ 'Puede perder' if es else 'Pot perdre' }}</h4>{% if v.model.lose %}<ul>{% for r in v.model.lose %}<li><b>{{ r.name }}</b> ({{ r.seats }}/{{ r.m }}, {{ fmt(r.share) }} %): {% if r.tie %}{{ 'empate: lo decide un puñado de votos' if es else 'empat: el decideixen quatre vots' }}{% else %}{{ 'margen de' if es else 'marge de' }} {{ fmt(r.pts, 2) }} {{ 'puntos' if es else 'punts' }} · ≈ {{ r.votes | int | thousands }} {{ 'votos' if es else 'vots' }}{% endif %}</li>{% endfor %}</ul>{% else %}<p>–</p>{% endif %}</div>
     </div>
-    <p><a href="{{ root }}{{ lang }}/{{ page('spain') }}/">{{ 'El reparto de cada provincia, escaño a escaño' if es else 'El repartiment de cada província, escó a escó' }} →</a></p>
+    <p><a href="{{ root }}{{ link('spain') }}">{{ 'El reparto de cada provincia, escaño a escaño' if es else 'El repartiment de cada província, escó a escó' }} →</a></p>
     {% else %}<p>{{ 'El modelo no le da ningún escaño ni le sitúa cerca de ganar uno.' if es else "El model no li dona cap escó ni el situa a prop de guanyar-ne un." }}</p>{% endif %}
   </section>
 

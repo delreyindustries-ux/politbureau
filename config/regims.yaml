@@ -1,0 +1,153 @@
+# Sistema politic i ideologia de qui governa, per als paisos del mapamundi sense
+# enquestes (26/12/2026, src/politbureau/regims.py).
+#
+# La base es la forma de govern de Wikidata (P122, CC0) que `politbureau governs`
+# desa a data/governs/governs.json. Wikidata dona la forma de dret ("republica
+# popular", "monarquia constitucional") i sovint en falta; aqui es corregeix amb el
+# funcionament real (decisio editorial): Qatar o els Emirats son monarquies
+# absolutes encara que la constitucio digui una altra cosa, i un pais amb una junta
+# militar al poder surt com a govern militar.
+#
+# `score`: posicio (-3..3) quan la de Wikidata surt d'un cap de govern que ja no hi es.
+# `sys`: codi de SISTEMES (regims.py). `ide`: ideologia del regim quan el cap de
+# govern no te partit o el partit no te posicio a Wikidata (clau d'IDEOLOGIES).
+# `why`: per que no hi ha eleccions nacionals previstes.
+# Russia no hi es: el lloc no en publica res.
+
+AD: {sys: coprincipality}
+AE: {sys: abs_mon, ide: islam_monarchy}
+AF: {sys: theocracy, ide: taliban, why: taliban}
+AO: {sys: pres}
+AR: {sys: pres}
+AT: {sys: parl_rep}
+AZ: {sys: pres}
+BD: {sys: parl_rep}
+BF: {sys: military, ide: sahel_junta, why: junta_postponed}
+BH: {sys: const_mon, ide: islam_monarchy}
+BI: {sys: pres}
+BJ: {sys: pres}
+BN: {sys: abs_mon, ide: islam_monarchy, why: abs_mon}
+BO: {sys: pres}
+BR: {sys: pres}
+BY: {sys: pres, ide: personalist}
+CD: {sys: semi}
+CF: {sys: pres}
+CG: {sys: pres}
+CH: {sys: directorial}
+CI: {sys: pres}
+CL: {sys: pres}
+CM: {sys: pres}
+CN: {sys: one_party, ide: communism}
+CO: {sys: pres}
+CR: {sys: pres}
+CU: {sys: one_party, ide: communism}
+CY: {sys: pres}
+DJ: {sys: pres}
+DM: {sys: parl_rep}
+DO: {sys: pres}
+DZ: {sys: semi}
+EC: {sys: pres}
+EG: {sys: pres}
+ER: {sys: one_party, ide: eritrea, why: never}
+ET: {sys: parl_rep}
+FJ: {sys: parl_rep}
+GA: {sys: pres}
+GD: {sys: parl_mon}
+GH: {sys: pres, score: -1}             # Mahama (NDC); Wikidata encara hi te Akufo-Addo
+GM: {sys: pres}
+GN: {sys: pres}
+GQ: {sys: pres}
+GT: {sys: pres}
+GW: {sys: military, ide: military, why: coup_2025}
+GY: {sys: pres}
+HN: {sys: pres}
+HR: {sys: parl_rep}
+HT: {sys: transition}
+ID: {sys: pres}
+IN: {sys: parl_rep}
+IR: {sys: theocracy, ide: shia_islamism}
+IS: {sys: parl_rep}
+JM: {sys: parl_mon}
+JO: {sys: const_mon}
+KE: {sys: pres}
+KG: {sys: pres}
+KH: {sys: parl_mon}
+KI: {sys: pres}
+KM: {sys: pres}
+KP: {sys: one_party, ide: juche}
+KR: {sys: pres}
+KW: {sys: const_mon, ide: islam_monarchy}
+KZ: {sys: pres}
+LA: {sys: one_party, ide: communism}
+LI: {sys: const_mon}
+LK: {sys: semi}
+LR: {sys: pres}
+LY: {sys: transition}
+MA: {sys: const_mon}
+MC: {sys: const_mon}
+MG: {sys: semi}
+MH: {sys: parl_rep}
+ML: {sys: military, ide: sahel_junta, why: junta_parties}
+MM: {sys: military, ide: military}
+MN: {sys: parl_rep}
+MR: {sys: pres}
+MU: {sys: parl_rep}
+MV: {sys: pres}
+MW: {sys: pres}
+MX: {sys: pres}
+MZ: {sys: pres}
+NA: {sys: pres}
+NE: {sys: military, ide: sahel_junta}
+NG: {sys: pres}
+NI: {sys: pres, ide: sandinismo}
+NP: {sys: parl_rep}
+NR: {sys: parl_rep}
+OM: {sys: abs_mon, ide: islam_monarchy}
+PA: {sys: pres}
+PE: {sys: pres}
+PG: {sys: parl_mon}
+PH: {sys: pres}
+PL: {sys: parl_rep}
+PS: {sys: semi}
+PT: {sys: semi}
+PW: {sys: pres}
+PY: {sys: pres}
+QA: {sys: abs_mon, ide: islam_monarchy, why: qatar_2024}
+RW: {sys: pres}
+SA: {sys: abs_mon, ide: islam_monarchy, why: abs_mon}
+SB: {sys: parl_mon}
+SC: {sys: pres}
+SD: {sys: military, ide: military, why: war_sudan}
+SL: {sys: pres}
+SM: {sys: parl_rep}
+SN: {sys: pres}
+SO: {sys: parl_rep, why: indirect_clans}
+SR: {sys: pres}
+SS: {sys: pres}
+ST: {sys: semi}
+SV: {sys: pres}
+SY: {sys: transition, ide: sunni_transition}
+SZ: {sys: abs_mon, ide: monarchy}
+TD: {sys: pres}
+TG: {sys: parl_rep}
+TJ: {sys: pres}
+TL: {sys: semi}
+TM: {sys: pres, ide: personalist}
+TN: {sys: pres}
+TO: {sys: const_mon}
+TV: {sys: parl_mon}
+TW: {sys: semi}
+TZ: {sys: pres}
+UA: {sys: semi, why: martial_law}
+UG: {sys: pres}
+UY: {sys: pres}
+UZ: {sys: pres}
+VA: {sys: theocracy, ide: catholic}
+VE: {sys: pres}
+VN: {sys: one_party, ide: communism}
+VU: {sys: parl_rep}
+WS: {sys: parl_rep}
+YE: {sys: transition, why: war_yemen}
+ZA: {sys: parl_rep}
+ZM: {sys: pres, score: 1}              # Hichilema (UPND); Wikidata encara hi te Lungu
+ZW: {sys: pres}

@@ -4,8 +4,8 @@
 {% macro n0(x) %}{{ '{:,.0f}'.format(x).replace(',', '.') }}{% endmacro %}
 {% macro n1(x) %}{{ ('%.1f'|format(x))|replace('.', ',') }}{% endmacro %}
 <article class="doc wide">
-  <nav class="crumbs"><a href="{{ root }}{{ lang }}/">{{ t('world') }}</a> <span>›</span>
-    <a href="{{ root }}{{ lang }}/{{ page('spain') }}/">{{ t('nav_spain') }}</a></nav>
+  <nav class="crumbs"><a href="{{ root }}{{ link('home') }}">{{ t('world') }}</a> <span>›</span>
+    <a href="{{ root }}{{ link('spain') }}">{{ t('nav_spain') }}</a></nav>
 {% if es %}
   <h1>Cómo se vota al Congreso</h1>
   <p class="lede">Los 350 diputados no se reparten con el voto de toda España: cada provincia elige los suyos.
@@ -70,7 +70,7 @@
     {% for r in bit %}{{ r.lost | join(', ') }} ({{ r.name }}){{ ', ' if not loop.last else '.' }}{% endfor %}
     {% else %}{{ 'En 2023 no dejó a nadie sin escaño: sin umbral, el reparto habría sido el mismo en las 52 circunscripciones.' if es else "El 2023 no va deixar ningú sense escó: sense llindar, el repartiment hauria estat el mateix a les 52 circumscripcions." }}{% endif %}</p>
 
-  <p>{{ 'Pruébalo tú mismo en el' if es else 'Prova-ho tu mateix al' }} <a href="{{ root }}{{ lang }}/{{ page('sandbox') }}/">{{ 'simulador electoral' }}</a>{{ ': con el resultado de 2023 da exactamente estos escaños, y puedes ver qué pasaría con otro sistema.' if es else ": amb el resultat del 2023 dona exactament aquests escons, i pots veure què passaria amb un altre sistema." }}</p>
+  <p>{{ 'Pruébalo tú mismo en el' if es else 'Prova-ho tu mateix al' }} <a href="{{ root }}{{ link('sandbox') }}">{{ 'simulador electoral' }}</a>{{ ': con el resultado de 2023 da exactamente estos escaños, y puedes ver qué pasaría con otro sistema.' if es else ": amb el resultat del 2023 dona exactament aquests escons, i pots veure què passaria amb un altre sistema." }}</p>
   {% if regional %}
   <h2>{{ 'Cómo se vota en cada comunidad' if es else 'Com es vota a cada comunitat' }}</h2>
   <p>{{ 'Los parlamentos autonómicos con varias circunscripciones, cada uno con sus reglas y su último resultado:' if es else 'Els parlaments autonòmics amb diverses circumscripcions, cadascun amb les seves regles i el seu últim resultat:' }}</p>
@@ -80,7 +80,7 @@
   <h2>{{ 'Cómo se vota en el mundo' if es else 'Com es vota al món' }}</h2>
   <p>{{ 'Guías de ' if es else 'Guies de ' }}{{ foreign | length }} {{ 'parlamentos de otros países, con la media de encuestas de hoy:' if es else "parlaments d'altres països, amb la mitjana d'enquestes d'avui:" }}
     {% for g in foreign %}<a href="{{ root }}{{ g.url[lang].lstrip('/') }}">{{ g.name[lang] }}</a>{% if not loop.last %}, {% endif %}{% endfor %}.
-    <a href="{{ root }}{{ lang }}/{{ page('guide') }}/{{ 'mundo' if es else 'mon' }}/">{{ 'Todos los sistemas' if es else 'Tots els sistemes' }} →</a></p>
+    <a href="{{ root }}{{ link('guide') }}{{ 'mundo' if es else 'mon' }}/">{{ 'Todos los sistemas' if es else 'Tots els sistemes' }} →</a></p>
   {% endif %}
   <p class="note">{{ 'Fuentes' if es else 'Fonts' }}: {{ 'resultados del Ministerio del Interior (23/07/2023); reglas: LOREG, artículos 162 y 163.' if es else "resultats del Ministeri de l'Interior (23/07/2023); regles: LOREG, articles 162 i 163." }}</p>
 </article>

@@ -2,7 +2,7 @@
 {% block content %}
 {% set es = lang == 'es' %}
 <article class="doc wide">
-  <nav class="crumbs"><a href="{{ root }}{{ lang }}/">{{ t('world') }}</a></nav>
+  <nav class="crumbs"><a href="{{ root }}{{ link('home') }}">{{ t('world') }}</a></nav>
   <h1>{{ 'Valoración de los institutos de encuestas' if es else "Valoració dels instituts d'enquestes" }}</h1>
   <p class="lede">{% if es %}¿Quién acierta más? Hemos comparado la última encuesta de cada instituto antes de las {{ elections | length }} últimas elecciones generales con el resultado oficial.{% else %}Qui l'encerta més? Hem comparat l'última enquesta de cada institut abans de les {{ elections | length }} últimes eleccions generals amb el resultat oficial.{% endif %}</p>
 
@@ -132,7 +132,7 @@
     <li>La macroenquesta preelectoral del CIS sol acabar el camp més de tres setmanes abans: per això el CIS només hi entra el 2023.</li>
   {% endif %}
   </ul>
-  <p class="note">{% if es %}Encuestas: tablas de Wikipedia en inglés (CC BY-SA 4.0). Resultados: <a href="https://infoelectoral.interior.gob.es/" rel="noopener">Ministerio del Interior</a>. Calculado el {{ fdate(computed) }}; tras el 29N se añadirá la elección de 2026. Los datos, en <a href="{{ root }}{{ lang }}/{{ page('opendata') }}/">datos abiertos</a>.{% else %}Enquestes: taules de la Viquipèdia en anglès (CC BY-SA 4.0). Resultats: <a href="https://infoelectoral.interior.gob.es/" rel="noopener">Ministeri de l'Interior</a>. Calculat el {{ fdate(computed) }}; després del 29N s'hi afegirà l'elecció del 2026. Les dades, a <a href="{{ root }}{{ lang }}/{{ page('opendata') }}/">dades obertes</a>.{% endif %}</p>
+  <p class="note">{% if es %}Encuestas: tablas de Wikipedia en inglés (CC BY-SA 4.0). Resultados: <a href="https://infoelectoral.interior.gob.es/" rel="noopener">Ministerio del Interior</a>. Calculado el {{ fdate(computed) }}; tras el 29N se añadirá la elección de 2026. Los datos, en <a href="{{ root }}{{ link('opendata') }}">datos abiertos</a>.{% else %}Enquestes: taules de la Viquipèdia en anglès (CC BY-SA 4.0). Resultats: <a href="https://infoelectoral.interior.gob.es/" rel="noopener">Ministeri de l'Interior</a>. Calculat el {{ fdate(computed) }}; després del 29N s'hi afegirà l'elecció del 2026. Les dades, a <a href="{{ root }}{{ link('opendata') }}">dades obertes</a>.{% endif %}</p>
   {% if world %}
   <h2 id="mon">{{ 'En el resto del mundo' if lang == 'es' else 'A la resta del món' }}</h2>
   {% set nbeat = world | selectattr('beat') | list | length %}

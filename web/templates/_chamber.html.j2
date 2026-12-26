@@ -10,14 +10,14 @@
 <figure class="chamber hemi" data-maj="{{ majority or '' }}" data-n="{{ h.n }}">
   {{ hemi_svg(h, label) | safe }}
   {% if h.blocs | length > 1 %}
-  <div class="hblocs" role="group" aria-label="{{ 'Bloques' if es else 'Blocs' }}">
-    {%- for bl in h.blocs %}<button type="button" data-b="{{ bl.id }}" aria-pressed="false"><span class="sw" style="background:{{ bl.c }}"></span>{{ bl.n }} <b>{{ bl.s }}</b>{% if bl.maj %} <span class="fine">· {{ 'mayoría' if es else 'majoria' }}</span>{% endif %}</button>{% endfor -%}
+  <div class="hblocs" role="group" aria-label="{{ L(es='Bloques', ca='Blocs', fr='Blocs', en='Blocs', it='Blocchi') }}">
+    {%- for bl in h.blocs %}<button type="button" data-b="{{ bl.id }}" aria-pressed="false"><span class="sw" style="background:{{ bl.c }}"></span>{{ bl.n }} <b>{{ bl.s }}</b>{% if bl.maj %} <span class="fine">· {{ L(es='mayoría', ca='majoria', fr='majorité', en='majority', it='maggioranza') }}</span>{% endif %}</button>{% endfor -%}
   </div>
   {% endif %}
   <figcaption class="seatleg hleg">
     {%- for g in h.groups %}<button type="button" data-g="{{ loop.index0 }}" data-b="{{ g.b }}" data-s="{{ g.s }}" aria-pressed="false"{% if g.b == 'free' %} disabled{% endif %}><span class="sw" style="background:{{ g.c }}"></span>{{ g.n }} <b>{{ g.s }}</b></button>{% endfor -%}
   </figcaption>
-  <p class="fine hsum" aria-live="polite" data-es="{{ 1 if es else '' }}">{% if majority %}{{ 'Mayoría' if es else 'Majoria' }}: {{ majority }} / {{ h.n }}. {% endif %}{% if note %}{{ note }}{% elif not h.has_blocs %}{{ 'Clica partidos para sumar una mayoría.' if es else 'Clica partits per sumar una majoria.' }}{% elif h.coalitions %}{{ 'Bloques: las coaliciones que se presentan juntas.' if es else 'Blocs: les coalicions que es presenten juntes.' }}{% else %}{{ 'Bloques según la posición de cada partido en Wikidata.' if es else 'Blocs segons la posició de cada partit a Wikidata.' }}{% endif %}</p>
+  <p class="fine hsum" aria-live="polite" data-es="{{ 1 if es else '' }}">{% if majority %}{{ L(es='Mayoría', ca='Majoria', fr='Majorité', en='Majority', it='Maggioranza') }}: {{ majority }} / {{ h.n }}. {% endif %}{% if note %}{{ note }}{% elif not h.has_blocs %}{{ L(es='Clica partidos para sumar una mayoría.', ca='Clica partits per sumar una majoria.', fr='Cliquez sur des partis pour additionner une majorité.', en='Click parties to add up a majority.', it='Clicca sui partiti per sommare una maggioranza.') }}{% elif h.coalitions %}{{ L(es='Bloques: las coaliciones que se presentan juntas.', ca='Blocs: les coalicions que es presenten juntes.', fr='Blocs : les coalitions qui se présentent ensemble.', en='Blocs: the coalitions that run together.', it='Blocchi: le coalizioni che si presentano insieme.') }}{% else %}{{ L(es='Bloques según la posición de cada partido en Wikidata.', ca='Blocs segons la posició de cada partit a Wikidata.', fr='Blocs selon la position de chaque parti dans Wikidata.', en="Blocs by each party's position on Wikidata.", it='Blocchi secondo la posizione di ogni partito su Wikidata.') }}{% endif %}</p>
 </figure>
 {% endif %}
 {% endmacro %}

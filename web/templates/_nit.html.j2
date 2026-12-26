@@ -22,7 +22,7 @@
       <td class="num"><b>{{ s.right }}</b></td><td class="num">{{ s.invest }}</td><td class="num">{{ s.range }}</td></tr>{% endfor %}</tbody>
   </table></div>
   <p class="note">{{ 'Mayoría absoluta: 176. «Techo»: PP y Vox no pasan de 12 millones de votos (hipótesis editorial; los que sobran se abstienen).' if es else 'Majoria absoluta: 176. «Sostre»: PP i Vox no passen de 12 milions de vots (hipòtesi editorial; els que sobren s\'abstenen).' }}
-    <a href="{{ root }}{{ lang }}/{{ page('sandbox') }}/">{{ 'Pruébalo en el simulador' if es else 'Prova-ho al simulador' }} →</a></p>
+    <a href="{{ root }}{{ link('sandbox') }}">{{ 'Pruébalo en el simulador' if es else 'Prova-ho al simulador' }} →</a></p>
   {% elif nit.scenarios %}
   <p class="note">{{ 'Qué significaría para los escaños, a partir de las 20 h: antes sería publicar una estimación electoral durante la veda (LOREG, artículo 69.7).' if es else "Què voldria dir per als escons, a partir de les 20 h: abans seria publicar una estimació electoral durant la veda (LOREG, article 69.7)." }}</p>
   {% endif %}

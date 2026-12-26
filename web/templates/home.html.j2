@@ -2,7 +2,7 @@
 {% block content %}
 {% from "_ideo.html.j2" import ideo %}
 <section class="hero">
-  <nav class="crumbs"><a href="{{ root }}{{ lang }}/">{{ t('world') }}</a></nav>
+  <nav class="crumbs"><a href="{{ root }}{{ link('home') }}">{{ t('world') }}</a></nav>
   <h1>{{ t('nav_spain') }}</h1>
   <p class="lede">{{ t('site_tagline') }}</p>
   <p>{{ t('site_description') }}</p>
@@ -10,9 +10,9 @@
   <p class="note">{{ t(notice) | safe }}</p>
   {%- endif %}
   <p class="cta">
-    <a class="btn primary" href="{{ root }}{{ lang }}/{{ page('map') }}/">{{ t('nav_map') }}</a>
-    <a class="btn" href="{{ root }}{{ lang }}/{{ page('method') }}/">{{ t('nav_method') }}</a>
-    <a class="btn" href="{{ root }}{{ lang }}/{{ page('history') }}/">{{ t('nav_history') }}</a>
+    <a class="btn primary" href="{{ root }}{{ link('map') }}">{{ t('nav_map') }}</a>
+    <a class="btn" href="{{ root }}{{ link('method') }}">{{ t('nav_method') }}</a>
+    <a class="btn" href="{{ root }}{{ link('history') }}">{{ t('nav_history') }}</a>
   </p>
 </section>
 {% include "_nit.html.j2" %}
@@ -92,14 +92,14 @@
     {% endfor %}
   </ol>
   <p class="fine">{% if lang == 'es' %}Los {{ majorities.rest_n }} partidos con escaño que no son ni el PP ni Vox suman {{ majorities.rest_seats }}.
-    Para combinar partidos a mano, el <a href="{{ root }}{{ lang }}/{{ page('sandbox') }}/">simulador</a>.{% else %}Els
+    Para combinar partidos a mano, el <a href="{{ root }}{{ link('sandbox') }}">simulador</a>.{% else %}Els
     {{ majorities.rest_n }} partits amb escó que no són ni el PP ni Vox sumen {{ majorities.rest_seats }}. Per combinar partits a
-    mà, el <a href="{{ root }}{{ lang }}/{{ page('sandbox') }}/">simulador</a>.{% endif %}</p>
+    mà, el <a href="{{ root }}{{ link('sandbox') }}">simulador</a>.{% endif %}</p>
   {% endif %}
   {% if result_anchor() %}
   <p class="note">{% if lang == 'es' %}Resultado provisional del Ministerio del Interior (99,99 % escrutado). % sobre voto válido.
-    <a href="{{ root }}{{ lang }}/{{ page('accuracy') }}/">Qué acertó nuestra media y qué no</a>.{% else %}Resultat provisional del Ministeri de l'Interior (99,99 % escrutat). % sobre vot vàlid.
-    <a href="{{ root }}{{ lang }}/{{ page('accuracy') }}/">Què va encertar la nostra mitjana i què no</a>.{% endif %}</p>
+    <a href="{{ root }}{{ link('accuracy') }}">Qué acertó nuestra media y qué no</a>.{% else %}Resultat provisional del Ministeri de l'Interior (99,99 % escrutat). % sobre vot vàlid.
+    <a href="{{ root }}{{ link('accuracy') }}">Què va encertar la nostra mitjana i què no</a>.{% endif %}</p>
   {% else %}
   <p class="warn">{{ t('estimate_warning') | safe }}</p>
   {% endif %}
@@ -158,9 +158,9 @@
       <td class="num">{{ prob(b.share) }}</td><td class="num"><b>{{ prob(b.right) }}</b></td><td class="num">{{ prob(b.left) }}</td>
       {% for r in b.parties %}<td class="num">{{ r.median }}</td>{% endfor %}</tr>{% endfor %}</tbody>
   </table></div>
-  <p class="note">{% if es %}Cada simulación sortea también la participación (en 2023, el {{ forecast.turnout_ref | replace('.', ',') }} % del censo votó válidamente; desviación de {{ forecast.turnout_sd | replace('.', ',') }} puntos, la de las cuatro últimas generales) y aplica cómo se mueve cada electorado según el CIS. Con los datos de hoy, la participación cambia poco las probabilidades: la mayoría de PP y Vox depende más del error de las encuestas. Escaños: mediana. <a href="{{ root }}{{ lang }}/{{ page('sandbox') }}/">Pruébalo en el simulador</a>.{% else %}Cada simulació sorteja també la participació (el 2023 va votar vàlidament el {{ forecast.turnout_ref | replace('.', ',') }} % del cens; desviació de {{ forecast.turnout_sd | replace('.', ',') }} punts, la de les quatre últimes generals) i aplica com es mou cada electorat segons el CIS. Amb les dades d'avui, la participació canvia poc les probabilitats: la majoria de PP i Vox depèn més de l'error de les enquestes. Escons: mediana. <a href="{{ root }}{{ lang }}/{{ page('sandbox') }}/">Prova-ho al simulador</a>.{% endif %}</p>
+  <p class="note">{% if es %}Cada simulación sortea también la participación (en 2023, el {{ forecast.turnout_ref | replace('.', ',') }} % del censo votó válidamente; desviación de {{ forecast.turnout_sd | replace('.', ',') }} puntos, la de las cuatro últimas generales) y aplica cómo se mueve cada electorado según el CIS. Con los datos de hoy, la participación cambia poco las probabilidades: la mayoría de PP y Vox depende más del error de las encuestas. Escaños: mediana. <a href="{{ root }}{{ link('sandbox') }}">Pruébalo en el simulador</a>.{% else %}Cada simulació sorteja també la participació (el 2023 va votar vàlidament el {{ forecast.turnout_ref | replace('.', ',') }} % del cens; desviació de {{ forecast.turnout_sd | replace('.', ',') }} punts, la de les quatre últimes generals) i aplica com es mou cada electorat segons el CIS. Amb les dades d'avui, la participació canvia poc les probabilitats: la majoria de PP i Vox depèn més de l'error de les enquestes. Escons: mediana. <a href="{{ root }}{{ link('sandbox') }}">Prova-ho al simulador</a>.{% endif %}</p>
   {% endif %}
-  <p class="note">{% if es %}<b>Cómo se calcula.</b> En cada simulación: (1) cada partido recibe un error estatal respecto a la media de encuestas, de {{ forecast.sigma | replace('.', ',') }} × √(su %) puntos: es el error que tuvieron las medias de encuestas en la última elección de {{ forecast.sigma_countries }} países ({{ forecast.sigma_n }} partidos), así que ya no es una hipótesis; para los partidos que solo se presentan en una parte de España cuenta su % allí. (2) Un error común a cada comunidad autónoma ({{ forecast.regional | replace('.', ',') }}) y otro propio de cada provincia ({{ forecast.local | replace('.', ',') }}), medidos con cuánto se apartaron los resultados reales de 2016 a 2023 del reparto proporcional del voto. (3) La participación, como en la tabla de arriba. (4) La ley d'Hondt en las 52 circunscripciones. Las sumas de bloques son aritméticas, no coaliciones anunciadas. <a href="{{ root }}{{ lang }}/{{ page('pollsters') }}/">Cuánto se equivoca cada instituto</a>.{% else %}<b>Com es calcula.</b> A cada simulació: (1) cada partit rep un error estatal respecte de la mitjana d'enquestes, de {{ forecast.sigma | replace('.', ',') }} × √(el seu %) punts: és l'error que van tenir les mitjanes d'enquestes a l'última elecció de {{ forecast.sigma_countries }} països ({{ forecast.sigma_n }} partits), així que ja no és una hipòtesi; per als partits que només es presenten en una part d'Espanya compta el seu % allà. (2) Un error comú a cada comunitat autònoma ({{ forecast.regional | replace('.', ',') }}) i un altre de propi de cada província ({{ forecast.local | replace('.', ',') }}), mesurats amb quant es van apartar els resultats reals del 2016 al 2023 del repartiment proporcional del vot. (3) La participació, com a la taula de dalt. (4) La llei d'Hondt a les 52 circumscripcions. Les sumes de blocs són aritmètiques, no coalicions anunciades. <a href="{{ root }}{{ lang }}/{{ page('pollsters') }}/">Quant s'equivoca cada institut</a>.{% endif %}</p>
+  <p class="note">{% if es %}<b>Cómo se calcula.</b> En cada simulación: (1) cada partido recibe un error estatal respecto a la media de encuestas, de {{ forecast.sigma | replace('.', ',') }} × √(su %) puntos: es el error que tuvieron las medias de encuestas en la última elección de {{ forecast.sigma_countries }} países ({{ forecast.sigma_n }} partidos), así que ya no es una hipótesis; para los partidos que solo se presentan en una parte de España cuenta su % allí. (2) Un error común a cada comunidad autónoma ({{ forecast.regional | replace('.', ',') }}) y otro propio de cada provincia ({{ forecast.local | replace('.', ',') }}), medidos con cuánto se apartaron los resultados reales de 2016 a 2023 del reparto proporcional del voto. (3) La participación, como en la tabla de arriba. (4) La ley d'Hondt en las 52 circunscripciones. Las sumas de bloques son aritméticas, no coaliciones anunciadas. <a href="{{ root }}{{ link('pollsters') }}">Cuánto se equivoca cada instituto</a>.{% else %}<b>Com es calcula.</b> A cada simulació: (1) cada partit rep un error estatal respecte de la mitjana d'enquestes, de {{ forecast.sigma | replace('.', ',') }} × √(el seu %) punts: és l'error que van tenir les mitjanes d'enquestes a l'última elecció de {{ forecast.sigma_countries }} països ({{ forecast.sigma_n }} partits), així que ja no és una hipòtesi; per als partits que només es presenten en una part d'Espanya compta el seu % allà. (2) Un error comú a cada comunitat autònoma ({{ forecast.regional | replace('.', ',') }}) i un altre de propi de cada província ({{ forecast.local | replace('.', ',') }}), mesurats amb quant es van apartar els resultats reals del 2016 al 2023 del repartiment proporcional del vot. (3) La participació, com a la taula de dalt. (4) La llei d'Hondt a les 52 circumscripcions. Les sumes de blocs són aritmètiques, no coalicions anunciades. <a href="{{ root }}{{ link('pollsters') }}">Quant s'equivoca cada institut</a>.{% endif %}</p>
 </section>
 {% endif %}
 
@@ -185,7 +185,7 @@
 {% if subs %}
 <section class="doc">
   <h2 id="subnacionals">{{ 'Elecciones autonómicas y municipales' if lang == 'es' else 'Eleccions autonòmiques i municipals' }}</h2>
-  {% if mun27 %}<p><a class="btn" href="{{ root }}{{ lang }}/{{ page('municipals') }}/">{{ 'Municipales 2027: estimación de concejales en los 8.131 municipios' if lang == 'es' else 'Municipals 2027: estimació de regidors als 8.131 municipis' }}</a></p>{% endif %}
+  {% if mun27 %}<p><a class="btn" href="{{ root }}{{ link('municipals') }}">{{ 'Municipales 2027: estimación de concejales en los 8.131 municipios' if lang == 'es' else 'Municipals 2027: estimació de regidors als 8.131 municipis' }}</a></p>{% endif %}
   <div class="tablewrap">
   <table class="results part">
     <thead><tr>

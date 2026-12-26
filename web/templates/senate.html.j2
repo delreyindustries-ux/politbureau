@@ -3,8 +3,8 @@
 {% set es = lang == 'es' %}
 {% macro n1(x) %}{{ ('%.1f'|format(x))|replace('.', ',') }}{% endmacro %}
 <article class="doc wide">
-  <nav class="crumbs"><a href="{{ root }}{{ lang }}/">{{ t('world') }}</a> <span>›</span>
-    <a href="{{ root }}{{ lang }}/{{ page('spain') }}/">{{ t('nav_spain') }}</a></nav>
+  <nav class="crumbs"><a href="{{ root }}{{ link('home') }}">{{ t('world') }}</a> <span>›</span>
+    <a href="{{ root }}{{ link('spain') }}">{{ t('nav_spain') }}</a></nav>
 {% set off = v.official %}
 {% set lead = v.rows[0] %}
 {% if off and es %}
@@ -154,7 +154,7 @@
     <li><a href="https://www.boe.es/diario_boe/txt.php?id=BOE-A-2026-23103" rel="noopener">BOE-A-2026-23103</a>: {{ 'candidaturas proclamadas (3/11/2026)' if es else 'candidatures proclamades (3/11/2026)' }}.</li>
     <li><a href="https://www.boe.es/buscar/act.php?id=BOE-A-1985-11672" rel="noopener">{{ 'Ley Orgánica del Régimen Electoral General' if es else 'Llei orgànica del règim electoral general' }}</a>, art. 165 {{ 'y' if es else 'i' }} 166.</li>
     <li><a href="https://es.wikipedia.org/wiki/Anexo:Senadores_de_la_XV_legislatura_de_Espa%C3%B1a" rel="noopener">Anexo:Senadores de la XV legislatura de España</a> (Wikipedia, CC BY-SA 4.0): {{ 'composición actual y electos en 2023' if es else 'composició actual i electes del 2023' }}.</li>
-    <li>{{ 'La estimación de voto del Congreso de esta web' if es else "L'estimació de vot del Congrés d'aquesta web" }} (<a href="{{ root }}{{ lang }}/{{ page('method') }}/">{{ t('nav_method') }}</a>).</li>
+    <li>{{ 'La estimación de voto del Congreso de esta web' if es else "L'estimació de vot del Congrés d'aquesta web" }} (<a href="{{ root }}{{ link('method') }}">{{ t('nav_method') }}</a>).</li>
   </ul>
 </article>
 {% endblock %}

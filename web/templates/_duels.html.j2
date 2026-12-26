@@ -3,29 +3,35 @@
 {% if du %}
 {% set es = lang == 'es' %}
   <section class="duels">
-    <h2 id="segona-volta">{{ 'Segunda vuelta' if es else 'Segona volta' }}</h2>
+    <h2 id="segona-volta">{{ L(es='Segunda vuelta', ca='Segona volta', fr='Second tour', en='Run-off', it='Ballottaggio') }}</h2>
 {% set lk = du.likely %}
 {% set old = du.all | selectattr('days', 'gt', 90) | list %}
 {% if lk %}
     <p>{% if es %}Con la media de la primera vuelta pasarían <b>{{ lk.a.name }} y {{ lk.b.name }}</b>. En las
       encuestas de ese duelo, <b>{{ (lk.a if lk.a.share > lk.b.share else lk.b).name }}</b> ganaría con el
       {{ fmt([lk.a.share, lk.b.share] | max) }} % ({{ lk.n }} {{ 'encuesta' if lk.n == 1 else 'encuestas' }} de los últimos {{ '90 días' if lk.days == 90 else '12 meses' }}; la última, del {{ fdate(lk.last) }}).
-      {% else %}Amb la mitjana de la primera volta hi passarien <b>{{ lk.a.name }} i {{ lk.b.name }}</b>. A les
+      {% elif lang == 'fr' %}Avec la moyenne du premier tour, <b>{{ lk.a.name }} et {{ lk.b.name }}</b> se qualifieraient. Dans les
+      sondages de ce duel, <b>{{ (lk.a if lk.a.share > lk.b.share else lk.b).name }}</b> gagnerait avec
+      {{ fmt([lk.a.share, lk.b.share] | max) }} % ({{ lk.n }} {{ 'sondage' if lk.n == 1 else 'sondages' }} des {{ '90 derniers jours' if lk.days == 90 else '12 derniers mois' }} ; le dernier date du {{ fdate(lk.last) }}).{% elif lang == 'en' %}On the first-round average <b>{{ lk.a.name }} and {{ lk.b.name }}</b> would go through. In the
+      polls for this head-to-head, <b>{{ (lk.a if lk.a.share > lk.b.share else lk.b).name }}</b> would win with
+      {{ fmt([lk.a.share, lk.b.share] | max) }}% ({{ lk.n }} {{ 'poll' if lk.n == 1 else 'polls' }} from the last {{ '90 days' if lk.days == 90 else '12 months' }}; the latest from {{ fdate(lk.last) }}).{% elif lang == 'it' %}Con la media del primo turno passerebbero <b>{{ lk.a.name }} e {{ lk.b.name }}</b>. Nei
+      sondaggi di questa sfida, <b>{{ (lk.a if lk.a.share > lk.b.share else lk.b).name }}</b> vincerebbe con il
+      {{ fmt([lk.a.share, lk.b.share] | max) }}% ({{ lk.n }} {{ 'sondaggio' if lk.n == 1 else 'sondaggi' }} degli ultimi {{ '90 giorni' if lk.days == 90 else '12 mesi' }}; l'ultimo del {{ fdate(lk.last) }}).{% else %}Amb la mitjana de la primera volta hi passarien <b>{{ lk.a.name }} i {{ lk.b.name }}</b>. A les
       enquestes d'aquest duel, <b>{{ (lk.a if lk.a.share > lk.b.share else lk.b).name }}</b> guanyaria amb el
       {{ fmt([lk.a.share, lk.b.share] | max) }} % ({{ lk.n }} {{ 'enquesta' if lk.n == 1 else 'enquestes' }} dels últims {{ '90 dies' if lk.days == 90 else '12 mesos' }}; l'última, del {{ fdate(lk.last) }}).{% endif %}</p>
 {% endif %}
     <div class="tablewrap">
     <table class="results duel">
       <thead><tr>
-        <th>{{ 'Duelo' if es else 'Duel' }}</th>
+        <th>{{ L(es='Duelo', ca='Duel', fr='Duel', en='Head-to-head', it='Sfida') }}</th>
         <th aria-hidden="true"></th>
-        <th class="n">{{ 'Encuestas' if es else 'Enquestes' }}</th>
-        <th class="n">{{ 'Última' if es else 'Última' }}</th>
+        <th class="n">{{ L(es='Encuestas', ca='Enquestes', fr='Sondages', en='Polls', it='Sondaggi') }}</th>
+        <th class="n">{{ L(es='Última', ca='Última', fr='Dernier', en='Latest', it='Ultimo') }}</th>
       </tr></thead>
       <tbody>
       {% for x in du.all %}
       <tr{% if lk and x.duel == lk.duel %} class="lead"{% endif %}>
-        <td>{% if x.a.share >= x.b.share %}<b>{{ x.a.name }} {{ fmt(x.a.share) }} %</b> · {{ x.b.name }} {{ fmt(x.b.share) }} %{% else %}{{ x.a.name }} {{ fmt(x.a.share) }} % · <b>{{ x.b.name }} {{ fmt(x.b.share) }} %</b>{% endif %}{% if lk and x.duel == lk.duel %} <span class="fine">{{ '(el más probable)' if es else '(el més probable)' }}</span>{% endif %}</td>
+        <td>{% if x.a.share >= x.b.share %}<b>{{ x.a.name }} {{ fmt(x.a.share) }} %</b> · {{ x.b.name }} {{ fmt(x.b.share) }} %{% else %}{{ x.a.name }} {{ fmt(x.a.share) }} % · <b>{{ x.b.name }} {{ fmt(x.b.share) }} %</b>{% endif %}{% if lk and x.duel == lk.duel %} <span class="fine">{{ L(es='(el más probable)', ca='(el més probable)', fr='(le plus probable)', en='(the most likely)', it='(il più probabile)') }}</span>{% endif %}</td>
         <td class="barcell" aria-hidden="true"><span class="duelbar"><span style="width:{{ '%.1f'|format(x.a.share) }}%;background:{{ (x.a.color or '#9aa0a6') | vis }}"></span><span style="width:{{ '%.1f'|format(x.b.share) }}%;background:{{ (x.b.color or '#9aa0a6') | vis }}"></span><i class="half"></i></span></td>
         <td class="n">{{ x.n }}{% if x.days > 90 %}*{% endif %}</td>
         <td class="n">{{ fdate(x.last) }}</td>
@@ -39,7 +45,25 @@
       * Sin ninguna encuesta de los últimos 90 días: media de los últimos 12 meses, en la que manda la más
       reciente.{% endif %} Los porcentajes son sobre los dos candidatos, sin abstención ni voto en blanco.{% if d.notice %}
       Las encuestas de segunda vuelta ya preguntan por cada candidato tal cual: la hipótesis de la primera
-      vuelta no las cambia.{% endif %} Fuente: Wikipedia (CC BY-SA 4.0).{% else %}Cada duel és una pregunta diferent de les
+      vuelta no las cambia.{% endif %} Fuente: Wikipedia (CC BY-SA 4.0).{% elif lang == 'fr' %}Chaque duel est une question différente des
+      sondages (« et si le second tour opposait X et Y ? »), avec sa propre moyenne : la même formule que
+      le premier tour, 90 derniers jours.{% if old %} * Aucun sondage des 90 derniers jours : moyenne des
+      12 derniers mois, où le plus récent l'emporte.{% endif %} Les pourcentages portent sur les deux candidats,
+      sans abstention ni vote blanc.{% if d.notice %} Les sondages de second tour interrogent déjà sur chaque
+      candidat tel qu'il est : l'hypothèse du premier tour ne les change pas.{% endif %} Source : Wikipédia
+      (CC BY-SA 4.0).{% elif lang == 'en' %}Each head-to-head is a different poll
+      question ("what if the run-off were between X and Y?"), with its own average: the same formula as
+      the first round, last 90 days.{% if old %} * No polls from the last 90 days: average of the
+      last 12 months, where the most recent prevails.{% endif %} Percentages are of the two candidates,
+      without abstention or blank votes.{% if d.notice %} Run-off polls already ask about each
+      candidate as they are: the first-round assumption does not change them.{% endif %} Source: Wikipedia
+      (CC BY-SA 4.0).{% elif lang == 'it' %}Ogni sfida è una domanda diversa dei
+      sondaggi («e se il ballottaggio fosse tra X e Y?»), con la sua media: la stessa formula
+      del primo turno, ultimi 90 giorni.{% if old %} * Nessun sondaggio degli ultimi 90 giorni: media degli
+      ultimi 12 mesi, in cui comanda il più recente.{% endif %} Le percentuali sono sui due candidati,
+      senza astensione né schede bianche.{% if d.notice %} I sondaggi del ballottaggio chiedono già di ogni
+      candidato così com'è: l'ipotesi del primo turno non li cambia.{% endif %} Fonte: Wikipedia
+      (CC BY-SA 4.0).{% else %}Cada duel és una pregunta diferent de les
       enquestes («i si la segona volta fos entre X i Y?»), amb la seva pròpia mitjana: la mateixa fórmula que
       la primera volta, últims 90 dies.{% if old %} * Sense cap enquesta dels últims 90 dies: mitjana dels
       últims 12 mesos, en què mana la més recent.{% endif %} Els percentatges són sobre els dos candidats,

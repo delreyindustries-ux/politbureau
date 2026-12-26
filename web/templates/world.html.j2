@@ -1,35 +1,45 @@
 {% extends "base.html.j2" %}
+{% block find_ph %}{% if find %}{{ find.ph }}{% else %}{{ t('search_placeholder') }}{% endif %}{% endblock %}
+{% block find_scope %}{% if find %}<script type="application/json" id="pbscope">{{ find["items"] | tojson }}</script>{% endif %}{% endblock %}
 {% block content %}
 {% set es = lang == 'es' %}
-<h1 class="sr-only">{{ site_name }} · {{ 'Encuestas electorales de todo el mundo' if es else "Enquestes electorals de tot el món" }}</h1>
-  <div id="pbworld" class="worldmap full" data-empty="{{ 'Sin encuestas publicadas' if es else 'Sense enquestes publicades' }}"
-       data-leg="{{ 'Legislativas' if es else 'Legislatives' }}" data-pres="{{ 'Presidenciales' if es else 'Presidencials' }}"
-       data-noelection="{{ 'Sin elecciones nacionales previstas' if es else 'Sense eleccions nacionals previstes' }}"
-       data-polls="{{ 'encuestas' if es else 'enquestes' }}"
-       data-open="{{ 'Ver las encuestas' if es else 'Veure les enquestes' }}"
-       data-click="{{ 'Pulsa para ver las encuestas' if es else 'Clica per veure les enquestes' }}"
-       data-label="{{ 'Globo terráqueo con el partido que encabeza las encuestas en cada país' if es else 'Globus terraqüi amb el partit que encapçala les enquestes a cada país' }}">
+<h1 class="sr-only">{{ site_name }} · {{ L(es='Encuestas electorales de todo el mundo', ca="Enquestes electorals de tot el món", fr='Sondages électoraux du monde entier', en='Election polls from around the world', it='Sondaggi elettorali di tutto il mondo') }}</h1>
+  <div id="pbworld" class="worldmap full" data-empty="{{ L(es='Sin encuestas publicadas', ca='Sense enquestes publicades', fr='Aucun sondage publié', en='No published polls', it='Nessun sondaggio pubblicato') }}"
+       data-leg="{{ L(es='Legislativas', ca='Legislatives', fr='Législatives', en='Legislative', it='Politiche') }}" data-pres="{{ L(es='Presidenciales', ca='Presidencials', fr='Présidentielle', en='Presidential', it='Presidenziali') }}"
+       data-noelection="{{ L(es='Sin elecciones nacionales previstas', ca='Sense eleccions nacionals previstes', fr="Pas d'élections nationales prévues", en='No national elections scheduled', it='Nessuna elezione nazionale prevista') }}"
+       data-polls="{{ L(es='encuestas', ca='enquestes', fr='sondages', en='polls', it='sondaggi') }}"
+       data-sys="{{ tr(es='Sistema', ca='Sistema', fr='Système', en='System', it='Sistema') }}"
+       data-ide="{{ tr(es='Ideología de quien gobierna', ca='Ideologia de qui governa', fr='Idéologie au pouvoir', en='Ideology in power', it='Ideologia al governo') }}"
+       data-open="{{ L(es='Ver las encuestas', ca='Veure les enquestes', fr='Voir les sondages', en='See the polls', it='Vedi i sondaggi') }}"
+       data-click="{{ L(es='Pulsa para ver las encuestas', ca='Clica per veure les enquestes', fr='Cliquez pour voir les sondages', en='Click to see the polls', it='Clicca per vedere i sondaggi') }}"
+       data-label="{{ L(es='Globo terráqueo con el partido que encabeza las encuestas en cada país', ca='Globus terraqüi amb el partit que encapçala les enquestes a cada país', fr='Globe avec le parti en tête des sondages dans chaque pays', en='Globe showing the party leading the polls in each country', it='Globo con il partito in testa ai sondaggi in ogni paese') }}">
     <div class="wtop">
-      <a class="wbrand" href="{{ root }}{{ lang }}/">{% include "_mark.html.j2" %}{{ site_name }}</a>
+      <a class="wbrand" href="{{ root }}{{ link('home') }}">{% include "_mark.html.j2" %}{{ site_name }}</a>
       <div class="wbtns">
-        <button type="button" data-z="in" aria-label="{{ 'Acercar' if es else 'Apropa' }}">+</button>
-        <button type="button" data-z="out" aria-label="{{ 'Alejar' if es else 'Allunya' }}">−</button>
-        <button type="button" data-z="europe">Europa</button>
-        <button type="button" data-z="americas">{{ 'América' if es else 'Amèrica' }}</button>
-        <button type="button" data-z="asia">{{ 'Asia' if es else 'Àsia' }}</button>
-        <button type="button" data-z="world">{{ 'Mundo' if es else 'Món' }}</button>
+        <button type="button" data-z="in" aria-label="{{ L(es='Acercar', ca='Apropa', fr='Zoomer', en='Zoom in', it='Avvicina') }}">+</button>
+        <button type="button" data-z="out" aria-label="{{ L(es='Alejar', ca='Allunya', fr='Dézoomer', en='Zoom out', it='Allontana') }}">−</button>
+        <button type="button" data-z="europe">{{ L(es='Europa', ca='Europa', fr='Europe', en='Europe', it='Europa') }}</button>
+        <button type="button" data-z="americas">{{ L(es='América', ca='Amèrica', fr='Amériques', en='Americas', it='America') }}</button>
+        <button type="button" data-z="asia">{{ L(es='Asia', ca='Àsia', fr='Asie', en='Asia', it='Asia') }}</button>
+        <button type="button" data-z="world">{{ L(es='Mundo', ca='Món', fr='Monde', en='World', it='Mondo') }}</button>
       </div>
     </div>
     <div class="wbottom">
     <div class="wlinks">
-      <a href="{{ root }}{{ lang }}/{{ page('countries') }}/">{{ 'Lista de países y calendario' if es else 'Llista de països i calendari' }} →</a>
+      <a href="{{ root }}{{ link('countries') }}">{{ L(es='Lista de países y calendario', ca='Llista de països i calendari', fr='Liste des pays et calendrier', en='List of countries and calendar', it='Elenco dei paesi e calendario') }} →</a>
+      {% if langs | length <= 2 %}{# cinc idiomes (25/12/2026): els altres, en fila #}
       <a class="wlang" href="{{ root }}{{ other_lang_url.lstrip('/') }}">{{ t('other_lang') }}</a>
+      {% else %}
+      {% for code, name, url in langs if code != lang %}
+      <a class="wlang" href="{{ root }}{{ url.lstrip('/') }}" hreflang="{{ code }}" lang="{{ code }}">{{ name }}</a>
+      {% endfor %}
+      {% endif %}
     </div>
     </div>
     <div class="wtip" hidden></div>
     <div class="wcard" hidden></div>
-    <noscript><p class="wnojs">{{ 'El globo necesita JavaScript.' if es else 'El globus necessita JavaScript.' }}
-      <a href="{{ root }}{{ lang }}/{{ page('countries') }}/">{{ 'Lista de países' if es else 'Llista de països' }}</a></p></noscript>
+    <noscript><p class="wnojs">{{ L(es='El globo necesita JavaScript.', ca='El globus necessita JavaScript.', fr='Le globe a besoin de JavaScript.', en='The globe needs JavaScript.', it='Il globo ha bisogno di JavaScript.') }}
+      <a href="{{ root }}{{ link('countries') }}">{{ L(es='Lista de países', ca='Llista de països', fr='Liste des pays', en='List of countries', it='Elenco dei paesi') }}</a></p></noscript>
   </div>
   <script type="application/json" id="pbworld-data">{{ mapdata | safe }}</script>
 {% endblock %}

@@ -15,11 +15,24 @@
  */
 (function () {
   "use strict";
-  var ES = (document.documentElement.lang || "ca").slice(0, 2) === "es";
-  var T = ES ? { m6: "6 meses", y1: "1 año", all: "Todo", days: "días", day: "día", today: "hoy", polls: "encuestas", band: "Pasa el cursor cerca de una línea para destacar el partido, con su franja (dispersión entre institutos) y sus encuestas. Cada punto es una encuesta: más grande, más muestra." }
-             : { m6: "6 mesos", y1: "1 any", all: "Tot", days: "dies", day: "dia", today: "avui", polls: "enquestes", band: "Passa el cursor a prop d'una línia per destacar el partit, amb la seva franja (dispersió entre instituts) i les seves enquestes. Cada punt és una enquesta: més gran, més mostra." };
-  var MONTHS = ES ? ["ene", "feb", "mar", "abr", "may", "jun", "jul", "ago", "sep", "oct", "nov", "dic"]
-                  : ["gen", "febr", "març", "abr", "maig", "juny", "jul", "ag", "set", "oct", "nov", "des"];
+  var LANG = (document.documentElement.lang || "ca").slice(0, 2);
+  var ES = LANG === "es";
+  var T = {
+    es: { m6: "6 meses", y1: "1 año", all: "Todo", days: "días", day: "día", today: "hoy", polls: "encuestas", band: "Pasa el cursor cerca de una línea para destacar el partido, con su franja (dispersión entre institutos) y sus encuestas. Cada punto es una encuesta: más grande, más muestra." },
+    ca: { m6: "6 mesos", y1: "1 any", all: "Tot", days: "dies", day: "dia", today: "avui", polls: "enquestes", band: "Passa el cursor a prop d'una línia per destacar el partit, amb la seva franja (dispersió entre instituts) i les seves enquestes. Cada punt és una enquesta: més gran, més mostra." },
+    fr: { m6: "6 mois", y1: "1 an", all: "Tout", days: "jours", day: "jour", today: "aujourd'hui", polls: "sondages", band: "Survolez une ligne pour mettre le parti en avant, avec sa bande (dispersion entre instituts) et ses sondages. Chaque point est un sondage : plus il est grand, plus l'échantillon l'est." },
+    en: { m6: "6 months", y1: "1 year", all: "All", days: "days", day: "day", today: "today", polls: "polls", band: "Hover near a line to highlight the party, with its band (spread between pollsters) and its polls. Each dot is a poll: the bigger it is, the larger the sample." },
+    it: { m6: "6 mesi", y1: "1 anno", all: "Tutto", days: "giorni", day: "giorno", today: "oggi", polls: "sondaggi", band: "Passa il cursore vicino a una linea per evidenziare il partito, con la sua fascia (dispersione tra istituti) e i suoi sondaggi. Ogni punto è un sondaggio: più è grande, più ampio è il campione." }
+  }[LANG] || null;
+  var MONTHS = {
+    es: ["ene", "feb", "mar", "abr", "may", "jun", "jul", "ago", "sep", "oct", "nov", "dic"],
+    ca: ["gen", "febr", "març", "abr", "maig", "juny", "jul", "ag", "set", "oct", "nov", "des"],
+    fr: ["janv", "févr", "mars", "avr", "mai", "juin", "juil", "août", "sept", "oct", "nov", "déc"],
+    en: ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"],
+    it: ["gen", "feb", "mar", "apr", "mag", "giu", "lug", "ago", "set", "ott", "nov", "dic"]
+  }[LANG] || null;
+  if (!T) { T = { m6: "6 mesos", y1: "1 any", all: "Tot", days: "dies", day: "dia", today: "avui", polls: "enquestes", band: "" }; }
+  if (!MONTHS) { MONTHS = ["gen", "febr", "març", "abr", "maig", "juny", "jul", "ag", "set", "oct", "nov", "des"]; }
   var NS = "http://www.w3.org/2000/svg";
   function day(s) { var p = s.split("-"); return Date.UTC(+p[0], +p[1] - 1, +p[2]) / 864e5; }
   function fmtDate(d) { var x = new Date(d * 864e5); return x.getUTCDate() + " " + MONTHS[x.getUTCMonth()] + " " + x.getUTCFullYear(); }

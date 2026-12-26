@@ -1,0 +1,448 @@
+{# Metodologia en frances, angles i italia (fase 2, 26/12/2026). La mateixa pagina
+   que la castellana i la catalana; el registre de canvis es queda en es/ca, amb enllac. #}
+{% set es_log = root ~ es_method ~ '#registro' %}
+{% if lang == 'fr' %}
+  <h1>Méthodologie</h1>
+  <p class="lede">Tout ce qui figure ici peut être vérifié. Voici les sources, le
+  calcul et, surtout, les limites de ce que nous publions.</p>
+  <p class="fine">Sur cette page : <a href="#prevision">prévision</a> · <a href="#contraste">de combien cette méthode se serait trompée</a> · <a href="#veda">période de réserve</a> · <a href="#registro">journal des modifications</a></p>
+
+  <h2>Deux couches qui ne se mélangent jamais</h2>
+  <p><b>Résultat réel.</b> Le dépouillement officiel du ministère de l'Intérieur espagnol,
+  commune par commune, des élections générales du 23 juillet 2023. Ce sont des
+  données vérifiées : {{ stats.municipalities }} communes et {{ stats.valid_votes }}
+  suffrages exprimés.</p>
+  <p><b>Estimation d'aujourd'hui.</b> Un modèle. Il part du résultat réel de chaque territoire
+  et lui applique le déplacement de voix indiqué par les sondages nationaux.
+  <b>Il n'existe pas de sondages par commune</b> et il n'y en aura jamais : personne ne sonde les
+  68 habitants de Cabra de Mora. Quand vous lisez un chiffre « d'aujourd'hui », vous lisez un
+  modèle, pas une mesure.</p>
+
+  <h2>Comment les sondages sont moyennés</h2>
+  <p>Tous les sondages publiés d'intentions de vote pour le Congrès sont recueillis
+  ({{ stats.polls }} de {{ stats.pollsters }} instituts différents), mais <b>de chaque
+  institut, seul le plus récent compte</b> : quand il en publie un nouveau, celui-ci remplace le
+  précédent au lieu de s'y ajouter. Ainsi, un institut qui publie chaque semaine ne pèse pas plus
+  qu'un autre qui le fait chaque mois. Aujourd'hui, {{ stats.pollsters_used }} sondages entrent dans la
+  moyenne, un par institut. Les sondages internes des partis (ceux que le PSOE, le PP ou tout autre
+  diffuse sans échantillon ni fiche technique) n'y entrent pas. Le poids de chacun combine
+  deux éléments :</p>
+  <ul>
+    <li><b>Récence</b> : le poids est divisé par deux tous les 14 jours.</li>
+    <li><b>Échantillon</b> : il augmente avec la racine carrée du nombre d'entretiens, avec un
+    plafond pour qu'une très grande enquête ne domine pas les autres.</li>
+    {% for name, mult in stats.pollster_weights.items() %}
+    <li><b>Institut</b> : les sondages du {{ name }} comptent {{ mult }} fois plus que ceux de
+    n'importe quel autre institut. C'est une décision éditoriale de ce site, pas un critère
+    statistique, et elle rapproche la moyenne de ce que dit le {{ name }}. Les réestimations
+    d'autres instituts à partir des données du {{ name }} comptent comme un sondage normal.</li>
+    {% else %}
+    <li><b>Institut</b> : tous comptent de la même façon. Du 14 octobre au 2 décembre 2026,
+    les sondages du CIS comptaient 10 fois plus, par décision éditoriale ; depuis le 2 décembre,
+    le CIS est un institut comme les autres.</li>
+    {% endfor %}
+  </ul>
+  <p>Les sondages de plus de 90 jours et ceux de moins de 300 entretiens sont écartés. Aucune
+  correction de biais par institut n'est appliquée : bien la faire exige un modèle
+  bayésien, et mal la faire est pire que de ne pas la faire.</p>
+
+  <h2>Comment on projette sur une commune</h2>
+  <p>Si un parti passe de 33 % à 38 % dans l'ensemble de l'Espagne, il ne gagne pas cinq points
+  partout : il progresse proportionnellement à la force qu'il avait déjà à chaque endroit. C'est
+  la technique du <i>swing</i> proportionnel, celle qu'utilisent le <i>Financial Times</i>
+  ou <i>The Economist</i>.</p>
+  <p>Il y a deux garde-fous. Un parti à la base nationale minuscule ne bouge pas,
+  car diviser par un nombre presque nul fait exploser le résultat. Et les partis
+  régionaux n'existent que sur leur territoire : leur périmètre est déduit de leurs propres
+  voix réelles, pas écrit à la main.</p>
+
+  <h2>Comment les sièges sont répartis</h2>
+  <p>Avec la vraie méthode D'Hondt, dans chacune des 52 circonscriptions, avec leur
+  magnitude réelle et le seuil de 3 %. Ce n'est pas une moyenne de ce que disent les instituts.</p>
+  <p><b>La vérification.</b> Appliqué aux voix réelles de 2023, ce même calcul
+  reproduit <b>348 des 350 sièges</b>. Les deux différences viennent du dictionnaire
+  des sigles, pas de la répartition.</p>
+
+  <h2 id="prevision">Prévision avec probabilités</h2>
+  <p>La moyenne des sondages donne un chiffre ; la prévision dit de combien elle peut se tromper.
+  L'élection est simulée {{ model.sims | thousands }} fois. Dans chaque simulation, chaque parti reçoit
+  une erreur nationale aléatoire qui augmente avec sa taille : un écart-type de {{ fmt(model.e30) }} points
+  pour un parti à 30 % et de {{ fmt(model.e7) }} pour un parti à 7 % ({{ fmt(model.sigma) }} × la racine du
+  pourcentage), avec un maximum de {{ (model.cap * 100) | int }} % de ses voix. Ce {{ fmt(model.sigma) }} est mesuré : c'est
+  l'erreur qu'ont eue les moyennes de sondages lors de la dernière élection de {{ model.sig_c }} pays ({{ model.sig_n }} partis).
+  Pour les partis qui ne se présentent que dans une partie de l'Espagne, c'est leur pourcentage là-bas qui compte. Ensuite,
+  chaque communauté autonome reçoit une erreur commune ({{ fmt(model.regional) }} × la racine du pourcentage) et chaque
+  province la sienne ({{ fmt(model.local) }}), mesurées d'après l'écart des résultats réels de 2016 à 2023 par rapport à la
+  répartition proportionnelle ; la participation est tirée au sort (écart-type de {{ fmt(model.turnout_sd) }} points) selon la
+  façon dont chaque électorat se mobilise d'après le CIS, et la méthode D'Hondt est appliquée dans les 52 circonscriptions.</p>
+  <p>La probabilité d'un résultat est la part des simulations où il se produit. Elle sera vérifiée avec l'erreur réelle du 29N.</p>
+
+  <h2 id="contraste">De combien cette méthode se serait trompée</h2>
+  <p>Nous avons appliqué exactement les règles de cette page (un sondage par institut, 90 jours,
+  poids selon la récence et l'échantillon) aux sondages publiés avant les {{ backtest | length }} dernières
+  élections générales, le dernier jour avant la période de réserve. Erreur moyenne par parti, en points,
+  pour les partis qui ont obtenu au moins 3 % :</p>
+  <div class="tablewrap">
+  <table class="results">
+    <thead><tr><th>Élection</th><th class="n">Sondages</th><th class="n">Méthode du site</th>{% if stats.pollster_weights %}<th class="n">Sans le poids du CIS</th>{% endif %}<th class="n">Institut moyen</th></tr></thead>
+    <tbody>
+    {% for b in backtest %}
+    <tr><td>{{ b.label }}</td><td class="n">{{ b.n }}</td><td class="n"><b>{{ fmt(b.current) }}</b></td>{% if stats.pollster_weights %}<td class="n">{{ fmt(b.plain) }}</td>{% endif %}<td class="n">{{ fmt(b.pollster) }}</td></tr>
+    {% endfor %}
+    </tbody>
+  </table>
+  </div>
+  <p class="note">« Institut moyen » : l'erreur du dernier sondage d'un institut typique.{% if stats.pollster_weights %} Le poids
+  du CIS a aidé en 2023 et en avril 2019 et a dégradé la moyenne en 2016 et, surtout, en novembre
+  2019 : nous le publions pour qu'on puisse en juger.{% endif %} Sondages de Wikipédia (CC BY-SA 4.0) ;
+  résultats du ministère de l'Intérieur. Détail institut par institut dans
+  l'<a href="{{ root }}{{ link('pollsters') }}">évaluation des instituts</a> (en espagnol).</p>
+
+  <h2 id="veda">Période de réserve</h2>
+  <p>La loi électorale espagnole (LOREG, art. 69.7) interdit de publier des sondages pendant les cinq jours
+  précédant le scrutin. Du 24 novembre à 00 h 00 au 29 novembre à 20 h 00, aucun nouveau sondage
+  n'entre : la moyenne et la prévision restent telles qu'elles étaient le 23.</p>
+
+  <h2>Ce que ce site ne sait pas</h2>
+  <ul>
+    <li>Il ne sait pas ce que votera une commune donnée. Il sait ce qu'elle a voté et de combien
+    le pays a bougé depuis.</li>
+    <li>Il ne corrige pas le biais connu de chaque institut.</li>
+    <li>Le <i>swing</i> est uniforme ; la réalité est plus locale.</li>
+    <li><b>Aliança Catalana ne se présente pas aux élections générales</b> — sa
+      dirigeante, Sílvia Orriols, l'a dit —, même si plusieurs sondages continuent à
+      la proposer. Elle est exclue de la moyenne et de l'estimation, et son poids est réparti
+      proportionnellement entre les autres partis de chaque province. C'est
+      l'hypothèse neutre : en réalité, Junts récupérerait probablement davantage.</li>
+    <li>Les partis régionaux reçoivent leur pourcentage national réparti
+    sur leur territoire, de façon égale là où ils n'avaient pas de voix en
+    2023. C'est une approximation : en Andalousie ou en Catalogne non plus, le vote n'est
+    pas uniforme.</li>
+    <li>Quand un chiffre repose sur peu de sondages, la page le dit.</li>
+  </ul>
+
+  <h2 id="registro">Journal des modifications</h2>
+  <p>Chaque décision qui modifie la moyenne ou l'estimation, avec sa date. Quand un parti ne se
+  présente pas, il est exclu et son poids est réparti proportionnellement ; quand il fait partie d'une
+  coalition, ses voix sont additionnées, sondage par sondage. Le journal complet est tenu en espagnol
+  et en catalan : <a href="{{ es_log }}">journal des modifications (en espagnol)</a>.</p>
+  <p>Toutes les données, en CSV et en JSON : <a href="{{ root }}{{ link('opendata') }}">données ouvertes</a>.</p>
+
+  <h2>Sources</h2>
+  <ul>
+    <li><a href="https://infoelectoral.interior.gob.es/" rel="noopener" target="_blank">Infoelectoral</a>,
+      ministère de l'Intérieur espagnol : résultats, sièges par circonscription et députés
+      élus. Réutilisation commerciale autorisée en citant la source.</li>
+    <li><a href="https://votomunicipal.es/datos-abiertos/" rel="noopener" target="_blank">votomunicipal.es</a> :
+      dépouillement provisoire du 29N commune par commune, tel que le publie le ministère de l'Intérieur.
+      CC BY 4.0 (« Source : Ministerio del Interior · votomunicipal.es »).</li>
+    <li><a href="https://en.wikipedia.org/wiki/Opinion_polling_for_the_next_Spanish_general_election" rel="noopener" target="_blank">Wikipédia</a> :
+      compilation de sondages, CC BY-SA 4.0.</li>
+    <li>Instituto Geográfico Nacional : cartographie communale, CC BY 4.0.</li>
+    <li><a href="https://www.ine.es/dyngs/Prensa/es/EG2026.htm" rel="noopener" target="_blank">Oficina del Censo Electoral (INE)</a> :
+      corps électoral du 29 novembre 2026 par commune, province et communauté
+      (résidents en Espagne et à l'étranger).</li>
+    <li><a href="https://www.boe.es/diario_boe/txt.php?id=BOE-A-2026-23103" rel="noopener" target="_blank">BOE</a> :
+      candidatures proclamées au Congrès et au Sénat (3 novembre 2026).</li>
+    <li>INE, Atlas de distribution du revenu des ménages : revenu, population, âge et population
+      étrangère par commune. SEPE : chômage enregistré par commune (données ouvertes).</li>
+    <li>Wikipédia (CC BY-SA 4.0) et Wikidata (CC0) : composition du Sénat, résultats des
+      élections récentes d'autres pays et composition de leurs parlements.</li>
+  </ul>
+{% elif lang == 'en' %}
+  <h1>Methodology</h1>
+  <p class="lede">Everything here can be checked. These are the sources, the
+  calculation and, above all, the limits of what we publish.</p>
+  <p class="fine">On this page: <a href="#prevision">forecast</a> · <a href="#contraste">how wrong this method would have been</a> · <a href="#veda">blackout</a> · <a href="#registro">change log</a></p>
+
+  <h2>Two layers that never mix</h2>
+  <p><b>Actual result.</b> The official count from Spain's Ministry of the Interior,
+  municipality by municipality, of the general election of 23 July 2023. This is
+  verified data: {{ stats.municipalities }} municipalities and {{ stats.valid_votes }}
+  valid votes.</p>
+  <p><b>Today's estimate.</b> A model. It starts from the actual result of each area
+  and applies the swing shown by the national polls.
+  <b>There are no municipal polls</b> and there never will be: nobody polls the
+  68 inhabitants of Cabra de Mora. When you read a figure for "today", you are reading a
+  model, not a measurement.</p>
+
+  <h2>How the polls are averaged</h2>
+  <p>Every published voting-intention poll for the Congress is collected
+  ({{ stats.polls }} from {{ stats.pollsters }} different pollsters), but <b>only each
+  pollster's latest poll counts</b>: when it publishes a new one, it replaces the
+  previous one instead of being added to it. That way, a pollster that publishes every week
+  carries no more weight than one that does so every month. Today {{ stats.pollsters_used }} polls go
+  into the average, one per pollster. Parties' internal polls (those that the PSOE, the PP or anyone
+  else releases without a sample or technical details) are left out. Each poll's weight combines
+  two things:</p>
+  <ul>
+    <li><b>Recency</b>: the weight halves every 14 days.</li>
+    <li><b>Sample</b>: it grows with the square root of the number of interviews, with a
+    cap so that a very large poll does not dominate the rest.</li>
+    {% for name, mult in stats.pollster_weights.items() %}
+    <li><b>Pollster</b>: {{ name }} polls count {{ mult }} times more than those of
+    any other pollster. This is an editorial decision of this site, not a statistical
+    criterion, and it moves the average towards what {{ name }} says. Other pollsters'
+    re-estimates of {{ name }} data count as a normal poll.</li>
+    {% else %}
+    <li><b>Pollster</b>: they all count the same. From 14 October to 2 December 2026
+    CIS polls counted 10 times more, by editorial decision; since 2 December
+    the CIS has been one pollster among others.</li>
+    {% endfor %}
+  </ul>
+  <p>Polls older than 90 days and those with fewer than 300 interviews are discarded. No
+  house-effect correction is applied: doing it well requires a Bayesian
+  model, and doing it badly is worse than not doing it.</p>
+
+  <h2>How it is projected onto a municipality</h2>
+  <p>If a party goes from 33% to 38% across Spain, it does not gain five points
+  everywhere: it rises in proportion to the strength it already had in each place. This is
+  the proportional <i>swing</i> technique, the same one used by the <i>Financial Times</i>
+  and <i>The Economist</i>.</p>
+  <p>There are two safeguards. A party with a tiny national base does not move,
+  because dividing by a number close to zero makes the result explode. And regional
+  parties exist only in their own area: their scope is derived from their own
+  actual votes, not written by hand.</p>
+
+  <h2>How the seats are allocated</h2>
+  <p>With the real D'Hondt method, in each of the 52 constituencies, with their
+  actual magnitude and the 3% threshold. It is not an average of what the pollsters say.</p>
+  <p><b>The check.</b> Applied to the actual 2023 votes, this same calculation
+  reproduces <b>348 of the 350 seats</b>. The two differences come from the dictionary
+  of party acronyms, not from the allocation.</p>
+
+  <h2 id="prevision">Forecast with probabilities</h2>
+  <p>The polling average gives one figure; the forecast says how wrong it can be. The
+  election is simulated {{ model.sims | thousands }} times. In each simulation every party gets a
+  random national error that grows with its size: a standard deviation of {{ fmt(model.e30) }} points
+  for a party at 30% and {{ fmt(model.e7) }} for one at 7% ({{ fmt(model.sigma) }} × the square root of the
+  share), up to a maximum of {{ (model.cap * 100) | int }}% of its vote. That {{ fmt(model.sigma) }} is measured: it is the
+  error of the polling averages at the last election in {{ model.sig_c }} countries ({{ model.sig_n }} parties).
+  For parties that only stand in part of Spain, their share there is what counts. Then each autonomous
+  community gets a common error ({{ fmt(model.regional) }} × the square root of the share) and each province its own
+  ({{ fmt(model.local) }}), measured by how far the actual results from 2016 to 2023 departed from a proportional swing;
+  turnout is drawn at random (standard deviation of {{ fmt(model.turnout_sd) }} points) using how each party's voters move
+  according to the CIS, and the D'Hondt method is applied in the 52 constituencies.</p>
+  <p>The probability of an outcome is the share of simulations in which it happens. It will be checked against the actual error on 29N.</p>
+
+  <h2 id="contraste">How wrong this method would have been</h2>
+  <p>We applied exactly the rules on this page (one poll per pollster, 90 days,
+  weight by recency and sample) to the polls published before the last {{ backtest | length }}
+  general elections, on the last day before the blackout. Average error per party, in points, for
+  parties that got at least 3%:</p>
+  <div class="tablewrap">
+  <table class="results">
+    <thead><tr><th>Election</th><th class="n">Polls</th><th class="n">Site's method</th>{% if stats.pollster_weights %}<th class="n">Without the CIS weight</th>{% endif %}<th class="n">Average pollster</th></tr></thead>
+    <tbody>
+    {% for b in backtest %}
+    <tr><td>{{ b.label }}</td><td class="n">{{ b.n }}</td><td class="n"><b>{{ fmt(b.current) }}</b></td>{% if stats.pollster_weights %}<td class="n">{{ fmt(b.plain) }}</td>{% endif %}<td class="n">{{ fmt(b.pollster) }}</td></tr>
+    {% endfor %}
+    </tbody>
+  </table>
+  </div>
+  <p class="note">"Average pollster": the error of a typical pollster's last poll.{% if stats.pollster_weights %} The CIS
+  weight helped in 2023 and April 2019 and made the average worse in 2016 and, above all, in November
+  2019: we publish it so that it can be judged.{% endif %} Polls from Wikipedia (CC BY-SA 4.0);
+  results from the Ministry of the Interior. Pollster-by-pollster detail in the
+  <a href="{{ root }}{{ link('pollsters') }}">pollster ratings</a> (in Spanish).</p>
+
+  <h2 id="veda">Election blackout</h2>
+  <p>Spanish electoral law (LOREG, art. 69.7) bans publishing polls in the five days before
+  the vote. From 00:00 on 24 November to 20:00 on 29 November no new poll is
+  added: the average and the forecast stay as they were on the 23rd.</p>
+
+  <h2>What this site does not know</h2>
+  <ul>
+    <li>It does not know how a specific municipality will vote. It knows how it voted and how far
+    the country has moved since then.</li>
+    <li>It does not correct each pollster's known bias.</li>
+    <li>The <i>swing</i> is uniform; reality is more local.</li>
+    <li><b>Aliança Catalana is not standing in the general election</b>, as its
+      leader, Sílvia Orriols, has said, although several polls still ask
+      about it. It is excluded from the average and the estimate, and its share is spread
+      proportionally among the other parties in each province. This is the
+      neutral assumption: in reality, Junts would probably win back more.</li>
+    <li>Regional parties get their national share spread
+    within their own area, evenly where they had no votes there in
+    2023. It is an approximation: within Andalusia or Catalonia the vote is not
+    uniform either.</li>
+    <li>When a figure rests on few polls, the page says so.</li>
+  </ul>
+
+  <h2 id="registro">Change log</h2>
+  <p>Every decision that moves the average or the estimate, with its date. When a party is not
+  standing, it is excluded and its share is spread proportionally; when it runs in a coalition, its votes
+  are added together, poll by poll. The full log is kept in Spanish and Catalan:
+  <a href="{{ es_log }}">change log (in Spanish)</a>.</p>
+  <p>All the data, in CSV and JSON: <a href="{{ root }}{{ link('opendata') }}">open data</a>.</p>
+
+  <h2>Sources</h2>
+  <ul>
+    <li><a href="https://infoelectoral.interior.gob.es/" rel="noopener" target="_blank">Infoelectoral</a>,
+      Spain's Ministry of the Interior: results, seats by constituency and elected
+      members. Commercial reuse allowed with attribution.</li>
+    <li><a href="https://votomunicipal.es/datos-abiertos/" rel="noopener" target="_blank">votomunicipal.es</a>:
+      provisional count of 29N municipality by municipality, as published by the Ministry of the Interior.
+      CC BY 4.0 ("Fuente: Ministerio del Interior · votomunicipal.es").</li>
+    <li><a href="https://en.wikipedia.org/wiki/Opinion_polling_for_the_next_Spanish_general_election" rel="noopener" target="_blank">Wikipedia</a>:
+      poll compilation, CC BY-SA 4.0.</li>
+    <li>Instituto Geográfico Nacional: municipal maps, CC BY 4.0.</li>
+    <li><a href="https://www.ine.es/dyngs/Prensa/es/EG2026.htm" rel="noopener" target="_blank">Oficina del Censo Electoral (INE)</a>:
+      electoral roll for 29 November 2026 by municipality, province and community
+      (residents in Spain and abroad).</li>
+    <li><a href="https://www.boe.es/diario_boe/txt.php?id=BOE-A-2026-23103" rel="noopener" target="_blank">BOE</a>:
+      candidacies officially declared for the Congress and the Senate (3 November 2026).</li>
+    <li>INE, Household Income Distribution Atlas: income, population, age and foreign
+      population by municipality. SEPE: registered unemployment by municipality (open data).</li>
+    <li>Wikipedia (CC BY-SA 4.0) and Wikidata (CC0): composition of the Senate, results of
+      recent elections in other countries and composition of their parliaments.</li>
+  </ul>
+{% else %}
+  <h1>Metodologia</h1>
+  <p class="lede">Tutto ciò che è qui si può verificare. Queste sono le fonti, il
+  calcolo e, soprattutto, i limiti di ciò che pubblichiamo.</p>
+  <p class="fine">In questa pagina: <a href="#prevision">previsione</a> · <a href="#contraste">quanto avrebbe sbagliato questo metodo</a> · <a href="#veda">silenzio elettorale</a> · <a href="#registro">registro delle modifiche</a></p>
+
+  <h2>Due livelli che non si mescolano mai</h2>
+  <p><b>Risultato reale.</b> Lo spoglio ufficiale del ministero dell'Interno spagnolo,
+  comune per comune, delle elezioni generali del 23 luglio 2023. Sono
+  dati verificati: {{ stats.municipalities }} comuni e {{ stats.valid_votes }}
+  voti validi.</p>
+  <p><b>Stima di oggi.</b> Un modello. Parte dal risultato reale di ogni territorio
+  e gli applica lo spostamento di voto indicato dai sondaggi nazionali.
+  <b>Non esistono sondaggi comunali</b> e non ci saranno mai: nessuno intervista i
+  68 abitanti di Cabra de Mora. Quando leggi una cifra di «oggi», stai leggendo un
+  modello, non una misura.</p>
+
+  <h2>Come si fa la media dei sondaggi</h2>
+  <p>Si raccolgono tutti i sondaggi pubblicati sulle intenzioni di voto per il Congresso
+  ({{ stats.polls }} di {{ stats.pollsters }} istituti diversi), ma <b>di ogni
+  istituto conta solo il più recente</b>: quando ne pubblica uno nuovo, sostituisce il
+  precedente invece di sommarsi. Così un istituto che pubblica ogni settimana non pesa più di
+  uno che lo fa ogni mese. Oggi entrano nella media {{ stats.pollsters_used }} sondaggi, uno
+  per istituto. Non entrano i sondaggi interni dei partiti (quelli che il PSOE, il PP o chiunque
+  altro diffonde senza campione né scheda tecnica). Il peso di ciascuno combina
+  due cose:</p>
+  <ul>
+    <li><b>Recenza</b>: il peso si dimezza ogni 14 giorni.</li>
+    <li><b>Campione</b>: cresce con la radice quadrata del numero di interviste, con un
+    tetto perché un sondaggio enorme non domini gli altri.</li>
+    {% for name, mult in stats.pollster_weights.items() %}
+    <li><b>Istituto</b>: i sondaggi del {{ name }} contano {{ mult }} volte più di quelli di
+    qualsiasi altro istituto. È una decisione editoriale di questo sito, non un criterio
+    statistico, e sposta la media verso ciò che dice il {{ name }}. Le ristime di
+    altri istituti con dati del {{ name }} contano come un sondaggio normale.</li>
+    {% else %}
+    <li><b>Istituto</b>: contano tutti allo stesso modo. Dal 14 ottobre al 2 dicembre 2026
+    i sondaggi del CIS contavano 10 volte di più, per decisione editoriale; dal 2 dicembre
+    il CIS è un istituto come gli altri.</li>
+    {% endfor %}
+  </ul>
+  <p>Si scartano quelli con più di 90 giorni e quelli con meno di 300 interviste. Non si
+  applica una correzione degli effetti istituto: farla bene richiede un modello
+  bayesiano, e farla male è peggio che non farla.</p>
+
+  <h2>Come si proietta su un comune</h2>
+  <p>Se un partito passa dal 33% al 38% in tutta la Spagna, non guadagna cinque punti
+  ovunque: cresce in proporzione alla forza che aveva già in ogni luogo. È
+  la tecnica dello <i>swing</i> proporzionale, la stessa usata dal <i>Financial Times</i>
+  o dall'<i>Economist</i>.</p>
+  <p>Ci sono due salvaguardie. Un partito con una base nazionale minuscola non si muove,
+  perché dividere per un numero quasi zero fa esplodere il risultato. E i partiti
+  territoriali esistono solo nel loro territorio: il loro ambito è ricavato dai loro
+  voti reali, non scritto a mano.</p>
+
+  <h2>Come si ripartiscono i seggi</h2>
+  <p>Con il vero metodo D'Hondt, in ciascuna delle 52 circoscrizioni, con la loro
+  magnitudine reale e la soglia del 3%. Non è una media di ciò che dicono gli istituti.</p>
+  <p><b>La verifica.</b> Applicato ai voti reali del 2023, questo stesso calcolo
+  riproduce <b>348 dei 350 seggi</b>. Le due differenze vengono dal dizionario
+  delle sigle, non dalla ripartizione.</p>
+
+  <h2 id="prevision">Previsione con probabilità</h2>
+  <p>La media dei sondaggi dà una cifra; la previsione dice quanto può sbagliare. Le
+  elezioni si simulano {{ model.sims | thousands }} volte. In ogni simulazione ogni partito riceve un
+  errore nazionale casuale che cresce con la sua dimensione: una deviazione di {{ fmt(model.e30) }} punti
+  per un partito al 30% e di {{ fmt(model.e7) }} per uno al 7% ({{ fmt(model.sigma) }} × la radice della
+  percentuale), con un massimo del {{ (model.cap * 100) | int }}% del suo voto. Quel {{ fmt(model.sigma) }} è misurato: è
+  l'errore che hanno avuto le medie dei sondaggi all'ultima elezione di {{ model.sig_c }} paesi ({{ model.sig_n }} partiti).
+  Per i partiti che si presentano solo in una parte della Spagna conta la loro percentuale lì. Poi ogni comunità
+  autonoma riceve un errore comune ({{ fmt(model.regional) }} × la radice della percentuale) e ogni provincia uno proprio
+  ({{ fmt(model.local) }}), misurati da quanto i risultati reali dal 2016 al 2023 si sono discostati dalla ripartizione
+  proporzionale; si estrae a sorte l'affluenza (deviazione di {{ fmt(model.turnout_sd) }} punti) secondo come si muove ogni
+  elettorato per il CIS, e si applica il metodo D'Hondt nelle 52 circoscrizioni.</p>
+  <p>La probabilità di un risultato è la quota delle simulazioni in cui si verifica. Sarà verificata con l'errore reale del 29N.</p>
+
+  <h2 id="contraste">Quanto avrebbe sbagliato questo metodo</h2>
+  <p>Abbiamo applicato esattamente le regole di questa pagina (un sondaggio per istituto, 90 giorni,
+  peso per recenza e campione) ai sondaggi pubblicati prima delle ultime {{ backtest | length }}
+  elezioni generali, l'ultimo giorno prima del silenzio elettorale. Errore medio per partito, in punti, dei
+  partiti che hanno ottenuto almeno il 3%:</p>
+  <div class="tablewrap">
+  <table class="results">
+    <thead><tr><th>Elezione</th><th class="n">Sondaggi</th><th class="n">Metodo del sito</th>{% if stats.pollster_weights %}<th class="n">Senza il peso del CIS</th>{% endif %}<th class="n">Istituto medio</th></tr></thead>
+    <tbody>
+    {% for b in backtest %}
+    <tr><td>{{ b.label }}</td><td class="n">{{ b.n }}</td><td class="n"><b>{{ fmt(b.current) }}</b></td>{% if stats.pollster_weights %}<td class="n">{{ fmt(b.plain) }}</td>{% endif %}<td class="n">{{ fmt(b.pollster) }}</td></tr>
+    {% endfor %}
+    </tbody>
+  </table>
+  </div>
+  <p class="note">«Istituto medio»: l'errore dell'ultimo sondaggio di un istituto tipico.{% if stats.pollster_weights %} Il peso
+  del CIS ha aiutato nel 2023 e nell'aprile 2019 e ha peggiorato la media nel 2016 e, soprattutto, nel novembre
+  2019: lo pubblichiamo perché si possa giudicare.{% endif %} Sondaggi da Wikipedia (CC BY-SA 4.0);
+  risultati del ministero dell'Interno. Dettaglio istituto per istituto nella
+  <a href="{{ root }}{{ link('pollsters') }}">valutazione degli istituti</a> (in spagnolo).</p>
+
+  <h2 id="veda">Silenzio elettorale</h2>
+  <p>La legge elettorale spagnola (LOREG, art. 69.7) vieta di pubblicare sondaggi nei cinque giorni precedenti
+  il voto. Dalle 00:00 del 24 novembre alle 20:00 del 29 novembre non entra nessun
+  nuovo sondaggio: la media e la previsione restano com'erano il giorno 23.</p>
+
+  <h2>Ciò che questo sito non sa</h2>
+  <ul>
+    <li>Non sa come voterà un comune preciso. Sa come ha votato e quanto si è mosso
+    il paese da allora.</li>
+    <li>Non corregge la distorsione nota di ogni istituto.</li>
+    <li>Lo <i>swing</i> è uniforme; la realtà è più locale.</li>
+    <li><b>Aliança Catalana non si presenta alle elezioni generali</b>, come ha detto la sua
+      leader, Sílvia Orriols, anche se diversi sondaggi continuano a
+      chiederla. È esclusa dalla media e dalla stima, e il suo peso si ripartisce
+      proporzionalmente tra gli altri partiti di ogni provincia. È
+      l'ipotesi neutra: nella realtà, probabilmente Junts recupererebbe di più.</li>
+    <li>Ai partiti territoriali si ripartisce la loro percentuale nazionale
+    dentro il loro territorio, in parti uguali dove non avevano voti nel
+    2023. È un'approssimazione: nemmeno dentro l'Andalusia o la Catalogna il voto
+    è uniforme.</li>
+    <li>Quando una cifra si basa su pochi sondaggi, la pagina lo dice.</li>
+  </ul>
+
+  <h2 id="registro">Registro delle modifiche</h2>
+  <p>Ogni decisione che sposta la media o la stima, con la sua data. Quando un partito non si
+  presenta, si esclude e il suo peso si ripartisce proporzionalmente; quando va in coalizione, i suoi voti
+  si sommano, sondaggio per sondaggio. Il registro completo è tenuto in spagnolo e in catalano:
+  <a href="{{ es_log }}">registro delle modifiche (in spagnolo)</a>.</p>
+  <p>Tutti i dati, in CSV e in JSON: <a href="{{ root }}{{ link('opendata') }}">dati aperti</a>.</p>
+
+  <h2>Fonti</h2>
+  <ul>
+    <li><a href="https://infoelectoral.interior.gob.es/" rel="noopener" target="_blank">Infoelectoral</a>,
+      ministero dell'Interno spagnolo: risultati, seggi per circoscrizione e deputati
+      eletti. Riutilizzo commerciale autorizzato citando la fonte.</li>
+    <li><a href="https://votomunicipal.es/datos-abiertos/" rel="noopener" target="_blank">votomunicipal.es</a>:
+      scrutinio provvisorio del 29N comune per comune, come lo pubblica il ministero dell'Interno.
+      CC BY 4.0 («Fuente: Ministerio del Interior · votomunicipal.es»).</li>
+    <li><a href="https://en.wikipedia.org/wiki/Opinion_polling_for_the_next_Spanish_general_election" rel="noopener" target="_blank">Wikipedia</a>:
+      raccolta di sondaggi, CC BY-SA 4.0.</li>
+    <li>Instituto Geográfico Nacional: cartografia comunale, CC BY 4.0.</li>
+    <li><a href="https://www.ine.es/dyngs/Prensa/es/EG2026.htm" rel="noopener" target="_blank">Oficina del Censo Electoral (INE)</a>:
+      corpo elettorale del 29 novembre 2026 per comune, provincia e comunità
+      (residenti in Spagna e all'estero).</li>
+    <li><a href="https://www.boe.es/diario_boe/txt.php?id=BOE-A-2026-23103" rel="noopener" target="_blank">BOE</a>:
+      candidature proclamate al Congresso e al Senato (3 novembre 2026).</li>
+    <li>INE, Atlante della distribuzione del reddito delle famiglie: reddito, popolazione, età e popolazione
+      straniera per comune. SEPE: disoccupazione registrata per comune (dati aperti).</li>
+    <li>Wikipedia (CC BY-SA 4.0) e Wikidata (CC0): composizione del Senato, risultati delle
+      elezioni recenti di altri paesi e composizione dei loro parlamenti.</li>
+  </ul>
+{% endif %}

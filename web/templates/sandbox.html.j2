@@ -3,8 +3,8 @@
 {% set es = lang == 'es' %}
 {% macro n1(x) %}{{ ('%.1f'|format(x))|replace('.', ',') }}{% endmacro %}
 <article class="doc wide sandbox">
-  <nav class="crumbs"><a href="{{ root }}{{ lang }}/">{{ t('world') }}</a> <span>›</span>
-    <a href="{{ root }}{{ lang }}/{{ page('spain') }}/">{{ t('nav_spain') }}</a></nav>
+  <nav class="crumbs"><a href="{{ root }}{{ link('home') }}">{{ t('world') }}</a> <span>›</span>
+    <a href="{{ root }}{{ link('spain') }}">{{ t('nav_spain') }}</a></nav>
 {% if regional and regional.foreign %}
   <h1>{{ 'Simulador electoral' }}: {{ regional.place }}</h1>
   <p class="lede">{% if es %}Mueve el voto de cada partido y mira cómo se reparten los {{ regional.seats }} escaños de {{ regional.chamber }}.{% else %}Mou el vot de cada partit i mira com es reparteixen els {{ regional.seats }} escons de {{ regional.chamber }}.{% endif %}</p>
@@ -29,14 +29,14 @@
     cómo se reparten los 350 escaños provincia por provincia. Después, haz correr la noche electoral.</p>
   <p class="note"><b>No es una previsión.</b> Es una herramienta para entender cómo el sistema convierte
     votos en escaños: lo que pase depende de lo que tú pongas. {% if held %}El resultado del 29N está en la{% else %}La previsión con las encuestas está en la{% endif %}
-    <a href="{{ root }}{{ lang }}/{{ page('spain') }}/">página de España</a>.</p>
+    <a href="{{ root }}{{ link('spain') }}">página de España</a>.</p>
 {% else %}
   <h1>Simulador electoral del Congrés</h1>
   <p class="lede">Mou el vot de cada partit, a tot Espanya o comunitat per comunitat, i mira com es
     reparteixen els 350 escons província per província. Després, fes córrer la nit electoral.</p>
   <p class="note"><b>No és una previsió.</b> És una eina per entendre com el sistema converteix vots en
     escons: el que passi depèn del que hi posis tu. {% if held %}El resultat del 29N és a la{% else %}La previsió amb les enquestes és a la{% endif %}
-    <a href="{{ root }}{{ lang }}/{{ page('spain') }}/">pàgina d'Espanya</a>.</p>
+    <a href="{{ root }}{{ link('spain') }}">pàgina d'Espanya</a>.</p>
 {% endif %}
 
   <div class="sb-controls">

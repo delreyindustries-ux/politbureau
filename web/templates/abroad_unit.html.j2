@@ -1,24 +1,41 @@
 {% extends "base.html.j2" %}
+{% block find_ph %}{% if d.find and d.find[lang] %}{{ d.find[lang].ph }}{% else %}{{ t('search_placeholder') }}{% endif %}{% endblock %}
+{% block find_scope %}{% if d.find and d.find[lang] %}<script type="application/json" id="pbscope">{{ d.find[lang]["items"] | tojson }}</script>{% endif %}{% endblock %}
 {% block content %}
 {% set es = lang == 'es' %}
 {% set units = d.depmap.units[lang] %}
 {% set base_label = d.depmap.base_label[lang] %}
 <article class="doc wide">
-  <nav class="crumbs"><a href="{{ root }}{{ lang }}/">{{ t('world') }}</a> <span>›</span>
+  <nav class="crumbs"><a href="{{ root }}{{ link('home') }}">{{ t('world') }}</a> <span>›</span>
     <a href="{{ root }}{{ d.urls[lang].lstrip('/') }}">{{ d.name[lang] }}</a></nav>
   <h1>{{ u.name }}</h1>
   <p class="lede">{% if es %}Estimación de voto en {{ u.name }} para las próximas elecciones
-    {{ 'presidenciales' if d.presidential else ('generales' if d.general else 'legislativas') }} {{ d.of.es }}.{% else %}Estimació de vot a {{ u.name }} per a les properes eleccions
+    {{ 'presidenciales' if d.presidential else ('generales' if d.general else 'legislativas') }} {{ d.of.es }}.{% elif lang == 'fr' %}Estimation de vote : {{ u.name }}, prochaine élection
+    {{ 'présidentielle' if d.presidential else ('générale' if d.general else 'législative') }} {{ d.of[lang] }}.{% elif lang == 'en' %}Vote estimate for {{ u.name }} in the next
+    {{ 'presidential' if d.presidential else ('general' if d.general else 'legislative') }} election {{ d.of[lang] }}.{% elif lang == 'it' %}Stima di voto a {{ u.name }} per le prossime elezioni
+    {{ 'presidenziali' if d.presidential else ('generali' if d.general else 'politiche') }} {{ d.of[lang] }}.{% else %}Estimació de vot a {{ u.name }} per a les properes eleccions
     {{ 'presidencials' if d.presidential else ('generals' if d.general else 'legislatives') }} {{ d.of.ca }}.{% endif %}</p>
 {% if u.polled %}
   <p class="note">{% if es %}<b>Este territorio tiene encuestas propias.</b> Lo que sigue es su media,
-    con las mismas reglas que la nacional, no una estimación.{% else %}<b>Aquest territori té enquestes
+    con las mismas reglas que la nacional, no una estimación.{% elif lang == 'fr' %}<b>Ce territoire a ses propres
+    sondages.</b> Ce qui suit en est la moyenne, avec les mêmes règles que la nationale, pas une estimation.{% elif lang == 'en' %}<b>This area has its own
+    polls.</b> What follows is their average, with the same rules as the national one, not an estimate.{% elif lang == 'it' %}<b>Questo territorio ha sondaggi
+    propri.</b> Quello che segue ne è la media, con le stesse regole di quella nazionale, non una stima.{% else %}<b>Aquest territori té enquestes
     pròpies.</b> El que segueix n'és la mitjana, amb les mateixes regles que l'estatal, no una estimació.{% endif %}</p>
 {% else %}
   <p class="note">{% if es %}<b>Esto es una estimación, no una encuesta.</b> No hay encuestas en
     {{ u.name }}: la media {{ 'de la región' if d.depmap.regional else 'nacional' }} de hoy se proyecta
     sobre el voto real de {{ u.name }} en {{ base_label }} (swing proporcional), el mismo método que
-    los municipios de España.{% else %}<b>Això és una estimació, no una enquesta.</b> No hi ha enquestes a
+    los municipios de España.{% elif lang == 'fr' %}<b>Ceci est une estimation, pas un sondage.</b> Il n'y a pas de sondages pour
+    {{ u.name }} : la moyenne {{ 'de la région' if d.depmap.regional else 'nationale' }} d'aujourd'hui est projetée
+    sur le vote réel de {{ u.name }} {{ ('lors de ' ~ base_label) | contract }} (swing proportionnel), la même méthode que
+    pour les communes d'Espagne.{% elif lang == 'en' %}<b>This is an estimate, not a poll.</b> There are no polls for
+    {{ u.name }}: today's {{ 'regional' if d.depmap.regional else 'national' }} average is projected
+    onto {{ u.name }}'s actual vote in {{ base_label }} (proportional swing), the same method as
+    for Spain's municipalities.{% elif lang == 'it' %}<b>Questa è una stima, non un sondaggio.</b> Non ci sono sondaggi per
+    {{ u.name }}: la media {{ 'della regione' if d.depmap.regional else 'nazionale' }} di oggi si proietta
+    sul voto reale di {{ u.name }} {{ ('a ' ~ base_label) | contract }} (swing proporzionale), lo stesso metodo dei
+    comuni della Spagna.{% else %}<b>Això és una estimació, no una enquesta.</b> No hi ha enquestes a
     {{ u.name }}: la mitjana {{ 'de la regió' if d.depmap.regional else 'estatal' }} d'avui es projecta
     sobre el vot real de {{ u.name }} a {{ base_label }} (swing proporcional), el mateix mètode que
     els municipis d'Espanya.{% endif %}</p>
@@ -27,10 +44,10 @@
   <div class="tablewrap">
   <table class="results">
     <thead><tr>
-      <th>{{ ('Candidato' if es else 'Candidat') if d.presidential else ('Partido' if es else 'Partit') }}</th>
-      <th class="n">{{ ('Media hoy' if es else "Mitjana d'avui") if u.polled else ('Estimación hoy' if es else "Estimació d'avui") }}</th>
+      <th>{{ (L(es='Candidato', ca='Candidat', fr='Candidat', en='Candidate', it='Candidato')) if d.presidential else (L(es='Partido', ca='Partit', fr='Parti', en='Party', it='Partito')) }}</th>
+      <th class="n">{{ (L(es='Media hoy', ca="Mitjana d'avui", fr="Moyenne d'aujourd'hui", en="Today's average", it='Media di oggi')) if u.polled else (L(es='Estimación hoy', ca="Estimació d'avui", fr="Estimation d'aujourd'hui", en="Today's estimate", it='Stima di oggi')) }}</th>
       {% if not u.polled %}<th class="n">{{ base_label[:1] | upper }}{{ base_label[1:] }}</th>
-      <th class="n">{{ 'Diferencia' if es else 'Diferència' }}</th>{% endif %}
+      <th class="n">{{ L(es='Diferencia', ca='Diferència', fr='Différence', en='Difference', it='Differenza') }}</th>{% endif %}
     </tr></thead>
     <tbody>
     {% set ns = namespace(via=false) %}
@@ -49,14 +66,20 @@
   </div>
 {% if ns.via %}
   <p class="note fine">{% if es %}† No se presentaba: es el resultado del {{ 'candidato' if d.presidential else 'partido' }} de su espacio,
-    sobre el que se proyecta.{% else %}† No s'hi presentava: és el resultat del {{ 'candidat' if d.presidential else 'partit' }} del seu espai,
+    sobre el que se proyecta.{% elif lang == 'fr' %}† Il ne se présentait pas : c'est le résultat du {{ 'candidat' if d.presidential else 'parti' }} de son espace politique,
+    sur lequel il est projeté.{% elif lang == 'en' %}† Did not run: this is the result of the {{ 'candidate' if d.presidential else 'party' }} from the same political space,
+    which it is projected onto.{% elif lang == 'it' %}† Non si presentava: è il risultato del {{ 'candidato' if d.presidential else 'partito' }} della sua area,
+    su cui si proietta.{% else %}† No s'hi presentava: és el resultat del {{ 'candidat' if d.presidential else 'partit' }} del seu espai,
     sobre el qual es projecta.{% endif %}</p>
 {% endif %}
   <p class="note fine">{% if es %}Faltan los partidos pequeños que las encuestas agrupan en «otros»,
-    por eso la columna no suma 100.{% else %}Hi falten els partits petits que les enquestes agrupen a «altres»,
+    por eso la columna no suma 100.{% elif lang == 'fr' %}Il manque les petits partis que les sondages regroupent dans « autres »,
+    c'est pourquoi la colonne ne fait pas 100.{% elif lang == 'en' %}Small parties that polls group under "others" are missing,
+    which is why the column does not add up to 100.{% elif lang == 'it' %}Mancano i partiti piccoli che i sondaggi raggruppano in «altri»,
+    per questo la colonna non somma 100.{% else %}Hi falten els partits petits que les enquestes agrupen a «altres»,
     per això la columna no suma 100.{% endif %}</p>
 
-  <h2>{{ ('Otros ' if es else 'Altres ') ~ units }}</h2>
+  <h2>{{ (L(es='Otros ', ca='Altres ', fr='Autres ', en='Other ', it='Altri ')) ~ units }}</h2>
   <p class="siblings">
   {% for g in d.depmap.deps if g.url and g.code != u.code %}<a href="{{ root }}{{ g.url[lang].lstrip('/') }}"><span class="sw" style="background:{{ g.color }}"></span>{{ g.name }}</a>{{ ' · ' if not loop.last }}{% endfor %}
   </p>
