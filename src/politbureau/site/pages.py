@@ -204,6 +204,11 @@ teu navegador.</p>
 }
 
 
+# Frances, angles i italia (fase 3): traduccions a legal_x.py.
+from .legal_x import LEGAL_X
+for _slug, _tr in LEGAL_X.items():
+    LEGAL[_slug].update(_tr)
+
 # La clau d'i18n.PAGES que correspon a cada document legal.
 LEGAL_KEY = {"aviso-legal": "legal", "privacidad": "privacy", "cookies": "cookies"}
 
@@ -220,7 +225,8 @@ def legal_pages(env, cfg):
                 {lg: i18n.page_url(key, lg) for lg in i18n.langs_for(key)},
                 f"{title} · {site['name']}", title,
                 heading=title,
-                body=body.format(owner=site.get("owner", ""), email=site.get("email", "")))
+                body=body.format(owner=site.get("owner", ""), email=site.get("email", ""),
+                                 es_url="../../" + i18n.link(key, "es")))
             write(DIST / canonical.strip("/") / "index.html", html)
 
 
@@ -537,6 +543,8 @@ METHOD_LOG = [
      "Previsió: l'error de cada partit ja no és una hipòtesi (0,59 × √%, mesurat amb l'error de les mitjanes a l'última elecció de 26 països); s'hi afegeix un error comú per comunitat autònoma (0,50) i el provincial baixa a 0,27, mesurats amb 2016-2023; els partits regionals fan servir el seu % al seu territori; i cada simulació sorteja la participació. Escenaris de participació: probabilitat de votar logística calibrada amb el vot declarat del 2023, factors per comunitat i interval per remostreig."),
     ("2026-11-21", "Perfiles de votantes: para cada colectivo, sus temas, cuánto se mueve su voto y qué partidos compiten por él; para cada partido, los votantes a su alcance (segunda opción o indecisos que lo sienten cercano) y de qué hablan. Microdatos del CIS.",
      "Perfils de votants: per a cada col·lectiu, els seus temes, quant es mou el seu vot i quins partits s'hi disputen; per a cada partit, els votants a l'abast (segona opció o indecisos que el senten proper) i de què parlen. Microdades del CIS."),
+    ("2026-12-26", "Aviso legal, política de privacidad y política de cookies, también en francés, inglés e italiano. Son traducciones informativas del texto en castellano, sin cambios de contenido; si no coinciden, vale la versión en castellano.",
+     "Avís legal, política de privadesa i política de galetes, també en francès, anglès i italià. Són traduccions informatives del text en castellà, sense canvis de contingut; si no coincideixen, val la versió en castellà."),
     ("2026-12-26", "La web, también en francés, inglés e italiano: el mapamundi, la lista de países, las páginas de encuestas de cada país (con sus territorios) y esta metodología. Las cifras y el cálculo son los mismos en los cinco idiomas; los nombres de países, partidos, ideologías y diputados en francés, inglés e italiano son las etiquetas de Wikidata (CC0). Las páginas de España, las regionales españolas y las páginas legales siguen, por ahora, en castellano y catalán. Arreglado también el orden de los partidos empatados en los escaños de fuera del mapa (Noruega, Islandia, Portugal), que cambiaba de una vez a otra.",
      "El web, també en francès, anglès i italià: el mapamundi, la llista de països, les pàgines d'enquestes de cada país (amb els seus territoris) i aquesta metodologia. Les xifres i el càlcul són els mateixos en els cinc idiomes; els noms de països, partits, ideologies i diputats en francès, anglès i italià són les etiquetes de Wikidata (CC0). Les pàgines d'Espanya, les regionals espanyoles i les pàgines legals continuen, de moment, en castellà i català. Arreglat també l'ordre dels partits empatats als escons de fora del mapa (Noruega, Islàndia, Portugal), que canviava d'una vegada a l'altra."),
     ("2026-12-26", "Mapas de escaños de otros países, con los mismos datos que el de España: donde la ley reparte por circunscripciones (Portugal, Polonia, Noruega, Suiza, Turquía, Finlandia, Islandia y Luxemburgo), el último escaño de cada una, quién se queda fuera más cerca y a cuántos puntos, con la escala del reparto y el gráfico de lo que le falta a cada partido para ganar o perder un escaño. Las distancias van en puntos del voto de la circunscripción, no en votos, porque solo hay porcentajes. En el Reino Unido, con un escaño por circunscripción, los más ajustados y la tabla de las 650 con el primero, el segundo y el margen. El buscador de arriba busca ahora en el país de la página: en la de un país, sus territorios, circunscripciones y elecciones regionales; en el mapamundi y en las de los países sin territorios, los países; en las de España, los municipios.",

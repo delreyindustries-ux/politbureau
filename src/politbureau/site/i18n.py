@@ -427,7 +427,9 @@ LOCALES = {"es": "es_ES", "ca": "ca_ES", "fr": "fr_FR", "en": "en_GB", "it": "it
 # Seccio -> idiomes nous en que ja es publica. Fase 2 (26/12/2026): el mapamundi,
 # la llista de paisos, les enquestes d'arreu (amb les fitxes de territori) i la
 # metodologia. La resta (Espanya, pagines legals...) arriba a les fases 3 i 4.
-ENABLED: dict[str, tuple] = {"home": EXTRA, "countries": EXTRA, "abroad": EXTRA, "method": EXTRA}
+# Fase 3 (26/12/2026): les pagines legals (traduccio informativa; val la castellana).
+ENABLED: dict[str, tuple] = {"home": EXTRA, "countries": EXTRA, "abroad": EXTRA, "method": EXTRA,
+                             "legal": EXTRA, "privacy": EXTRA, "cookies": EXTRA}
 
 for _k, _v in _x.PATHS.items():
     PATHS[_k] = _v
