@@ -598,7 +598,9 @@ elections:
      page: "Opinion polling for the next Slovak parliamentary election", pub: {es: eslovaquia, ca: eslovaquia, name_es: Eslovaquia, name_ca: Eslovàquia},
      departments: {geo: "sk/units.json", base: "sk/base.json", units_es: "regiones",
                    units_ca: "regions", base_es: "las legislativas de 2023", base_ca: "les legislatives del 2023"}}
-  - {id: eu-si, group: europa, country: SI, scope: national, label: "Eslovènia — Assemblea Nacional",
+  # "?GOVSUPP" (28/12/2026): la taula de Wikipedia porta una columna "Gov.+Supp." (suma dels
+  # partits del govern i els seus suports) que es llegia com un partit mes: sortia primer, amb un 44 %.
+  - {id: eu-si, group: europa, country: SI, scope: national, label: "Eslovènia — Assemblea Nacional", drop: ["?GOVSUPP"],
      page: "Opinion polling for the next Slovenian parliamentary election", pub: {es: eslovenia, ca: eslovenia, name_es: Eslovenia, name_ca: Eslovènia},
      departments: {geo: "si/units.json", base: "si/base.json", units_es: "circunscripciones",
                    units_ca: "circumscripcions", base_es: "las legislativas de 2026", base_ca: "les legislatives del 2026"}}
