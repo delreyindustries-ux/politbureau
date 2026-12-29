@@ -175,11 +175,12 @@ def run(clean=True):
     pagemod.senate_page(env, cfg, urls, data.get("senate"))
     pagemod.society_page(env, cfg, conn)
     from . import sandbox
-    if sandbox.sandbox_page(env, cfg, data, conn=conn):
+    from .build import as_2023
+    if sandbox.sandbox_page(env, cfg, as_2023(data), conn=conn):
         print("     simulador electoral: pagina generada")
     from . import guide
     try:
-        if guide.guide_page(env, cfg, data, conn=conn):
+        if guide.guide_page(env, cfg, as_2023(data), conn=conn):
             print("     guia del sistema electoral: generada")
     except Exception as exc:                              # noqa: BLE001
         print(f"     avis: guia no generada ({type(exc).__name__}: {exc})")

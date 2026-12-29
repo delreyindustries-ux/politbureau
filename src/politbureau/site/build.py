@@ -46,7 +46,16 @@ def official_congress():
     enquesta posterior); si no, None (2/12/2026). Amb les llistes tancades del
     BOE, els escons de cada partit donen els noms dels electes."""
     from .pages import result_anchor
-    if not result_anchor() or not RESULT_CONGRES.exists():
+    if not result_anchor():
+        return None
+    return seats_29n()
+
+
+def seats_29n():
+    """Escons oficials del 29N per circumscripcio (config/resultat-29n-congres.yaml),
+    tant si la web mostra el resultat com si ja torna a fer l'estimacio; None
+    si no hi ha el fitxer."""
+    if not RESULT_CONGRES.exists():
         return None
     d = yaml.safe_load(RESULT_CONGRES.read_text(encoding="utf-8")) or {}
     circ = d.get("circumscripcions") or {}
@@ -54,10 +63,20 @@ def official_congress():
                       for code, v in circ.items()},
             "meta": {"provisional": bool(d.get("provisional")), "source": d.get("source"),
                      "retrieved": str(d.get("retrieved") or "")}}
+
+
 BASELINE = "congreso-2023"
-BASELINE_YEAR = "2023"
-BASELINE_LABEL = {"es": "las elecciones generales del 23 de julio de 2023",
-                  "ca": "les eleccions generals del 23 de juliol del 2023"}
+# El darrer resultat real (29/12/2026): les generals del 29N, municipi a municipi
+# (vm29n.py, recompte provisional), en lloc de les del 23J. Si el fitxer no hi
+# es, la web torna al 2023.
+from .. import vm29n as _vm29n                     # noqa: E402
+LATEST_29N = _vm29n.available()
+BASELINE_YEAR = "2026" if LATEST_29N else "2023"
+OLD_LABEL = {"es": "las elecciones generales del 23 de julio de 2023",
+             "ca": "les eleccions generals del 23 de juliol del 2023"}
+BASELINE_LABEL = ({"es": "las elecciones generales del 29 de noviembre de 2026",
+                   "ca": "les eleccions generals del 29 de novembre del 2026"} if LATEST_29N else
+                  OLD_LABEL)
 
 LEVEL_NAME = {
     "municipality": {"es": "municipio", "ca": "municipi"},
@@ -166,6 +185,23 @@ def gather(conn) -> dict:
     from ..ingest import candidatures
     lists = candidatures.lists()
 
+    # El 29N com a resultat real (29/12/2026): vots de cada territori, escons
+    # oficials de cada provincia i els diputats que en surten (llistes tancades:
+    # els n primers de cada llista). L'estimacio de les properes generals es
+    # compara amb aixo. Sense escons oficials, els diputats es queden els del 23J.
+    # El simulador i la guia del sistema electoral es fan amb el 23J: la
+    # participacio, el cens i els sostres que hi expliquen son del 2023.
+    y2023 = {"real": real, "meta": meta, "magnitude_real": magnitude_real,
+             "seats_real": seats_real, "deputies": deputies}
+    if LATEST_29N:
+        real, meta = _real_29n(real, meta)
+        magnitude_real = dict(magnitude)
+        official29 = seats_29n()
+        if official29:
+            seats_real = official29["seats"]
+            if lists:
+                deputies = _deputies_29n(lists, seats_real)
+
     # Senat (09/11/2026): la projeccio de cada circumscripcio, amb noms.
     from .. import senate as senatelib
     try:
@@ -186,7 +222,14 @@ def gather(conn) -> dict:
             "proj": proj, "magnitude": magnitude, "magnitude_real": magnitude_real,
             "seats_real": seats_real,
             "seats_proj": seats_proj, "deputies": deputies, "lists": lists, "mesas": mesas,
-            "senate": senate, "official": official["meta"] if official else None}
+            "senate": senate, "official": official["meta"] if official else None,
+            "y2023": y2023}
+
+
+def as_2023(data: dict) -> dict:
+    """Les dades amb el resultat real del 23J (simulador i guia), encara que la
+    resta de la web ja parteixi del 29N."""
+    return {**data, **(data.get("y2023") or {})}
 
 
 def region_code(data, level, code):
@@ -202,6 +245,41 @@ def region_code(data, level, code):
 
 
 MINOR_CUT = 0.3     # per sota d'aixo la formacio va al bloc desplegable
+
+
+def _real_29n(old_real: dict, old_meta: dict):
+    """(real, meta) del 29N amb les mateixes claus que les del 23J; els noms
+    dels territoris es queden els que ja hi havia. Un territori que no surt al
+    fitxer del 29N (La Vansa i Fornols, 25909) es queda amb el 23J i ho diu
+    (`year` a meta): sense dades no hi hauria pagina i els veins hi enllacen."""
+    real: dict = {}
+    meta: dict = {}
+    for level in ("municipality", "province", "region", "national"):
+        for code, unit in _vm29n.votes(level).items():
+            key = (level, "ES" if level == "national" else code)
+            real[key] = dict(unit["votes"])
+            meta[key] = {"name": (old_meta.get(key) or {}).get("name"),
+                         "valid_votes": unit["valid"], "census": unit["census"]}
+    for key, votes in old_real.items():
+        if key not in real:
+            real[key] = votes
+            meta[key] = {**(old_meta.get(key) or {}), "year": "2023"}
+    return real, meta
+
+
+def _deputies_29n(lists: dict, seats: dict) -> dict:
+    """{provincia: [diputat...]} amb el format de la taula `deputy`: les
+    llistes del 29N senceres, amb `elected` als n primers de cada partit."""
+    out: dict = {}
+    for prov, by_party in lists.items():
+        won = seats.get(prov) or {}
+        for party, members in by_party.items():
+            for i, m in enumerate(members):
+                out.setdefault(prov, []).append(
+                    {"province": prov, "party": party, "position": m.get("position", i + 1),
+                     "name": m["name"], "affiliation": m.get("affiliation") or "",
+                     "elected": 1 if i < won.get(party, 0) else 0})
+    return out
 
 
 def area_rows(data, level, code):
@@ -419,6 +497,8 @@ def lede_for(data, level, code, rows, lang):
     with_real = [r for r in rows if r["share"] is not None]
     top = max(with_real, key=lambda r: r["share"]) if with_real else None
     now = rows[0] if rows and rows[0]["now"] is not None else None
+    label = (OLD_LABEL if (data["meta"].get((level, code)) or {}).get("year") == "2023"
+             else BASELINE_LABEL)
     # Cens de l'eleccio que ve (INE, CER + CERA) si ja s'ha publicat; si no, el del 2023.
     census = (censuslib.total(ELECTION, level, code)
               or (data["meta"].get((level, code)) or {}).get("census"))
@@ -441,7 +521,7 @@ def lede_for(data, level, code, rows, lang):
     if lang == "es":
         parts = []
         if top:
-            parts.append(f"En {BASELINE_LABEL['es']}, {top['name']} fue la fuerza más "
+            parts.append(f"En {label['es']}, {top['name']} fue la fuerza más "
                          f"votada {kind} {name}, con el "
                          f"{pct(top['share'])} de los votos válidos")
             if top["votes"]:
@@ -457,14 +537,14 @@ def lede_for(data, level, code, rows, lang):
             parts.append(f"El 29N eligió {seats[0]} diputados: {_list(seats[1], 'y')} "
                          f"(recuento provisional).")
         if census:
-            parts.append((f"El 29N, {name} tenía {thousands(census)} electores." if official
+            parts.append((f"El 29N, {name} tenía {thousands(census)} electores." if (official or LATEST_29N)
                           else f"Para el 29N, {name} tiene {thousands(census)} electores.")
                          if cens_now else f"{name} tiene {thousands(census)} electores.")
         return " ".join(parts)
 
     parts = []
     if top:
-        parts.append(f"A {BASELINE_LABEL['ca']}, {top['name']} va ser la força més "
+        parts.append(f"A {label['ca']}, {top['name']} va ser la força més "
                      f"votada {kind} {name}, amb el "
                      f"{pct(top['share'])} dels vots vàlids")
         if top["votes"]:
@@ -480,7 +560,7 @@ def lede_for(data, level, code, rows, lang):
         parts.append(f"El 29N va escollir {seats[0]} diputats: {_list(seats[1], 'i')} "
                      f"(recompte provisional).")
     if census:
-        parts.append((f"El 29N, {name} tenia {thousands(census)} electors." if official
+        parts.append((f"El 29N, {name} tenia {thousands(census)} electors." if (official or LATEST_29N)
                       else f"Per al 29N, {name} té {thousands(census)} electors.")
                      if cens_now else f"{name} té {thousands(census)} electors.")
     return " ".join(parts)
@@ -704,9 +784,13 @@ def deputies_for(data, code):
     real = [row(m, p) for p, ms in by_party.items() for m in ms if m["elected"]]
     real.sort(key=lambda d: (parties.position(d["code"], "ES"), d["position"]))
     proj_seats = data["seats_proj"].get(code, {})
-    if lists:
+    # Despres del 29N (29/12/2026) les llistes del BOE ja son les de l'eleccio
+    # feta: per a les properes generals encara no n'hi ha cap de nova, i
+    # l'estimacio fa servir les del 29N com abans feia servir les del 2023.
+    new_lists = bool(lists) and not (LATEST_29N and data.get("y2023"))
+    if new_lists:
         source = lists
-    else:                                   # sense llistes noves: les del 2023
+    else:                                   # sense llistes noves: les de l'ultima eleccio
         source = by_party
     projected = [row(m, p) for p, ms in source.items() for m in ms[:proj_seats.get(p, 0)]]
     projected.sort(key=lambda d: (parties.position(d["code"], "ES"), d["position"]))
@@ -719,4 +803,4 @@ def deputies_for(data, code):
     changes += [(d, "out") for d in real if _fold_name(d["name"]) not in proj_names]
     changes.sort(key=lambda kv: (kv[1], parties.position(kv[0]["code"], "ES")))
     return {"real": real, "changes": changes, "projected": projected,
-            "new_lists": bool(lists), "official": bool(data.get("official"))}
+            "new_lists": new_lists, "official": bool(data.get("official"))}

@@ -377,6 +377,15 @@ T = {
               "escó més o menys, entra o es queda fora el següent de la llista. «Repeteix» "
               "vol dir que ja va sortir escollit en aquesta província el 2023.",
     },
+    # Despres del 29N (29/12/2026): l'estimacio de les properes generals amb les
+    # llistes del 29N, que son les ultimes que hi ha.
+    "deputies_warning_29n": {
+        "es": "Los nombres de la estimación suponen que los partidos repetirían "
+              "exactamente las listas del 29N, y no tiene por qué ser así. Sirven para ver "
+              "cuántos escaños cambian y en qué orden, no para predecir nombres.",
+        "ca": "Els noms de l'estimació suposen que els partits repetirien exactament "
+              "les llistes del 29N, i no té per què ser així. Serveixen per veure quants "
+              "escons canvien i en quin ordre, no per predir noms."},
     "deputies_warning": {
         "es": "Los nombres de la estimación suponen que los partidos repetirían "
               "exactamente las listas de 2023, y no lo harán. Sirven para ver cuántos "

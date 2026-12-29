@@ -687,6 +687,8 @@ METHOD_LOG = [
      "Fora un sondeig intern de Vox publicat per The Objective."),
     ("2026-11-10", "Previsión con probabilidades, datos abiertos, API y valoración de los institutos.",
      "Previsió amb probabilitats, dades obertes, API i valoració dels instituts."),
+    ("2026-12-29", "El resultado real que muestra la web pasa a ser el del 29N (recuento provisional del Ministerio del Interior, municipio a municipio, vía votomunicipal.es); el simulador y la guía del sistema electoral siguen con el de 2023.",
+     "El resultat real que mostra la web passa a ser el del 29N (recompte provisional del Ministeri de l'Interior, municipi a municipi, via votomunicipal.es); el simulador i la guia del sistema electoral continuen amb el del 2023."),
 ]
 
 
@@ -810,6 +812,22 @@ def home_page(env, cfg, data, urls, highlights):
               "ideo": parties.ideology(p, "ES")} for p, v in (official.get("shares") or {}).items()
              if float(v) >= 0.5),
             key=lambda h: -h["share"])
+    # Despres del 29N amb enquestes de les properes generals (29/12/2026): el
+    # resultat del 29N te seccio propia a la portada i l'estimacio que ve
+    # darrere ja es la de les properes generals.
+    res29 = None
+    if status == "resultat" and not official:
+        got = veda.result(general) or {}
+        seats_r = {p: int(n) for p, n in (got.get("seats") or {}).items()}
+        shares_r = {p: float(v) for p, v in (got.get("shares") or {}).items()}
+        if shares_r:
+            res29 = {"shares": shares_r,
+                     "rows": sorted(({**parties.meta(p, "ES", ELECTION), "code": p, "share": v,
+                                      "seats": seats_r.get(p), "ideo": parties.ideology(p, "ES")}
+                                     for p, v in shares_r.items() if v >= 0.5),
+                                    key=lambda h: -h["share"]),
+                     "chamber": [{**parties.meta(p, "ES", ELECTION), "code": p, "seats": n}
+                                 for p, n in sorted(seats_r.items(), key=lambda x: -x[1]) if n]}
     # Les autonomiques i municipals amb pagina propia (`parent: spain`, 06/11/2026).
     elections = abroad_elections()
     subs = []
@@ -849,7 +867,15 @@ def home_page(env, cfg, data, urls, highlights):
         if official and not data.get("official"):
             # Sense escons oficials per provincia no se sap qui ha sortit.
             raise LookupError("resultat oficial: sense escons per circumscripcio")
-        people = peoplelib.congress(data, urls)
+        pdata = data
+        if res29:
+            # Amb la seccio del 29N, la llista de noms es la dels escollits.
+            from .build import seats_29n
+            s29 = seats_29n()
+            if not s29:
+                raise LookupError("sense escons oficials del 29N per circumscripcio")
+            pdata = {**data, "seats_proj": s29["seats"]}
+        people = peoplelib.congress(pdata, urls)
         people_url = peoplelib.write(DIST, people)
     except Exception as exc:                          # noqa: BLE001
         if not official:
@@ -983,10 +1009,10 @@ def home_page(env, cfg, data, urls, highlights):
             f"{cfg['site']['name']} · {i18n.t('site_tagline', lang)}",
             i18n.t("site_description", lang),
             highlights=highlights, majorities=majorities, simulator=None if official else sim_json, baseline_year=BASELINE_YEAR, trend=trend, seatgrid=sg, es_map=es_map,
-            notice=notice, subs=subs, leaders=leaders, congress=congress, forecast=fc, nit=nit_view(lang),
+            notice=notice, subs=subs, leaders=leaders, congress=congress, forecast=fc, nit=nit_view(lang), res29=res29,
             people_url=people_url.get(lang, ""),
             people=[{**c, "members": (people.get(lang) or {}).get("parties", {}).get(c["code"], [])}
-                    for c in congress] if people else [],
+                    for c in ((res29 or {}).get("chamber") or congress)] if people else [],
             fmt=_fmt, fdate=_fdate, regions=[
                 {"name": data["names"]["region"].get(c, c), "url": urls[("region", c)][lang]}
                 for c in sorted(data["names"]["region"],

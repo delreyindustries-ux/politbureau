@@ -74,6 +74,16 @@ def create_app():
                 acc[b] = acc.get(b, 0) + n
         return acc
 
+    def shown_base(meta):
+        """El resultat real que mostra el mapa (29/12/2026): el darrer que hi ha a
+        la base (`latest_result` a sources.yaml, el 29N) o, si no hi es, el de
+        partida del model (`baseline`, el 23J)."""
+        latest = meta.get("latest_result")
+        if latest and db.connect().execute(
+                "SELECT 1 FROM election_result WHERE election = ? LIMIT 1", (latest,)).fetchone():
+            return latest
+        return (meta.get("baseline") or {}).get("election")
+
     def official_meta(election_id):
         r = official(election_id)
         if not r:
@@ -185,9 +195,10 @@ def create_app():
                 "last_fieldwork": row["last"],
                 "has_map": eid in has_map,
                 "map_country": meta["country"] if meta["country"] in mapped else None,
-                "baseline": (meta.get("baseline") or {}).get("election"),
+                "baseline": shown_base(meta),
                 "chamber": (meta.get("chamber") or {}).get("name"),
                 "display": meta.get("display", "parties"),
+                "live": bool((meta.get("baseline") or {}).get("live")),
                 "official": official_meta(eid),
             })
         return jsonify(out)
@@ -292,7 +303,7 @@ def create_app():
         country = meta.get("country", "ES")
 
         if layer == "real":
-            base = (meta.get("baseline") or {}).get("election")
+            base = shown_base(meta)
             rows = conn.execute(
                 """SELECT code, party, votes * 100.0 / valid_votes AS share
                    FROM election_result
@@ -385,7 +396,7 @@ def create_app():
                 seat_rows = conn.execute(
                     """SELECT code, party, seats FROM constituency_result
                        WHERE election = ? AND level = 'province' AND seats > 0""",
-                    ((meta.get("baseline") or {}).get("election"),)).fetchall()
+                    (shown_base(meta),)).fetchall()
             else:
                 seat_rows = conn.execute(
                     """SELECT code, party, seats FROM seat_projection
@@ -420,11 +431,11 @@ def create_app():
         if not chamber:
             return jsonify({
                 "chamber": None,
-                "reason": "Aquesta elecció no reparteix escons "
-                          "(les presidencials franceses elegeixen una persona, no una cambra).",
+                "reason": "Aquesta elecció no reparteix escons: "
+                          "unes presidencials elegeixen una persona, no una cambra.",
             })
 
-        base = (meta.get("baseline") or {}).get("election")
+        base = shown_base(meta)
         # HAVING SUM(seats), no HAVING seats: `seats` tambe es el nom d'una
         # columna real i SQLite li dona prioritat sobre l'alies, de manera que
         # el filtre s'aplicaria a una fila qualsevol del grup. Vox i Sumar treuen

@@ -184,7 +184,7 @@
           <span class="pt">{{ p.party_name }}</span></li>
       {%- endfor %}
     </ul>
-    <p class="warn">{{ t('deputies_warning') }}</p>
+    <p class="warn">{{ t('deputies_warning_29n') if baseline_year == '2026' else t('deputies_warning') }}</p>
     {%- endif %}
   </section>
   {%- endif %}

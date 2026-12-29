@@ -16,6 +16,9 @@ elections:
     # dalt (ingest/runner.py). Llavors queden totes dues: la del 2026 per a l'historic.
     next_page: "Opinion_polling_for_the_next_Spanish_general_election"
     baseline: {election: "congreso-2023", date: "2023-07-23"}
+    # El resultat real que ensenya el mapa (29/12/2026): el 29N, que `build` desa
+    # des de vm29n.py. El model continua partint del 23J (baseline) i del 29N real.
+    latest_result: congreso-2026
     election_date: "2026-11-29"
     # Veda de la LOREG (art. 69.7): del 24/11 fins que tanquen els col.legis el
     # 29/11 a les 20 h no entra cap enquesta nova; despres, nomes els sondeigs a

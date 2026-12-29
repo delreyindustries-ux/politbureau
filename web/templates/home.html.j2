@@ -1,35 +1,10 @@
 {% extends "base.html.j2" %}
 {% block content %}
 {% from "_ideo.html.j2" import ideo %}
-<section class="hero">
-  <nav class="crumbs"><a href="{{ root }}{{ link('home') }}">{{ t('world') }}</a></nav>
-  <h1>{{ t('nav_spain') }}</h1>
-  <p class="lede">{{ t('site_tagline') }}</p>
-  <p>{{ t('site_description') }}</p>
-  {%- if notice %}
-  <p class="note">{{ t(notice) | safe }}</p>
-  {%- endif %}
-  <p class="cta">
-    <a class="btn primary" href="{{ root }}{{ link('map') }}">{{ t('nav_map') }}</a>
-    <a class="btn" href="{{ root }}{{ link('method') }}">{{ t('nav_method') }}</a>
-    <a class="btn" href="{{ root }}{{ link('history') }}">{{ t('nav_history') }}</a>
-  </p>
-</section>
-{% include "_nit.html.j2" %}
-
-{% if highlights %}
-<section class="doc">
-  <h2>{% if result_anchor() %}{{ L(es='Resultado del 29N', ca='Resultat del 29N', fr='Résultat du 29N', en='29N result', it='Risultato del 29N') }}{% else %}{{ t('estimate_today') }}{% endif %}</h2>
-  {% if congress %}
-  {% from "_chamber.html.j2" import chamber %}
-  {{ chamber('es-congreso', congress, 'ES', 176, 350, lang, 'seats',
-             (L(es='Congreso de los Diputados: resultado provisional del 29N', ca='Congrés dels Diputats: resultat provisional del 29N', fr='Congrès des députés : résultat provisoire du 29N', en='Congress of Deputies: provisional 29N result', it='Congresso dei Deputati: risultato provvisorio del 29N'))
-             if result_anchor() else
-             (L(es='Congreso de los Diputados: estimación de hoy', ca="Congrés dels Diputats: estimació d'avui", fr='Congrès des députés : estimation du jour', en="Congress of Deputies: today's estimate", it='Congresso dei Deputati: stima di oggi')),
-             (root ~ people_url) if people_url else '') }}
-  {% if people %}
+{% from "_chamber.html.j2" import chamber %}
+{% macro mplist(people, official_list) %}
   <details class="mplist">
-    {% if result_anchor() %}
+    {% if official_list %}
     <summary>{{ L(es='Diputados elegidos el 29N (lista completa)', ca='Diputats escollits el 29N (llista completa)', fr='Députés élus le 29N (liste complète)', en='Deputies elected on 29N (full list)', it='Deputati eletti il 29N (elenco completo)') }}</summary>
     <p class="fine">{% if lang == 'es' %}Escaños por provincia del recuento provisional del Ministerio del Interior y
       listas proclamadas (BOE del 3/11/2026): con listas cerradas, los escaños de cada partido son para los primeros
@@ -59,8 +34,31 @@
     </ul>
     {% endfor %}
   </details>
-  {% endif %}
-  {% endif %}
+{% endmacro %}
+<section class="hero">
+  <nav class="crumbs"><a href="{{ root }}{{ link('home') }}">{{ t('world') }}</a></nav>
+  <h1>{{ t('nav_spain') }}</h1>
+  <p class="lede">{{ t('site_tagline') }}</p>
+  <p>{{ t('site_description') }}</p>
+  {%- if notice %}
+  <p class="note">{{ t(notice) | safe }}</p>
+  {%- endif %}
+  <p class="cta">
+    <a class="btn primary" href="{{ root }}{{ link('map') }}">{{ t('nav_map') }}</a>
+    <a class="btn" href="{{ root }}{{ link('method') }}">{{ t('nav_method') }}</a>
+    <a class="btn" href="{{ root }}{{ link('history') }}">{{ t('nav_history') }}</a>
+  </p>
+</section>
+{% include "_nit.html.j2" %}
+
+{% if res29 %}
+<section class="doc" id="resultat-29n">
+  <h2>{{ L(es='Resultado de las generales del 29N', ca='Resultat de les generals del 29N', fr='Résultat des législatives du 29N', en='Result of the 29N general election', it='Risultato delle politiche del 29N') }}</h2>
+  <p class="lede small">{{ L(es='Las elecciones al Congreso del 29 de noviembre de 2026, con el recuento provisional del Ministerio del Interior.', ca="Les eleccions al Congrés del 29 de novembre del 2026, amb el recompte provisional del Ministeri de l'Interior.", fr="Les élections au Congrès du 29 novembre 2026, d'après le dépouillement provisoire du ministère de l'Intérieur.", en="The election to the Congress of 29 November 2026, from the Ministry of the Interior's provisional count.", it="Le elezioni al Congresso del 29 novembre 2026, secondo lo scrutinio provvisorio del Ministero dell'Interno.") }}</p>
+  {{ chamber('es-congreso-29n', res29.chamber, 'ES', 176, 350, lang, 'seats',
+             L(es='Congreso de los Diputados: resultado provisional del 29N', ca='Congrés dels Diputats: resultat provisional del 29N', fr='Congrès des députés : résultat provisoire du 29N', en='Congress of Deputies: provisional 29N result', it='Congresso dei Deputati: risultato provvisorio del 29N'),
+             (root ~ people_url) if people_url else '') }}
+  {% if people %}{{ mplist(people, true) }}{% endif %}
   <table class="results">
     <thead><tr>
       <th>{{ t('party') }}</th>
@@ -69,12 +67,54 @@
       <th class="n">{{ t('seats_title') }}</th>
     </tr></thead>
     <tbody>
+    {% for h in res29.rows %}
+      <tr>
+        <td><span class="sw" style="background:{{ h.color | vis }}"></span>{{ h.name }}{{ ideo(h.ideo, lang) }}</td>
+        <td class="barcell" aria-hidden="true"><span class="vbar" style="width:{{ '%.1f'|format(100 * h.share / res29.rows[0].share) }}%;background:{{ h.color | vis }}"></span></td>
+        <td class="n">{{ h.share | pct }}</td>
+        <td class="n">{{ h.seats if h.seats else '·' }}</td>
+      </tr>
+    {% endfor %}
+    </tbody>
+  </table>
+  <p class="note">{% if lang == 'es' %}Resultado provisional del Ministerio del Interior (99,99 % escrutado). % sobre voto válido. El resultado de cada municipio, provincia y comunidad está en su ficha y en el <a href="{{ root }}{{ link('map') }}">mapa</a>.
+    <a href="{{ root }}{{ link('accuracy') }}">Qué acertó nuestra media y qué no</a>.{% elif lang == 'fr' %}Résultat provisoire du ministère de l'Intérieur (99,99 % dépouillé). % des suffrages valables. Le résultat de chaque commune, province et communauté figure sur sa fiche et sur la <a href="{{ root }}{{ link('map') }}">carte</a>.
+    <a href="{{ root }}{{ link('accuracy') }}">Ce que notre moyenne a vu juste et ce qu'elle a manqué</a>.{% elif lang == 'en' %}Provisional result from the Ministry of the Interior (99.99% counted). % of the valid vote. The result for each municipality, province and region is on its page and on the <a href="{{ root }}{{ link('map') }}">map</a>.
+    <a href="{{ root }}{{ link('accuracy') }}">What our average got right and what it missed</a>.{% elif lang == 'it' %}Risultato provvisorio del Ministero dell'Interno (99,99 % scrutinato). % sul voto valido. Il risultato di ogni comune, provincia e comunità è nella sua scheda e sulla <a href="{{ root }}{{ link('map') }}">mappa</a>.
+    <a href="{{ root }}{{ link('accuracy') }}">Cosa ha azzeccato la nostra media e cosa no</a>.{% else %}Resultat provisional del Ministeri de l'Interior (99,99 % escrutat). % sobre vot vàlid. El resultat de cada municipi, província i comunitat és a la seva fitxa i al <a href="{{ root }}{{ link('map') }}">mapa</a>.
+    <a href="{{ root }}{{ link('accuracy') }}">Què va encertar la nostra mitjana i què no</a>.{% endif %}</p>
+</section>
+{% endif %}
+
+{% if highlights %}
+<section class="doc">
+  <h2>{% if result_anchor() %}{{ L(es='Resultado del 29N', ca='Resultat del 29N', fr='Résultat du 29N', en='29N result', it='Risultato del 29N') }}{% elif res29 %}{{ L(es='Próximas generales: estimación de hoy', ca="Properes generals: estimació d'avui", fr='Prochaines législatives : estimation du jour', en="Next general election: today's estimate", it='Prossime politiche: stima di oggi') }}{% else %}{{ t('estimate_today') }}{% endif %}</h2>
+  {% if congress %}
+  {{ chamber('es-congreso', congress, 'ES', 176, 350, lang, 'seats',
+             (L(es='Congreso de los Diputados: resultado provisional del 29N', ca='Congrés dels Diputats: resultat provisional del 29N', fr='Congrès des députés : résultat provisoire du 29N', en='Congress of Deputies: provisional 29N result', it='Congresso dei Deputati: risultato provvisorio del 29N'))
+             if result_anchor() else
+             (L(es='Congreso de los Diputados: estimación de hoy', ca="Congrés dels Diputats: estimació d'avui", fr='Congrès des députés : estimation du jour', en="Congress of Deputies: today's estimate", it='Congresso dei Deputati: stima di oggi')),
+             (root ~ people_url) if (people_url and not res29) else '') }}
+  {% if people and not res29 %}
+  {{ mplist(people, result_anchor()) }}
+  {% endif %}
+  {% endif %}
+  <table class="results">
+    <thead><tr>
+      <th>{{ t('party') }}</th>
+      <th aria-hidden="true"></th>
+      <th class="n">%</th>
+      <th class="n">{{ t('seats_title') }}</th>
+      {% if res29 %}<th class="n">29N</th>{% endif %}
+    </tr></thead>
+    <tbody>
     {% for h in highlights %}
       <tr>
         <td><span class="sw" style="background:{{ h.color | vis }}"></span>{{ h.name }}{{ ideo(h.ideo, lang) }}</td>
         <td class="barcell" aria-hidden="true"><span class="vbar" style="width:{{ '%.1f'|format(100 * h.share / highlights[0].share) }}%;background:{{ h.color | vis }}"></span></td>
         <td class="n">{{ h.share | pct }}</td>
         <td class="n">{{ h.seats if h.seats else '·' }}</td>
+        {% if res29 %}<td class="n fine">{{ res29.shares[h.code] | pct if h.code in res29.shares else '—' }}</td>{% endif %}
       </tr>
     {% endfor %}
     </tbody>

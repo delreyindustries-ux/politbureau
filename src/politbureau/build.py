@@ -966,6 +966,25 @@ def load_real_results(conn, countries=("ES",)):
         out.append(_load_italy(conn))
     if "FR" in countries:
         out.append(_load_france(conn))
+    if "BR" in countries:
+        out += _load_brazil(conn)
+    return out
+
+
+def _load_brazil(conn):
+    """Recompte en directe del TSE. Abans que es comenci a comptar no hi ha res:
+    queda "pendent", que NO es un error i no atura el build."""
+    from .ingest import brasil
+    out = []
+    for e in _config()["elections"]:
+        base = e.get("baseline") or {}
+        if e["country"] != "BR" or not base.get("live"):
+            continue
+        try:
+            n, status = brasil.store_live(conn, e["id"], base, base.get("numeros", {}))
+        except Exception as exc:                      # noqa: BLE001
+            n, status = 0, f"pendent ({type(exc).__name__}: {exc})"
+        out.append((base["election"], "BR", n, status))
     return out
 
 
@@ -1035,6 +1054,14 @@ def _load_spain(conn):
         out.append(("congreso-2026 (llistes)", 52, f"{candidatures.store(conn)} candidats titulars"))
     except Exception as exc:                           # noqa: BLE001
         out.append(("congreso-2026 (llistes)", 0, f"AVIS {type(exc).__name__}: {exc}"))
+
+    # Resultat del 29N per territori (vm29n.py, 29/12/2026): el mapa el pinta
+    # com a resultat real.
+    from . import vm29n
+    try:
+        out.append(("congreso-2026 (resultat)", vm29n.store(conn), "recompte provisional, votomunicipal.es"))
+    except Exception as exc:                           # noqa: BLE001
+        out.append(("congreso-2026 (resultat)", 0, f"AVIS {type(exc).__name__}: {exc}"))
 
 
     return out

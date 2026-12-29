@@ -440,18 +440,19 @@ def _qualifier(area, level, parent, kind):
     return kind
 
 
-def _titles(area, kind, top, lang, level, parent):
+def _titles(area, kind, top, lang, level, parent, year=None):
     tag = _qualifier(area, level, parent, kind)
+    year = year or BASELINE_YEAR
     if lang == "es":
-        return (f"{area['name']} ({tag}): resultados electorales {BASELINE_YEAR} "
+        return (f"{area['name']} ({tag}): resultados electorales {year} "
                 f"y estimación de voto",
                 f"Resultados de {area['name']} ({tag}) en las generales de "
-                f"{BASELINE_YEAR}: {top} fue la fuerza más votada. Datos oficiales "
+                f"{year}: {top} fue la fuerza más votada. Datos oficiales "
                 f"del Ministerio del Interior y estimación de voto actualizada.")
-    return (f"{area['name']} ({tag}): resultats electorals {BASELINE_YEAR} "
+    return (f"{area['name']} ({tag}): resultats electorals {year} "
             f"i estimació de vot",
             f"Resultats de {area['name']} ({tag}) a les generals del "
-            f"{BASELINE_YEAR}: {top} va ser la força més votada. Dades oficials "
+            f"{year}: {top} va ser la força més votada. Dades oficials "
             f"del Ministeri de l'Interior i estimació de vot actualitzada.")
 
 
@@ -557,7 +558,7 @@ def territory_pages(env, cfg, data, urls, prov_region):
                 winner = max(with_real, key=lambda x: x["share"])["name"] if with_real                     else rows[0]["name"]
                 parent = (data["names"]["province"].get(code[:2])
                           if level == "municipality" else None)
-                title, desc = _titles(area, kind, winner, lang, level, parent)
+                title, desc = _titles(area, kind, winner, lang, level, parent, info.get("year"))
                 structured = json.dumps({
                     "@context": "https://schema.org",
                     "@type": "Dataset",
@@ -577,7 +578,7 @@ def territory_pages(env, cfg, data, urls, prov_region):
                     no_seat=unrepresented(rows, level, area["valid_votes"]),
                     level=level,
                     lede=lede_for(data, level, code, rows, lang),
-                    baseline_year=BASELINE_YEAR, magnitude=mag,
+                    baseline_year=info.get("year") or BASELINE_YEAR, magnitude=mag,
                     dhondt=dh, deputies=dep, senate=sen, simulator=sim_json, mesas=mesas,
                     secmap=bool(secmap), districts=districts,
                     renda=(rendalib.load().get((level, code)) if level == "municipality" else None),

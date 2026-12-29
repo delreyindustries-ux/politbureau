@@ -16,6 +16,7 @@ valid (candidatures + en blanc), com el Ministeri.
 from __future__ import annotations
 
 import json
+import re
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -55,7 +56,8 @@ def _codes(d: dict) -> dict:
         if not party:
             siglas = (d["candidaturas"].get(nac) or c).get("siglas") or code
             party, _known = parties.resolve(siglas, "ES")
-            party = party or "?" + code
+            # Sense codi conegut, les sigles ("?DRG"), no el numero de candidatura.
+            party = party or "?" + (re.sub(r"[^A-Z0-9]", "", siglas.upper()) or code)
         out[code] = party
     return out
 
@@ -108,3 +110,53 @@ def meta() -> dict | None:
         return None
     return {"provisional": bool(d.get("provisional")), "counted": d.get("escrutado"),
             "sent": d.get("envio"), "source": d.get("fuente"), **CREDIT}
+
+
+ELECTION = "congreso-2026"
+DATE = "2026-11-29"
+
+
+def store(conn) -> int:
+    """Desa el 29N com una eleccio mes (29/12/2026): `election_result` per
+    municipi, provincia, comunitat i Espanya, i `constituency` /
+    `constituency_result` amb els escons oficials de cada provincia
+    (config/resultat-29n-congres.yaml). Aixi el mapa i la resta de consultes
+    poden fer servir el 29N com a resultat real. Torna les files desades."""
+    d = raw()
+    if not d:
+        return 0
+    import yaml
+    names = {(r[0], r[1]): r[2] for r in conn.execute(
+        """SELECT DISTINCT level, code, name FROM election_result
+           WHERE election = 'congreso-2023' AND name IS NOT NULL""")}
+    src = CREDIT["url"]
+    conn.execute("DELETE FROM election_result WHERE country = 'ES' AND election = ?", (ELECTION,))
+    n = 0
+    for level in ("municipality", "province", "region", "national"):
+        for code, unit in votes(level).items():
+            code = "ES" if level == "national" else code
+            name = names.get((level, code))
+            conn.executemany(
+                """INSERT INTO election_result (country, election, date, level, code, name, party,
+                                                votes, valid_votes, census, source)
+                   VALUES ('ES', ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)""",
+                [(ELECTION, DATE, level, code, name, p, v, unit["valid"], unit["census"], src)
+                 for p, v in unit["votes"].items() if v])
+            n += sum(1 for v in unit["votes"].values() if v)
+    seats_path = ROOT / "config" / "resultat-29n-congres.yaml"
+    if seats_path.exists():
+        circ = (yaml.safe_load(seats_path.read_text(encoding="utf-8")) or {}).get("circumscripcions") or {}
+        prov = votes("province")
+        conn.execute("DELETE FROM constituency WHERE election = ?", (ELECTION,))
+        conn.execute("DELETE FROM constituency_result WHERE election = ?", (ELECTION,))
+        for code, c in circ.items():
+            won = {p: int(k) for p, k in (c.get("partits") or {}).items()}
+            conn.execute("INSERT INTO constituency (election, level, code, seats) VALUES (?, 'province', ?, ?)",
+                         (ELECTION, code, sum(won.values())))
+            got = (prov.get(code) or {}).get("votes") or {}
+            conn.executemany(
+                """INSERT INTO constituency_result (election, level, code, party, votes, seats)
+                   VALUES (?, 'province', ?, ?, ?, ?)""",
+                [(ELECTION, code, p, got.get(p), won.get(p, 0)) for p in set(got) | set(won)])
+    conn.commit()
+    return n

@@ -673,6 +673,9 @@ async function loadMap() {
       Serveix per veure on és fort cada partit.` }[country] || '';
 
   const offn = official();
+  // Any del resultat real (29/12/2026): el 29N quan la base ja el porta.
+  const by = ((state.election.baseline || '').match(/\d{4}/) || ['2023'])[0];
+  const vm = '<a href="https://votomunicipal.es/datos-abiertos/" rel="noopener" target="_blank">votomunicipal.es</a> (CC BY 4.0)';
   $('#mapnote').innerHTML = d.note ? (d.note[LANG] || d.note.es) : (state.layer === 'projection' && offn && offn.local
     ? tr(`<b>Resultat del ${offDay()}, territori per territori.</b> Recompte${offn.provisional ? ' provisional' : ''}
            del Ministeri de l'Interior, municipi per municipi, tal com el republica
@@ -697,16 +700,22 @@ async function loadMap() {
     `<b>Ripartizione stimata del risultato del ${offDay()}.</b> Il totale nazionale è quello ufficiale${offn.provisional ? ' (provvisorio)' : ''}, ma il risultato per territorio non è ancora stato incorporato: questa mappa ripartisce su ogni territorio la variazione nazionale rispetto al 2023. È un modello, non lo scrutinio.`)
     : state.layer === 'projection'
     ? (LANG !== 'ca' && LANG !== 'es'
-        ? ({ fr: "<b>Estimation, pas un résultat.</b> Il n'y a pas de sondages municipaux : cette carte part du résultat réel de 2023 et y applique le déplacement de vote que marquent les sondages du jour. C'est un modèle, pas une mesure.",
-             en: "<b>An estimate, not a result.</b> There are no municipal polls: this map starts from the actual 2023 result and applies the vote shift shown by today's polls. It is a model, not a measurement.",
-             it: "<b>Stima, non un risultato.</b> Non ci sono sondaggi comunali: questa mappa parte dal risultato reale del 2023 e vi applica lo spostamento di voto che segnano i sondaggi di oggi. È un modello, non una misura." })[LANG]
+        ? ({ fr: `<b>Estimation, pas un résultat.</b> Il n'y a pas de sondages municipaux : cette carte part du résultat réel de ${by} et y applique le déplacement de vote que marquent les sondages du jour. C'est un modèle, pas une mesure.`,
+             en: `<b>An estimate, not a result.</b> There are no municipal polls: this map starts from the actual ${by} result and applies the vote shift shown by today's polls. It is a model, not a measurement.`,
+             it: `<b>Stima, non un risultato.</b> Non ci sono sondaggi comunali: questa mappa parte dal risultato reale del ${by} e vi applica lo spostamento di voto che segnano i sondaggi di oggi. È un modello, non una misura.` })[LANG]
         : LANG === 'ca'
         ? `<b>Estimació, no un resultat.</b> No hi ha enquestes municipals: aquest mapa
-           parteix del resultat real de 2023 i hi aplica el desplaçament de vot que
+           parteix del resultat real del ${by} i hi aplica el desplaçament de vot que
            marquen les enquestes d'avui. És un model, no una mesura.`
         : `<b>Estimación, no un resultado.</b> No hay encuestas municipales: este mapa
-           parte del resultado real de 2023 y le aplica el desplazamiento de voto que
+           parte del resultado real de ${by} y le aplica el desplazamiento de voto que
            marcan las encuestas de hoy. Es un modelo, no una medición.`)
+    : by === '2026'
+    ? tr(`<b>Dada real.</b> Resultat de les generals del 29N: recompte provisional del Ministeri de l'Interior, municipi per municipi, tal com el republica ${vm}. ${d.n.toLocaleString('es')} territoris.`,
+         `<b>Dato real.</b> Resultado de las generales del 29N: recuento provisional del Ministerio del Interior, municipio a municipio, tal como lo republica ${vm}. ${d.n.toLocaleString('es')} territorios.`,
+         `<b>Donnée réelle.</b> Résultat des législatives du 29N : dépouillement provisoire du ministère de l'Intérieur, commune par commune, tel que le republie ${vm}. ${d.n.toLocaleString('fr-FR')} territoires.`,
+         `<b>Actual data.</b> Result of the 29N general election: provisional count from the Ministry of the Interior, municipality by municipality, as republished by ${vm}. ${d.n.toLocaleString('en-GB')} territories.`,
+         `<b>Dato reale.</b> Risultato delle politiche del 29N: scrutinio provvisorio del Ministero dell'Interno, comune per comune, come lo ripubblica ${vm}. ${d.n.toLocaleString('it-IT')} territori.`)
     : (LANG !== 'ca' && LANG !== 'es'
         ? ({ fr: `<b>Donnée réelle.</b> Dépouillement officiel des législatives de 2023, ministère de l'Intérieur. ${d.n.toLocaleString('fr-FR')} territoires.`,
              en: `<b>Actual data.</b> Official count of the 2023 general election, Ministry of the Interior. ${d.n.toLocaleString('en-GB')} territories.`,
