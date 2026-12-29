@@ -168,7 +168,33 @@ def init(conn: sqlite3.Connection) -> None:
     if "label" not in cols:
         conn.execute("ALTER TABLE poll_result ADD COLUMN label TEXT")
     _dedupe_polls(conn)
+    _once(conn, "2026-12-29-india-escons", _purge_india_seats)
     conn.commit()
+
+
+def _once(conn: sqlite3.Connection, name: str, fn) -> None:
+    """Arranjament de dades que s'ha de fer UNA sola vegada a cada base.
+
+    La publicacio guarda la base entre execucions i les enquestes s'hi acumulen
+    (INSERT OR IGNORE): una correccio del lector no treu el que ja s'havia desat.
+    """
+    conn.execute("CREATE TABLE IF NOT EXISTS migration (name TEXT PRIMARY KEY, ts TEXT)")
+    if conn.execute("SELECT 1 FROM migration WHERE name = ?", (name,)).fetchone():
+        return
+    fn(conn)
+    conn.execute("INSERT INTO migration (name, ts) VALUES (?, datetime('now'))", (name,))
+
+
+def _purge_india_seats(conn: sqlite3.Connection) -> None:
+    """Panjab i Uttarakhand (29/12/2026): es llegien les taules "Seat Projections"
+    (escons sobre 117 i 70) com si fossin percentatges de vot. El lector ja les
+    salta pel titol (wikipedia.poll_tables); aqui s'esborra el que ja s'havia
+    desat, perque les versions d'escons tenen la mateixa clau (empresa i data)
+    que les de vot i les bloquejaven. La descarrega seguent torna a portar les
+    de vot."""
+    ids = "SELECT id FROM poll WHERE election_id IN ('sub-in-pb', 'sub-in-uk')"
+    conn.execute(f"DELETE FROM poll_result WHERE poll_id IN ({ids})")
+    conn.execute(f"DELETE FROM poll WHERE id IN ({ids})")
 
 
 def _dedupe_polls(conn: sqlite3.Connection) -> int:

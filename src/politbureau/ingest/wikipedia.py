@@ -321,6 +321,15 @@ def poll_tables(soup, allowed=DEFAULT_SECTIONS, denied=DENIED_SECTIONS, force=()
         # (India: "seats and vote share projections" porta nomes el % de vot).
         if denied and any(d in section for d in denied) and not forced:
             continue
+        # El titol de la taula tambe compta (28/12/2026): al Panjab, la taula de
+        # "Opinion polls" porta el titol "Seat Projections" i son ESCONS sobre 117
+        # (AAP 47-61), que es llegien com a percentatges de vot. Si el titol parla
+        # de vot ("vote share and seat projections"), es llegeix.
+        cap = table.find("caption")
+        cap = cap.get_text(" ", strip=True).lower() if cap else ""
+        if (cap and denied and not forced and "vote" not in cap
+                and any(d in cap for d in denied)):
+            continue
         # Les mitjanes d'altres agregadors (RealClearPolitics, 270toWin...) surten
         # DINS de la seccio "General election", aixi que el filtre per seccio no
         # les veu. Es reconeixen per la primera capcalera. Incloure-les seria
