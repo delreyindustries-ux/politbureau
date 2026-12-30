@@ -30,8 +30,9 @@ analitica:
   # Opcional. Igual que els anuncis, nomes es carrega si l'usuari accepta cookies.
   ga_measurement_id: ""
 
-# Els anuncis i l'analitica NOMES es carreguen despres del consentiment explicit.
-# No es cap floritura: el RGPD i la LSSI-CE exigeixen consentiment PREVI per a
-# cookies que no siguin estrictament necessaries, i AdSense en posa.
+# Des del 30/12/2026 el consentiment el demana el missatge RGPD de Google (CMP
+# certificada pel TCF, configurada a AdSense > Privadesa i missatges): l'etiqueta
+# d'AdSense el mostra abans de fer servir cap galeta. L'analitica (GA) ja no es
+# carrega: caldria integrar-la amb el TCF abans de tornar-la a activar.
 consentiment:
   requerit: true

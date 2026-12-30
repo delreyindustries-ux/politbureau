@@ -361,11 +361,14 @@ un codi provisional `?XXX` — la dada no es perd. Afegir-les a
 
 ## Regles de la web pública
 
-1. **Res de rastrejadors sense consentiment.** Els scripts de Google només es
-   carreguen des de `loadThirdParty()` a `web/site.js`, i només després que
-   l'usuari accepti. Si `adsense_client` és buit no es carrega res i el banner
-   ni tan sols surt. **No moguis això**: carregar-los abans del consentiment és
-   il·legal a la UE, no una qüestió d'estil.
+1. **Res de rastrejadors sense consentiment.** Des del 30/12/2026 el consentiment
+   el gestiona el missatge RGPD de Google (AdSense > Privadesa i missatges, CMP
+   certificada pel TCF): `initConsent()` a `web/site.js` carrega l'etiqueta
+   d'AdSense, que mostra el missatge abans de fer servir cap galeta. Si
+   `adsense_client` és buit no es carrega res. **No hi afegeixis cap altre script
+   de tercers** (analítica, xarxes, mapes) que no respecti el TCF: carregar-los
+   sense consentiment és il·legal a la UE. Si algú despublica el missatge a AdSense,
+   cal tornar a posar un banner propi abans que res.
 2. **Cada pàgina ha de dir alguna cosa verdadera i diferent.** El text d'entrada
    es construeix amb els números reals d'aquell territori (`lede_for`). Si això
    es converteix en una plantilla igual per a tothom, són 16.000 pàgines de

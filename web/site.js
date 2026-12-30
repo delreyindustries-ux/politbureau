@@ -1,78 +1,49 @@
 /* Polit Bureau — comportament comu de totes les pagines.
  *
- * Tres coses: el consentiment de galetes, la carrega dels anuncis (que NOMES
- * passa despres del consentiment) i el cercador de territoris.
+ * Dues coses: la carrega dels anuncis (amb el missatge de consentiment de
+ * Google) i el cercador de territoris.
  */
 
 (function () {
   "use strict";
   var PB = window.PB || {};
-  var KEY = "pb-consent";
 
-  /* --------------------------------------------------------- consentiment */
+  /* ------------------------------------------- consentiment i anuncis */
 
-  function consent() {
-    try { return localStorage.getItem(KEY); } catch (e) { return null; }
-  }
-
-  function setConsent(value) {
-    try { localStorage.setItem(KEY, value); } catch (e) { /* mode privat */ }
-    document.getElementById("pbcookie").hidden = true;
-    if (value === "yes") loadThirdParty();
-  }
-
-  window.pbResetConsent = function () {
-    try { localStorage.removeItem(KEY); } catch (e) { /* res */ }
-    location.reload();
+  /* Des del 30/12/2026 el consentiment el gestiona el missatge RGPD de Google
+     (Privadesa i missatges d'AdSense, una CMP certificada pel TCF d'IAB Europe).
+     L'etiqueta d'AdSense el mostra ella mateixa als visitants de l'EEE, el Regne
+     Unit i Suissa abans de fer servir cap galeta, i els anuncis respecten la
+     decisio. Per aixo l'etiqueta es carrega en obrir la pagina i ja no hi ha
+     banner propi. Si `adsense_client` es buit no es carrega res. */
+  window.pbPrivacyChoices = function () {
+    window.googlefc = window.googlefc || {};
+    window.googlefc.callbackQueue = window.googlefc.callbackQueue || [];
+    window.googlefc.callbackQueue.push({
+      CONSENT_DATA_READY: function () { window.googlefc.showRevocationMessage(); }
+    });
   };
-
-  /* Els scripts de tercers NOMES es carreguen aqui. Mentre l'usuari no accepti,
-     el navegador no fa ni una peticio a Google: no n'hi ha prou de no ensenyar
-     anuncis, el que exigeix el RGPD es no carregar-los. */
-  var loaded = false;
-  function loadThirdParty() {
-    if (loaded) return;
-    loaded = true;
-
-    if (PB.adsense) {
-      var ads = document.createElement("script");
-      ads.async = true;
-      ads.crossOrigin = "anonymous";
-      ads.src = "https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client="
-        + encodeURIComponent(PB.adsense);
-      document.head.appendChild(ads);
-      ads.onload = function () {
-        document.querySelectorAll("ins.adsbygoogle").forEach(function () {
-          (window.adsbygoogle = window.adsbygoogle || []).push({});
-        });
-      };
-    }
-
-    if (PB.ga) {
-      var ga = document.createElement("script");
-      ga.async = true;
-      ga.src = "https://www.googletagmanager.com/gtag/js?id=" + encodeURIComponent(PB.ga);
-      document.head.appendChild(ga);
-      window.dataLayer = window.dataLayer || [];
-      window.gtag = function () { window.dataLayer.push(arguments); };
-      window.gtag("js", new Date());
-      window.gtag("config", PB.ga, { anonymize_ip: true });
-    }
-  }
+  // Nom antic, per si alguna pagina en cau encara el porta.
+  window.pbResetConsent = window.pbPrivacyChoices;
 
   function initConsent() {
-    var box = document.getElementById("pbcookie");
-    if (!box) return;
-    // Sense anuncis ni analitica configurats no hi ha res a consentir, i
-    // ensenyar un banner de galetes que no fa res es enganyar l'usuari.
-    if (!PB.adsense && !PB.ga) { box.remove(); return; }
+    // L'antic banner propi deixava la decisio a localStorage: ja no serveix.
+    try { localStorage.removeItem("pb-consent"); } catch (e) { /* mode privat */ }
+    var choices = document.getElementById("pbchoices");
+    if (!PB.adsense) { if (choices) choices.remove(); return; }
+    if (choices) choices.hidden = false;
 
-    var choice = consent();
-    if (choice === "yes") { loadThirdParty(); return; }
-    if (choice === "no") return;
-    box.hidden = false;
-    document.getElementById("pbaccept").onclick = function () { setConsent("yes"); };
-    document.getElementById("pbreject").onclick = function () { setConsent("no"); };
+    var ads = document.createElement("script");
+    ads.async = true;
+    ads.crossOrigin = "anonymous";
+    ads.src = "https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client="
+      + encodeURIComponent(PB.adsense);
+    document.head.appendChild(ads);
+    ads.onload = function () {
+      document.querySelectorAll("ins.adsbygoogle").forEach(function () {
+        (window.adsbygoogle = window.adsbygoogle || []).push({});
+      });
+    };
   }
 
   /* ------------------------------------------------------------ cercador */

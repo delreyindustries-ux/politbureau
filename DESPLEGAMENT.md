@@ -136,9 +136,11 @@ publicidad:
 
 4. Torna a fer `git commit` i `git push`. El workflow republica sol.
 
-Fins que aquests camps estiguin buits **no es carrega cap script de Google i el
-banner de galetes ni surt**. És a posta: demanar permís per a res és enganyar
-l'usuari, i carregar rastrejadors abans del consentiment és il·legal a la UE.
+Si `adsense_client` és buit **no es carrega cap script de Google**. Amb
+l'identificador posat, l'etiqueta d'AdSense mostra el missatge RGPD de Google
+(publicat a AdSense > Privadesa i missatges el 30/12/2026) abans de fer servir cap
+galeta. Si aquest missatge es despublica, cal tornar a posar un banner propi:
+carregar rastrejadors sense consentiment és il·legal a la UE.
 
 ---
 

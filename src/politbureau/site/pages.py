@@ -171,16 +171,20 @@ aceptar nada.</p>
 <table class="results"><thead><tr><th>Tipo</th><th>Quién</th><th>Para qué</th></tr></thead>
 <tbody>
 <tr><td>Publicidad</td><td>Google AdSense</td>
-    <td>Mostrar anuncios y medir su rendimiento. Solo se cargan si las aceptas.</td></tr>
-<tr><td>Preferencia</td><td>Este sitio</td>
-    <td>Recordar si has aceptado o rechazado. Se guarda en tu navegador y no se
-        envía a ningún servidor.</td></tr>
+    <td>Mostrar anuncios y medir su rendimiento. En la Unión Europea, el Espacio
+        Económico Europeo, el Reino Unido y Suiza, Google te pide permiso antes con su
+        propio aviso de consentimiento (una plataforma certificada por el marco TCF de
+        IAB Europe) y solo usa cookies para los fines que aceptes. Para mostrarte ese
+        aviso, tu navegador descarga el código de Google, que recibe tu dirección IP.</td></tr>
+<tr><td>Consentimiento</td><td>Google</td>
+    <td>Guardar la decisión que tomas en el aviso, para no volver a preguntártela en
+        cada página.</td></tr>
 </tbody></table>
 
 <h2>Cómo cambiar tu decisión</h2>
-<p><button type="button" onclick="pbResetConsent()" class="btn">Volver a decidir</button></p>
-<p>También puedes borrar el almacenamiento local del sitio desde la configuración de
-tu navegador.</p>
+<p><button type="button" onclick="pbPrivacyChoices()" class="btn">Volver a decidir</button></p>
+<p>También tienes el enlace «Configurar cookies» al pie de todas las páginas, y puedes
+borrar las cookies del sitio desde la configuración de tu navegador.</p>
 """),
         "ca": ("Política de galetes", """
 <h2>Galetes que fem servir</h2>
@@ -189,16 +193,20 @@ acceptar res.</p>
 <table class="results"><thead><tr><th>Tipus</th><th>Qui</th><th>Per a què</th></tr></thead>
 <tbody>
 <tr><td>Publicitat</td><td>Google AdSense</td>
-    <td>Mostrar anuncis i mesurar-ne el rendiment. Només es carreguen si les acceptes.</td></tr>
-<tr><td>Preferència</td><td>Aquest lloc</td>
-    <td>Recordar si has acceptat o rebutjat. Es guarda al teu navegador i no s'envia
-        a cap servidor.</td></tr>
+    <td>Mostrar anuncis i mesurar-ne el rendiment. A la Unió Europea, l'Espai Econòmic
+        Europeu, el Regne Unit i Suïssa, Google et demana permís abans amb el seu propi
+        avís de consentiment (una plataforma certificada pel marc TCF d'IAB Europe) i
+        només fa servir galetes per a les finalitats que acceptis. Per mostrar-te aquest
+        avís, el navegador baixa el codi de Google, que rep la teva adreça IP.</td></tr>
+<tr><td>Consentiment</td><td>Google</td>
+    <td>Guardar la decisió que prens a l'avís, per no tornar-te-la a preguntar a cada
+        pàgina.</td></tr>
 </tbody></table>
 
 <h2>Com canviar la teva decisió</h2>
-<p><button type="button" onclick="pbResetConsent()" class="btn">Tornar a decidir</button></p>
-<p>També pots esborrar l'emmagatzematge local del lloc des de la configuració del
-teu navegador.</p>
+<p><button type="button" onclick="pbPrivacyChoices()" class="btn">Tornar a decidir</button></p>
+<p>També tens l'enllaç «Configurar galetes» al peu de totes les pàgines, i pots
+esborrar les galetes del lloc des de la configuració del navegador.</p>
 """),
     },
 }

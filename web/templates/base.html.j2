@@ -86,6 +86,7 @@
       <a href="{{ root }}{{ link('legal') }}">{{ t('nav_legal') }}</a>
       <a href="{{ root }}{{ link('privacy') }}">{{ t('nav_privacy') }}</a>
       <a href="{{ root }}{{ link('cookies') }}">{{ t('nav_cookies') }}</a>
+      <button id="pbchoices" type="button" class="linkbtn" onclick="pbPrivacyChoices()" hidden>{{ t('privacy_choices') }}</button>
     </div>
     <div>
       <strong>{{ t('sources') }}</strong>
@@ -96,17 +97,6 @@
 </footer>
 {%- endif %}
 
-<div id="pbcookie" hidden>
-  <div>
-    <strong>{{ t('cookie_title') }}</strong>
-    <p>{{ t('cookie_text') }}
-       <a href="{{ root }}{{ link('cookies') }}">{{ t('cookie_more') }}</a></p>
-  </div>
-  <div class="btns">
-    <button id="pbreject" type="button">{{ t('cookie_reject') }}</button>
-    <button id="pbaccept" type="button" class="primary">{{ t('cookie_accept') }}</button>
-  </div>
-</div>
 
 <script>
 window.PB = {

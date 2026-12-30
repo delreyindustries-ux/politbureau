@@ -160,20 +160,11 @@ ul.children li{font-size:14px;padding:3px 0}
 .foot p{margin:6px 0;max-width:46ch}
 .tiny{max-width:var(--w);margin:18px auto 0;font-size:12px;color:var(--faint)}
 
-/* ------------------------------------------------------------ galetes */
-#pbcookie{
-  position:fixed;left:14px;right:14px;bottom:14px;z-index:60;max-width:620px;
-  margin:0 auto;background:var(--panel);border:1px solid var(--line);
-  border-radius:12px;padding:16px 18px;box-shadow:0 18px 50px rgba(0,0,0,.4);
-  display:flex;gap:16px;align-items:flex-start;flex-wrap:wrap;
-}
-#pbcookie[hidden]{display:none}
-#pbcookie p{margin:5px 0 0;font-size:13.5px;color:var(--dim);max-width:46ch}
-#pbcookie .btns{margin-left:auto;display:flex;gap:8px;align-items:center}
-#pbcookie button{border:1px solid var(--line);background:transparent;color:var(--ink);
-  border-radius:8px;padding:9px 16px;font-size:14px;cursor:pointer}
-#pbcookie button.primary{background:var(--accent);border-color:var(--accent);
-  color:var(--accent-ink);font-weight:600}
+/* boto del peu per tornar a obrir el missatge de consentiment de Google */
+.linkbtn{background:none;border:0;padding:0;font:inherit;color:inherit;cursor:pointer;text-align:left}
+.foot .linkbtn{display:block;color:var(--dim);padding:2px 0}
+.foot .linkbtn:hover{color:var(--ink);text-decoration:none}
+.linkbtn[hidden]{display:none}
 
 @media (max-width:640px){
   h1{font-size:24px}
@@ -785,6 +776,9 @@ body{background:var(--bg);color:var(--ink);font-size:16.5px;line-height:1.6}
 a{color:var(--ink);text-decoration:underline;text-decoration-thickness:1px;
   text-underline-offset:3px;text-decoration-color:color-mix(in srgb,var(--ink) 35%,transparent)}
 a:hover{text-decoration-color:var(--ink)}
+.linkbtn{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:3px;
+  text-decoration-color:color-mix(in srgb,var(--ink) 35%,transparent)}
+.linkbtn:hover{text-decoration-color:var(--ink)}
 
 /* capçalera: plana, amb un filet de tinta; el nom en serif */
 header.top{background:var(--bg);backdrop-filter:none;-webkit-backdrop-filter:none;
@@ -852,9 +846,6 @@ figure.fchart rect.maj{fill:var(--ink)}
 /* peu */
 .foot{background:var(--bg);border-top:2px solid var(--rule)}
 
-/* avís de galetes: caixa quadrada */
-#pbcookie{border-radius:0;box-shadow:none;border:1px solid var(--rule);background:var(--bg)}
-#pbcookie button{border-radius:var(--radius)}
 @media (max-width:640px){
   .facts{display:grid;grid-template-columns:1fr 1fr}
   .facts span{border-right:0;margin-right:0;padding:10px 10px 10px 0;border-bottom:1px solid var(--line)}

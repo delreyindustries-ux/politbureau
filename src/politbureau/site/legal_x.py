@@ -260,17 +260,21 @@ rien accepter.</p>
 <table class="results"><thead><tr><th>Type</th><th>Qui</th><th>Pour quoi</th></tr></thead>
 <tbody>
 <tr><td>Publicité</td><td>Google AdSense</td>
-    <td>Afficher des annonces et mesurer leurs performances. Ils ne sont chargés que
-        si vous les acceptez.</td></tr>
-<tr><td>Préférence</td><td>Ce site</td>
-    <td>Se souvenir si vous avez accepté ou refusé. Ce choix est enregistré dans
-        votre navigateur et n'est envoyé à aucun serveur.</td></tr>
+    <td>Afficher des annonces et mesurer leurs performances. Dans l'Union européenne,
+        l'Espace économique européen, au Royaume-Uni et en Suisse, Google vous demande
+        d'abord votre accord avec son propre message de consentement (une plateforme
+        certifiée par le cadre TCF d'IAB Europe) et n'utilise des cookies que pour les
+        finalités que vous acceptez. Pour afficher ce message, votre navigateur
+        télécharge le code de Google, qui reçoit votre adresse IP.</td></tr>
+<tr><td>Consentement</td><td>Google</td>
+    <td>Enregistrer le choix que vous faites dans le message, pour ne pas vous le
+        redemander à chaque page.</td></tr>
 </tbody></table>
 
 <h2>Comment changer votre choix</h2>
-<p><button type="button" onclick="pbResetConsent()" class="btn">Choisir à nouveau</button></p>
-<p>Vous pouvez aussi effacer le stockage local du site depuis les réglages de votre
-navigateur.</p>
+<p><button type="button" onclick="pbPrivacyChoices()" class="btn">Choisir à nouveau</button></p>
+<p>Le lien « Gérer les cookies » figure aussi en bas de chaque page, et vous pouvez
+effacer les cookies du site depuis les réglages de votre navigateur.</p>
 """),
         "en": ("Cookie policy", """
 <p class="muted">This translation is provided for information only. In case of any
@@ -282,16 +286,21 @@ accepting anything.</p>
 <table class="results"><thead><tr><th>Type</th><th>Who</th><th>What for</th></tr></thead>
 <tbody>
 <tr><td>Advertising</td><td>Google AdSense</td>
-    <td>Showing ads and measuring their performance. Only loaded if you accept
-        them.</td></tr>
-<tr><td>Preference</td><td>This site</td>
-    <td>Remembering whether you accepted or declined. Stored in your browser and not
-        sent to any server.</td></tr>
+    <td>Showing ads and measuring their performance. In the European Union, the
+        European Economic Area, the United Kingdom and Switzerland, Google first asks
+        for your permission with its own consent message (a platform certified under
+        IAB Europe's TCF) and only uses cookies for the purposes you accept. To show
+        you that message, your browser downloads Google's code, which receives your IP
+        address.</td></tr>
+<tr><td>Consent</td><td>Google</td>
+    <td>Remembering the choice you make in the message, so you are not asked again on
+        every page.</td></tr>
 </tbody></table>
 
 <h2>How to change your choice</h2>
-<p><button type="button" onclick="pbResetConsent()" class="btn">Choose again</button></p>
-<p>You can also delete the site's local storage from your browser settings.</p>
+<p><button type="button" onclick="pbPrivacyChoices()" class="btn">Choose again</button></p>
+<p>There is also a "Cookie settings" link at the bottom of every page, and you can
+delete the site's cookies from your browser settings.</p>
 """),
         "it": ("Informativa sui cookie", """
 <p class="muted">Traduzione fornita a titolo informativo. In caso di discordanza,
@@ -303,17 +312,21 @@ senza accettare nulla.</p>
 <table class="results"><thead><tr><th>Tipo</th><th>Chi</th><th>A cosa serve</th></tr></thead>
 <tbody>
 <tr><td>Pubblicità</td><td>Google AdSense</td>
-    <td>Mostrare annunci e misurarne il rendimento. Vengono caricati solo se li
-        accetti.</td></tr>
-<tr><td>Preferenza</td><td>Questo sito</td>
-    <td>Ricordare se hai accettato o rifiutato. Si salva nel tuo browser e non viene
-        inviata ad alcun server.</td></tr>
+    <td>Mostrare annunci e misurarne il rendimento. Nell'Unione europea, nello Spazio
+        economico europeo, nel Regno Unito e in Svizzera, Google ti chiede prima il
+        permesso con il suo messaggio di consenso (una piattaforma certificata dal
+        quadro TCF di IAB Europe) e usa i cookie solo per le finalità che accetti. Per
+        mostrarti quel messaggio, il browser scarica il codice di Google, che riceve il
+        tuo indirizzo IP.</td></tr>
+<tr><td>Consenso</td><td>Google</td>
+    <td>Ricordare la scelta che fai nel messaggio, per non chiedertela di nuovo a ogni
+        pagina.</td></tr>
 </tbody></table>
 
 <h2>Come cambiare la tua scelta</h2>
-<p><button type="button" onclick="pbResetConsent()" class="btn">Scegli di nuovo</button></p>
-<p>Puoi anche cancellare la memoria locale del sito dalle impostazioni del tuo
-browser.</p>
+<p><button type="button" onclick="pbPrivacyChoices()" class="btn">Scegli di nuovo</button></p>
+<p>In fondo a ogni pagina c'è anche il link «Gestisci i cookie», e puoi cancellare i
+cookie del sito dalle impostazioni del browser.</p>
 """),
     },
 }

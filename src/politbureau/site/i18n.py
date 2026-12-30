@@ -408,6 +408,7 @@ T = {
     "cookie_accept": {"es": "Aceptar", "ca": "Acceptar"},
     "cookie_reject": {"es": "Rechazar", "ca": "Rebutjar"},
     "cookie_more": {"es": "Más información", "ca": "Més informació"},
+    "privacy_choices": {"es": "Configurar cookies", "ca": "Configurar galetes"},
     "ad_label": {"es": "Publicidad", "ca": "Publicitat"},
 
     "sources": {"es": "Fuentes", "ca": "Fonts"},

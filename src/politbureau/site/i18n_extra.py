@@ -90,6 +90,7 @@ T = {
     "nav_legal": {"fr": "Mentions légales", "en": "Legal notice", "it": "Note legali"},
     "nav_privacy": {"fr": "Confidentialité", "en": "Privacy", "it": "Privacy"},
     "nav_cookies": {"fr": "Cookies", "en": "Cookies", "it": "Cookie"},
+    "privacy_choices": {"fr": "Gérer les cookies", "en": "Cookie settings", "it": "Gestisci i cookie"},
     "lang_menu": {"fr": "Langue", "en": "Language", "it": "Lingua"},
 
     "real_result": {"fr": "Résultat réel", "en": "Actual result", "it": "Risultato reale"},
