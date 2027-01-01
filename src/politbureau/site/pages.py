@@ -3,6 +3,7 @@ from __future__ import annotations
 
 import datetime as dt
 import gzip
+import html
 import json
 import math
 import re
@@ -1014,8 +1015,9 @@ def home_page(env, cfg, data, urls, highlights):
         html = render_page(
             env, cfg, "home.html.j2", lang, canonical,
             {lg: i18n.page_url("spain", lg) for lg in i18n.langs_for("spain")},
-            f"{cfg['site']['name']} · {i18n.t('site_tagline', lang)}",
+            _SPAIN_TITLE[lang],
             i18n.t("site_description", lang),
+            _breadcrumbs(cfg, lang, (i18n.t("nav_spain", lang), canonical)),
             highlights=highlights, majorities=majorities, simulator=None if official else sim_json, baseline_year=BASELINE_YEAR, trend=trend, seatgrid=sg, es_map=es_map,
             notice=notice, subs=subs, leaders=leaders, congress=congress, forecast=fc, nit=nit_view(lang), res29=res29,
             people_url=people_url.get(lang, ""),
@@ -2546,6 +2548,76 @@ def _titles(data, lang):
             "amb tots els sondeigs que hi entren.")
 
 
+# Resultat de cerca amb dades (01/01/2027): els tres primers i la data de l'ultima
+# enquesta, en lloc d'una frase igual per a tots els paisos.
+_SNIPPET = {
+    "es": ("Media de {n} encuestas: {top}. La más reciente, del {date}. Próximas {kind} {of}.",
+           "Con una sola encuesta, del {date}: {top}. Próximas {kind} {of}."),
+    "ca": ("Mitjana de {n} enquestes: {top}. La més recent, del {date}. Properes {kind} {of}.",
+           "Amb una sola enquesta, del {date}: {top}. Properes {kind} {of}."),
+    "fr": ("Moyenne de {n} sondages : {top}. Le plus récent date du {date}. À venir : {kind} {of}.",
+           "D'après un seul sondage, du {date} : {top}. À venir : {kind} {of}."),
+    "en": ("Average of {n} polls: {top}. Most recent: {date}. Next {kind} {of}.",
+           "Based on a single poll, from {date}: {top}. Next {kind} {of}."),
+    "it": ("Media di {n} sondaggi: {top}. Il più recente è del {date}. Prossime {kind} {of}.",
+           "Con un solo sondaggio, del {date}: {top}. Prossime {kind} {of}."),
+}
+
+
+def _election_year(election):
+    """L'any de l'eleccio si la font el dona (la data a sources.yaml o el titol de
+    l'article, "2027 French presidential election"); None si diu nomes "next"."""
+    found = re.search(r"(?<!\d)20\d\d(?!\d)", str(election.get("date") or "") or election.get("page") or "")
+    year = int(found.group()) if found else None
+    return year if year and year >= dt.date.today().year else None
+
+
+def _search_titles(data, lang, year=None):
+    """(titol, descripcio) de la pagina d'un pais: els de `_titles` amb l'any i,
+    si hi ha mitjana estatal, amb les xifres que surten a la taula."""
+    title, desc = _titles(data, lang)
+    kind = title.split(" · ", 1)[1]
+    if year and str(year) not in title:
+        title = f"{title} {year}"
+    avg = data["avg"]
+    top = [a for a in avg if a["code"] not in ("OTHER", "UND")][:3]
+    # Si van primers els indecisos o «altres», els tres noms sols enganyarien:
+    # es queda la frase general. Igual si la mitjana porta una hipotesi (`notice`:
+    # Tondelier sumada a Mélenchon): al cercador la xifra sortiria sense l'avis.
+    if (data["national"] and top and data["polls"] and not data.get("notice")
+            and top[0]["share"] >= max(a["share"] for a in avg)):
+        # "eleccions al Parlament de Catalunya" ja diu el lloc: no es repeteix.
+        place = data["name"]["es"].split()[-1] in ((data.get("kind") or {}).get("es") or "")
+        sign = "%" if lang in ("en", "it") else " %"
+        n = len(data["polls"])
+        desc = _SNIPPET[lang][1 if n == 1 else 0].format(
+            n=n, kind=kind, of="" if place else data["of"][lang],
+            date=i18n.date(dt.date.fromisoformat(data["polls"][0]["end"]), lang),
+            top=", ".join(f"{a['person'] or a['name']} {i18n.num(a['share'], 1, lang)}{sign}" for a in top)).replace(" .", ".")
+    return html.escape(title, quote=False), html.escape(desc, quote=True).replace("&#x27;", "'")
+
+
+def _breadcrumbs(cfg, lang, *trail):
+    """Cami de molles per als cercadors (schema.org), el mateix que es veu a dalt
+    de la pagina. `trail`: parelles (nom, adreca)."""
+    base = cfg["site"]["base_url"].rstrip("/")
+    items = [(i18n.t("world", lang), world_url(lang)), *trail]
+    return json.dumps({
+        "@context": "https://schema.org", "@type": "BreadcrumbList",
+        "itemListElement": [{"@type": "ListItem", "position": i, "name": name, "item": base + url}
+                            for i, (name, url) in enumerate(items, 1)],
+    }, ensure_ascii=False).replace("</", "<\\/")
+
+
+_SPAIN_TITLE = {
+    "es": "Encuestas de España: elecciones generales y resultados por municipio",
+    "ca": "Enquestes d'Espanya: eleccions generals i resultats per municipi",
+    "fr": "Sondages en Espagne : élections générales et résultats par commune",
+    "en": "Spain opinion polls: general election and results by municipality",
+    "it": "Sondaggi in Spagna: elezioni generali e risultati per comune",
+}
+
+
 def _unit_titles(data, g, lang):
     """Titol i descripcio de la fitxa d'un territori estranger."""
     of = data["of"][lang]
@@ -2730,17 +2802,21 @@ def abroad_pages(env, cfg, conn):
                                             ensure_ascii=False, separators=(",", ":")).encode("utf-8"))
             st["url"] = {lg: f"dades/diputats-{st['iso'].lower()}-{lg}.json" for lg in i18n.LANGS + i18n.EXTRA}
         for lang in data["urls"]:
-            title, description = _titles(data, lang)
+            title, description = _search_titles(data, lang, _election_year(abroad_elections()[eid]))
             canonical = data["urls"][lang]
+            trail = [(data["up_name"][lang], data["up"][lang])] if data.get("up") else []
+            trail.append((data["name"][lang], canonical))
             html = render_page(env, cfg, "abroad.html.j2", lang, canonical, data["urls"],
-                               title, description, d=data, fmt=_fmt, fdate=_fdate, de=de)
+                               title, description, _breadcrumbs(cfg, lang, *trail),
+                               d=data, fmt=_fmt, fdate=_fdate, de=de)
             write(DIST / canonical.strip("/") / "index.html", html)
             for g in (data["depmap"] or {}).get("deps", []):
                 if not g.get("url"):
                     continue
                 t, desc = _unit_titles(data, g, lang)
                 html = render_page(env, cfg, "abroad_unit.html.j2", lang, g["url"][lang], g["url"],
-                                   t, desc, d=data, u=g, fmt=_fmt, fdate=_fdate, de=de)
+                                   t, desc, _breadcrumbs(cfg, lang, *trail, (g["name"], g["url"][lang])),
+                                   d=data, u=g, fmt=_fmt, fdate=_fdate, de=de)
                 write(DIST / g["url"][lang].strip("/") / "index.html", html)
                 cfg.setdefault("_abroad_units", {}).setdefault(lang, []).append(g["url"][lang])
     subs = [(eid, d) for eid, d in done if d["sub"]]
