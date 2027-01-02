@@ -169,6 +169,8 @@ def init(conn: sqlite3.Connection) -> None:
         conn.execute("ALTER TABLE poll_result ADD COLUMN label TEXT")
     _dedupe_polls(conn)
     _once(conn, "2026-12-29-india-escons", _purge_india_seats)
+    _once(conn, "2027-01-02-any-nou", _purge_new_year)
+    _purge_future(conn)
     conn.commit()
 
 
@@ -193,6 +195,28 @@ def _purge_india_seats(conn: sqlite3.Connection) -> None:
     que les de vot i les bloquejaven. La descarrega seguent torna a portar les
     de vot."""
     ids = "SELECT id FROM poll WHERE election_id IN ('sub-in-pb', 'sub-in-uk')"
+    conn.execute(f"DELETE FROM poll_result WHERE poll_id IN ({ids})")
+    conn.execute(f"DELETE FROM poll WHERE id IN ({ids})")
+
+
+def _purge_new_year(conn: sqlite3.Connection) -> None:
+    """Canvi d'any (02/01/2027): les taules de la Viquipedia sense any es llegien
+    amb l'any en curs, i les enquestes de 2026 van entrar datades el 2027 (les de
+    novembre, al novembre de 2027; les de gener, al gener de 2027, que no es
+    futur). Com que la data es part de la clau, no substituien les bones: s'hi
+    afegien. S'esborra tot el que s'ha desat des de l'1 de gener amb data de
+    camp del 2027; la descarrega seguent, ja amb el lector arreglat, torna a
+    portar les que siguin de debo del 2027."""
+    ids = ("SELECT id FROM poll WHERE fetched_at >= '2027-01-01' "
+           "AND fieldwork_end >= '2027-01-01'")
+    conn.execute(f"DELETE FROM poll_result WHERE poll_id IN ({ids})")
+    conn.execute(f"DELETE FROM poll WHERE id IN ({ids})")
+
+
+def _purge_future(conn: sqlite3.Connection) -> None:
+    """Cap enquesta amb el treball de camp acabat en el futur (mes d'una
+    setmana per davant d'avui): es una data mal llegida, no una enquesta."""
+    ids = "SELECT id FROM poll WHERE fieldwork_end > date('now', '+7 day')"
     conn.execute(f"DELETE FROM poll_result WHERE poll_id IN ({ids})")
     conn.execute(f"DELETE FROM poll WHERE id IN ({ids})")
 

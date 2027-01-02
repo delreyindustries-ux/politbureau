@@ -226,6 +226,10 @@ def _day_month(fragment):
     return (int(day.group(1)) if day else None), month
 
 
+# Marge per a una data de camp per davant d'avui (zones horaries, avancaments).
+FUTURE_SLACK = dt.timedelta(days=7)
+
+
 def parse_fieldwork(text, anchor_year):
     """Accepta '1 Jul-12 Aug', '22-29 Dec', '31 Dec', 'August 12-14, 2026',
     'September 30 - October 2, 2026'. L'any explicit mana sobre anchor_year."""
@@ -578,6 +582,15 @@ def parse_table(table, country, anchor_year, results=None):
 
         date_text = cell_text(cells[date_col]) if len(cells) > date_col else ""
         start, end = parse_fieldwork(date_text, year)
+        # Un treball de camp no pot acabar en el futur. Si la taula no porta l'any
+        # i l'ancora es l'any en curs, el primer gener la fila de dalt ("29 Nov")
+        # sortia al novembre de l'any que ve, i tota la taula amb ella: el
+        # 02/01/2027 les 310 enquestes de les generals de 2026 van quedar datades
+        # el 2027. Es prova l'any anterior i, si quadra, passa a ser l'ancora.
+        if end and dt.date.fromisoformat(end) > dt.date.today() + FUTURE_SLACK:
+            s2, e2 = parse_fieldwork(date_text, year - 1)
+            if e2 and dt.date.fromisoformat(e2) <= dt.date.today() + FUTURE_SLACK:
+                year, start, end = year - 1, s2, e2
         # La taula baixa en el temps: si una data surt molt per davant de l'anterior,
         # hem creuat l'any (de "5 Jan" a "20 Dec"). Nomes si el salt es de mes de
         # 90 dies: dues files una mica desordenades ("26-29 Oct" i a sota "19 Oct-1
